@@ -1,5 +1,5 @@
 {
- "checked": "2026-11-29T11:14:59Z",
+ "checked": "2026-11-29T22:08:13Z",
  "ok": true,
  "problem": null,
  "ownerAction": false,
@@ -19,17 +19,17 @@
  },
  "numbersProblem": "Echo posts through Buffer, so Instagram's own numbers (followers, views) aren't pulled. Each Reel's link is kept.",
  "lastPost": {
-  "at": "2026-11-29T11:14:59Z",
-  "youtube": "nKgSLqy-ZVg",
-  "title": "\"Know someone who's lost his way\" | How to stay disciplined — Epictetus",
+  "at": "2026-11-29T22:08:13Z",
+  "youtube": "SNDdcnpqXRw",
+  "title": "\"Hard for you isn't impossible\" | How to get through hard times — Marcus Aurelius",
   "status": "published",
-  "permalink": "https://www.instagram.com/reel/DgUsxVmB8Ka/",
+  "permalink": "https://www.instagram.com/reel/DgV3jp4hPOF/",
   "reason": null
  },
  "tiktok": {
   "connected": true,
-  "posted": 18,
+  "posted": 19,
   "username": "forged.in.stoicis",
-  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7713550902753348916"
+  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7713718496655412532"
  }
 }
