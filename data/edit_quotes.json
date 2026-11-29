@@ -1488,7 +1488,9 @@
    "{man} at a crossroads between a gold coin pouch and a neighbour's cart stuck in mud, torn, soft overcast light",
    "{man} setting his shoulder to the stuck cart beside the neighbour, both pushing, golden afternoon sun",
    "{man} and the neighbour sharing a jar of honey on a doorstep, smiling, warm sunset light on both faces"
-  ]
+  ],
+  "explain": "You're part of something bigger, a family, a team, a street. What hurts the group eventually hurts you too, so ask today whether your choice helps the whole hive.",
+  "pitch": "Want to practise thinking beyond yourself? The Stoic Reset is a thirty-day journal, one page each day."
  },
  {
   "id": "bear_it_nobly",
@@ -1575,7 +1577,9 @@
    "Close-up of a teamwork pulley rope taut in a dozen hands, wood creaking, golden sun slanting across",
    "{man} bracing his shoulder under a lever beside the others, teeth bared in effort, the stone starting to lift, dust glowing in sunlight",
    "The column standing upright against a blue sky as the builders cheer, {man} among them with raised arms, gold sunset light on the marble"
-  ]
+  ],
+  "explain": "Hard doesn't mean impossible. If other people have done it, you can too. Pick the thing you've written off and try one small piece of it today.",
+  "pitch": "Want a daily push on this? The Stoic Reset is one short page a day for thirty days."
  },
  {
   "id": "left_hand",
@@ -1604,7 +1608,9 @@
    "{man} swinging again and again, sweat flying, dust rising in the low sun",
    "Close-up of the wooden sword striking the post cleanly, splinters flying, golden hour",
    "{man} lowering the sword at sunset with a quiet grin, chest heaving, warm sunset glow"
-  ]
+  ],
+  "explain": "The skill you've given up on may just be untrained. Even your weaker hand can learn to hold the reins with enough practice. Choose one thing you've written off and give it ten minutes today.",
+  "pitch": "Want a daily practice habit? The Stoic Reset is one page a day for thirty days."
  },
  {
   "id": "give_myself_pain",
@@ -1816,7 +1822,9 @@
    "Close-up of {man}'s open palm letting pale sand pour through his fingers, golden sun glinting on the grains",
    "Close-up of {man}'s face lifting to the wind, eyes wet and a calm settling over him, golden sunset light",
    "{man} walking away along the shore at sunrise, his footprints already softening behind him, arms loose and head high, huge golden sky"
-  ]
+  ],
+  "explain": "Today's drama will be buried under next month's. Time covers things like sand. So when something stings right now, remember it's smaller than it feels, and keep moving.",
+  "pitch": "Want a daily reminder of perspective? The Stoic Reset is one page a day for thirty days."
  },
  {
   "id": "who_is_watching",
@@ -1856,7 +1864,9 @@
    "morning fog",
    "man walking road",
    "clear sky"
-  ]
+  ],
+  "explain": "When the path is clear, walk it without second-guessing. When it's foggy, stop and ask people you trust. Decide today which kind of decision you're facing.",
+  "pitch": "Practise clear decisions daily with the Stoic Reset, one page a day for thirty days."
  },
  {
   "id": "old_fashion",
@@ -1876,7 +1886,9 @@
    "clouds timelapse",
    "calm lake",
    "sunrise"
-  ]
+  ],
+  "explain": "That same worry is back again, right on schedule. You don't need to fight it or be angry with yourself. Just tell it to leave, calmly, and get on with what's in front of you.",
+  "pitch": "Practise this daily with the Stoic Reset: one calm page a day for thirty days."
  },
  {
   "id": "gentleness_is_strength",
@@ -1936,7 +1948,9 @@
    "man reading",
    "mountain path",
    "lighthouse"
-  ]
+  ],
+  "explain": "Someone looks down on you? That's their problem to sort out. Yours is to behave in a way that deserves respect. Do one small thing today you'd be proud of.",
+  "pitch": "Practise this daily with the Stoic Reset, thirty days of one page."
  },
  {
   "id": "gladly_change",
@@ -1956,7 +1970,9 @@
    "river aerial",
    "man walking",
    "winding road"
-  ]
+  ],
+  "explain": "Changing your mind isn't losing. Truth never hurt anyone, only staying wrong does. Next time someone shows you a better way, say thanks and switch, without any shame.",
+  "pitch": "Practise being open daily with the Stoic Reset, one page a day for thirty days."
  },
  {
   "id": "receive_without_arrogance",
@@ -2226,7 +2242,9 @@
    "Close-up of three strong hands joining {man}'s on the trunk, grips tightening together, warm sun",
    "Wide shot of eight men heaving the oak off the path with ropes and levers, dust rising in sunlight",
    "Close-up of {man}'s face laughing with relief, arms across the helpers' shoulders, golden sunset light and rim light on his grin"
-  ]
+  ],
+  "explain": "Struggling alone isn't a badge of honour. Obstacles are normal, and asking for help is part of the plan. Text one person today and tell them what you're stuck on.",
+  "pitch": "Want a daily companion for the hard stretch? The Stoic Reset is thirty days, one page a day."
  },
  {
   "id": "surmount_that_hill",
@@ -2264,7 +2282,9 @@
    "Close-up of {man}'s dusty sandals digging into the slope as he sprints, dust flying, golden sun",
    "Close-up of {man} gripping {seneca}'s hand at the top, both laughing, golden afternoon sun",
    "Wide view of {man} tiny on the summit, arms raised, the whole valley spread below him, warm sunset"
-  ]
+  ],
+  "explain": "You're out of breath, but you're closer than you think. Pause, breathe, then push for the top in one go. Take one full breath and do the next hard part right now.",
+  "pitch": "Want a daily push when you're tired? The Stoic Reset is one page a day for thirty days."
  },
  {
   "id": "upper_hand",
@@ -2465,7 +2485,9 @@
    "Close-up of {man}'s face lit by a small private smile, golden sunset",
    "{man} sitting on a low wall at dusk with a heel of bread, content, last orange sunlight",
    "Wide view of the village lane glowing in the sunset, {man} walking home light-footed, warm sunset"
-  ]
+  ],
+  "explain": "You don't need a thank-you for doing something kind. Doing it is already the reward. Do one good thing today and tell nobody, then notice how it feels anyway.",
+  "pitch": "Practise doing good without applause with the Stoic Reset, one page a day for thirty days."
  },
  {
   "id": "stone_arch",
@@ -2485,7 +2507,9 @@
    "brick wall",
    "man walking bridge",
    "sunrise"
-  ]
+  ],
+  "explain": "We hold each other up like stones in an arch. Take away the support and everything falls. Lean on someone today, and be the stone someone else leans on too.",
+  "pitch": "Practise this with the Stoic Reset, a thirty-day journal with one page a day."
  },
  {
   "id": "live_for_neighbour",
@@ -2505,7 +2529,9 @@
    "fresh bread",
    "candle window",
    "sunrise"
-  ]
+  ],
+  "explain": "Looking after yourself works best when you look after the people around you. Do one thing for someone nearby today, and notice how it makes your own day easier.",
+  "pitch": "Want to practise this one daily? The Stoic Reset is thirty days, one page a day."
  },
  {
   "id": "flame_falls_upon",
@@ -2574,7 +2600,9 @@
    "man training",
    "lion walking",
    "sunrise"
-  ]
+  ],
+  "explain": "A golden bridle doesn't make a better horse, and your gear, status or followers don't make you a better person. Judge yourself by what you do, then do one honest thing today.",
+  "pitch": "Practise judging yourself by character with the Stoic Reset, one page a day."
  },
  {
   "id": "outstripped_yourself",
@@ -2594,7 +2622,9 @@
    "stairs",
    "man climbing",
    "sunrise"
-  ]
+  ],
+  "explain": "Stop measuring yourself against everyone else. The only person to beat is who you were last month, and you've probably already done it. Name one thing you've improved.",
+  "pitch": "Track your own progress with the Stoic Reset, one page a day for thirty days."
  },
  {
   "id": "night_terrors",
@@ -2654,7 +2684,9 @@
    "open book",
    "chess",
    "man reading"
-  ]
+  ],
+  "explain": "People spend hours on their bodies and almost none on their minds. You can fix that for free. Give your mind ten quiet minutes today, the way you'd give your body a workout.",
+  "pitch": "Want a daily workout for your mind? The Stoic Reset is one page a day for thirty days."
  },
  {
   "id": "wrestle_again",
@@ -2942,7 +2974,9 @@
    "Wide shot of a dusk road across hills, {epictetus} walking beside the traveller toward the glow of a distant village, a star appearing",
    "Close-up of the traveller's face as relief spreads, tears of gratitude on his cheek, soft torchlight",
    "{epictetus} pointing along a clear stone road toward a lit village gate, the traveller smiling beside him, warm dawn light on the road"
-  ]
+  ],
+  "explain": "Being wrong isn't a crime. Someone lost on the road needs directions, not a lecture. Next time a friend or a coworker gets it wrong, show them the way once, kindly, and then stay.",
+  "pitch": "Want to practise this daily? The Stoic Reset is thirty days of it, one page a day."
  },
  {
   "id": "bad_neighbour",
@@ -2980,7 +3014,9 @@
    "Wide shot of a sunlit gymnasium where a wrestler holds his ground against a larger opponent, sand dusting up, bright noon light",
    "Close-up of {man}'s hand setting a neighbour's fallen basket upright, steady fingers, warm morning sun",
    "{man} and his neighbour sharing a nod across the garden wall, calm warmth on {man}'s face and surprise on the neighbour's, golden morning sun and rim light between them"
-  ]
+  ],
+  "explain": "The noisy neighbour, the difficult coworker, they're not just a problem. They're practice for your patience. You can't build calm without something to push against, so use today's irritation as your training.",
+  "pitch": "Train this daily: the Stoic Reset gives you thirty pages of patience practice, one a day."
  },
  {
   "id": "make_it_good",
@@ -3009,7 +3045,9 @@
    "Close-up of {epictetus} turning his head with a faint smile, wind in his beard, overcast light",
    "The storm breaking over the sea as a shaft of golden sun spills through, spray glittering",
    "{man} and {epictetus} walking down the path together as the sun appears, golden sunset"
-  ]
+  ],
+  "explain": "Whatever today throws at you, you can decide what to make of it. The event isn't up to you, but your answer is. Pick one thing that might go wrong and plan your response.",
+  "pitch": "Practise this daily with the Stoic Reset: thirty days, one page a day."
  },
  {
   "id": "what_you_gained",
@@ -3201,7 +3239,9 @@
    "Close-up of {man}'s hand lifting the torch higher, the giant shadow shrinking toward a small clay jar on a ledge, firelight",
    "Close-up of {man}'s face exhaling and laughing softly, relief and tears of wonder in his eyes, warm torchlight",
    "{man} and {epictetus} walking out of the corridor into bright dawn, golden sunrise on their faces"
-  ]
+  ],
+  "explain": "When a scary thought shows up at 2am, it's a picture in your head, not a verdict. Say that to it, then check whether it's about something you can actually control.",
+  "pitch": "Practise this daily with the Stoic Reset: one page a day for thirty days."
  },
  {
   "id": "removing_the_desire",
@@ -3319,7 +3359,9 @@
    "crowd applause",
    "mountain summit",
    "sunrise"
-  ]
+  ],
+  "explain": "People laugh at first when you change. If you keep going, many of them end up respecting it. Stay with your plan today and let the eye-rolls pass.",
+  "pitch": "Practise staying the course with the Stoic Reset, thirty days, one page a day."
  },
  {
   "id": "find_fault_wrongly",
@@ -3339,7 +3381,9 @@
    "man running",
    "lighthouse",
    "sunrise"
-  ]
+  ],
+  "explain": "If it's the right thing, do it, even if some people criticise. If it's the wrong thing, don't. Either way their opinion isn't the question. Ask yourself which one this is.",
+  "pitch": "Practise doing the right thing daily with the Stoic Reset, one page a day for thirty days."
  },
  {
   "id": "small_things_first",
@@ -3359,7 +3403,9 @@
    "tree growing",
    "mountain peak",
    "sunrise"
-  ]
+  ],
+  "explain": "Big change starts small. If you can't hold a tiny habit, a huge one will slip too. Pick the smallest version of your goal and do it today.",
+  "pitch": "Start small with the Stoic Reset: thirty days, one short page each day."
  },
  {
   "id": "spit_it_out",
@@ -3379,7 +3425,9 @@
    "man training",
    "closed door",
    "sunrise"
-  ]
+  ],
+  "explain": "Do one small hard thing in secret. Rinse and spit, no audience, no credit. That's how you build discipline that doesn't depend on being watched. Try one quiet challenge today.",
+  "pitch": "Build private discipline with the Stoic Reset, one page a day for thirty days."
  },
  {
   "id": "invincible",
@@ -3515,7 +3563,9 @@
    "Close-up of {man}'s face breaking into a quiet laugh, eyes bright, soft window light",
    "{man} walking out of the forum through a sunlit stone archway, cloak swaying, the crowd small behind him",
    "{man} on a hillside at golden hour, arms open to the breeze, free and relaxed"
-  ]
+  ],
+  "explain": "Their praise can't make you better, and their blame can't make you worse. It's just noise from people with their own problems. Let the next comment land, then let it pass.",
+  "pitch": "Practise not needing approval with the Stoic Reset: one page a day for thirty days."
  },
  {
   "id": "one_thing_at_a_time",
@@ -3640,7 +3690,9 @@
    "Close-up of old stone steps worn smooth in the middle by centuries of feet, {man}'s hand resting in the hollow, low sun raking across it",
    "Close-up of {man}'s eyes softening, a long breath leaving him, the tension gone, orange sunset light on his tears",
    "{man} turning from the sea with a small smile and walking home along a lit path, warm dusk glow and rim light on his shoulders"
-  ]
+  ],
+  "explain": "Even the greatest minds got swallowed by time. Your bad week will be forgotten too. Let that take the weight off, then spend today's energy on what matters most.",
+  "pitch": "Practise perspective daily with the Stoic Reset: one page a day for thirty days."
  },
  {
   "id": "change_your_mind_freely",
@@ -3727,7 +3779,9 @@
    "{man} loosening his grip and exhaling, shoulders dropping, soft lamp glow",
    "{man} stepping out of the doorway into a quiet moonlit street, upright, silver moonlight",
    "{man} sitting on a stone step beneath the stars, relaxed and smiling, moonlight on his face"
-  ]
+  ],
+  "explain": "Nobody can reach in and hurt your character. The fear you feel is partly a habit. Name it out loud today, then ask what's actually in your control right now.",
+  "pitch": "Practise facing fear daily with the Stoic Reset: one page a day for thirty days."
  },
  {
   "id": "bear_the_thirst",
@@ -3756,7 +3810,9 @@
    "{man} turning his back on the jug and picking up a heavy wooden training sword, harsh noon sun",
    "{man} finishing his drills as the sun sinks, chest heaving, a fierce smile, golden hour",
    "{man} finally lifting the clay jug and drinking slowly, shoulders relaxed, warm sunset"
-  ]
+  ],
+  "explain": "Thirst, tiredness, discomfort: this is the part where you show yourself what you can handle. Don't wait for it to pass. Stay with one uncomfortable minute today and see you're fine.",
+  "pitch": "Practise this daily with the Stoic Reset, thirty days, one page a day."
  },
  {
   "id": "blame_your_opinions",
@@ -4046,7 +4102,9 @@
    "Close-up of {man}'s fingers unclenching around the terrace rail, warm sun on his hand",
    "{man} turning his back to the horizon and sitting beside {seneca} in the sunshine, shoulders easing, warm afternoon sun",
    "{man} laughing with a bit of bread in his hand, the storm cloud small behind him, warm sunset"
-  ]
+  ],
+  "explain": "Worrying today about something that may never happen means you suffer twice. Ask what you'd actually do if it came, then put the worry down and live today.",
+  "pitch": "Practise this daily with the Stoic Reset: thirty days, one page a day."
  },
  {
   "id": "poverty_cannot_bend_him",
@@ -4133,7 +4191,9 @@
    "Close-up of {man} standing and rolling up his sleeves, hands steady, window light",
    "{man} hurrying along a lane with a basket of tools, the afternoon sun low, golden hour",
    "{man} working the soil in a garden at sunset, absorbed and smiling, warm orange sunlight"
-  ]
+  ],
+  "explain": "The past is gone, and today is already being used up. That's not scary, it's a nudge. Choose the one thing you'd regret skipping, and do it first today.",
+  "pitch": "Make today count with the Stoic Reset: one page a day for thirty days."
  },
  {
   "id": "learned_for_yourself",
