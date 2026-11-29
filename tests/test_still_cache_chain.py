@@ -84,7 +84,8 @@ def test_namespaces_are_distinct():
     for name in ("design-lab.yml", "edge-probe.yml"):
         for s in _cache_steps(name):
             for line in _restore_lines(s):
-                assert line.startswith(("shorts-stills-", "lab-stills-", "probe-stills-")), (name, line)
+                assert line.startswith(("shorts-stills-", "lab-stills-", "probe-stills-")) or (
+                        name == "design-lab.yml" and line.startswith("stills-lab-")), (name, line)  # the lab's one-time switch-over to its pre-rename paintings (2026-11-29)
     for name in ("long-form.yml", "wallpapers.yml"):
         for s in _cache_steps(name):
             for line in _restore_lines(s):
