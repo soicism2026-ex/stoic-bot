@@ -115,6 +115,10 @@ effort ends up.
    bottom of a face or chest close-up. Fill the frame with the face and shoulders
    ("face and shoulders filling the whole frame") and do not mention hands unless
    the shot is about them, and then name what they hold ("a clay jug").
+   Groups (2026-11-29): "two travellers" painted five men with one face (the
+   inspector flagged "the same person twice"). Ask for ONE named person per shot
+   instead of a count of strangers.
+
 
 4. Review before `add`: would a shot still make sense if the quote were swapped for
    another? Then it is atmosphere, not a shot; rewrite it.
