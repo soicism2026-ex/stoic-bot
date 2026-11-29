@@ -1,5 +1,5 @@
 {
- "checked": "2026-11-29T03:33:16Z",
+ "checked": "2026-11-29T11:14:59Z",
  "ok": true,
  "problem": null,
  "ownerAction": false,
@@ -19,17 +19,17 @@
  },
  "numbersProblem": "Echo posts through Buffer, so Instagram's own numbers (followers, views) aren't pulled. Each Reel's link is kept.",
  "lastPost": {
-  "at": "2026-11-29T03:33:16Z",
-  "youtube": "lJkZuI1ouDw",
-  "title": "\"Where did today actually go\" | How to stop procrastinating — Seneca",
+  "at": "2026-11-29T11:14:59Z",
+  "youtube": "nKgSLqy-ZVg",
+  "title": "\"Know someone who's lost his way\" | How to stay disciplined — Epictetus",
   "status": "published",
-  "permalink": "https://www.instagram.com/reel/DgT36PrzM6Y/",
+  "permalink": "https://www.instagram.com/reel/DgUsxVmB8Ka/",
   "reason": null
  },
  "tiktok": {
   "connected": true,
-  "posted": 17,
+  "posted": 18,
   "username": "forged.in.stoicis",
-  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7713431576507436340"
+  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7713550902753348916"
  }
 }
