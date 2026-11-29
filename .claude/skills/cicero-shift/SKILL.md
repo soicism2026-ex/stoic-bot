@@ -26,8 +26,9 @@ money, is proposed as an open idea card and waits for his Go.
    searches now bring viewers: `data/audience.json` searchTerms vs `data/search_phrases.json`; if it won, propose the
    titles too as an idea card).
 3. Queued tests whose `start` date has come, within the autonomy rule: `status: "running"`, `started` (the code gates on
-   the ledger: `edits.description`, `publish_instagram`, ...). Its idea card shows running: `hq_outbox.py ask <id> --status answered --answer go
-   --outcome "Started <date>: <what it measures>"`.
+   the ledger: `edits.description`, `publish_instagram`, ...). Its idea card shows running AND live: `hq_outbox.py ask <id> --status answered --answer go --integrated
+   --outcome "Started <date> on its own (wording/timing): <what it measures>; verdict <date>"` (the change is live from the
+   start, so the card says Complete; a card left "open" reads to the owner as an idea still waiting for him, 2026-11-29).
 4. Propose at most ONE new test: an idea card through the outbox (`hq_outbox.py ask idea-<slug> --create-json` with
    kind "idea", title, crew "marketer", options go/no/stop, order 10+, pitch, why with the numbers, cost, impact) and a
    `queued`/`proposed` ledger entry. Ideas come from the funnel (subscribers per
