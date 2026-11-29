@@ -85,8 +85,11 @@ jobs:
         key: lab-stills-${{ matrix.edit }}-${{ matrix.look }}-${{ github.run_id }}
         # Its own namespace: the Shorts never restore a lab entry. It reuses
         # the Shorts' paintings (shorts-stills-) when it has none of its own.
+        # (stills-lab-<edit>- is the one-time switch-over: the lab's paintings
+        # saved before 2026-11-29 under the old shared namespace.)
         restore-keys: |
           lab-stills-${{ matrix.edit }}-
+          stills-lab-${{ matrix.edit }}-
           shorts-stills-
     - name: The look
       run: |
