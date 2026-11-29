@@ -247,3 +247,10 @@ to that event."* Fama (`scripts/fama.py`) does it; these are her rules.
 - **No invented names or numbers**: every capitalised name and every figure in
   the hook and lead must appear in the trend itself. A fit under 7 of 10, or
   any failed check, means no topical plan: the Short airs as scheduled.
+
+## 12. Read it, then say it plainly.
+
+_Owner, 2026-11-29: "The shorts need to explain the quotes more clearly in plain english/ a more modern explanation of the quotes. Make the shorts an explanation of the quote rather than just reading it over. Keep the hook but after the hook there should be either a reading of the quote followed by an explanation or an explanation inbetween saying the quote. After the explanation the stoics journal should be advertised based on the quote to learn more about it or practice stoicism"_
+
+After the hook and the quote, Brian says what it means in today's words: 25-35 words, second person, the way a friend would put it over coffee. No "Seneca is saying that", no thee and thou, no lecture. Take the shame off first, then give one thing to do today (§5). Use a modern picture where it helps (the phone at 2am, the inbox, the commute), but stay faithful: explain what the author meant in its context (read the passage in `data/sources/`), never invent a claim the text does not make, never put new words in the author's mouth. Then one true line that ties this quote to The Stoic Reset (a 30-day guided journal, one page a day, to practise exactly this kind of thing), never a promise that it changes a life (decisions 2026-11-24).
+
