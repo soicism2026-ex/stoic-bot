@@ -1081,11 +1081,15 @@ def _type_v2_events(hook: str, hook_starts: list, hook_hold: float, quote: str,
         ex_end = min(card_start - 0.05, explain["times"][-1][1] + edit_type.EXPLAIN_TAIL_S)
         band_quote_span = (quote_span[0], max(quote_span[1], ex_end))
     bands = edit_type.bands(hook_block, hook_span, quote_block, band_quote_span, band_plan)
+    # The follow line rides under the card's last line when both are on.
+    card_follow = bool(END_CARD) and video_end >= 3.0 and edit_type.end_follow_wanted()
     if card_start is not None and END_CARD and video_end > END_CARD_SECONDS + 1.0:
-        events += edit_type.end_card_events(END_CARD.split("|"), END_CARD_ACCENT, card_start, video_end)
+        events += edit_type.end_card_events(END_CARD.split("|"), END_CARD_ACCENT, card_start, video_end,
+                                            follow=card_follow)
     elif END_CARD and video_end > END_CARD_SECONDS + 1.0:
         events += edit_type.end_card_events(END_CARD.split("|"), END_CARD_ACCENT,
-                                            video_end - END_CARD_SECONDS, video_end)
+                                            video_end - END_CARD_SECONDS, video_end,
+                                            follow=card_follow)
     if (quote_block is not None and not END_CARD and video_end >= 3.0
             and edit_type.end_follow_wanted()):
         events += edit_type.follow_events(quote_block, video_end - edit_type.FOLLOW_SECONDS, video_end)

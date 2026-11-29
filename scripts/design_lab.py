@@ -58,12 +58,16 @@ LOOKS: dict[str, dict[str, str]] = {
     # English, then one line for the journal with its end card. The live
     # ("current") look plus REEL_EXPLAIN=1; needs the quote's `explain`.
     "explained": {"REEL_EDIT_LOOK": "painted", "REEL_EMOTION": "1", "REEL_EXPLAIN": "1"},
+    # The explained Short plus the follow line under its journal end card.
+    "explained_follow": {"REEL_EDIT_LOOK": "painted", "REEL_EMOTION": "1", "REEL_EXPLAIN": "1",
+                         "REEL_END_FOLLOW": "1"},
 }
 LABELS = {"current": "Today's look", "old": "The old look", "painted": "The new look",
           "type": "New type only", "picture": "New picture only",
           "emotional": "The emotional look", "plain": "Painted, without the emotion",
           "follow": "With the follow line",
-          "explained": "Explained, with the journal"}
+          "explained": "Explained, with the journal",
+          "explained_follow": "Explained, journal card + follow line"}
 MAX_JOBS = 8
 NAME = re.compile(r"^[a-z0-9_]+$")
 # Moments the sheet samples: the first frame (the swipe decision), the hook

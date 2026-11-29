@@ -79,15 +79,41 @@ def test_explicit_flag_beats_the_date(monkeypatch):
     assert T.end_follow_wanted() is True
 
 
-def test_skipped_on_the_journal_pitch_short(monkeypatch):
+def _card_env(**extra):
     import journal_cta as jc
-    r = _render(monkeypatch, REEL_END_FOLLOW="1", REEL_END_CARD=jc.card_text(),
-                REEL_END_CARD_ACCENT=jc.CARD_ACCENT, REEL_END_CARD_SECONDS="2.5")
-    try:
-        assert FOLLOW not in "\n".join(_events(r))
-    finally:
-        monkeypatch.delenv("REEL_END_CARD")
-        importlib.reload(r)
+    return dict(REEL_END_CARD=jc.card_text(), REEL_END_CARD_ACCENT=jc.CARD_ACCENT,
+                REEL_END_CARD_SECONDS="2.5", **extra)
+
+
+def test_under_the_journal_card_in_the_last_1_5_seconds(monkeypatch):
+    off = _events(_render(monkeypatch, **_card_env()))
+    on = _events(_render(monkeypatch, **_card_env(REEL_END_FOLLOW="1")))
+    shown = [e for e in on if FOLLOW in e and "TypeQuote" in e]
+    assert len(shown) == 1 and "0:00:12.50,0:00:14.00" in shown[0] and "\\fad(200,0)" in shown[0]
+    y = int(re.search(r"\\pos\(540,(\d+)\)", shown[0]).group(1))
+    sub_ys = [int(re.search(r"\\pos\(540,(\d+)\)", e).group(1)) for e in on
+              if "Dialogue: 2" in e and "TypeAuthor" in e and "0:00:11.50" in e]
+    assert sub_ys and max(sub_ys) < y <= T.FOLLOW_MAX_BASE + 20   # under the card, above the @handle
+    assert T.FOLLOW_MAX_BASE < T.MARK_Y - 40 * 0.7
+    assert all(FOLLOW not in e for e in off)
+
+
+def test_switch_off_leaves_the_card_byte_for_byte(monkeypatch):
+    import journal_cta as jc
+    a = T.end_card_events(list(jc.CARD_LINES), jc.CARD_ACCENT, 11.5, 14.0)
+    assert a == T.end_card_events(list(jc.CARD_LINES), jc.CARD_ACCENT, 11.5, 14.0, follow=False)
+    assert FOLLOW not in "\n".join(a)
+    f = T.end_card_events(list(jc.CARD_LINES), jc.CARD_ACCENT, 11.5, 14.0, follow=True)
+    text = lambda evs: [e for e in evs if "Dialogue: 2" in e and FOLLOW not in e]
+    assert text(f) == text(a)                                   # the card's own text is untouched
+    off = _events(_render(monkeypatch, **_card_env(REEL_END_FOLLOW="0")))
+    assert FOLLOW not in "\n".join(off)
+
+
+def test_without_a_card_the_old_placement_is_unchanged(monkeypatch):
+    on = _events(_render(monkeypatch, REEL_END_FOLLOW="1"))
+    shown = [e for e in on if FOLLOW in e and "TypeQuote" in e]
+    assert len(shown) == 1 and "0:00:12.50,0:00:14.00" in shown[0]
 
 
 def test_the_design_lab_look(monkeypatch):
@@ -95,6 +121,12 @@ def test_the_design_lab_look(monkeypatch):
     assert lab.LOOKS["follow"] == {**lab.LOOKS["current"], "REEL_END_FOLLOW": "1"}
     assert lab.LABELS["follow"] == "With the follow line"
     assert "REEL_END_FOLLOW" not in lab.LOOKS["current"]
+
+
+def test_the_explained_follow_look():
+    import design_lab as lab
+    assert lab.LOOKS["explained_follow"] == {**lab.LOOKS["explained"], "REEL_END_FOLLOW": "1"}
+    assert lab.LABELS["explained_follow"] == "Explained, journal card + follow line"
 
 
 def test_the_tallest_block_still_clears_the_watermark(monkeypatch):

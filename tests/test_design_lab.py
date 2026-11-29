@@ -123,3 +123,10 @@ def test_the_emotional_look_is_flagged_and_live_by_the_air_day():
     assert "REEL_EMOTION_FROM:" in wf and "REEL_EMOTION:" not in wf
     m = lab.matrix("current,emotional", "life_in_rome")
     assert [j["look"] for j in m["include"]] == ["current", "emotional"]
+
+
+def test_explained_follow_look_is_current_plus_explain_and_follow():
+    assert lab.LOOKS["explained_follow"] == {**lab.LOOKS["current"], "REEL_EXPLAIN": "1", "REEL_END_FOLLOW": "1"}
+    assert lab.LABELS["explained_follow"] == "Explained, journal card + follow line"
+    m = lab.matrix("explained_follow", "life_in_rome")
+    assert [j["look"] for j in m["include"]] == ["explained_follow"]

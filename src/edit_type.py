@@ -1014,8 +1014,12 @@ def follow_events(block: Block, start: float, end: float) -> list:
     """The follow line under the quote block's author/source, `start`..`end`."""
     if end <= start:
         return []
-    roman = font(QUOTE_FONT, True)
-    y = _baseline_pos(roman, FOLLOW_FS, min(block.bottom + FOLLOW_GAP, FOLLOW_MAX_BASE))
+    return _follow_line(min(block.bottom + FOLLOW_GAP, FOLLOW_MAX_BASE), start, end)
+
+
+def _follow_line(baseline: float, start: float, end: float) -> list:
+    """The follow line with its baseline at `baseline`, `start`..`end`."""
+    y = _baseline_pos(font(QUOTE_FONT, True), FOLLOW_FS, baseline)
     fade = f"\\fad({FOLLOW_FADE_MS},0)"
     text = _esc(FOLLOW_TEXT)
     out = _shade_events(1, start, end, fade, QUOTE_FONT, FOLLOW_FS, 540, y, text, italic=True)
@@ -1029,10 +1033,17 @@ END_CARD_TITLE_FS, END_CARD_SUB_FS = 150, 62
 END_CARD_MAX_W = 900
 
 
-def end_card_events(lines: list, accent: str, start: float, end: float) -> list:
+END_CARD_FOLLOW_GAP = 92   # baseline of the follow line under the card's last line
+
+
+def end_card_events(lines: list, accent: str, start: float, end: float,
+                    follow: bool = False) -> list:
     """A closing card for the last seconds (Cicero's journal-cta test): the
     title in the hook face with `accent` in the emphasis colour, a line under
-    it and a smaller line under that, centred in the frame, on a soft band."""
+    it and a smaller line under that, centred in the frame, on a soft band.
+    `follow`: also the "Follow for tomorrow's" line (same text and style as
+    follow_events) under the card's last line for the last FOLLOW_SECONDS,
+    the band grown to hold it. follow=False leaves every event unchanged."""
     if not lines or end <= start:
         return []
     f_head, f_sub = font(HOOK_FONT), font(AUTHOR_FONT)
@@ -1049,7 +1060,10 @@ def end_card_events(lines: list, accent: str, start: float, end: float) -> list:
     shown = " ".join(
         f"{{\\1c{accent_c}}}{_esc(w)}{{\\1c{_c(WHITE)}}}" if accent and w.strip(".,!?").upper() == accent.upper()
         else _esc(w) for w in title.split())
-    out = band_events(y_title - fs * 1.05, y_sub2 + 40, start, end, fade)
+    last = y_sub2 if sub2 else y_sub1 if sub1 else y_title
+    follow_base = min(last + END_CARD_FOLLOW_GAP, FOLLOW_MAX_BASE)
+    band_bottom = (follow_base + 34) if follow else (y_sub2 + 40)
+    out = band_events(y_title - fs * 1.05, band_bottom, start, end, fade)
     for text, y, face, size, shown_text in ((title, y_title, HOOK_FONT, fs, shown),
                                             (sub1, y_sub1, AUTHOR_FONT, sub_fs, _esc(sub1)),
                                             (sub2, y_sub2, AUTHOR_FONT, sub_fs, _esc(sub2))):
@@ -1061,6 +1075,9 @@ def end_card_events(lines: list, accent: str, start: float, end: float) -> list:
         out.append(_dialogue(2, start, end, style,
                              f"{{\\an2\\pos(540,{yy})\\q2\\fn{face}\\fs{size}\\bord0\\shad0{fade}"
                              f"\\1c{_c(WHITE) if face == HOOK_FONT else _c(GOLD)}}}{shown_text}"))
+    f_start = max(start, end - FOLLOW_SECONDS)
+    if follow and end > f_start:
+        out += _follow_line(follow_base, f_start, end)
     return out
 
 
