@@ -609,3 +609,42 @@ def test_the_lab_look_is_the_live_look_plus_the_switch():
     assert "REEL_EXPLAIN=1" in lab.env_lines("explained")
     m = lab.matrix("current,explained", "life_in_rome", ids=["life_in_rome"])
     assert [j["look"] for j in m["include"]] == ["current", "explained"]
+
+
+# ---- no second caption layer under the explanation ---------------------------------
+def _ass_events(ass_text):
+    return [ln for ln in ass_text.split("[Events]")[1].splitlines() if ln.startswith("Dialogue:")]
+
+
+def test_only_explain_events_and_the_card_caption_the_explanation_and_pitch(monkeypatch, tmp_path):
+    r = _render(monkeypatch, REEL_TYPE="v2", **_env())
+    timings = _narration()
+    end = timings[-1][2] + 1.0
+    q_times = r._phrase_times(QUOTE, timings, 3.0)
+    plan = r._explain_plan(timings, q_times[-1][1])
+    hide = max(q_times[-1][1] + 0.3, plan["times"][0][0] - 0.1)
+    args = dict(hook="Stop replaying it.", hook_starts=[1.2, 1.5, 1.9], hook_hold=2.2, captions_from=2.2,
+                quote=QUOTE, author="Marcus Aurelius", quote_times=q_times, quote_hide=hide, video_end=end)
+    on = _ass_events(r._build_ass(timings, tmp_path / "on.ass", explain=plan, **args).read_text())
+    t0 = plan["times"][0][0]
+    late = [e for e in on if _span(e)[0] >= t0 - 0.35 and "Karaoke," in e]
+    assert late == []                                           # no old uppercase layer from the explanation on
+    assert any("\\k" in e for e in on if _span(e)[0] >= t0 - 0.05)   # explain_events + card still there
+    assert any("THE STOIC" in e for e in on)
+    # the hook's own captions before the quote are untouched
+    off = _ass_events(r._build_ass(timings, tmp_path / "off.ass", **args).read_text())
+    assert [e for e in on if _span(e)[0] < t0 - 0.35 and "Karaoke," in e] == \
+           [e for e in off if _span(e)[0] < t0 - 0.35 and "Karaoke," in e]
+
+
+def test_with_the_format_off_the_caption_events_are_unchanged(monkeypatch, tmp_path):
+    r = _render(monkeypatch, REEL_TYPE="v2", **_env(REEL_EXPLAIN_TEXT="", REEL_PITCH_TEXT="", REEL_EXPLAIN_RED=""))
+    timings = _narration()
+    end = timings[-1][2] + 1.0
+    q_times = r._phrase_times(QUOTE, timings, 3.0)
+    kw = dict(hook="Stop replaying it.", hook_starts=[1.2, 1.5, 1.9], hook_hold=2.2, captions_from=2.2,
+              quote=QUOTE, author="Marcus Aurelius", quote_times=q_times, quote_hide=q_times[-1][1] + 0.35, video_end=end)
+    a = r._build_ass(timings, tmp_path / "a.ass", **kw).read_text()
+    b = r._build_ass(timings, tmp_path / "b.ass", explain=None, **kw).read_text()
+    assert a == b
+    assert any("Karaoke," in e and _span(e)[0] > q_times[-1][1] for e in _ass_events(a))   # lesson captions kept

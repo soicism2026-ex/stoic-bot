@@ -966,6 +966,11 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                 continue
         elif QUOTE_APPEAR > 0 and start >= QUOTE_APPEAR - 0.15:
             continue
+        # The explained format: the explanation and the pitch are drawn by
+        # edit_type.explain_events and the end card, so no word caption of the
+        # same narration may run under them (a second, older layer).
+        if explain and quote_times and start >= quote_times[0][0] - 0.35:
+            continue
         # While the hook line is on screen it is the only text: no caption
         # chunk that would start under it (the hook's own words, captioned a
         # second time, bigger and gold-shadowed).
@@ -1721,7 +1726,11 @@ def render_reel(quote: str, author: str, audio_path: Path, out_path: Path,
     # flash callout words (concrete nouns) centered on screen when spoken —
     # off by default (distracting); enable with REEL_CALLOUTS=1.
     if CALLOUTS_ON:
-        vf_parts.extend(_callout_overlays(word_timings or [], callout_words or []))
+        co_timings = word_timings or []
+        if explain_plan and quote_times:
+            # The explained format owns the frame from the quote on.
+            co_timings = [w for w in co_timings if float(w[2]) <= quote_times[0][0] - 0.35]
+        vf_parts.extend(_callout_overlays(co_timings, callout_words or []))
 
     # burn in karaoke captions last so they sit on top
     ass_path = None
