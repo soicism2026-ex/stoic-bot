@@ -399,3 +399,19 @@ def test_the_sunday_render_never_paints_and_counts_its_fallbacks(waiting, monkey
     got = lf.paint_shots(waiting, n, painter_fn=lf._cached_only)
     assert not called and got[0] and not any(got[1:])
     assert len(lf.fill_gaps(got)) == n
+
+
+def test_sunday_has_backup_render_slots_that_map_to_render():
+    wf = (ROOT / ".github" / "workflows" / "long-form.yml").read_text(encoding="utf-8")
+    for cron in ('"17 15 * * 0"', '"17 16 * * 0"', '"17 18 * * 0"'):
+        assert cron in wf
+    assert wf.count("17 18 * * 0") >= 3          # the cron plus both STEP mappings (guard and long-video jobs)
+
+
+def test_a_backup_render_after_the_upload_ends_green(monkeypatch):
+    import types
+    monkeypatch.setattr(lf, "current_script_path", lambda: None)
+    monkeypatch.setattr(lf, "load_state", lambda: {"uploaded": [{"date": "2026-11-24", "video_id": "x"}]})
+    assert lf.cmd_render(types.SimpleNamespace(out="/tmp/x")) == 0
+    monkeypatch.setattr(lf, "load_state", lambda: {"uploaded": []})
+    assert lf.cmd_render(types.SimpleNamespace(out="/tmp/x")) == 1

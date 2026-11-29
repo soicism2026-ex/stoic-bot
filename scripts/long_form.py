@@ -463,6 +463,12 @@ def cmd_render(a) -> int:
     import imagegen
     path = current_script_path()
     if not path:
+        done = load_state().get("uploaded", [])
+        if done:
+            # A backup render slot after the week's upload (GitHub drops and
+            # delays scheduled runs, so Sunday has four): nothing to do.
+            print(f"long-form: nothing to render: {done[-1].get('date')} is already uploaded")
+            return 0
         print("long-form: no script waiting (run `script` first)")
         return 1
     script = json.loads(path.read_text(encoding="utf-8"))

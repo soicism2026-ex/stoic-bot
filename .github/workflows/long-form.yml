@@ -11,7 +11,9 @@
 #                                  once tomorrow's first Short is rehearsed and painted). A
 #                                  video needs ~37 scenes (~7,700 neurons) and a night's spare
 #                                  is ~2,000-3,500, so it resumes from the still cache each night.
-#   Sunday 14:17 UTC               voice, render, upload PRIVATE
+#   Sunday 14:17 UTC               voice, render, upload PRIVATE (backup slots 15:17, 16:17 and
+#                                  18:17: GitHub drops and delays scheduled runs; a run after the
+#                                  upload finds nothing to render and ends green)
 # The FIRST video is a private preview: the run files the HQ ask "long-form-preview";
 # when the owner taps Publish, the chief runs `python3 scripts/long_form.py approve`
 # (data/long_form/state.json: public_after_approval) and later videos go public by themselves.
@@ -22,6 +24,9 @@ on:
     - cron: "47 21 * * *"
     - cron: "47 22 * * *"
     - cron: "17 14 * * 0"
+    - cron: "17 15 * * 0"
+    - cron: "17 16 * * 0"
+    - cron: "17 18 * * 0"
   workflow_run:
     workflows: [edit-preview]
     types: [completed]
@@ -49,7 +54,7 @@ jobs:
       go: ${{ steps.spare.outputs.go }}
     env:
       REEL_EDIT_LOOK: "painted"     # as daily-short.yml: the Shorts need their shots painted first
-      STEP: ${{ inputs.step || (github.event.schedule == '17 14 * * 0' && 'render' || 'paint') }}
+      STEP: ${{ inputs.step || (contains(fromJSON('["17 14 * * 0","17 15 * * 0","17 16 * * 0","17 18 * * 0"]'), github.event.schedule) && 'render' || 'paint') }}
       FORCE: ${{ inputs.force && '--force' || '' }}
     steps:
     - uses: actions/checkout@v4
@@ -68,7 +73,7 @@ jobs:
     timeout-minutes: 120
     env:
       GH_TOKEN: ${{ github.token }}
-      STEP: ${{ inputs.step || (github.event.schedule == '17 14 * * 0' && 'render' || 'paint') }}
+      STEP: ${{ inputs.step || (contains(fromJSON('["17 14 * * 0","17 15 * * 0","17 16 * * 0","17 18 * * 0"]'), github.event.schedule) && 'render' || 'paint') }}
       FORCE: ${{ inputs.force && '--force' || '' }}
     steps:
       - uses: actions/checkout@v4
