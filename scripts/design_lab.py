@@ -51,10 +51,14 @@ LOOKS: dict[str, dict[str, str]] = {
     # Owner 2026-11-24 ("wow factor, get people emotional"): faces first, dramatic
     # light, a faster opening, a punchier red word. Live from 2026-11-26.
     "emotional": {"REEL_EDIT_LOOK": "painted", "REEL_EMOTION": "1"},
+    # Idea card idea-end-follow (2026-11-29): the live look plus a small
+    # "Follow for tomorrow's" line under the author for the last 1.5 s.
+    "follow": {"REEL_EDIT_LOOK": "painted", "REEL_EMOTION": "1", "REEL_END_FOLLOW": "1"},
 }
 LABELS = {"current": "Today's look", "old": "The old look", "painted": "The new look",
           "type": "New type only", "picture": "New picture only",
-          "emotional": "The emotional look", "plain": "Painted, without the emotion"}
+          "emotional": "The emotional look", "plain": "Painted, without the emotion",
+          "follow": "With the follow line"}
 MAX_JOBS = 8
 NAME = re.compile(r"^[a-z0-9_]+$")
 # Moments the sheet samples: the first frame (the swipe decision), the hook

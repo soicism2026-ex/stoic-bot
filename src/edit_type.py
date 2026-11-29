@@ -842,6 +842,59 @@ def watermark_events(text: str, start: float, end: float) -> list:
     ]
 
 
+# "Follow for tomorrow's": a small closing line under the author for the last
+# 1.5 s (owner's Go on the HQ idea card idea-end-follow, 2026-11-29; a look
+# change, so OFF unless REEL_END_FOLLOW=1 or the air day reaches
+# REEL_END_FOLLOW_FROM). Cormorant italic like the source line, a touch
+# smaller, parchment at 85%: no red, no gold. It sits 56 px under the block
+# (never lower than baseline 1398, so it clears the @handle watermark, whose
+# caps start at about y 1422) and never rides with the journal end card.
+FOLLOW_TEXT = "Follow for tomorrow's"
+FOLLOW_SECONDS = 1.5
+FOLLOW_FS = 44
+FOLLOW_GAP, FOLLOW_MAX_BASE = 56, 1398
+FOLLOW_ALPHA = 0x26                # 85% opaque
+FOLLOW_FADE_MS = 200
+
+
+def end_follow_wanted(day=None) -> bool:
+    """Is the follow line on for this render? The one decision, like
+    daily_post.emotion_wanted: REEL_END_FOLLOW=1/0 is explicit (the design
+    lab), else REEL_END_FOLLOW_FROM=<YYYY-MM-DD> turns it on once the AIR day
+    (airday.today(): the post's own day, or a rehearsal's REEL_TODAY)
+    reaches that date. Unset = off."""
+    import datetime
+    import airday
+    flag = os.environ.get("REEL_END_FOLLOW", "").strip().lower()
+    if flag in ("1", "true", "yes", "on"):
+        return True
+    if flag in ("0", "false", "no", "off"):
+        return False
+    start = os.environ.get("REEL_END_FOLLOW_FROM", "").strip()
+    if not start:
+        return False
+    try:
+        start_day = datetime.date.fromisoformat(start)
+    except ValueError:
+        return False
+    return (day or airday.today()) >= start_day
+
+
+def follow_events(block: Block, start: float, end: float) -> list:
+    """The follow line under the quote block's author/source, `start`..`end`."""
+    if end <= start:
+        return []
+    roman = font(QUOTE_FONT, True)
+    y = _baseline_pos(roman, FOLLOW_FS, min(block.bottom + FOLLOW_GAP, FOLLOW_MAX_BASE))
+    fade = f"\\fad({FOLLOW_FADE_MS},0)"
+    text = _esc(FOLLOW_TEXT)
+    out = _shade_events(1, start, end, fade, QUOTE_FONT, FOLLOW_FS, 540, y, text, italic=True)
+    out.append(_dialogue(2, start, end, "TypeQuote",
+                         f"{{\\an2\\pos(540,{y})\\q2\\fn{QUOTE_FONT}\\fs{FOLLOW_FS}\\i1"
+                         f"\\bord0\\shad0\\1c{_c(PARCHMENT)}\\1a&H{FOLLOW_ALPHA:02X}&{fade}}}{text}"))
+    return out
+
+
 END_CARD_TITLE_FS, END_CARD_SUB_FS = 150, 62
 END_CARD_MAX_W = 900
 

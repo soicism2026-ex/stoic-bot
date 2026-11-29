@@ -1039,6 +1039,9 @@ def _type_v2_events(hook: str, hook_starts: list, hook_hold: float, quote: str,
     if END_CARD and video_end > END_CARD_SECONDS + 1.0:
         events += edit_type.end_card_events(END_CARD.split("|"), END_CARD_ACCENT,
                                             video_end - END_CARD_SECONDS, video_end)
+    if (quote_block is not None and not END_CARD and video_end >= 3.0
+            and edit_type.end_follow_wanted()):
+        events += edit_type.follow_events(quote_block, video_end - edit_type.FOLLOW_SECONDS, video_end)
     ends = [s[1] for s in (hook_span, quote_span) if s]
     events += edit_type.watermark_events(edit_type.watermark_text(WATERMARK), 0.0,
                                          video_end or (max(ends) if ends else 0.0))
