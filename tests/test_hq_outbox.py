@@ -31,7 +31,7 @@ def test_old_lines_drop_out_and_prune_keeps_two_weeks(tmp_path):
     ob.append({"t": "2026-11-13T00:00:00Z", "who": "Varro", "kind": "done", "text": "new"}, p)
     now = dt.datetime(2026, 11, 14, tzinfo=dt.timezone.utc)
     assert [d["text"] for d in ob.recent(path=p, now=now)] == ["new"]
-    assert ob.prune(path=p) == 1 and ob.read(p)[0]["text"] == "new"
+    assert ob.prune(path=p, now=now) == 1 and ob.read(p)[0]["text"] == "new"
 
 
 def test_the_cli_writes_one_line_per_call(tmp_path, monkeypatch):

@@ -85,9 +85,9 @@ def fold(items: list[dict]) -> dict:
             "askUpdates": asks, "noteUpdates": notes}
 
 
-def prune(days: int = KEEP_DAYS, path: Path | None = None) -> int:
+def prune(days: int = KEEP_DAYS, path: Path | None = None, now=None) -> int:
     path = path or OUTBOX
-    keep = recent(days, path)
+    keep = recent(days, path, now=now) if now is not None else recent(days, path)
     path.write_text("".join(json.dumps(d, ensure_ascii=False) + "\n" for d in keep), encoding="utf-8")
     return len(keep)
 
