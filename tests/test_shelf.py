@@ -181,7 +181,7 @@ def test_the_twelve_scened_quotes_exist_and_every_scened_quote_passes():
     assert len(SCENED) >= 12
     for q in SCENED:
         assert shelf.scene_problems(q) == [], q["id"]
-        assert list(q.keys()) == shelf.KEYS + [k for k in shelf.PERSONAL_KEYS + shelf.SCENE_KEYS if k in q], q["id"]
+        assert shelf.keys_in_order(q), q["id"]
         assert 6 <= len(q["scenes"]) <= 8
 
 

@@ -898,6 +898,12 @@ def painted_still(prompt: str, seed, scene: str = "") -> dict | None:
 
 
 def _slot_request(slot: int, theme: str) -> tuple[str, int, str, bool, str]:
+    # REEL_PAINT_REUSE<i>=<j>: slot i shows slot j's painting again (the long
+    # explained Short revisits its shots rather than paying for more); it gets
+    # its own move from its own position.
+    raw = os.environ.get(f"REEL_PAINT_REUSE{slot if slot else ''}", "").strip()
+    if raw.isdigit() and int(raw) != slot:
+        return _slot_request(int(raw), theme)
     scene, handwritten, why = slot_scene(slot, theme)
     key = os.environ.get("REEL_PAINT_KEY", "").strip()
     prompt = build_prompt(scene)
@@ -915,6 +921,8 @@ def prefetch(n_slots: int, theme: str = "") -> None:
         if i in BANNED_SLOTS:
             continue
         scene, seed, prompt, _, _ = _slot_request(i, theme)
+        if any(r[0] == prompt and r[1] == seed for r in reqs):
+            continue                      # a revisited shot: painted once
         reqs.append((prompt, seed, scene))
     workers = max(1, int(_f("REEL_PAINT_WORKERS", 4)))
     with ThreadPoolExecutor(max_workers=workers) as pool:

@@ -431,4 +431,9 @@ def as_content(q: dict) -> dict:
         "_scenes": [s for s in (q.get("scenes") or []) if isinstance(s, str) and s.strip()],
         # The emotional look's own shots (REEL_EMOTION=1): faces first. Unused otherwise.
         "_scenes_emotional": [s for s in (q.get("scenes_emotional") or []) if isinstance(s, str) and s.strip()],
+        # The explained format (owner 2026-11-29, REEL_EXPLAIN): Brian's plain-English
+        # explanation, its red words and the journal pitch line. Empty = today's format.
+        "_explain": (q.get("explain") or "").strip() if isinstance(q.get("explain"), str) else "",
+        "_explain_red": [w for w in (q.get("explain_red") or []) if isinstance(w, str) and w.strip()],
+        "_pitch": (q.get("pitch") or "").strip() if isinstance(q.get("pitch"), str) else "",
     }

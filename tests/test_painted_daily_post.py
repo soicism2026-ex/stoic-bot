@@ -103,7 +103,7 @@ def test_the_edit_pack_still_defaults_to_todays_look():
     src = (ROOT / "scripts" / "daily_post.py").read_text()
     edit = src[src.index('"edit": {'):src.index('"truestory": {')]
     assert '"REEL_MONO": "1"' in edit
-    assert "_paint_edit(pack, content, fmt, broll, len(flavors))" in src
+    assert "_paint_edit(pack, content, fmt, broll, len(flavors)" in src
     assert "_type_edit(pack, content, fmt)" in src
 
 
