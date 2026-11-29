@@ -246,6 +246,9 @@ EMOTION_ENV = {
 }
 
 
+explain_wanted = edit_type.explain_wanted     # one decision (src/edit_type.py), reused here
+
+
 def emotion_wanted(day: "datetime.date | None" = None) -> bool:
     """Is the emotional look on for this render?
 
@@ -273,7 +276,14 @@ MIN_SCENES = 4
 MAX_SCENES = 8
 
 
-def _paint_edit(pack: dict, content: dict, fmt: str, broll: list, n_flavors: int) -> None:
+# The explained Short runs ~30-35 s: no shot may hold longer than about this
+# (doctrine §7), so the painted shots are cycled (a revisit reuses the same
+# painting, with its own move: no extra paintings) rather than stretched.
+EXPLAIN_MAX_SHOT_SECONDS = 5.0
+
+
+def _paint_edit(pack: dict, content: dict, fmt: str, broll: list, n_flavors: int,
+                seconds: float = 0.0) -> None:
     """Turn an edit's style pack into the painted look when it is asked for.
 
     The shot list: the quote's `scenes` (the scene writer's 6-8 shots, in
@@ -298,13 +308,20 @@ def _paint_edit(pack: dict, content: dict, fmt: str, broll: list, n_flavors: int
     if len(shots) >= MIN_SCENES:
         shots = shots[:MAX_SCENES]
         fallback = list(broll) or [pack.get("REEL_BG_FLAVOR", "")]
-        for i in range(max(n_flavors, len(shots))):
-            pack.pop(f"REEL_BG_FLAVOR{i if i else ''}", None)
-            pack.pop(f"REEL_PAINT_SCENE{i if i else ''}", None)
-        pack["REEL_BG_CLIPS"] = str(len(shots))
-        for i, s in enumerate(shots):
-            pack[f"REEL_PAINT_SCENE{i if i else ''}"] = s.strip()
-            pack[f"REEL_BG_FLAVOR{i if i else ''}"] = fallback[i % len(fallback)]
+        n_slots = len(shots)
+        if content.get("_explained") and seconds > 0:
+            n_slots = max(n_slots, math.ceil(seconds / EXPLAIN_MAX_SHOT_SECONDS))
+        for i in range(max(n_flavors, n_slots)):
+            for k in ("REEL_BG_FLAVOR", "REEL_PAINT_SCENE", "REEL_PAINT_REUSE"):
+                pack.pop(f"{k}{i if i else ''}", None)
+        pack["REEL_BG_CLIPS"] = str(n_slots)
+        for i in range(n_slots):
+            # Past the written shots, revisit them in order (never the hook shot).
+            src = i if i < len(shots) else 1 + (i - len(shots)) % (len(shots) - 1)
+            pack[f"REEL_PAINT_SCENE{i if i else ''}"] = shots[src].strip()
+            pack[f"REEL_BG_FLAVOR{i if i else ''}"] = fallback[src % len(fallback)]
+            if src != i:
+                pack[f"REEL_PAINT_REUSE{i if i else ''}"] = str(src)
     print(f"  [painter] painted picture: "
           f"{len(shots) if len(shots) >= MIN_SCENES else 0} written shots, "
           f"{pack.get('REEL_BG_CLIPS')} slots")
@@ -327,6 +344,11 @@ def _type_edit(pack: dict, content: dict, fmt: str) -> None:
             pack["REEL_END_CARD"] = journal_cta.card_text()
             pack["REEL_END_CARD_ACCENT"] = journal_cta.CARD_ACCENT
             pack["REEL_END_CARD_SECONDS"] = str(journal_cta.CARD_SECONDS)
+        if content.get("_explained"):
+            # What the renderer finds in the narration after the quote (src/render.py).
+            pack["REEL_EXPLAIN_TEXT"] = content["_explain"]
+            pack["REEL_EXPLAIN_RED"] = ",".join(content.get("_explain_red") or [])
+            pack["REEL_PITCH_TEXT"] = content["_pitch_spoken"]
         top = content.get("_topical")
         if top and top.get("punch"):
             # Fama's hook has its own highlighted word; the quote's gold words stay.
@@ -450,6 +472,52 @@ def _apply_corrections(env: dict, issues: list, attempt: int) -> dict:
         env["REEL_CAPTION_MARGINV"] = str(min(marginv + 40, 700))
 
     return env
+
+
+def explained_plan(content: dict, spoken_quote: bool, lesson_text: str) -> tuple:
+    """(explain, pitch) when this Short airs in the explained format, else
+    ("", ""). All of: an edit that speaks its quote; the switch on for the air
+    day (edit_type.explain_wanted: REEL_EXPLAIN, else REEL_EXPLAIN_FROM); the
+    v2 type (the explanation's captions and the end card live there); and a
+    quote with an `explain` that passes the shelf's rules. The pitch is the
+    quote's own, else journal_cta.CLOSING_LINE. A quote without `explain`
+    simply airs in today's format."""
+    if content.get("format") != "edit" or not spoken_quote or lesson_text.strip():
+        return "", ""
+    if not edit_type.explain_wanted():
+        return "", ""
+    look = os.environ.get("REEL_EDIT_LOOK", "").strip().lower()
+    if not (look == "painted" or edit_type.enabled(os.environ.get("REEL_EDIT_TYPE"))):
+        print("  [explain] switch is on but the v2 type is not: today's format")
+        return "", ""
+    explain = (content.get("_explain") or "").strip()
+    if not explain:
+        return "", ""
+    try:
+        import shelf
+        bad = shelf.explain_problems({"author": content.get("author", ""), "explain": explain,
+                                      "explain_red": content.get("_explain_red") or []})
+        pitch = (content.get("_pitch") or "").strip()
+        if pitch and shelf.explain_problems({"pitch": pitch}):
+            print(f"  [explain] the quote's pitch breaks the rules ({shelf.explain_problems({'pitch': pitch})[0]}): the standard line")
+            pitch = ""
+    except Exception as e:  # noqa: BLE001  a check that cannot run never stops a post
+        print(f"  [explain] could not check the explanation ({e}): today's format")
+        return "", ""
+    if bad:
+        print(f"  [explain] the explanation breaks the shelf's rules ({bad[0]}): today's format")
+        return "", ""
+    return explain, pitch or journal_cta.CLOSING_LINE
+
+
+def apply_explained_journal(content: dict, pitch_text: str) -> None:
+    """The journal rides on EVERY explained Short (owner 2026-11-29): its end
+    card (via _journalCta, see _type_edit), the description's tracking link,
+    and the pitch line as the pinned comment."""
+    content["_explained"] = True
+    content["_journalCta"] = True
+    content["_pitch_spoken"] = pitch_text
+    content["pinned_comment"] = journal_cta.pinned_for(pitch_text)
 
 
 def _render_with_env(
@@ -827,21 +895,55 @@ def main():
     spoken_quote = (not is_question) and bool(content.get("quote", "").strip())
     if spoken_quote:
         act3 = f"{content['quote'].strip()} {act3}"
-    # Cicero's test "journal-cta" (owner 2026-11-24): the day's third Short
-    # closes with one line for the journal; its card, comment and tracking
-    # link follow below. Nothing changes unless the ledger test is running.
-    if content.get("format") == "edit" and journal_cta.active(POSTS_TODAY):
-        content["_journalCta"] = True
-        content["pinned_comment"] = journal_cta.PINNED
-        act3 = f"{act3} {journal_cta.CLOSING_LINE}".strip()
-        print(f"  [journal-cta] closing line added: {journal_cta.CLOSING_LINE!r}")
+    # THE EXPLAINED FORMAT (owner 2026-11-29, behind REEL_EXPLAIN / REEL_EXPLAIN_FROM,
+    # off by default): the hook, the quote, Brian explaining it in plain English,
+    # then one line for the journal with its end card. The journal then rides on
+    # EVERY explained Short (card, pinned comment, tracking link), not only the
+    # day's third; a quote with no `explain` airs in today's format.
+    explain_text, pitch_text = explained_plan(content, spoken_quote, f"{content.get('voiceover_lesson', '')}{cta}")
+    orig_pinned = content.get("pinned_comment")
+
+    def _plain_journal():
+        # Cicero's test "journal-cta" (owner 2026-11-24): the day's third Short
+        # closes with one line for the journal; its card, comment and tracking
+        # link follow below. Nothing changes unless the ledger test is running.
+        nonlocal act3
+        for k in ("_explained", "_journalCta", "_explain", "_pitch_spoken"):
+            content.pop(k, None)
+        if orig_pinned is not None:
+            content["pinned_comment"] = orig_pinned
+        if content.get("format") == "edit" and journal_cta.active(POSTS_TODAY):
+            content["_journalCta"] = True
+            content["pinned_comment"] = journal_cta.PINNED
+            act3 = f"{act3} {journal_cta.CLOSING_LINE}".strip()
+            print(f"  [journal-cta] closing line added: {journal_cta.CLOSING_LINE!r}")
+
+    if explain_text:
+        apply_explained_journal(content, pitch_text)
+        print(f"  [explain] explained format: {len(explain_text.split())}-word explanation, pitch {pitch_text!r}")
+    else:
+        _plain_journal()
+    explained = {"on": bool(explain_text)}
 
     # Voiceover once; reused across render attempts
     audio_path = ROOT / "data" / f"{today}_voice.mp3"
-    def _voice_it():
+    def _voice_it(fresh: bool = False):
+        # A rehearsal's narration is reused when this Short airs (src/tts.py,
+        # the still cache); `fresh` voices it again (a bad listen-check read).
+        if explained["on"]:
+            try:
+                p, t, qa, _seg = tts_mod.synthesize_explained(
+                    act1, content["quote"].strip(), explain_text, pitch_text, audio_path,
+                    voice_id=voice["id"], lead_silence=lead, read_beat=QUOTE_BREATH,
+                    use_cache=not fresh)
+                return p, t, qa
+            except Exception as e:  # noqa: BLE001  a plain Short beats a failed post
+                print(f"  [explain] narration failed ({type(e).__name__}: {str(e)[:160]}): today's format")
+                explained["on"] = False
+                _plain_journal()
         return synthesize_two_part(
             act1, act3, audio_path, voice_id=voice["id"], lead_silence=lead,
-            read_beat=QUOTE_BREATH if spoken_quote else None)
+            read_beat=QUOTE_BREATH if spoken_quote else None, use_cache=not fresh)
     audio_path, word_timings, quote_appear = _voice_it()
     print(f"  voiceover -> {audio_path.name} ({len(word_timings)} word timings, "
           f"quote appears at {quote_appear:.1f}s)")
@@ -854,12 +956,15 @@ def main():
     # nothing airs this run and the content is set aside after two blocked
     # runs. The same words missed twice is the listener's blind spot (an odd
     # name), not the voice's, so it airs. Any failure to listen fails open.
-    script = f"{act1} {act3}"
+    def _script():
+        return (f"{act1} {act3} {explain_text} {pitch_text}" if explained["on"] else f"{act1} {act3}")
+    script = _script()
     heard = listen_check.check(audio_path, script)
     print(f"  [listen-check] {heard.summary()}")
     if heard.ok is False:
         print("  [listen-check] voicing it again")
-        audio_path, word_timings, quote_appear = _voice_it()
+        audio_path, word_timings, quote_appear = _voice_it(fresh=True)
+        script = _script()
         again = listen_check.check(audio_path, script)
         print(f"  [listen-check] second read: {again.summary()}")
         if again.ok is False and again.missing != heard.missing:
@@ -1100,7 +1205,7 @@ def main():
     # library (assets/guide/) can serve them instead of stock search — same
     # character every day instead of a different bust. Harmless when empty.
     pack["REEL_GUIDE_SLOTS"] = "" if no_guide else f"0,{len(flavors) - 1}"
-    _paint_edit(pack, content, fmt, broll, len(flavors))
+    _paint_edit(pack, content, fmt, broll, len(flavors), seconds=spoken_seconds + 1.5)
     _type_edit(pack, content, fmt)
 
     # ---- STORYBOARD: generated shots for stories with an approved board ------

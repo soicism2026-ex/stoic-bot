@@ -68,6 +68,9 @@ KEYS = ["id", "author", "citation", "quote", "hook", "theme", "description", "qu
 # Plutarch's scene-writer fields (docs/scene_writing.md): optional, in this order
 # after KEYS. Older quotes have none; the painter and the typographer read them.
 SCENE_KEYS = ["scenes", "scenes_emotional"]
+# The plain-English explanation and the journal pitch (owner 2026-11-29):
+# optional, and anywhere after KEYS (Varro writes them; explain_problems()).
+EXPLAIN_KEYS = ["explain", "explain_red", "pitch"]
 # The owner's own thoughts (2026-11-19): optional, between KEYS and scenes; src/edits.py airs them first.
 PERSONAL_KEYS = ["personal"]
 # The same words tests/test_edits.py checks: these return women's fitness
@@ -234,11 +237,91 @@ def _scene_problems(q: dict, key: str) -> list[str]:
     return out
 
 
+def keys_in_order(q: dict) -> bool:
+    """KEYS first, in order; then personal / scenes / scenes_emotional in that
+    order; the explain keys may sit anywhere after KEYS."""
+    allk = list(q.keys())
+    if any(k in EXPLAIN_KEYS for k in allk[:len(KEYS)]):
+        return False
+    keys = [k for k in allk if k not in EXPLAIN_KEYS]
+    return keys == KEYS + [k for k in PERSONAL_KEYS + SCENE_KEYS if k in q]
+
+
+# ---- `explain` and `pitch` (owner 2026-11-29, doctrine §12) -----------------
+EXPLAIN_WORDS = (25, 35)
+PITCH_WORDS = (8, 18)
+EXPLAIN_RED_MAX = 2
+QUOTE_MARKS = re.compile("[\"\u201c\u201d\u00ab\u00bb]")
+ARCHAIC = re.compile(r"\b(thee|thou|thy|thine|doth|hath)\b", re.I)
+EXPLAIN_OPENERS = ("this quote", "he means", "in other words")
+PITCH_BANNED = re.compile(
+    r"\b(forever|guarantee|guaranteed|change your life|transform\w*|last chance|limited|only today|hurry)\b", re.I)
+DAY_CLAIM = re.compile(r"\bday\s*\d+", re.I)
+
+
+def _word_key(w: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", w.lower())
+
+
+def explain_problems(q: dict) -> list[str]:
+    """Rules for `explain`, `pitch` and `explain_red`, applied only to the
+    fields that are present: a quote without them airs in today's format."""
+    out = []
+    if "explain" in q:
+        e = q["explain"]
+        if not isinstance(e, str) or not e.strip():
+            out.append("explain: a non-empty string")
+        else:
+            n = len(e.split())
+            if not EXPLAIN_WORDS[0] <= n <= EXPLAIN_WORDS[1]:
+                out.append(f"explain is {n} words; {EXPLAIN_WORDS[0]}-{EXPLAIN_WORDS[1]}")
+            if QUOTE_MARKS.search(e):
+                out.append("explain: no quotation marks (the quote was just read)")
+            if ARCHAIC.search(e):
+                out.append("explain: plain modern English, no thee/thou/thy/thine/doth/hath")
+            low = e.strip().lower()
+            author = str(q.get("author", "")).strip().lower()
+            if any(low.startswith(o) for o in EXPLAIN_OPENERS):
+                out.append("explain: do not open with 'This quote', 'He means' or 'In other words'")
+            if author and (low.startswith(author) or low.startswith(author.split()[0] + " ")):
+                out.append("explain: do not open with the author's name")
+    if "explain_red" in q:
+        red = q["explain_red"]
+        if "explain" not in q:
+            out.append("explain_red needs explain")
+        elif not isinstance(red, list) or not all(isinstance(w, str) and w.strip() for w in red):
+            out.append("explain_red: a list of words")
+        else:
+            if len(red) > EXPLAIN_RED_MAX:
+                out.append(f"explain_red: at most {EXPLAIN_RED_MAX} words")
+            have = {_word_key(w) for w in str(q["explain"]).split()}
+            for w in red:
+                if len(w.split()) != 1 or _word_key(w) not in have:
+                    out.append(f"explain_red '{w}' is not a single word of explain")
+    if "pitch" in q:
+        p = q["pitch"]
+        if not isinstance(p, str) or not p.strip():
+            out.append("pitch: a non-empty string")
+        else:
+            n = len(p.split())
+            if not PITCH_WORDS[0] <= n <= PITCH_WORDS[1]:
+                out.append(f"pitch is {n} words; {PITCH_WORDS[0]}-{PITCH_WORDS[1]}")
+            if "stoic reset" not in p.lower():
+                out.append("pitch must name 'Stoic Reset'")
+            m = PITCH_BANNED.search(p)
+            if m:
+                out.append(f"pitch: no '{m.group(0)}' (true, no promises: decisions 2026-11-24)")
+            if DAY_CLAIM.search(p):
+                out.append("pitch: no 'Day <number>' claims")
+    return out
+
+
 def problems(q: dict, bank: list[dict], rows: list[dict], batch_ids: set | None = None) -> list[str]:
     """Every rule this candidate breaks; an empty list means it may go on the shelf."""
     out = []
-    if list(q.keys()) != KEYS + [k for k in PERSONAL_KEYS + SCENE_KEYS if k in q]:
-        out.append(f"keys must be exactly {KEYS} in that order (then optionally {PERSONAL_KEYS + SCENE_KEYS})")
+    if not keys_in_order(q):
+        out.append(f"keys must be exactly {KEYS} in that order (then optionally {PERSONAL_KEYS + SCENE_KEYS}, "
+                   f"and {EXPLAIN_KEYS} anywhere after)")
         if not all(k in q for k in KEYS):
             return out
     qid = q["id"]
@@ -281,6 +364,7 @@ def problems(q: dict, bank: list[dict], rows: list[dict], batch_ids: set | None 
         out.append(f"theme must be one of {sorted(THEMES)}")
     out += description_problems(q)
     out += scene_problems(q)
+    out += explain_problems(q)
     vis = q["visuals"]
     if not isinstance(vis, list) or not 6 <= len(vis) <= 10:
         out.append("visuals: 6-10 shots")

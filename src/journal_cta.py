@@ -83,6 +83,14 @@ def card_text() -> str:
     return "|".join(CARD_LINES)
 
 
+def pinned_for(pitch: str) -> str:
+    """The pinned comment of an explained Short (owner 2026-11-29): the quote's
+    own pitch line, then what the product is. True, no promises; links in
+    Shorts comments are not clickable, so it points to the channel page."""
+    return (f"{pitch.strip()} It is a 30-day guided journal, one page a day, C$5.99. "
+            "The link is on our channel page.")
+
+
 def apply(content: dict, description: str, spoken: str) -> tuple[str, str]:
     """(description, spoken) for the pitch Short, and content's pinned comment
     and end-card flag set. The caller passes the narration it already built."""

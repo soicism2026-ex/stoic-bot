@@ -765,14 +765,14 @@ def hook_events(block: Block, word_starts: list, start: float, end: float,
 
 
 def quote_events(block: Block, times: list, start: float, end: float,
-                 fade_in_ms: int = 220) -> list:
+                 fade_in_ms: int = 220, fade_out_ms: int = 0) -> list:
     """The quote, its gold rule, author and source. With per-word `times`
     ((start, end) of each word, from the narration) the words fill as they
     are spoken: unread ones at 75%, spoken ones full; without, all full.
     Emphasis words are set in red italic (their punctuation stays roman)."""
     roman = font(QUOTE_FONT)
     karaoke = bool(times) and len(times) == len(block.words)
-    fade = f"\\fad({fade_in_ms},0)"
+    fade = f"\\fad({fade_in_ms},{int(fade_out_ms)})"
     gold, parch, accent = _c(GOLD), _c(PARCHMENT), _c(emphasis_colour())
     out = []
     for k, line in enumerate(block.lines):
@@ -821,6 +821,136 @@ def quote_events(block: Block, times: list, start: float, end: float,
         out.append(_dialogue(2, start, end, "TypeQuote",
                              f"{{\\an2\\pos(540,{sy})\\q2\\fn{QUOTE_FONT}\\fs{SOURCE_FS}\\i1"
                              f"\\bord0\\shad0\\1c{parch}\\1a&H40&{fade}}}{src}"))
+    return out
+
+
+# ---------------------------------------------------------------------------
+# The explanation (owner 2026-11-29: "explain the quotes more clearly in plain
+# english"). After the quote is read, its block fades and Brian's plain-English
+# explanation plays as karaoke captions where the quote stood: 2-4 words a
+# chunk, white, the spoken word filling like the quote's, `explain_red` words
+# in the emphasis colour. Then the journal end card (end_card_events) for the
+# pitch line. Off unless the switch below is on AND the quote has `explain`.
+# ---------------------------------------------------------------------------
+EXPLAIN_FS = 104                   # Cormorant Garamond Bold, white: a chunk of 2-4 words
+EXPLAIN_FS_MIN = 84
+EXPLAIN_CHUNK = (2, 4)
+EXPLAIN_LEAD_S = 0.08              # a chunk shows this long before its first word
+EXPLAIN_FADE_MS = 160
+EXPLAIN_TAIL_S = 0.4               # the last chunk lingers this long
+
+
+def explain_wanted(day=None) -> bool:
+    """Is the explained format on for this render? The one decision, like
+    daily_post.emotion_wanted and end_follow_wanted: REEL_EXPLAIN=1/0 is
+    explicit (the design lab), else REEL_EXPLAIN_FROM=<YYYY-MM-DD> turns it on
+    once the AIR day (airday.today(): the post's own day, or a rehearsal's
+    REEL_TODAY) reaches that date. Unset = off: nothing on air changes until
+    the owner has approved the before/after."""
+    import datetime
+    import airday
+    flag = os.environ.get("REEL_EXPLAIN", "").strip().lower()
+    if flag in ("1", "true", "yes", "on"):
+        return True
+    if flag in ("0", "false", "no", "off"):
+        return False
+    start = os.environ.get("REEL_EXPLAIN_FROM", "").strip()
+    if not start:
+        return False
+    try:
+        start_day = datetime.date.fromisoformat(start)
+    except ValueError:
+        return False
+    return (day or airday.today()) >= start_day
+
+
+def explain_chunks(words: list, fs: int = EXPLAIN_FS, max_w: float = TEXT_W) -> list:
+    """Index groups of 2-4 words, each as one line no wider than `max_w` at
+    `fs`; a lone last word joins the chunk before it."""
+    roman = font(QUOTE_FONT)
+
+    def fits(idx):
+        return roman.width(" ".join(words[i] for i in idx), fs) <= max_w
+
+    chunks, cur = [], []
+    for i in range(len(words)):
+        if cur and (len(cur) >= EXPLAIN_CHUNK[1] or not fits(cur + [i])):
+            chunks.append(cur)
+            cur = []
+        cur.append(i)
+    if cur:
+        chunks.append(cur)
+    # no one-word chunk: take a word from the chunk before (it keeps at least 2)
+    for k in range(len(chunks)):
+        if len(chunks[k]) == 1 and len(words) > 1:
+            if k > 0 and len(chunks[k - 1]) > EXPLAIN_CHUNK[0] and fits([chunks[k - 1][-1]] + chunks[k]):
+                chunks[k].insert(0, chunks[k - 1].pop())
+            elif k + 1 < len(chunks) and len(chunks[k + 1]) > EXPLAIN_CHUNK[0] and fits(chunks[k] + [chunks[k + 1][0]]):
+                chunks[k].append(chunks[k + 1].pop(0))
+            elif k > 0 and fits(chunks[k - 1] + chunks[k]) and len(chunks[k - 1]) < EXPLAIN_CHUNK[1]:
+                chunks[k - 1] += chunks[k]
+                chunks[k] = []
+    return [c for c in chunks if c]
+
+
+def explain_size(words: list) -> int:
+    """The biggest size at or under EXPLAIN_FS where every chunk fits."""
+    roman = font(QUOTE_FONT)
+    for fs in range(EXPLAIN_FS, EXPLAIN_FS_MIN - 1, -4):
+        if all(roman.width(" ".join(words[i] for i in c), fs) <= TEXT_W for c in explain_chunks(words, fs)):
+            return fs
+    return EXPLAIN_FS_MIN
+
+
+def explain_events(words: list, times: list, red: list, hard_end: float,
+                   center_y: float = CENTER_Y) -> list:
+    """The explanation as karaoke chunks centred on `center_y` (where the
+    quote block stood). `times` is (start, end) per word of the narration;
+    `red` the words set in the emphasis colour (red italic like the quote's);
+    nothing is shown after `hard_end` (the journal card takes the frame)."""
+    if not words or len(times) != len(words):
+        return []
+    fs = explain_size(words)
+    chunks = explain_chunks(words, fs)
+    roman = font(QUOTE_FONT)
+    white, accent = _c(WHITE), _c(emphasis_colour())
+    red_keys = {_norm(_split(w)[1]) for w in (red or []) if w and w.strip()}
+    out_end = 0.0
+    y = _baseline_pos(roman, fs, center_y + fs * 0.32)
+    out = []
+    for n, chunk in enumerate(chunks):
+        first, last = chunk[0], chunk[-1]
+        start = max(0.0, times[first][0] - EXPLAIN_LEAD_S)
+        if n:
+            start = max(start, out_end)               # never over the chunk before
+        nxt = (times[chunks[n + 1][0]][0] - EXPLAIN_LEAD_S - 0.02) if n + 1 < len(chunks) else None
+        end = nxt if nxt is not None else times[last][1] + EXPLAIN_TAIL_S
+        end = min(end, hard_end)
+        if end - start < 0.2:
+            continue
+        out_end = end
+        fade = f"\\fad({EXPLAIN_FADE_MS},{EXPLAIN_FADE_MS if nxt is None else 0})"
+        parts, plain = [], []
+        lead = int(round((times[first][0] - start) * 100))
+        if lead > 0:
+            parts.append(f"{{\\k{lead}}}")
+        for j, i in enumerate(chunk):
+            word = words[i]
+            sep = " " if j < len(chunk) - 1 else ""
+            nxt_start = times[chunk[j + 1]][0] if j + 1 < len(chunk) else times[i][1]
+            k_tag = f"\\k{max(1, int(round((nxt_start - times[i][0]) * 100)))}"
+            if _norm(_split(word)[1]) in red_keys:
+                lead_p, core, trail = (_esc(p) for p in _split(word))
+                parts.append(f"{{{k_tag}}}{lead_p}{{\\i1\\1c{accent}\\2c{accent}}}{core}"
+                             f"{{\\i0\\1c{white}\\2c{white}}}{trail}{sep}")
+                plain.append(f"{lead_p}{{\\i1}}{core}{{\\i0}}{trail}{sep}")
+            else:
+                parts.append(f"{{{k_tag}}}" + _esc(word) + sep)
+                plain.append(_esc(word) + sep)
+        out += _shade_events(1, start, end, fade, QUOTE_FONT, fs, 540, y, "".join(plain))
+        out.append(_dialogue(2, start, end, "TypeQuote",
+                             f"{{\\an2\\pos(540,{y})\\q2\\fn{QUOTE_FONT}\\fs{fs}\\bord0\\shad0"
+                             f"\\1c{white}\\2c{white}{fade}}}" + "".join(parts)))
     return out
 
 

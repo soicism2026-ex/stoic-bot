@@ -831,9 +831,213 @@ def _audio_duration(audio_path: Path) -> float:
 READ_BEAT = float(os.environ.get("REEL_READ_BEAT", "2.4"))
 
 
+# ---------------------------------------------------------------------------
+# Voice reuse (owner 2026-11-29): a rehearsal (edit-preview.yml, DRY_RUN) saves
+# its narration under the still cache (REEL_STILL_CACHE, backed by
+# actions/cache in both workflows); the live post looks there first and spends
+# no ElevenLabs characters. A miss synthesizes as always. Only a take that
+# ElevenLabs itself spoke is kept: a free voice is cheap to make again, and a
+# live post must never inherit a rehearsal's fallback voice.
+# ---------------------------------------------------------------------------
+VOICE_CACHE_VERSION = "v1"
+VOICE_CACHE_DAYS = 21
+
+
+def _voice_cache_dir() -> Path | None:
+    raw = os.environ.get("REEL_STILL_CACHE", "").strip()
+    if not raw:
+        return None
+    p = Path(raw)
+    if not p.is_absolute():
+        p = Path(__file__).resolve().parent.parent / p
+    p = p / "voice"
+    try:
+        p.mkdir(parents=True, exist_ok=True)
+    except OSError:
+        return None
+    _prune_voice_cache(p)
+    return p
+
+
+_VOICE_PRUNED: set = set()
+
+
+def _prune_voice_cache(d: Path) -> None:
+    """Delete takes older than VOICE_CACHE_DAYS once per process: the cache is
+    restored and saved by every run, so it would only grow."""
+    import time as _t
+    if str(d) in _VOICE_PRUNED:
+        return
+    _VOICE_PRUNED.add(str(d))
+    cutoff = _t.time() - VOICE_CACHE_DAYS * 86400
+    for f in d.iterdir():
+        try:
+            if f.suffix in (".mp3", ".json") and f.stat().st_mtime < cutoff:
+                f.unlink()
+        except OSError:
+            pass
+
+
+def voice_cache_key(voice_id: str | None, parts: list, gaps: list, lead: float) -> str:
+    """sha1 of the voice, the model and the exact text (and the silences between
+    the parts, which are baked into the audio)."""
+    voice = (_EL_VOICE_ID if _EL_KEY and _EL_VOICE_ID else voice_id) or ""
+    blob = json.dumps({"v": VOICE_CACHE_VERSION, "voice": voice, "model": _EL_MODEL,
+                       "parts": [str(x or "").strip() for x in parts],
+                       "gaps": [round(float(g), 3) for g in gaps], "lead": round(float(lead), 3)},
+                      sort_keys=True)
+    import hashlib
+    return hashlib.sha1(blob.encode("utf-8")).hexdigest()
+
+
+def _elevenlabs_spoke() -> bool:
+    try:
+        return bool(_EL_KEY) and LAST_VOICE_NAME in {n for _, n in _el_voices()}
+    except Exception:  # noqa: BLE001
+        return False
+
+
+def voice_cache_load(key: str, out_path: Path):
+    """(out_path, timings, quote_appear, segments) from the cache, or None."""
+    d = _voice_cache_dir()
+    if d is None:
+        return None
+    mp3, meta = d / f"{key}.mp3", d / f"{key}.json"
+    try:
+        if not (mp3.exists() and meta.exists()):
+            return None
+        data = json.loads(meta.read_text(encoding="utf-8"))
+        timings = [(w, float(a), float(b)) for w, a, b in data["timings"]]
+        if not timings or _audio_duration(mp3) < 1.0:
+            return None
+        import shutil
+        shutil.copyfile(mp3, out_path)
+        global LAST_VOICE_NAME
+        LAST_VOICE_NAME = data.get("voice_name") or LAST_VOICE_NAME
+        print(f"  tts: voice reused from the rehearsal ({mp3.name[:10]}..., "
+              f"{len(timings)} words): no ElevenLabs characters spent")
+        return out_path, timings, float(data.get("quote_appear", 0.0)), dict(data.get("segments") or {})
+    except Exception as e:  # noqa: BLE001  a bad cache entry is a miss, never an error
+        print(f"  tts: voice cache unreadable ({e}); synthesizing", file=sys.stderr)
+        return None
+
+
+def voice_cache_save(key: str, out_path: Path, timings: list, quote_appear: float,
+                     segments: dict | None = None) -> bool:
+    if not _elevenlabs_spoke():
+        return False
+    d = _voice_cache_dir()
+    if d is None:
+        return False
+    try:
+        import shutil
+        shutil.copyfile(out_path, d / f"{key}.mp3")
+        (d / f"{key}.json").write_text(json.dumps({
+            "timings": [[w, a, b] for w, a, b in timings], "quote_appear": quote_appear,
+            "segments": segments or {}, "voice_name": LAST_VOICE_NAME}), encoding="utf-8")
+        print(f"  tts: narration saved for the live post ({key[:10]}...)")
+        return True
+    except Exception as e:  # noqa: BLE001
+        print(f"  tts: could not save the narration ({e})", file=sys.stderr)
+        return False
+
+
+# The silence between the quote and its explanation (owner 2026-11-29).
+EXPLAIN_BEAT = float(os.environ.get("REEL_EXPLAIN_BEAT", "0.4"))
+
+
+def _concat_with_gaps(paths: list, gaps: list, lead: float, out_path: Path) -> None:
+    """Join the takes with real silences: `lead` before the first, gaps[i]
+    after take i. Every take keeps its natural pace (no time-stretching)."""
+    ms = int(lead * 1000)
+    chains, labels = [], []
+    for i in range(len(paths)):
+        f = f"[{i}:a]"
+        if i == 0 and ms:
+            f += f"adelay={ms}|{ms},"
+        if i < len(gaps) and gaps[i] > 0:
+            f += f"apad=pad_dur={gaps[i]}"
+        else:
+            f += "anull"
+        chains.append(f"{f}[a{i}]")
+        labels.append(f"[a{i}]")
+    graph = ";".join(chains) + ";" + "".join(labels) + f"concat=n={len(paths)}:v=0:a=1[out]"
+    cmd = ["ffmpeg", "-y", "-loglevel", "error"]
+    for pth in paths:
+        cmd += ["-i", str(pth)]
+    cmd += ["-filter_complex", graph, "-map", "[out]", "-c:a", "libmp3lame", "-b:a", "192k", str(out_path)]
+    proc.run(cmd, check=True, capture_output=True)
+
+
+def synthesize_explained(story: str, quote: str, explain: str, pitch: str, out_path: Path,
+                         voice_id: str = None, lead_silence: float = 0.0,
+                         read_beat: float | None = None, explain_beat: float | None = None,
+                         use_cache: bool = True) -> tuple:
+    """The explained Short's narration (owner 2026-11-29): the hook and story,
+    a breath, the quote, a short beat, the explanation, then the pitch line
+    (spoken straight after it, as one take).
+
+    Returns (out_path, word_timings, quote_appear_seconds, segments): word
+    timings for every part, and segments = {quote_start, quote_end,
+    explain_start, explain_end, pitch_start, pitch_end} in seconds. Raises on
+    any failure: the caller falls back to today's format (a plain Short beats
+    a failed post). `use_cache` False is for a bad read being voiced again."""
+    story, quote = (story or "").strip(), (quote or "").strip()
+    explain, pitch = (explain or "").strip(), (pitch or "").strip()
+    if not (story and quote and explain and pitch):
+        raise ValueError("an explained narration needs a hook, a quote, an explanation and a pitch")
+    lead = max(0.0, float(lead_silence))
+    beat = READ_BEAT if read_beat is None else max(0.0, float(read_beat))
+    ebeat = EXPLAIN_BEAT if explain_beat is None else max(0.0, float(explain_beat))
+    tail = f"{explain} {pitch}"
+    parts, gaps = [story, quote, tail], [beat, ebeat]
+    key = voice_cache_key(voice_id, parts, gaps, lead)
+    if use_cache:
+        hit = voice_cache_load(key, out_path)
+        if hit:
+            return hit
+    tmps = [out_path.with_suffix(f".part{i}.mp3") for i in range(3)]
+    try:
+        results = []
+        for text, tmp in zip(parts, tmps):
+            _, tim = synthesize_voice(text, tmp, voice_id=voice_id)
+            results.append((_audio_duration(tmp), list(tim or [])))
+        _concat_with_gaps(tmps, gaps, lead, out_path)
+        total = _audio_duration(out_path)
+        (d0, t0), (d1, t1), (d2, t2) = results
+        s_quote = lead + d0 + beat
+        s_tail = s_quote + d1 + ebeat
+        if total < s_tail:                           # concat silently produced junk
+            raise RuntimeError(f"joined audio {total:.1f}s shorter than its parts ({s_tail:.1f}s)")
+        timings = ([(w, a + lead, b + lead) for w, a, b in t0]
+                   + [(w, a + s_quote, b + s_quote) for w, a, b in t1]
+                   + [(w, a + s_tail, b + s_tail) for w, a, b in t2])
+        quote_appear = lead + d0
+        n_e = len(explain.split())
+        tail_t = [(w, a + s_tail, b + s_tail) for w, a, b in t2]
+        if len(tail_t) < 2:
+            raise RuntimeError("the explanation came back without word timings")
+        n_e = min(n_e, len(tail_t) - 1)
+        q_t = [(w, a + s_quote, b + s_quote) for w, a, b in t1]
+        segments = {
+            "quote_start": q_t[0][1] if q_t else s_quote, "quote_end": q_t[-1][2] if q_t else s_quote + d1,
+            "explain_start": tail_t[0][1], "explain_end": tail_t[n_e - 1][2],
+            "pitch_start": tail_t[n_e][1], "pitch_end": tail_t[-1][2],
+        }
+        print(f"  tts: explained narration — hook {quote_appear:.1f}s, quote {segments['quote_start']:.1f}-"
+              f"{segments['quote_end']:.1f}s, explanation {segments['explain_start']:.1f}-"
+              f"{segments['explain_end']:.1f}s, pitch {segments['pitch_start']:.1f}-"
+              f"{segments['pitch_end']:.1f}s, total {total:.1f}s")
+        voice_cache_save(key, out_path, timings, quote_appear, segments)
+        return out_path, timings, quote_appear, segments
+    finally:
+        for t in tmps:
+            t.unlink(missing_ok=True)
+
+
 def synthesize_two_part(story: str, lesson: str, out_path: Path,
                         voice_id: str = None, lead_silence: float = 0.0,
-                        read_beat: float | None = None) -> tuple:
+                        read_beat: float | None = None, use_cache: bool = True) -> tuple:
     """Synthesize story + silence + lesson.
 
     Returns (out_path, word_timings, quote_appear_seconds) where
@@ -844,6 +1048,14 @@ def synthesize_two_part(story: str, lesson: str, out_path: Path,
     edit is always better than a failed post.
     """
     story, lesson = (story or "").strip(), (lesson or "").strip()
+    cache_key = None
+    if story and lesson:
+        _beat = READ_BEAT if read_beat is None else max(0.0, float(read_beat))
+        cache_key = voice_cache_key(voice_id, [story, lesson], [_beat], max(0.0, float(lead_silence)))
+        if use_cache:
+            hit = voice_cache_load(cache_key, out_path)
+            if hit:
+                return hit[0], hit[1], hit[2]
     if not story or not lesson:
         joined = f"{story} {lesson}".strip()
         path, timings = synthesize_voice(joined, out_path, voice_id=voice_id)
@@ -894,6 +1106,8 @@ def synthesize_two_part(story: str, lesson: str, out_path: Path,
         print(f"  tts: two-part narration — story {story_dur:.1f}s, "
               f"read beat {beat:.1f}s, total {total:.1f}s "
               f"(quote appears at {story_dur:.1f}s)")
+        if cache_key:
+            voice_cache_save(cache_key, out_path, timings, story_dur)
         return out_path, timings, story_dur
     except Exception as e:  # noqa: BLE001
         print(f"  tts: two-part narration failed ({e}); falling back to one take",

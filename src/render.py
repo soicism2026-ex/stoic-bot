@@ -753,6 +753,26 @@ def _phrase_times(text: str, timings: list, after: float = 0.0) -> list:
     return []
 
 
+def _explain_plan(word_timings: list, quote_end: float) -> dict | None:
+    """The explained format's timing, found in the narration after the quote:
+    {"words", "times", "red", "card_start"}, or None (today's format) when
+    REEL_EXPLAIN_TEXT / REEL_PITCH_TEXT are unset or their words are not
+    found where they should be: a plain Short beats a broken one."""
+    if not (EXPLAIN_TEXT and PITCH_TEXT):
+        return None
+    words = EXPLAIN_TEXT.split()
+    times = _phrase_times(EXPLAIN_TEXT, word_timings, quote_end + 0.05)
+    if not times or len(times) != len(words):
+        print("  explanation: words not found in narration — today's format")
+        return None
+    pitch = _phrase_times(PITCH_TEXT, word_timings, times[-1][1] + 0.02)
+    if not pitch:
+        print("  pitch: words not found in narration — today's format")
+        return None
+    print(f"  explanation {times[0][0]:.1f}s -> {times[-1][1]:.1f}s, pitch from {pitch[0][0]:.1f}s")
+    return {"words": words, "times": times, "red": EXPLAIN_RED, "card_start": max(0.0, pitch[0][0] - 0.1)}
+
+
 def _quote_karaoke_event(quote: str, author: str, times: list, hide: float) -> str:
     """The spoken quote as one ASS line that fills word by word, with the
     author credit underneath at full strength from the start."""
@@ -839,6 +859,13 @@ QUOTE_SOURCE = os.environ.get("REEL_QUOTE_SOURCE", "").strip()
 END_CARD = os.environ.get("REEL_END_CARD", "").strip()
 END_CARD_ACCENT = os.environ.get("REEL_END_CARD_ACCENT", "").strip()
 END_CARD_SECONDS = float(os.environ.get("REEL_END_CARD_SECONDS", "2.5") or 2.5)
+# The explained format (owner 2026-11-29; daily_post sets these only when the
+# switch is on and the quote has `explain`): the plain-English explanation as
+# karaoke captions after the quote, red words from REEL_EXPLAIN_RED (comma
+# separated), and the journal card from the moment the pitch line starts.
+EXPLAIN_TEXT = os.environ.get("REEL_EXPLAIN_TEXT", "").strip()
+EXPLAIN_RED = [w.strip() for w in os.environ.get("REEL_EXPLAIN_RED", "").split(",") if w.strip()]
+PITCH_TEXT = os.environ.get("REEL_PITCH_TEXT", "").strip()
 WATERMARK = os.environ.get("REEL_WATERMARK")
 # The thumbnail is made after the render, once daily_post has put the style
 # pack's env back; v2 matches the video's black-and-white look from here.
@@ -870,7 +897,8 @@ def _build_ass(word_timings: list, out_path: Path,
                hook_hold: float = 0.0, captions_from: float = 0.0,
                quote: str = "", author: str = "", quote_times: list = None,
                quote_hide: float = 0.0, quote_from: float = None,
-               video_end: float = 0.0, band_plan: list = None) -> Path:
+               video_end: float = 0.0, band_plan: list = None,
+               explain: dict = None) -> Path:
     """Write a .ass subtitle file with impactful 2-word karaoke captions.
 
     2 words at a time gives a natural reading rhythm without the chaotic
@@ -967,7 +995,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             "\n\n[Events]", "\n" + "\n".join(edit_type.ass_styles()) + "\n\n[Events]", 1)
         events += _type_v2_events(hook, hook_starts or [], hook_hold, quote, author,
                                   quote_times or [], quote_hide, quote_from, video_end,
-                                  band_plan)
+                                  band_plan, explain)
         out_path.write_text(header + "\n".join(events) + "\n", encoding="utf-8")
         return out_path
     if hook and hook_starts:
@@ -1008,7 +1036,8 @@ def _v2_band_plan(bg_clips: list, dur: float, n_bg: int) -> list:
 
 def _type_v2_events(hook: str, hook_starts: list, hook_hold: float, quote: str,
                     author: str, quote_times: list, quote_hide: float,
-                    quote_from, video_end: float, band_plan: list = None) -> list:
+                    quote_from, video_end: float, band_plan: list = None,
+                    explain: dict = None) -> list:
     """REEL_TYPE=v2: every on-screen letter of an edit as ASS events.
 
     The hook shows from frame 0 (REEL_HOOK_FROM_START) fully drawn, its words
@@ -1031,12 +1060,30 @@ def _type_v2_events(hook: str, hook_starts: list, hook_hold: float, quote: str,
         quote_block = edit_type.layout_quote(quote, author, QUOTE_EMPHASIS, QUOTE_SOURCE)
         q_start = max(0.0, quote_times[0][0] - 0.3) if quote_times else max(0.0, quote_from)
         q_end = max(quote_hide, video_end) if quote_hide > q_start else max(video_end, q_start + 6.0)
-        if END_CARD and video_end > END_CARD_SECONDS + 1.0:
+        if explain and quote_hide > q_start:
+            # The explained format: the quote steps aside (a short fade) once
+            # it has been read, and the explanation takes its place.
+            q_end = quote_hide
+        elif END_CARD and video_end > END_CARD_SECONDS + 1.0:
             q_end = min(q_end, max(q_start + 1.0, video_end - END_CARD_SECONDS))
-        events += edit_type.quote_events(quote_block, quote_times, q_start, q_end, 220)
+        events += edit_type.quote_events(quote_block, quote_times, q_start, q_end, 220,
+                                         fade_out_ms=300 if explain else 0)
         quote_span = (q_start, q_end)
-    bands = edit_type.bands(hook_block, hook_span, quote_block, quote_span, band_plan)
-    if END_CARD and video_end > END_CARD_SECONDS + 1.0:
+    band_quote_span = quote_span
+    card_start = None
+    if explain and quote_block is not None and quote_span:
+        # The journal card: from the pitch line's first word, and for at least
+        # END_CARD_SECONDS even when the pitch is short. The explanation is
+        # cleared off the frame a beat before.
+        card_start = max(quote_span[1], min(explain["card_start"], video_end - END_CARD_SECONDS))
+        events += edit_type.explain_events(explain["words"], explain["times"], explain["red"],
+                                           card_start - 0.05)
+        ex_end = min(card_start - 0.05, explain["times"][-1][1] + edit_type.EXPLAIN_TAIL_S)
+        band_quote_span = (quote_span[0], max(quote_span[1], ex_end))
+    bands = edit_type.bands(hook_block, hook_span, quote_block, band_quote_span, band_plan)
+    if card_start is not None and END_CARD and video_end > END_CARD_SECONDS + 1.0:
+        events += edit_type.end_card_events(END_CARD.split("|"), END_CARD_ACCENT, card_start, video_end)
+    elif END_CARD and video_end > END_CARD_SECONDS + 1.0:
         events += edit_type.end_card_events(END_CARD.split("|"), END_CARD_ACCENT,
                                             video_end - END_CARD_SECONDS, video_end)
     if (quote_block is not None and not END_CARD and video_end >= 3.0
@@ -1502,6 +1549,7 @@ def render_reel(quote: str, author: str, audio_path: Path, out_path: Path,
     # over to the lesson's captions at the next spoken word. No match (older
     # audio, a TTS that mangled a word) falls back to the static card.
     quote_times, quote_hide = [], 0.0
+    explain_plan = None
     if QUOTE_SPOKEN and QUOTE_APPEAR > 0 and quote:
         quote_times = _phrase_times(quote, word_timings, QUOTE_APPEAR)
         if quote_times:
@@ -1512,6 +1560,9 @@ def render_reel(quote: str, author: str, audio_path: Path, out_path: Path,
                 # No empty ending: the quote, author and source stay to the
                 # last frame (the classic line left ~2 s of bare picture).
                 quote_hide = dur
+                explain_plan = _explain_plan(word_timings, q_end)
+                if explain_plan:
+                    quote_hide = max(q_end + 0.3, explain_plan["times"][0][0] - 0.1)
             print(f"  spoken quote: {quote_times[0][0]:.1f}s -> {quote_hide:.1f}s")
         else:
             print("  spoken quote: words not found in narration — static card")
@@ -1693,7 +1744,7 @@ def render_reel(quote: str, author: str, audio_path: Path, out_path: Path,
             # The static quote appears where the classic card faded in, and
             # never under the hook.
             hook_end = hook_hold if v2_hook else 0.0
-            v2_args = {"video_end": dur,
+            v2_args = {"video_end": dur, "explain": explain_plan,
                        "quote_from": (max(QUOTE_APPEAR, hook_end) if v2_static_quote else None),
                        "band_plan": _v2_band_plan(bg_clips, dur, n_bg)}
         # Pass the hook through so libass draws the word-by-word follower in

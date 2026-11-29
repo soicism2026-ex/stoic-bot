@@ -180,6 +180,19 @@ Background grade: unsharp sharpen → bloom → film grain → vignette → eq d
 
 Thumbnail: 1080×1920 JPEG. Hook text at 130px all-caps (last line in gold #FFB830), layered dark gradient overlay, thin gold separator line, author credit below, gold corner brackets.
 
+### The explained Short (owner 2026-11-29; OFF until he approves the lab's before/after)
+
+Hook (unchanged) -> Brian reads the quote (unchanged) -> a ~0.4 s beat -> Brian explains it in plain modern English -> one spoken line tying this quote to The Stoic Reset, over the journal end card. About 30-35 s. A typical timeline: lead-in 0-1.2 s, hook 1.2-3.5 s, the quote (with its 0.7 s breath) 4-10 s, explanation (25-35 words) 10.5-23 s, pitch (8-18 words) 23-28 s, card to the last frame (~1 s tail).
+
+- **Shelf fields** (`scripts/shelf.py` `explain_problems`, applied by `problems()` only when present): `explain` 25-35 words, no quotation marks, no thee/thou/thy/thine/doth/hath, never opening with the author's name, "This quote", "He means" or "In other words"; `pitch` 8-18 words, names "Stoic Reset", none of forever/guarantee(d)/change your life/transform/last chance/limited/only today/hurry, no "Day <number>"; optional `explain_red` 0-2 single words of `explain`. They may sit anywhere after the standard keys. A quote without them airs in today's format. Doctrine: `data/doctrine.md` section 12.
+- **Switch** (`edit_type.explain_wanted`, reused by `daily_post.explain_wanted`): `REEL_EXPLAIN=1/0` (explicit; the design lab's "explained" look) else `REEL_EXPLAIN_FROM=<YYYY-MM-DD>` keyed to the AIR day (`airday.today()`, so a rehearsal and the post it rehearses agree). In no workflow yet. It also needs the v2 type (the painted look). `daily_post.explained_plan` also checks the quote's fields; any failure (a bad field, a failed voice) falls back to today's format for that Short.
+- **Narration** (`tts.synthesize_explained`): hook/story, quote, then `explain + " " + pitch` as one take, with real silences between; word timings for every part and `segments` (quote/explain/pitch start-end). The pitch is the quote's `pitch`, else `journal_cta.CLOSING_LINE`.
+- **On screen** (`render._explain_plan`, `render._type_v2_events`, `edit_type.explain_events`): when the quote has been read its block fades (300 ms); the explanation plays as karaoke captions (2-4 words a chunk, white, the spoken word fills like the quote's, `explain_red` words in `emphasis_colour()`) centred where the quote stood; the journal card (`journal_cta.card_text()` via `REEL_END_CARD`) takes the frame from the pitch's first word to the last frame, never under 2.5 s. The @handle watermark runs throughout. Words not found in the narration: today's format.
+- **The journal on every Short while the format is on**: the end card, the description's tracking link (`?ref=short-cta`) and the pinned comment (`journal_cta.pinned_for(pitch)`: the pitch line, then what the product is). With the format off, `journal_cta.active` still gates it to the day's third Short.
+- **Shots** (`daily_post._paint_edit`, `painter._slot_request`): no shot holds past ~5 s. The written shots are revisited in order (never the hook shot) with `REEL_PAINT_REUSE<i>=<j>`: the same painting, its own move, no extra paintings.
+- **Voice reuse** (`tts.voice_cache_*`, for EVERY Short): a rehearsal saves its narration (mp3, word timings, segments) in `<REEL_STILL_CACHE>/voice/<sha1 of voice + model + exact text + silences>.*` (only when ElevenLabs itself spoke); the live post looks there first and spends no characters; a miss synthesizes as before. A bad listen-check read is voiced again with `use_cache=False`. Both workflows' `actions/cache` step covers `data/still_cache`; takes older than 21 days are pruned.
+- **Tests**: `tests/test_explain.py`.
+
 ---
 
 ## Data files
