@@ -82,10 +82,12 @@ jobs:
       uses: actions/cache@v4
       with:
         path: data/still_cache
-        key: stills-lab-${{ matrix.edit }}-${{ matrix.look }}-${{ github.run_id }}
+        key: lab-stills-${{ matrix.edit }}-${{ matrix.look }}-${{ github.run_id }}
+        # Its own namespace: the Shorts never restore a lab entry. It reuses
+        # the Shorts' paintings (shorts-stills-) when it has none of its own.
         restore-keys: |
-          stills-lab-${{ matrix.edit }}-
-          stills-${{ matrix.edit }}-
+          lab-stills-${{ matrix.edit }}-
+          shorts-stills-
     - name: The look
       run: |
         python3 scripts/design_lab.py env "${{ matrix.look }}" | tee -a "$GITHUB_ENV"

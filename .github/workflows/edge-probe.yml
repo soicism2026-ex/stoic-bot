@@ -20,8 +20,8 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: data/still_cache
-          key: stills-probe-${{ github.run_id }}
+          key: probe-stills-${{ github.run_id }}
           restore-keys: |
-            stills-
+            shorts-stills-
       - name: Probe every stage
         run: python3 scripts/edge_probe.py data/still_cache

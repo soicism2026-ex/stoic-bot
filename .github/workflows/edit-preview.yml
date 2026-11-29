@@ -157,12 +157,19 @@ jobs:
     # post airs the very pictures the owner saw and spends no budget twice.
     # The new look is live since 2026-11-11 (REEL_EDIT_LOOK below).
     - name: Stills already painted (the rehearsal's)
-      uses: actions/cache@v4
+      id: stills
+      uses: actions/cache/restore@v4
       with:
         path: data/still_cache
-        key: stills-${{ github.run_id }}
+        key: shorts-stills-${{ github.run_id }}
+        # One linear chain for the Shorts (2026-11-29); the bare `stills-`
+        # line is the one-time switch-over from the old shared namespace.
         restore-keys: |
+          shorts-stills-
           stills-
+
+    - name: Note what the cache held
+      run: python3 scripts/still_cache_chain.py snapshot
 
     - name: The day the next post airs
       run: |
@@ -246,3 +253,15 @@ jobs:
         name: edit-preview-${{ inputs.voice || 'brian' }}
         path: data/preview/
         if-no-files-found: ignore
+    # Save only when this run added or changed something, even after a failed
+    # run that painted (the Shorts' chain, 2026-11-29).
+    - name: Check what this run added to the stills
+      id: stills_done
+      if: always()
+      run: python3 scripts/still_cache_chain.py finish --gh-output
+    - name: Save the stills (the Shorts' chain)
+      if: always() && steps.stills_done.outputs.changed == 'true'
+      uses: actions/cache/save@v4
+      with:
+        path: data/still_cache
+        key: shorts-stills-${{ github.run_id }}
