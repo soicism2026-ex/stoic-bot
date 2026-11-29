@@ -612,11 +612,20 @@ def test_the_lab_look_is_the_live_look_plus_the_switch():
 
 
 # ---- no second caption layer under the explanation ---------------------------------
+@pytest.fixture
+def v2_render_restored(monkeypatch):
+    """These tests reload render with REEL_TYPE=v2; put it back for later tests."""
+    yield
+    monkeypatch.undo()
+    import render
+    importlib.reload(render)
+
+
 def _ass_events(ass_text):
     return [ln for ln in ass_text.split("[Events]")[1].splitlines() if ln.startswith("Dialogue:")]
 
 
-def test_only_explain_events_and_the_card_caption_the_explanation_and_pitch(monkeypatch, tmp_path):
+def test_only_explain_events_and_the_card_caption_the_explanation_and_pitch(monkeypatch, tmp_path, v2_render_restored):
     r = _render(monkeypatch, REEL_TYPE="v2", **_env())
     timings = _narration()
     end = timings[-1][2] + 1.0
@@ -637,7 +646,7 @@ def test_only_explain_events_and_the_card_caption_the_explanation_and_pitch(monk
            [e for e in off if _span(e)[0] < t0 - 0.35 and "Karaoke," in e]
 
 
-def test_with_the_format_off_the_caption_events_are_unchanged(monkeypatch, tmp_path):
+def test_with_the_format_off_the_caption_events_are_unchanged(monkeypatch, tmp_path, v2_render_restored):
     r = _render(monkeypatch, REEL_TYPE="v2", **_env(REEL_EXPLAIN_TEXT="", REEL_PITCH_TEXT="", REEL_EXPLAIN_RED=""))
     timings = _narration()
     end = timings[-1][2] + 1.0
