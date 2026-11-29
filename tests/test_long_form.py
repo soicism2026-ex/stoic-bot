@@ -115,7 +115,9 @@ def test_the_alternate_week_gate():
     assert not lf.is_long_week(dt.date(2026, 11, 22))                 # before the first one
 
 
-def test_gate_prints_run_true_false(capsys):
+def test_gate_prints_run_true_false(capsys, tmp_path, monkeypatch):
+    monkeypatch.setattr(lf, "DIR", tmp_path)                      # no script waiting
+    monkeypatch.setattr(lf, "STATE", tmp_path / "state.json")
     lf.main(["gate", "--date", "2026-11-29"])
     lf.main(["gate", "--date", "2026-12-06"])
     lf.main(["gate", "--date", "2026-12-06", "--force"])
@@ -370,16 +372,19 @@ def test_paint_is_refused_outside_the_spare_window_with_one_log_line(waiting, mo
 
 
 def test_wallpapers_yield_while_the_long_video_is_unfinished_then_run(waiting, monkeypatch):
+    """Wallpapers restore their own cache, so the yield never reads the paintings: it holds while a
+    script is written and not uploaded (the paint run that completes it renders the same night)."""
     day = _dt.date(2026, 11, 25)                                  # a Wednesday of the 11-29 long week
     busy, why = lf.paint_unfinished(day)
-    assert busy and "unpainted" in why
+    assert busy and "not uploaded" in why
     n = lf.shot_count(waiting)
-    for i in range(n - 1):
+    for i in range(n):
         _cache_scene(i, waiting)
-    assert lf.paint_unfinished(day)[0]                            # one scene short: still yielding
-    _cache_scene(n - 1, waiting)
-    busy, why = lf.paint_unfinished(day)
-    assert not busy and "all" in why
+    assert lf.paint_unfinished(day)[0]                            # fully painted, not yet rendered: still yielding
+    assert lf.paint_unfinished(_dt.date(2026, 12, 2))[0]          # and on an off week too: catch-up
+    st = {"uploaded": [{"date": "2026-11-24", "video_id": "x"}]}
+    monkeypatch.setattr(lf, "load_state", lambda: st)
+    assert not lf.paint_unfinished(_dt.date(2026, 12, 2))[0]      # uploaded, off week: wallpapers run
 
 
 def test_a_week_without_a_script_yields_monday_to_saturday_only(tmp_path, monkeypatch):
@@ -415,3 +420,100 @@ def test_a_backup_render_after_the_upload_ends_green(monkeypatch):
     assert lf.cmd_render(types.SimpleNamespace(out="/tmp/x")) == 0
     monkeypatch.setattr(lf, "load_state", lambda: {"uploaded": []})
     assert lf.cmd_render(types.SimpleNamespace(out="/tmp/x")) == 1
+
+
+# ------------------------------------------------------------------ catch-up (2026-11-29)
+def test_an_unfinished_script_paints_on_a_non_long_week(waiting, monkeypatch, capsys):
+    import spare_paint
+    off = _dt.date(2026, 12, 2)
+    assert not lf.is_long_week(off)
+    lf.main(["gate", "--date", "2026-12-02"])
+    assert capsys.readouterr().out.strip() == "run=true"          # a script is waiting: the gate lets it through
+    monkeypatch.setattr(spare_paint, "check", lambda *a, **k: (True, "spare"))
+    got = []
+    monkeypatch.setattr(lf, "paint_shots", lambda script, n, limit=None, painter_fn=None: got.append(n) or [None] * n)
+    assert lf.cmd_paint(type("A", (), {"force": False, "limit": 24})()) == 0
+    assert got                                                    # it painted on an off week
+
+
+def test_the_gate_is_shut_on_an_off_week_once_the_video_is_uploaded(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(lf, "DIR", tmp_path)
+    monkeypatch.setattr(lf, "STATE", tmp_path / "state.json")
+    lf.main(["gate", "--date", "2026-12-02"])
+    assert capsys.readouterr().out.strip() == "run=false"         # nothing waiting, off week
+
+
+def test_a_new_script_is_written_only_in_a_long_week_and_never_after_that_weeks_upload():
+    long_day, off_day = _dt.date(2026, 11, 25), _dt.date(2026, 12, 2)
+    assert lf.may_write_script(long_day, {"uploaded": []})[0]
+    assert not lf.may_write_script(off_day, {"uploaded": []})[0]
+    done = {"uploaded": [{"date": "2026-11-24"}]}
+    ok, why = lf.may_write_script(_dt.date(2026, 11, 29), done)   # the Sunday backup slots after the upload
+    assert not ok and "already uploaded" in why
+    assert lf.may_write_script(_dt.date(2026, 12, 13), done)[0]   # two weeks later: the next video
+
+
+def test_script_if_needed_writes_nothing_on_an_off_week(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(lf, "DIR", tmp_path)
+    monkeypatch.setattr(lf, "STATE", tmp_path / "state.json")
+    monkeypatch.setattr(lf, "may_write_script", lambda day, st=None: (False, "not a long-video week"))
+    monkeypatch.setattr(lf, "generate_script", lambda *a, **k: pytest.fail("must not write"))
+    assert lf.main(["script", "--if-needed"]) == 0
+    assert "no new script" in capsys.readouterr().out
+
+
+def test_a_paint_run_that_completes_the_paintings_renders_in_the_same_run(waiting, monkeypatch, tmp_path):
+    out = tmp_path / "gh_out"
+    monkeypatch.setenv("GITHUB_OUTPUT", str(out))
+    n = lf.shot_count(waiting)
+    _cache_scene(0, waiting)
+    lf.main(["ready", "--gh-output"])
+    assert out.read_text().strip() == "render=false"              # one scene cached, the rest to paint tonight
+    out.write_text("")
+    for i in range(n):
+        _cache_scene(i, waiting)
+    lf.main(["ready", "--gh-output"])
+    assert out.read_text().strip() == "render=true"
+    out.write_text("")
+    monkeypatch.setattr(lf, "current_script_path", lambda: None)
+    lf.main(["ready", "--gh-output"])
+    assert out.read_text().strip() == "render=false"              # nothing waiting
+
+
+def _wf(name):
+    import yaml
+    text = (ROOT / ".github" / "workflows" / name).read_text(encoding="utf-8")
+    return text, yaml.safe_load(text)
+
+
+def test_long_form_has_its_own_cache_namespace_and_never_the_bare_stills_prefix():
+    text, wf = _wf("long-form.yml")
+    step = next(s for s in wf["jobs"]["long-video"]["steps"] if "actions/cache" in s.get("uses", ""))
+    assert step["with"]["key"] == "longform-stills-${{ github.run_id }}"
+    assert step["with"]["restore-keys"].strip() == "longform-stills-"
+    for line in text.splitlines():
+        assert "stills-" not in line or "longform-stills-" in line or line.lstrip().startswith("#")
+
+
+def test_a_workflow_run_guard_dispatches_a_normal_run_instead_of_painting():
+    text, wf = _wf("long-form.yml")
+    assert wf["permissions"]["actions"] == "write"
+    guard = wf["jobs"]["guard"]
+    assert guard["env"]["EVENT"] == "${{ github.event_name }}" and guard["env"]["GH_TOKEN"] == "${{ github.token }}"
+    run = next(s for s in guard["steps"] if s.get("id") == "spare")["run"]
+    wr = run[run.index("workflow_run"):run.index("elif")]
+    assert 'echo "go=false"' in wr                                # the workflow_run run itself never paints
+    assert "gh workflow run long-form.yml -f step=paint" in wr
+    assert "spare_paint.py check" in wr and "long_form.py gate" in wr
+    assert "gh workflow run" not in run[run.index("elif"):]       # the dispatched run does not dispatch again
+
+
+def test_the_paint_run_goes_on_to_render_when_the_painting_is_complete():
+    text, wf = _wf("long-form.yml")
+    steps = wf["jobs"]["long-video"]["steps"]
+    ready = next(s for s in steps if s.get("id") == "ready")
+    assert "long_form.py ready --gh-output" in ready["run"]
+    render = next(s for s in steps if "long_form.py render" in s.get("run", ""))
+    assert "steps.ready.outputs.render == 'true'" in render["if"] and "env.STEP == 'render'" in render["if"]
+    assert "long_form.py upload" in render["run"]
+    assert next(i for i, s in enumerate(steps) if s is ready) < next(i for i, s in enumerate(steps) if s is render)

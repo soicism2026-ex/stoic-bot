@@ -38,3 +38,20 @@ def test_the_check_catches_the_nov_22_mistake():
     bad = "jobs:\n  a:\n    steps:\n      - run: x\n        env:\n          K: 1\n          K: 2\n"
     with pytest.raises(yaml.constructor.ConstructorError, match="duplicate key 'K'"):
         yaml.load(bad, Loader=_StrictLoader)
+
+
+def test_no_workflow_restores_the_bare_stills_prefix_except_the_shorts():
+    """2026-11-29: long-form and wallpapers restored `stills-`, whichever Short's cache was newest,
+    so the long video never saw its own paintings (and inherited the Shorts' neuron ledger)."""
+    import re
+    bare = re.compile(r"^\s*(?:key:\s*)?stills-", re.M)
+    for path in WORKFLOWS:
+        text = path.read_text(encoding="utf-8")
+        if path.name in ("long-form.yml", "wallpapers.yml"):
+            assert not bare.search(text), f"{path.name} must use its own cache namespace"
+
+
+def test_a_workflow_run_paint_guard_never_paints_it_dispatches():
+    for name, cmd in (("long-form.yml", "gh workflow run long-form.yml"), ("wallpapers.yml", "gh workflow run wallpapers.yml")):
+        text = (ROOT / ".github" / "workflows" / name).read_text(encoding="utf-8")
+        assert "workflow_run" in text and cmd in text and "actions: write" in text

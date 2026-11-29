@@ -238,7 +238,14 @@ def test_workflow_paints_one_queued_pack_a_night_and_keeps_the_zip_private():
     assert ins["pack"]["options"] == ["next", "marcus", "seneca", "epictetus"] and ins["pack"]["default"] == "next"
     assert ins["size"]["options"] == ["phone", "desktop"] and ins["force"]["default"] is False
     assert "secrets.CLOUDFLARE_ACCOUNT_ID" in text and "secrets.CLOUDFLARE_API_TOKEN" in text
-    assert "still_cache" in text and "stills-" in text
+    assert "still_cache" in text
+    cache = next(x for x in wf["jobs"]["pack"]["steps"] if "actions/cache" in x.get("uses", ""))
+    assert cache["with"]["key"] == "wallpapers-stills-${{ github.run_id }}"        # its own namespace,
+    assert cache["with"]["restore-keys"].strip() == "wallpapers-stills-"            # never the bare "stills-"
+    assert wf["permissions"]["actions"] == "write"
+    guard = next(x for x in wf["jobs"]["guard"]["steps"] if x.get("id") == "spare")["run"]
+    assert "gh workflow run wallpapers.yml" in guard and 'echo "go=false"' in guard.split("else")[0]
+    assert "wallpapers.py due" in guard and "gh workflow run" not in guard.split("else")[1]
     steps = wf["jobs"]["pack"]["steps"]
     art = next(s for s in steps if "upload-artifact" in s.get("uses", ""))
     assert ".zip" in art["with"]["path"] and "-free.zip" in art["with"]["path"] and art["with"]["retention-days"] == 90
@@ -385,3 +392,18 @@ def test_the_record_carries_the_free_count(tmp_path):
     (out / "marcus-phone-manifest.json").write_text(json.dumps({"files": [{}] * 9, "free": {"count": 5}}))
     e = wp.record("marcus", "phone", out, tmp_path / "r.json")[0]
     assert e["count"] == 9 and e["freeCount"] == 5
+
+
+def test_a_pack_is_due_unless_the_queue_is_empty_done_tonight_or_a_long_video_waits(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(wp, "queue_head", lambda *a, **k: {"pack": "marcus", "size": "phone", "limit": 10})
+    out = tmp_path / "o"
+    monkeypatch.setenv("GITHUB_OUTPUT", str(out))
+    monkeypatch.setattr(wp, "yield_reason", lambda *a, **k: None)
+    wp.main(["due"])
+    assert "due: yes" in capsys.readouterr().out and "due=true" in out.read_text()
+    monkeypatch.setattr(wp, "yield_reason", lambda *a, **k: "yielding to the long video: x")
+    wp.main(["due"])
+    assert "due: no" in capsys.readouterr().out and out.read_text().strip().endswith("due=false")
+    monkeypatch.setattr(wp, "queue_head", lambda *a, **k: None)
+    wp.main(["due"])
+    assert "queue is empty" in capsys.readouterr().out

@@ -40,6 +40,7 @@ on:
         default: false
 permissions:
   contents: write
+  actions: write      # the workflow_run guard dispatches a normal run (only those can write the cache)
 concurrency:
   group: wallpapers
   cancel-in-progress: false
@@ -54,9 +55,24 @@ jobs:
     - name: Is there spare painting? (src/spare_paint.py; a refusal ends the run here, green)
       id: spare
       env:
+        GH_TOKEN: ${{ github.token }}
+        EVENT: ${{ github.event_name }}
         REEL_EDIT_LOOK: "painted"   # as daily-short.yml: the Shorts need their shots painted first
         FORCE: ${{ inputs.force && '--force' || '' }}
-      run: python3 scripts/spare_paint.py check --gh-output $FORCE
+      run: |
+        if [ "$EVENT" = workflow_run ]; then
+          # A workflow_run run has a READ-ONLY cache token (paintings would be lost): it never
+          # paints. When painting is allowed and a pack is due it dispatches a normal run.
+          echo "go=false" >> "$GITHUB_OUTPUT"
+          pip install -q "pillow>=10,<13"
+          python3 scripts/wallpapers.py due
+          if python3 scripts/spare_paint.py check && python3 scripts/wallpapers.py due | grep -q 'due: yes'; then
+            gh workflow run wallpapers.yml -f pack=next
+            echo "dispatched a write-capable pack run"
+          fi
+        else
+          python3 scripts/spare_paint.py check --gh-output $FORCE
+        fi
   pack:
     needs: guard
     if: needs.guard.outputs.go == 'true'
@@ -71,13 +87,13 @@ jobs:
         python-version: '3.12'
     - name: Install deps
       run: pip install -r requirements.txt "pillow>=10,<13"
-    - name: Stills already painted (shared with the Shorts)
+    - name: Stills already painted (the wallpapers' OWN cache and neuron ledger; never the Shorts')
       uses: actions/cache@v4
       with:
         path: data/still_cache
-        key: stills-${{ github.run_id }}
+        key: wallpapers-stills-${{ github.run_id }}
         restore-keys: |
-          stills-
+          wallpapers-stills-
     - name: Which pack
       id: which
       env:

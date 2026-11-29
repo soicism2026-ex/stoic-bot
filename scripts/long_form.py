@@ -8,7 +8,8 @@ Cloudflare painting allowance (at night), the ElevenLabs Starter characters
 the script fits in, the approved music bed.
 
     python3 scripts/long_form.py script [--theme anger] [--from FILE]   # write/validate data/long_form/<date>.json
-    python3 scripts/long_form.py gate [--date D] [--force]              # prints run=true|false (every other Sunday)
+    python3 scripts/long_form.py gate [--date D] [--force]              # prints run=true|false (every other Sunday, or a written script not yet uploaded)
+    python3 scripts/long_form.py ready [--gh-output]                    # render=true when the waiting script's scenes are all cached
     python3 scripts/long_form.py paint [--limit N] [--force]            # paint the stills (spare allowance only), into the cache
     python3 scripts/long_form.py paint-status [--gh-output]             # unfinished=true while the next long video lacks paintings (wallpapers yield)
     python3 scripts/long_form.py render [--out DIR]                     # voice + stills -> long_form.mp4, thumbnail
@@ -342,22 +343,16 @@ def unpainted(script: dict) -> tuple[int, int]:
 
 
 def paint_unfinished(today: dt.date | None = None) -> tuple[bool, str]:
-    """Is the next due long video still short of paintings? Wallpapers yield to it
-    (a long video needs ~37 scenes, ~7,700 neurons: more than one night's spare).
-    True when a script is waiting with unpainted scenes, or, Monday to Saturday of
-    a long-video week, when its script is still to be written (it is written
-    tonight, then painted)."""
+    """Is the next due long video unfinished? Wallpapers yield to it (a long video needs
+    ~37 scenes, ~7,700 neurons: more than one night's spare, and its paint run goes on to
+    render and upload the moment the last scene is cached). True while a script is written
+    and not yet uploaded, or, Monday to Saturday of a long-video week, while its script is
+    still to be written (it is written tonight, then painted). It never reads the still
+    cache: the wallpapers run restores its own cache, not the long video's."""
     today = today or dt.datetime.now(dt.timezone.utc).date()
     path = current_script_path()
     if path:
-        try:
-            script = json.loads(path.read_text(encoding="utf-8"))
-            missing, n = unpainted(script)
-        except Exception as e:  # noqa: BLE001
-            return False, f"long video script unreadable ({e}): not yielding"
-        if missing:
-            return True, f"the long video {path.stem} still has {missing} of {n} scenes unpainted"
-        return False, f"the long video {path.stem} has all {n} scenes painted"
+        return True, f"the long video {path.stem} is written and not uploaded yet"
     if is_long_week(today) and today.weekday() != 6:
         return True, "a long video is due this week and its script is not written yet"
     return False, "no long video is waiting for paintings"
@@ -587,11 +582,32 @@ def _music(work: Path, seconds: float) -> Path | None:
         return None
 
 
+def may_write_script(day: dt.date, st: dict | None = None) -> tuple[bool, str]:
+    """A NEW script is written only in a long-video week, and not once that week's video is
+    already uploaded (the Sunday backup slots run after the upload). The catch-up rule
+    (paint/render a script that is already waiting, any week) never writes a new one."""
+    if not is_long_week(day):
+        return False, "not a long-video week"
+    sun = serves_sunday(day)
+    for u in (st if st is not None else load_state()).get("uploaded", []):
+        try:
+            if serves_sunday(dt.date.fromisoformat(str(u.get("date")))) == sun:
+                return False, f"this week's video ({u.get('date')}) is already uploaded"
+        except ValueError:
+            continue
+    return True, "a long-video week"
+
+
 def cmd_script(a) -> int:
     day = dt.date.today()
     if a.if_needed and current_script_path():
         print(f"long-form: a script is already waiting ({current_script_path().name})")
         return 0
+    if a.if_needed and not a.force:
+        ok, why = may_write_script(day)
+        if not ok:
+            print(f"long-form: no new script: {why}")
+            return 0
     if a.src:
         script = json.loads(Path(a.src).read_text(encoding="utf-8"))
     else:
@@ -603,7 +619,9 @@ def cmd_script(a) -> int:
 
 def cmd_gate(a) -> int:
     day = dt.date.fromisoformat(a.date) if a.date else dt.datetime.now(dt.timezone.utc).date()
-    go = bool(a.force) or is_long_week(day)
+    # A long-video week lets a NEW video start; a script that is written and not uploaded
+    # runs every night (catch-up) whatever the week: the gate decides when a new one is written.
+    go = bool(a.force) or is_long_week(day) or current_script_path() is not None
     print(f"run={'true' if go else 'false'}")
     return 0
 
@@ -630,6 +648,27 @@ def cmd_paint(a) -> int:
     return 0
 
 
+def cmd_ready(a) -> int:
+    """After a paint run: render=true when a script is waiting and every scene is cached,
+    so the same run goes on to voice, render and upload (the Sunday slots stay)."""
+    path = current_script_path()
+    ready = False
+    if path:
+        try:
+            missing, n = unpainted(json.loads(path.read_text(encoding="utf-8")))
+            ready = missing == 0
+            print(f"long-form: {path.stem}: {n - missing}/{n} scenes painted" + (" -> render now" if ready else ""))
+        except Exception as e:  # noqa: BLE001
+            print(f"long-form: cannot count the scenes ({e}): not rendering")
+    else:
+        print("long-form: no script waiting: nothing to render")
+    out = os.environ.get("GITHUB_OUTPUT")
+    if a.gh_output and out:
+        with open(out, "a", encoding="utf-8") as f:
+            f.write(f"render={'true' if ready else 'false'}\n")
+    return 0
+
+
 def cmd_paint_status(a) -> int:
     """For wallpapers: does the next long video still need the free allowance?"""
     busy, why = paint_unfinished()
@@ -645,15 +684,17 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("script"); s.add_argument("--theme"); s.add_argument("--from", dest="src")
-    s.add_argument("--if-needed", action="store_true", help="only when no script is waiting")
+    s.add_argument("--if-needed", action="store_true", help="only when no script is waiting, in a long-video week")
+    s.add_argument("--force", action="store_true", help="with --if-needed: write even outside a long-video week")
     g = sub.add_parser("gate"); g.add_argument("--date"); g.add_argument("--force", action="store_true")
     p = sub.add_parser("paint"); p.add_argument("--limit", type=int); p.add_argument("--force", action="store_true")
     ps = sub.add_parser("paint-status"); ps.add_argument("--gh-output", action="store_true")
+    rd = sub.add_parser("ready"); rd.add_argument("--gh-output", action="store_true")
     for name in ("render", "upload"):
         r = sub.add_parser(name); r.add_argument("--out", default=str(ROOT / "data" / "long_form" / "out"))
     ap_ = sub.add_parser("approve"); ap_.add_argument("--redo", action="store_true")
     ns = ap.parse_args(argv)
-    return {"script": cmd_script, "gate": cmd_gate, "paint": cmd_paint, "paint-status": cmd_paint_status, "render": cmd_render,
+    return {"script": cmd_script, "gate": cmd_gate, "paint": cmd_paint, "paint-status": cmd_paint_status, "ready": cmd_ready, "render": cmd_render,
             "upload": cmd_upload, "approve": cmd_approve}[ns.cmd](ns)
 
 

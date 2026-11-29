@@ -4,6 +4,12 @@
 # painted scenes in the channel's look, chapters. FREE: the Cloudflare painting
 # allowance at night, the ElevenLabs Starter characters the script fits in.
 #
+# CATCH-UP: a script that is written and not uploaded paints every night in the spare window
+# until every scene is cached, whatever the week (the gate only decides when a NEW script is
+# written), and the paint run that completes the paintings goes on to render and upload.
+# CACHE: this workflow's own `longform-stills-*` key (never the Shorts' `stills-*`), so each night
+# restores the last night's paintings and the long video's own neuron ledger. A workflow_run
+# run has a read-only cache token: its guard only DISPATCHES a normal run (`-f step=paint`).
 # EVERY OTHER SUNDAY (the gate in scripts/long_form.py counts weeks from 2026-11-29):
 #   EVERY night of a long-video week (the gate: Monday to Sunday before the long Sunday),
 #   20:47 / 21:47 / 22:47 UTC and after each edit-preview run: paint the stills with the
@@ -43,6 +49,7 @@ on:
         default: false
 permissions:
   contents: write
+  actions: write      # the workflow_run guard dispatches a normal run (only those can write the cache)
 concurrency:
   group: long-form
   cancel-in-progress: false
@@ -53,15 +60,26 @@ jobs:
     outputs:
       go: ${{ steps.spare.outputs.go }}
     env:
+      GH_TOKEN: ${{ github.token }}
+      EVENT: ${{ github.event_name }}
       REEL_EDIT_LOOK: "painted"     # as daily-short.yml: the Shorts need their shots painted first
       STEP: ${{ inputs.step || (contains(fromJSON('["17 14 * * 0","17 15 * * 0","17 16 * * 0","17 18 * * 0"]'), github.event.schedule) && 'render' || 'paint') }}
       FORCE: ${{ inputs.force && '--force' || '' }}
     steps:
     - uses: actions/checkout@v4
-    - name: Is there spare painting? (a paint-only run that is refused ends here, green, in seconds)
+    - name: Is there spare painting? (a refused paint run ends here, green, in seconds)
       id: spare
       run: |
-        if [ "$STEP" = paint ]; then
+        if [ "$EVENT" = workflow_run ]; then
+          # A run started by workflow_run gets a READ-ONLY cache token (2026-11-27: "cache write
+          # denied"), so its paintings would be lost. It never paints: when painting is allowed and
+          # a video is due or waiting, it dispatches a normal run (cache mode: write) and ends.
+          echo "go=false" >> "$GITHUB_OUTPUT"
+          if python3 scripts/long_form.py gate | grep -q '^run=true$' && python3 scripts/spare_paint.py check; then
+            gh workflow run long-form.yml -f step=paint
+            echo "dispatched a write-capable paint run"
+          fi
+        elif [ "$STEP" = paint ]; then
           python3 scripts/spare_paint.py check --gh-output $FORCE
         else
           echo "go=true" >> "$GITHUB_OUTPUT"
@@ -90,21 +108,21 @@ jobs:
       - name: Install deps
         if: steps.gate.outputs.run == 'true'
         run: pip install -r requirements.txt "pillow>=10,<13"
-      - name: Stills already painted (shared with the Shorts)
+      - name: Stills already painted (the long video's OWN cache and neuron ledger; never the Shorts')
         if: steps.gate.outputs.run == 'true'
         uses: actions/cache@v4
         with:
           path: data/still_cache
-          key: stills-${{ github.run_id }}
+          key: longform-stills-${{ github.run_id }}
           restore-keys: |
-            stills-
+            longform-stills-
       - name: Write the next script (from the quote shelf) if none is waiting
         if: steps.gate.outputs.run == 'true' && (env.STEP == 'all' || env.STEP == 'script' || env.STEP == 'paint' || env.STEP == 'render')
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-        run: python3 scripts/long_form.py script --if-needed
+        run: python3 scripts/long_form.py script --if-needed $FORCE
       - name: Paint the stills (spare allowance only; the render never paints)
         if: steps.gate.outputs.run == 'true' && (env.STEP == 'all' || env.STEP == 'paint' || env.STEP == 'render')
         env:
@@ -114,8 +132,15 @@ jobs:
           REEL_PAINT_SIZE: 1920x1088
           REEL_INSPECT_RETRIES: '0'
         run: python3 scripts/long_form.py paint --limit 24 $FORCE
+      - name: Is every scene painted now? (then this same run renders; a waiting video never waits for Sunday)
+        id: ready
+        if: steps.gate.outputs.run == 'true' && env.STEP == 'paint'
+        env:
+          REEL_STILL_CACHE: data/still_cache
+          REEL_PAINT_SIZE: 1920x1088
+        run: python3 scripts/long_form.py ready --gh-output
       - name: Voice, render and upload (PRIVATE until the owner says yes)
-        if: steps.gate.outputs.run == 'true' && (env.STEP == 'all' || env.STEP == 'render')
+        if: steps.gate.outputs.run == 'true' && (env.STEP == 'all' || env.STEP == 'render' || steps.ready.outputs.render == 'true')
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           MUSIC_KEY: ${{ secrets.MUSIC_KEY }}

@@ -493,6 +493,19 @@ def cmd_queue(a) -> int:
     return 0
 
 
+def cmd_due(a) -> int:
+    """For the workflow_run guard (a read-only-cache run that must not paint): is a pack due
+    tonight (a queued pack, none finished today, no long video waiting)? due=true|false."""
+    head = queue_head()
+    why = yield_reason() if head else "the queue is empty"
+    due = bool(head) and not why
+    print(f"[wallpapers] due: {'yes, ' + head['pack'] + ' ' + head['size'] if due else 'no: ' + str(why)}")
+    gh_out = os.environ.get("GITHUB_OUTPUT")
+    if gh_out:
+        open(gh_out, "a", encoding="utf-8").write(f"due={'true' if due else 'false'}\n")
+    return 0
+
+
 # ----------------------------------------------------------------------------
 # package
 # ----------------------------------------------------------------------------
@@ -745,6 +758,8 @@ def main(argv=None) -> int:
     q = sub.add_parser("queue", help="print the next pack to paint (GITHUB_OUTPUT: pack, size, limit)")
     q.add_argument("--pop", nargs=2, metavar=("PACK", "SIZE"), help="remove a finished pack from the queue")
     q.set_defaults(fn=cmd_queue)
+    d = sub.add_parser("due", help="is a pack due tonight? (GITHUB_OUTPUT: due)")
+    d.set_defaults(fn=cmd_due)
     for name, fn in (("render", cmd_render), ("package", cmd_package), ("publish", cmd_publish)):
         p = sub.add_parser(name)
         p.add_argument("--pack", required=True, choices=sorted(PACKS))
