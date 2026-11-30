@@ -131,10 +131,14 @@
    "why": "The owner finds the Shorts a bit boring and wants them relevant to today's world. A hook that meets viewers in an event they already know should stop more scrolls and give them something to answer.",
    "measure": "the median edit's views at 3 days old, 14 days after against 14 before",
    "ask": null,
-   "status": "running",
+   "status": "done",
    "proposed": "2026-11-16",
    "started": "2026-11-16",
-   "approved": "2026-11-16: owner, in chat: \"Pivot the shorts to something more relevant to today's world and news everyday\""
+   "approved": "2026-11-16: owner, in chat: \"Pivot the shorts to something more relevant to today's world and news everyday\"",
+   "ended": "2026-11-30",
+   "verdict": "loss",
+   "adopted": "kept: news tie-ins stay on",
+   "result": "Median views at 3 days 110 (31 Shorts) vs 336 (31) before: 0.33x on paper. Not reverted: the same weeks with the tie-ins paused (undo-nov16) read just as low, 44 vs 109 day-1 (0.4x), and video backgrounds, the new look and the third Short are all down too, so the whole channel fell and the news hooks are not the cause. They were the owner's own pivot (2026-11-16), so they stay unless he says otherwise."
   },
   {
    "id": "titles-search",
@@ -201,8 +205,9 @@
    "why": "The 3-day undo test: 163 day-1 views on 6 Shorts vs 109 on the 12 from Nov 16-19 (1.5x); the news-tied test sits at 147 views at 3 days vs 336 before.",
    "measure": "Median day-1 views of the Shorts of the 7 days against Nov 16-19 and against the 14 days before Nov 16.",
    "ask": "idea-keep-old-hooks",
-   "status": "proposed",
-   "proposed": "2026-11-23"
+   "status": "declined",
+   "proposed": "2026-11-23",
+   "result": "Withdrawn 2026-11-30: the paused-tie-in run did no better than the news-hook run, so a week more of it would not change the answer."
   },
   {
    "id": "journal-cta",
