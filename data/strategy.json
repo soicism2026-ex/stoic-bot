@@ -1,22 +1,22 @@
 {
- "updated": "2026-11-29",
+ "updated": "2026-11-30",
  "by": "Frontinus (scripts/strategist.py, no paid API)",
  "window_days": 28,
- "settled_edits": 61,
- "median_views_day3": 209,
+ "settled_edits": 62,
+ "median_views_day3": 208.0,
  "median_retention": 107.0,
  "theme_rank": {
   "mortality": 1,
   "anger": 2,
   "desire": 1,
-  "fear": 1,
   "duty": 1,
+  "fear": 1,
   "adversity": 1,
   "discipline": 0,
-  "friendship": 0,
   "resilience": 0,
-  "control": 0,
+  "friendship": 0,
   "time": 0,
+  "control": 0,
   "ego": 1
  },
  "groups": {
@@ -25,7 +25,7 @@
     "key": "mortality",
     "n": 2,
     "median_views_day3": 569.5,
-    "lift": 2.22,
+    "lift": 2.16,
     "median_retention": 122.1,
     "verdict": "too few"
    },
@@ -33,16 +33,24 @@
     "key": "anger",
     "n": 12,
     "median_views_day3": 345.0,
-    "lift": 1.37,
+    "lift": 1.39,
     "median_retention": 96.8,
     "verdict": "winner"
    },
    {
     "key": "desire",
-    "n": 9,
-    "median_views_day3": 257,
-    "lift": 1.06,
+    "n": 8,
+    "median_views_day3": 295.5,
+    "lift": 1.21,
     "median_retention": 113.8,
+    "verdict": "even"
+   },
+   {
+    "key": "duty",
+    "n": 5,
+    "median_views_day3": 141,
+    "lift": 1.06,
+    "median_retention": 107.0,
     "verdict": "even"
    },
    {
@@ -51,14 +59,6 @@
     "median_views_day3": 247,
     "lift": 1.03,
     "median_retention": 98.7,
-    "verdict": "even"
-   },
-   {
-    "key": "duty",
-    "n": 5,
-    "median_views_day3": 141,
-    "lift": 0.98,
-    "median_retention": 107.0,
     "verdict": "even"
    },
    {
@@ -71,10 +71,18 @@
    },
    {
     "key": "discipline",
-    "n": 3,
-    "median_views_day3": 127,
+    "n": 4,
+    "median_views_day3": 86.0,
     "lift": 0.7,
     "median_retention": 114.1,
+    "verdict": "loser"
+   },
+   {
+    "key": "resilience",
+    "n": 3,
+    "median_views_day3": 141,
+    "lift": 0.69,
+    "median_retention": 79.3,
     "verdict": "loser"
    },
    {
@@ -86,11 +94,11 @@
     "verdict": "loser"
    },
    {
-    "key": "resilience",
-    "n": 3,
-    "median_views_day3": 141,
-    "lift": 0.6,
-    "median_retention": 79.3,
+    "key": "time",
+    "n": 9,
+    "median_views_day3": 44,
+    "lift": 0.59,
+    "median_retention": 102.8,
     "verdict": "loser"
    },
    {
@@ -102,18 +110,10 @@
     "verdict": "loser"
    },
    {
-    "key": "time",
-    "n": 7,
-    "median_views_day3": 44,
-    "lift": 0.38,
-    "median_retention": 102.8,
-    "verdict": "loser"
-   },
-   {
     "key": "ego",
-    "n": 2,
-    "median_views_day3": 141.5,
-    "lift": 0.31,
+    "n": 1,
+    "median_views_day3": 215,
+    "lift": 0.36,
     "median_retention": 118.7,
     "verdict": "too few"
    }
@@ -121,19 +121,19 @@
   "author": [
    {
     "key": "Marcus Aurelius",
-    "n": 20,
-    "median_views_day3": 243.5,
-    "lift": 1.25,
+    "n": 21,
+    "median_views_day3": 243,
+    "lift": 1.06,
     "median_retention": 101.4,
-    "verdict": "winner"
+    "verdict": "even"
    },
    {
     "key": "Seneca",
     "n": 22,
-    "median_views_day3": 158.5,
-    "lift": 0.79,
+    "median_views_day3": 157.0,
+    "lift": 0.75,
     "median_retention": 122.4,
-    "verdict": "even"
+    "verdict": "loser"
    },
    {
     "key": "Epictetus",
@@ -147,25 +147,25 @@
   "hook_form": [
    {
     "key": "command",
-    "n": 7,
-    "median_views_day3": 244,
-    "lift": 1.42,
+    "n": 6,
+    "median_views_day3": 294.0,
+    "lift": 1.59,
     "median_retention": 112.9,
     "verdict": "winner"
    },
    {
     "key": "question",
-    "n": 25,
-    "median_views_day3": 209,
-    "lift": 0.99,
+    "n": 26,
+    "median_views_day3": 194.0,
+    "lift": 1.0,
     "median_retention": 103.5,
     "verdict": "even"
    },
    {
     "key": "statement",
-    "n": 29,
-    "median_views_day3": 207,
-    "lift": 0.94,
+    "n": 30,
+    "median_views_day3": 203.0,
+    "lift": 0.91,
     "median_retention": 113.8,
     "verdict": "even"
    }
@@ -181,28 +181,28 @@
    },
    {
     "key": "medium (5-6)",
-    "n": 34,
-    "median_views_day3": 216.0,
-    "lift": 0.84,
+    "n": 36,
+    "median_views_day3": 199.0,
+    "lift": 0.91,
     "median_retention": 100.1,
     "verdict": "even"
    },
    {
     "key": "short (<=4 words)",
-    "n": 16,
-    "median_views_day3": 153.5,
-    "lift": 0.75,
+    "n": 15,
+    "median_views_day3": 160,
+    "lift": 0.82,
     "median_retention": 113.8,
-    "verdict": "loser"
+    "verdict": "even"
    }
   ],
   "quote_len": [
    {
     "key": "long (25+)",
-    "n": 13,
-    "median_views_day3": 179,
+    "n": 14,
+    "median_views_day3": 163.0,
     "lift": 1.0,
-    "median_retention": 89.1,
+    "median_retention": 89.2,
     "verdict": "even"
    },
    {
@@ -227,15 +227,15 @@
     "key": "el3_heartbeat",
     "n": 6,
     "median_views_day3": 429.0,
-    "lift": 1.9,
+    "lift": 1.82,
     "median_retention": 120.7,
     "verdict": "winner"
    },
    {
     "key": "el3_taiko_distant",
-    "n": 5,
-    "median_views_day3": 243,
-    "lift": 1.44,
+    "n": 6,
+    "median_views_day3": 221.0,
+    "lift": 1.29,
     "median_retention": 109.5,
     "verdict": "winner"
    },
@@ -243,40 +243,48 @@
     "key": "el_bass_felt_dark",
     "n": 6,
     "median_views_day3": 212.0,
-    "lift": 1.19,
+    "lift": 1.21,
     "median_retention": 114.2,
     "verdict": "even"
    },
    {
-    "key": "el_bass_piano",
+    "key": "el3_choir_braam",
     "n": 6,
-    "median_views_day3": 172.0,
-    "lift": 1.02,
-    "median_retention": 88.3,
+    "median_views_day3": 260.5,
+    "lift": 1.12,
+    "median_retention": 97.2,
     "verdict": "even"
    },
    {
-    "key": "el3_grand_braam",
+    "key": "el_bass_piano",
     "n": 5,
-    "median_views_day3": 147,
-    "lift": 1.0,
-    "median_retention": 97.3,
+    "median_views_day3": 209,
+    "lift": 1.06,
+    "median_retention": 88.3,
     "verdict": "even"
    },
    {
     "key": "el3_minimal_sub",
     "n": 5,
     "median_views_day3": 199,
-    "lift": 0.88,
+    "lift": 0.92,
     "median_retention": 118.3,
     "verdict": "even"
    },
    {
-    "key": "el3_choir_braam",
-    "n": 7,
-    "median_views_day3": 251,
-    "lift": 0.82,
-    "median_retention": 97.2,
+    "key": "el3_grand_braam",
+    "n": 6,
+    "median_views_day3": 144.0,
+    "lift": 0.86,
+    "median_retention": 97.3,
+    "verdict": "even"
+   },
+   {
+    "key": "el3_strings_ostinato",
+    "n": 6,
+    "median_views_day3": 109.0,
+    "lift": 0.8,
+    "median_retention": 132.2,
     "verdict": "even"
    },
    {
@@ -296,18 +304,10 @@
     "verdict": "loser"
    },
    {
-    "key": "el3_strings_ostinato",
-    "n": 5,
-    "median_views_day3": 124,
-    "lift": 0.68,
-    "median_retention": 132.2,
-    "verdict": "loser"
-   },
-   {
     "key": "el3_felt_cello",
     "n": 6,
     "median_views_day3": 157.5,
-    "lift": 0.53,
+    "lift": 0.52,
     "median_retention": 87.1,
     "verdict": "loser"
    }
@@ -315,9 +315,9 @@
   "voice": [
    {
     "key": "Brian",
-    "n": 61,
-    "median_views_day3": 209,
-    "lift": 0.97,
+    "n": 62,
+    "median_views_day3": 208.0,
+    "lift": 0.95,
     "median_retention": 107.0,
     "verdict": "even"
    }
@@ -333,35 +333,35 @@
    },
    {
     "key": "second of the day",
-    "n": 36,
-    "median_views_day3": 189.0,
-    "lift": 0.85,
+    "n": 37,
+    "median_views_day3": 179,
+    "lift": 0.93,
     "median_retention": 115.5,
     "verdict": "even"
    }
   ],
   "weekday": [
    {
+    "key": "Sunday",
+    "n": 5,
+    "median_views_day3": 846,
+    "lift": 2.6,
+    "median_retention": 123.9,
+    "verdict": "winner"
+   },
+   {
     "key": "Saturday",
     "n": 8,
     "median_views_day3": 249.0,
-    "lift": 1.4,
+    "lift": 1.46,
     "median_retention": 97.0,
     "verdict": "winner"
    },
    {
-    "key": "Sunday",
-    "n": 7,
-    "median_views_day3": 261,
-    "lift": 1.11,
-    "median_retention": 123.9,
-    "verdict": "even"
-   },
-   {
     "key": "Friday",
-    "n": 8,
-    "median_views_day3": 242.0,
-    "lift": 1.03,
+    "n": 11,
+    "median_views_day3": 233,
+    "lift": 0.99,
     "median_retention": 115.5,
     "verdict": "even"
    },
@@ -374,6 +374,14 @@
     "verdict": "even"
    },
    {
+    "key": "Tuesday",
+    "n": 10,
+    "median_views_day3": 174.0,
+    "lift": 0.69,
+    "median_retention": 116.2,
+    "verdict": "loser"
+   },
+   {
     "key": "Monday",
     "n": 8,
     "median_views_day3": 189.0,
@@ -382,18 +390,10 @@
     "verdict": "loser"
    },
    {
-    "key": "Tuesday",
-    "n": 10,
-    "median_views_day3": 174.0,
-    "lift": 0.68,
-    "median_retention": 116.2,
-    "verdict": "loser"
-   },
-   {
     "key": "Wednesday",
     "n": 10,
     "median_views_day3": 87.5,
-    "lift": 0.33,
+    "lift": 0.4,
     "median_retention": 135.9,
     "verdict": "loser"
    }
@@ -435,6 +435,23 @@
    "rel": 3.6822033898305087
   },
   {
+   "id": "leave_it_there",
+   "date": "2026-11-09",
+   "views": 796,
+   "retention": 109.6,
+   "theme": "anger",
+   "author": "Marcus Aurelius",
+   "hook": "Can't let go of what he did?",
+   "hook_form": "question",
+   "hook_len": "long (7+)",
+   "quote_len": "medium (13-24)",
+   "music": "el_bass_felt_dark",
+   "voice": "Brian",
+   "slot": "second of the day",
+   "weekday": "Monday",
+   "rel": 2.9981167608286254
+  },
+  {
    "id": "gentleness_is_strength",
    "date": "2026-11-08",
    "views": 957,
@@ -449,7 +466,7 @@
    "voice": "Brian",
    "slot": "first of the day",
    "weekday": "Sunday",
-   "rel": 3.5444444444444443
+   "rel": 2.9446153846153846
   },
   {
    "id": "begin_to_live_late",
@@ -466,24 +483,7 @@
    "voice": "Brian",
    "slot": "second of the day",
    "weekday": "Sunday",
-   "rel": 3.1333333333333333
-  },
-  {
-   "id": "leave_it_there",
-   "date": "2026-11-09",
-   "views": 796,
-   "retention": 109.6,
-   "theme": "anger",
-   "author": "Marcus Aurelius",
-   "hook": "Can't let go of what he did?",
-   "hook_form": "question",
-   "hook_len": "long (7+)",
-   "quote_len": "medium (13-24)",
-   "music": "el_bass_felt_dark",
-   "voice": "Brian",
-   "slot": "second of the day",
-   "weekday": "Monday",
-   "rel": 2.9981167608286254
+   "rel": 2.603076923076923
   }
  ],
  "bottom": [
@@ -502,7 +502,7 @@
    "voice": "Brian",
    "slot": "first of the day",
    "weekday": "Wednesday",
-   "rel": 0.09219858156028368
+   "rel": 0.07310215557638237
   },
   {
    "id": "shameless_men_exist",
@@ -519,24 +519,24 @@
    "voice": "Brian",
    "slot": "second of the day",
    "weekday": "Thursday",
-   "rel": 0.14960629921259844
+   "rel": 0.23170731707317074
   },
   {
-   "id": "now_is_the_contest",
-   "date": "2026-11-26",
-   "views": 27,
+   "id": "renew_the_combat",
+   "date": "2026-11-04",
+   "views": 141,
    "retention": null,
-   "theme": "time",
+   "theme": "resilience",
    "author": "Epictetus",
-   "hook": "Waiting for your big moment? It's today.",
+   "hook": "Restarted ten times? It still counts.",
    "hook_form": "statement",
-   "hook_len": "long (7+)",
-   "quote_len": "medium (13-24)",
-   "music": "el3_felt_cello",
+   "hook_len": "medium (5-6)",
+   "quote_len": "long (25+)",
+   "music": "el3_grand_braam",
    "voice": "Brian",
    "slot": "second of the day",
-   "weekday": "Thursday",
-   "rel": 0.2125984251968504
+   "weekday": "Wednesday",
+   "rel": 0.2642924086223055
   }
  ]
 }
