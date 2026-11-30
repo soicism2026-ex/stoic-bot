@@ -127,6 +127,26 @@
   "nothing_to_do_disturbed": {"hook": "reach for", "quote": "you are disturbed"},
   "liberty_costs_wants": {"hook": "Want less", "quote": "low value on everything else"},
   "your_own_stumbling_block": {"hook": "It's you", "quote": "your own stumbling-block"},
-  "keep_learning_to_the_end": {"hook": "Too old", "quote": "keep learning"}
+  "keep_learning_to_the_end": {"hook": "Too old", "quote": "keep learning"},
+  "judges_you_fear": {"hook": "what they think", "quote": "what judges thou art afraid of"},
+  "instruct_kindly": {"hook": "Be kind", "quote": "instruct him kindly"},
+  "royal_to_be_abused": {"hook": "got criticised", "quote": "royal to do good"},
+  "do_good_and_endure": {"hook": "Annoyed", "quote": "do good to men and endure them"},
+  "you_dont_know_why": {"hook": "on purpose", "quote": "dost not even understand"},
+  "ants_and_bees": {"hook": "out of bed", "quote": "bees working together"},
+  "look_foolish_to_improve": {"hook": "foolish", "quote": "foolish"},
+  "make_it_a_habit": {"hook": "Do it", "quote": "accustom yourself"},
+  "see_your_strength": {"hook": "strength", "quote": "what strength you have"},
+  "uneasy_to_prove": {"hook": "prove", "quote": "still uneasy"},
+  "proud_of_a_horse": {"hook": "what you own", "quote": "good horse"},
+  "play_the_part": {"hook": "a part", "quote": "act well the part"},
+  "hold_every_hour": {"hook": "slip by", "quote": "hold every hour in your grasp"},
+  "if_you_would_be_loved": {"hook": "Start here", "quote": "love"},
+  "slave_to_body": {"hook": "cravings", "quote": "slave to his body"},
+  "quicken_your_pace": {"hook": "speed up", "quote": "quicken your pace"},
+  "looks_do_not_last": {"hook": "looks", "quote": "withstand old age"},
+  "loss_by_carelessness": {"hook": "without noticing", "quote": "due to carelessness"},
+  "ready_for_use": {"hook": "don't use it", "quote": "ready for use"},
+  "tread_on_the_crowd": {"hook": "the crowd", "quote": "treading under your feet"}
  }
 }
