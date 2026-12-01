@@ -13,5 +13,26 @@
    "date": "2026-11-24",
    "theme": "anger"
   }
- ]
+ ],
+ "previews": [
+  {
+   "date": "2026-11-24",
+   "video_id": "Q6pvdcVuHHc",
+   "cut": 1
+  },
+  {
+   "date": "2026-11-24",
+   "video_id": "mREa6JQYVC4",
+   "url": "https://youtube.com/watch?v=mREa6JQYVC4",
+   "cut": 2,
+   "at": "2026-12-01T03:33:17Z"
+  }
+ ],
+ "current_preview": {
+  "date": "2026-11-24",
+  "video_id": "mREa6JQYVC4",
+  "url": "https://youtube.com/watch?v=mREa6JQYVC4",
+  "cut": 2,
+  "at": "2026-12-01T03:33:17Z"
+ }
 }
