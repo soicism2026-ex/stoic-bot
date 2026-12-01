@@ -33,7 +33,8 @@ def _ledger(tmp_path, monkeypatch, **over):
 def test_the_ledger_entry_is_a_dated_14_day_test():
     t = next(t for t in json.loads((ROOT / "data/marketing_tests.json").read_text())["tests"]
              if t["id"] == "journal-cta")
-    assert t["status"] == "running" and t["started"] == "2026-11-25" and t["end"] == "2026-12-08"
+    assert t["status"] == "running" and t["started"] == "2026-11-25" and t["end"] == "2026-11-30"  # cut short on 2026-12-01: every Short now carries the journal
+    assert "explained Short" in t["endedEarly"]
     assert (D.fromisoformat(t["end"]) - D.fromisoformat(t["started"])).days + 1 == 14
     assert t["kind"] == "third_vs_others" and t["ask"] == "idea-journal-cta"
     assert "2026-11-24" in t["exclude"]                       # today's 19:00 Short airs unpainted
