@@ -1931,3 +1931,7 @@ After the first three concepts ("it doesnt fit the vibe of the book keep the sam
 
 The link page is built (`site/links.html`: the Stoic Reset journal, YouTube, TikTok, Instagram and the shop, in the book's look; a private preview at https://claude.ai/artifact/Hio492FghG1rcsDUwbme3S) but not published: GitHub Pages stays off and `links-page.yml` runs only by hand. To take it off the shelf: the owner turns on Pages (Settings > Pages > Source: GitHub Actions), then the workflow is run once.
 
+## 2026-12-01: The search titles stay until Dec 6 (owner, in the HQ: "Titles: back to the hook alone?": "Keep them until Dec 6")
+
+Views per Short fell from Nov 23, the day search phrases went into every title; other changes landed the same week. The owner chose to wait for Cicero's verdict on `titles-search` (Dec 6) rather than roll the titles back early.
+
