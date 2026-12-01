@@ -1,0 +1,74 @@
+{
+ "title": "The Stoic Reset",
+ "subtitle": "A Novel in Thirty Days",
+ "author": "Forged in Stoicism",
+ "parts": [
+  {"n": 1, "title": "The Noise", "days": [1, 7]},
+  {"n": 2, "title": "The Weight", "days": [8, 14]},
+  {"n": 3, "title": "The Work", "days": [15, 22]},
+  {"n": 4, "title": "The Man", "days": [23, 30]}
+ ],
+ "days": [
+  {
+   "n": 1,
+   "title": "Two Fourteen A.M.",
+   "story": [
+    "The phone said 2:14 a.m., which meant Leo had done it again.",
+    "He had not decided to stay up. Nobody ever decides. He had decided to check one thing, and the one thing had become a video, and the video had become a man in a rented sports car explaining why men like Leo would never amount to anything, and that had become four hours. His thumb ached. His eyes ached in a way that sleep was not going to fix.",
+    "Tomorrow — today — there was the job he did not hate enough to leave. The gym bag by the door that he had been stepping over since Sunday. The message from his brother that he had read three days ago and not answered.",
+    "He was twenty-six. Everyone he had gone to school with seemed to be somewhere. Leo was in bed, in the blue light, losing.",
+    "The box had come from his grandfather’s flat a month ago and had sat in the corner ever since, still taped. Leo did not know why he got up and opened it at twenty past two in the morning. Maybe because it was the only thing in the room that was not a screen.",
+    "Inside: a watch that had stopped at ten to six. A photograph of a young man Leo almost recognised. And a book, thin, its cover gone soft from handling. On the spine, in faded gilt: SENECA · LETTERS.",
+    "A card was tucked inside the front cover, in his grandfather’s square capitals.",
+    "LEO — THIRTY DAYS. ONE PAGE A DAY. THEN DECIDE WHO YOU ARE.",
+    "He almost laughed. Tomas had been a bus mechanic who said perhaps forty words a week, most of them about the weather. Leo opened the book where a pencil line ran down the margin of the very first page, and read what a Roman had written to his friend two thousand years ago.",
+    "Forced from you. Filched away. Slipped from your hands.",
+    "Leo looked at the phone, face down on the duvet, still warm.",
+    "He did not throw it across the room. That would have been a story, and this was only a Tuesday. He carried it to the kitchen, set it on the counter beside the kettle, and came back to a bedroom that was suddenly very dark and very quiet.",
+    "It took him an hour to fall asleep. It was the first hour in months that had been his."
+   ],
+   "card": "LEO — THIRTY DAYS. ONE PAGE A DAY. THEN DECIDE WHO YOU ARE.",
+   "letterAfter": 8,
+   "letter": {
+    "text": "Continue to act thus, my dear Lucilius—set yourself free for your own sake; gather and save your time, which till lately has been forced from you, or filched away, or has merely slipped from your hands.",
+    "cite": "Seneca, Moral Letters to Lucilius, Letter 1, trans. Richard M. Gummere",
+    "margin": "Tomas, in pencil: “START HERE.”"
+   },
+   "practice": "Tonight the phone sleeps in another room. Tomorrow, before it comes back to you, write one line: what is one hour of today for?",
+   "prompts": [
+    "Where did yesterday’s hours go? Be honest. Nobody reads this but you.",
+    "Which of those hours did you actually choose?",
+    "One hour tomorrow is yours. What is it for?"
+   ]
+  },
+  {"n": 2, "title": "The Morning Ledger"},
+  {"n": 3, "title": "What Is Yours"},
+  {"n": 4, "title": "Danny"},
+  {"n": 5, "title": "The Bathhouse"},
+  {"n": 6, "title": "The Gym Bag"},
+  {"n": 7, "title": "Sunday Night"},
+  {"n": 8, "title": "Everyone Else"},
+  {"n": 9, "title": "The Comment"},
+  {"n": 10, "title": "Three A.M. Again"},
+  {"n": 11, "title": "Maya"},
+  {"n": 12, "title": "Out of Bed"},
+  {"n": 13, "title": "Enough"},
+  {"n": 14, "title": "Rain"},
+  {"n": 15, "title": "Cold Water"},
+  {"n": 16, "title": "The Long Way Home"},
+  {"n": 17, "title": "Fewer Words"},
+  {"n": 18, "title": "The Hard Conversation"},
+  {"n": 19, "title": "Ruth"},
+  {"n": 20, "title": "The Stopped Watch"},
+  {"n": 21, "title": "The Fall"},
+  {"n": 22, "title": "Again"},
+  {"n": 23, "title": "The View From Above"},
+  {"n": 24, "title": "Kindness"},
+  {"n": 25, "title": "Danny Answers"},
+  {"n": 26, "title": "The Last Pencil Mark"},
+  {"n": 27, "title": "Night Review"},
+  {"n": 28, "title": "What It Is For"},
+  {"n": 29, "title": "A Letter to Next December"},
+  {"n": 30, "title": "Decide Who You Are"}
+ ]
+}
