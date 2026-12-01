@@ -341,7 +341,7 @@ def _type_edit(pack: dict, content: dict, fmt: str) -> None:
     if look == "painted" or edit_type.enabled(os.environ.get("REEL_EDIT_TYPE")):
         pack.update(edit_type.style_env(content))
         if content.get("_journalCta"):
-            pack["REEL_END_CARD"] = journal_cta.card_text()
+            pack["REEL_END_CARD"] = journal_cta.card_text(explained=bool(content.get("_explained")))
             pack["REEL_END_CARD_ACCENT"] = journal_cta.CARD_ACCENT
             pack["REEL_END_CARD_SECONDS"] = str(journal_cta.CARD_SECONDS)
         if content.get("_explained"):

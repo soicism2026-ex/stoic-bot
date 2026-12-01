@@ -249,14 +249,15 @@ def keys_in_order(q: dict) -> bool:
 
 # ---- `explain` and `pitch` (owner 2026-11-29, doctrine §12) -----------------
 EXPLAIN_WORDS = (25, 35)
-PITCH_WORDS = (8, 18)
+PITCH_WORDS = (10, 24)
 EXPLAIN_RED_MAX = 2
 QUOTE_MARKS = re.compile("[\"\u201c\u201d\u00ab\u00bb]")
 ARCHAIC = re.compile(r"\b(thee|thou|thy|thine|doth|hath)\b", re.I)
 EXPLAIN_OPENERS = ("this quote", "he means", "in other words")
 PITCH_BANNED = re.compile(
-    r"\b(forever|guarantee|guaranteed|change your life|transform\w*|last chance|limited|only today|hurry)\b", re.I)
-DAY_CLAIM = re.compile(r"\bday\s*\d+", re.I)
+    r"\b(will change|guarantee[ds]?|forever|overnight|instantly|last chance|limited|only today|hurry|"
+    r"spots left|transform\w*)\b|100\s*%", re.I)
+DAY_CLAIM = re.compile(r"\bday\s*\d+", re.I)   # "Day one" is allowed; "Day 9" is a claim
 
 
 def _word_key(w: str) -> str:

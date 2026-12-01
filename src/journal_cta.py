@@ -30,6 +30,10 @@ MAX_CLOSING_WORDS = 14              # the ElevenLabs budget: about 70 characters
 CLOSING_LINE = "If this one hit home, the Stoic Reset is thirty days of exactly this."
 # The end card, last CARD_SECONDS of the Short, in the v2 type; RESET is red.
 CARD_LINES = ("THE STOIC RESET", "30 days. One page a day.", "Link on our channel page")
+# The explained Short's own card (owner 2026-12-01: sell the long game, real urgency,
+# a challenge, no promises). The 19:00 journal-test card above stays as it is.
+EXPLAINED_CARD_LINES = ("THE STOIC RESET", "30 days to the man you keep promising to be",
+                        "Day one starts tonight. Link on our channel page")
 CARD_ACCENT = "RESET"
 CARD_SECONDS = 2.5
 # The pinned comment (links in Shorts comments are not clickable, so it points to the channel page).
@@ -78,9 +82,10 @@ def with_tracking(description: str) -> str:
     return description.replace(BASE_URL, TRACKING_URL) if "?ref=" not in description else description
 
 
-def card_text() -> str:
-    """REEL_END_CARD: the three lines, joined for the render's environment."""
-    return "|".join(CARD_LINES)
+def card_text(explained: bool = False) -> str:
+    """REEL_END_CARD: the three lines, joined for the render's environment
+    (the explained Short's own copy when `explained`)."""
+    return "|".join(EXPLAINED_CARD_LINES if explained else CARD_LINES)
 
 
 def pinned_for(pitch: str) -> str:
