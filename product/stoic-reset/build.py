@@ -75,7 +75,7 @@ def build(cover_id: str, render: bool) -> None:
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--cover", default="c_red_sun", choices=sorted(covers.COVERS))
+    ap.add_argument("--cover", default="card", choices=sorted(covers.COVERS))
     ap.add_argument("--no-render", action="store_true")
     a = ap.parse_args()
     build(a.cover, not a.no_render)
