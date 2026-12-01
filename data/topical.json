@@ -1,25 +1,25 @@
 {
- "forPost": 114,
+ "forPost": 115,
  "airDay": "2026-12-01",
- "decidedAt": "2026-12-01T08:59:35Z",
+ "decidedAt": "2026-12-01T20:11:09Z",
  "trend": {
-  "topic": "14 more California coastline homes are lost to El Niño-fueled erosion",
-  "score": 96.0,
-  "source": "google-news",
+  "topic": "2026 Copa Libertadores final",
+  "score": 0.0,
+  "source": "wikipedia-news",
   "headlines": [
-   "14 more California coastline homes are lost to El Niño-fueled erosion"
+   "In association football, the Copa Libertadores concludes with Palmeiras defeating Estudiantes de La Plata in the final."
   ]
  },
- "edit": "surmount_that_hill",
- "theme": "adversity",
- "hook": "Halfway up and out of breath?",
- "punch": "breath",
- "lead": "El Niño erosion climbs",
- "question": "Give up or go on?",
+ "edit": "stone_arch",
+ "theme": "duty",
+ "hook": "Team up or fall apart?",
+ "punch": "Team",
+ "lead": "Copa Libertadores winners rely on each other",
+ "question": "Do you support others?",
  "tags": [
-  "el nino",
-  "erosion",
-  "california"
+  "Copa Libertadores",
+  "football",
+  "teamwork"
  ],
  "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
 }
