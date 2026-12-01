@@ -42,7 +42,9 @@ BANK = ROOT / "data" / "edit_quotes.json"
 LOOKS: dict[str, dict[str, str]] = {
     # The live channel airs the painted look since 2026-11-11 (owner's pick), in
     # its emotional version from 2026-11-26 (owner 2026-11-25: "Switch every Short").
-    "current": {"REEL_EDIT_LOOK": "painted", "REEL_EMOTION": "1"},
+    # explained, with the follow line, from 2026-12-01 (owner: "Switch on, with the follow line").
+    "current": {"REEL_EDIT_LOOK": "painted", "REEL_EMOTION": "1", "REEL_EXPLAIN": "1", "REEL_END_FOLLOW": "1"},
+    "before": {"REEL_EDIT_LOOK": "painted", "REEL_EMOTION": "1", "REEL_EXPLAIN": "0", "REEL_END_FOLLOW": "0"},  # until Nov 30
     "plain": {"REEL_EDIT_LOOK": "painted", "REEL_EMOTION": "0"},  # painted, before the emotional look
     "old": {"REEL_EDIT_LOOK": ""},                     # black-and-white stock, before 2026-11-11
     "painted": {"REEL_EDIT_LOOK": "painted"},          # the crew's whole new look
@@ -62,7 +64,7 @@ LOOKS: dict[str, dict[str, str]] = {
     "explained_follow": {"REEL_EDIT_LOOK": "painted", "REEL_EMOTION": "1", "REEL_EXPLAIN": "1",
                          "REEL_END_FOLLOW": "1"},
 }
-LABELS = {"current": "Today's look", "old": "The old look", "painted": "The new look",
+LABELS = {"current": "Today's look", "before": "Before the explained Short", "old": "The old look", "painted": "The new look",
           "type": "New type only", "picture": "New picture only",
           "emotional": "The emotional look", "plain": "Painted, without the emotion",
           "follow": "With the follow line",

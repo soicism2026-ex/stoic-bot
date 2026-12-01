@@ -218,6 +218,12 @@ jobs:
         # The emotional look for every Short that airs from this day on (owner
         # 2026-11-25: "Switch every Short"); same value as daily-short.yml.
         REEL_EMOTION_FROM: "2026-11-26"
+        # THE EXPLAINED SHORT + the follow line (owner 2026-12-01 in the HQ: "The explained
+        # Short, take 2: switch on?": "Switch on, with the follow line"): the quote read, its
+        # plain-English meaning, the journal line and card, "Follow for tomorrow's" under it.
+        # Keyed to the air day like the emotional look. Same values in both workflows.
+        REEL_EXPLAIN_FROM: "2026-12-01"
+        REEL_END_FOLLOW_FROM: "2026-12-01"
         REEL_STILL_CACHE: data/still_cache
         HF_KEY: ${{ secrets.HF_KEY }}
         REEL_EDIT_MUSIC: ${{ inputs.music }}

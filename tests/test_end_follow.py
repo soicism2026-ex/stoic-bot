@@ -118,9 +118,9 @@ def test_without_a_card_the_old_placement_is_unchanged(monkeypatch):
 
 def test_the_design_lab_look(monkeypatch):
     import design_lab as lab
-    assert lab.LOOKS["follow"] == {**lab.LOOKS["current"], "REEL_END_FOLLOW": "1"}
+    assert lab.LOOKS["follow"]["REEL_END_FOLLOW"] == "1"
     assert lab.LABELS["follow"] == "With the follow line"
-    assert "REEL_END_FOLLOW" not in lab.LOOKS["current"]
+    assert lab.LOOKS["current"]["REEL_END_FOLLOW"] == "1" and lab.LOOKS["before"]["REEL_END_FOLLOW"] == "0"
 
 
 def test_the_explained_follow_look():

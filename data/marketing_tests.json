@@ -222,11 +222,12 @@
     "2026-11-24"
    ],
    "ask": "idea-journal-cta",
-   "status": "running",
+   "status": "ended",
    "proposed": "2026-11-24",
    "started": "2026-11-25",
-   "end": "2026-12-08",
-   "approved": "2026-11-24: owner, in chat: \"we need to entice people to buy something off gum road on the shorts\""
+   "end": "2026-11-30",
+   "approved": "2026-11-24: owner, in chat: \"we need to entice people to buy something off gum road on the shorts\"",
+   "endedEarly": "2026-12-01: superseded by the explained Short (owner, in the HQ: \"The explained Short, take 2: switch on?\": \"Switch on, with the follow line\"). Every Short now ends with the journal line and card, so the third-against-the-others comparison stops; judge it on Nov 25-30."
   }
  ],
  "next": []

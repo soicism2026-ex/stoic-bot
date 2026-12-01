@@ -56,7 +56,12 @@ def test_the_current_look_is_the_live_channel():
                 if "REEL_EDIT_LOOK" in (st.get("env") or {}))
     emotion_from = next((st["env"]["REEL_EMOTION_FROM"] for job in wf["jobs"].values()
                          for st in job.get("steps", []) if "REEL_EMOTION_FROM" in (st.get("env") or {})), "")
-    want = {"REEL_EDIT_LOOK": live, **({"REEL_EMOTION": "1"} if emotion_from else {})}
+    def env_of(key):
+        return next((st["env"][key] for job in wf["jobs"].values()
+                     for st in job.get("steps", []) if key in (st.get("env") or {})), "")
+    want = {"REEL_EDIT_LOOK": live, **({"REEL_EMOTION": "1"} if emotion_from else {}),
+            **({"REEL_EXPLAIN": "1"} if env_of("REEL_EXPLAIN_FROM") else {}),
+            **({"REEL_END_FOLLOW": "1"} if env_of("REEL_END_FOLLOW_FROM") else {})}
     assert lab.LOOKS["current"] == want
     assert lab.LOOKS["plain"] == {"REEL_EDIT_LOOK": live, "REEL_EMOTION": "0"}
     assert lab.LOOKS["old"] == {"REEL_EDIT_LOOK": ""}

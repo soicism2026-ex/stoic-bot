@@ -76,9 +76,35 @@ def test_a_bad_date_keeps_it_off(monkeypatch):
     assert T.explain_wanted(dt.date(2030, 1, 1)) is False
 
 
-def test_no_workflow_turns_it_on_yet():
+def test_live_in_both_shorts_workflows_on_the_same_air_day():
+    """Owner 2026-12-01: "Switch on, with the follow line". The posts and their
+    rehearsals switch on the same air day, the explained Short and its follow line
+    together; no other workflow sets them."""
+    import yaml
+
+    def find(node, key):
+        if isinstance(node, dict):
+            for k, v in node.items():
+                if k == key:
+                    yield v
+                else:
+                    yield from find(v, key)
+        elif isinstance(node, list):
+            for v in node:
+                yield from find(v, key)
+
+    days = {}
     for wf in (ROOT / ".github" / "workflows").glob("*.yml"):
-        assert "REEL_EXPLAIN" not in wf.read_text(), wf.name
+        doc = yaml.safe_load(wf.read_text(encoding="utf-8"))
+        got = set(find(doc, "REEL_EXPLAIN_FROM")) | set(find(doc, "REEL_END_FOLLOW_FROM"))
+        if wf.name in ("daily-short.yml", "edit-preview.yml"):
+            assert len(got) == 1, (wf.name, got)
+            days[wf.name] = got
+        else:
+            assert not got, wf.name
+    assert days["daily-short.yml"] == days["edit-preview.yml"]
+    (day,) = days["daily-short.yml"]
+    dt.date.fromisoformat(day)
 
 
 # ---- the shelf rules ----------------------------------------------------------
@@ -661,7 +687,8 @@ def test_eight_shots_at_thirty_five_seconds_need_no_more_slots(monkeypatch):
 
 # ---- the lab ----------------------------------------------------------------------
 def test_the_lab_look_is_the_live_look_plus_the_switch():
-    assert lab.LOOKS["explained"] == {**lab.LOOKS["current"], "REEL_EXPLAIN": "1"}
+    assert lab.LOOKS["explained"]["REEL_EXPLAIN"] == "1" and lab.LOOKS["explained"]["REEL_EMOTION"] == "1"
+    assert lab.LOOKS["current"]["REEL_EXPLAIN"] == "1" and lab.LOOKS["before"]["REEL_EXPLAIN"] == "0"  # live since 2026-12-01
     assert lab.LABELS["explained"] == "Explained, with the journal"
     assert "REEL_EXPLAIN=1" in lab.env_lines("explained")
     m = lab.matrix("current,explained", "life_in_rome", ids=["life_in_rome"])

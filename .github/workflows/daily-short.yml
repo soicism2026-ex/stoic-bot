@@ -279,6 +279,12 @@ jobs:
           # Short"). Keyed to the air day so a Short airs in the look it was
           # rehearsed in. Same value in edit-preview.yml. "" turns it off.
           REEL_EMOTION_FROM: "2026-11-26"
+          # THE EXPLAINED SHORT + the follow line (owner 2026-12-01 in the HQ: "The explained
+          # Short, take 2: switch on?": "Switch on, with the follow line"): the quote read, its
+          # plain-English meaning, the journal line and card, "Follow for tomorrow's" under it.
+          # Keyed to the air day like the emotional look. Same values in both workflows.
+          REEL_EXPLAIN_FROM: "2026-12-01"
+          REEL_END_FOLLOW_FROM: "2026-12-01"
           REEL_STILL_CACHE: data/still_cache
           # VIDEO BACKGROUNDS test (src/animator.py; owner 2026-11-22: "test
           # cheapest for 1 month"): same Higgsfield key as Kling (HIGGSFIELD_API_KEY is
