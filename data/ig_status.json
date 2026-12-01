@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-01T02:18:32Z",
+ "checked": "2026-12-01T08:59:19Z",
  "ok": true,
  "problem": null,
  "ownerAction": false,
@@ -19,17 +19,17 @@
  },
  "numbersProblem": "Echo posts through Buffer, so Instagram's own numbers (followers, views) aren't pulled. Each Reel's link is kept.",
  "lastPost": {
-  "at": "2026-11-30T19:54:43Z",
-  "youtube": "TGeYA6Ka6OQ",
-  "title": "\"Someone testing your patience\" | How to get through hard times — Epictetus",
-  "status": "published",
-  "permalink": "https://www.instagram.com/reel/DgYNBcuh6io/",
+  "at": "2026-12-01T08:59:19Z",
+  "youtube": "uyWLf7FgxbM",
+  "title": "\"Someone's wrong? Be kind about it\" | How to control your emotions — Marcus Aurelius",
+  "status": "queued",
+  "permalink": null,
   "reason": null
  },
  "tiktok": {
   "connected": true,
-  "posted": 21,
+  "posted": 22,
   "username": "forged.in.stoicis",
-  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7714055776242781460"
+  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7714258310085610772"
  }
 }
