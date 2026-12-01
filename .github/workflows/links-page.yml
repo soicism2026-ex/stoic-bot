@@ -1,12 +1,10 @@
 # The public link page for every bio (owner 2026-12-01: "create a link tree for all my
 # social media platforms"): site/links.html, wrapped into a full page and served by
-# GitHub Pages at https://soicism2026-ex.github.io/stoic-bot/ . Redeploys on any change
-# under site/ or by hand.
+# GitHub Pages at https://soicism2026-ex.github.io/stoic-bot/ .
+# ON THE SHELF (owner 2026-12-01: "keep the linktree on the shelf for now"): runs only
+# by hand, and needs GitHub Pages switched on first (Settings > Pages > Source: GitHub Actions).
 name: Link page
 on:
-  push:
-    branches: [main]
-    paths: ["site/**", ".github/workflows/links-page.yml"]
   workflow_dispatch:
 permissions:
   contents: read

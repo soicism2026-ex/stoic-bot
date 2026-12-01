@@ -1927,3 +1927,7 @@ Every Short that airs from 2026-12-01 is explained: the hook, Brian reading the 
 
 After the first three concepts ("it doesnt fit the vibe of the book keep the same style as the text but the front needs to be less copying of the boks and more of its own style with stoicism sort of feel"), the covers were redrawn in the book's own look; he picked The Card: the grandfather's index card on cream paper with gold rules, "THIRTY DAYS. ONE PAGE A DAY. THEN DECIDE WHO YOU ARE.", the title in Cinzel with RESET in red (`product/stoic-reset/covers.py` `cover_card`, the app's default cover). Varro writes Days 2-30 next.
 
+## 2026-12-01: The link page stays on the shelf (owner, in chat: "keep the linktree on the shelf for now")
+
+The link page is built (`site/links.html`: the Stoic Reset journal, YouTube, TikTok, Instagram and the shop, in the book's look; a private preview at https://claude.ai/artifact/Hio492FghG1rcsDUwbme3S) but not published: GitHub Pages stays off and `links-page.yml` runs only by hand. To take it off the shelf: the owner turns on Pages (Settings > Pages > Source: GitHub Actions), then the workflow is run once.
+
