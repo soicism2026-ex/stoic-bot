@@ -1,14 +1,14 @@
 {
- "pulled_on": "2026-11-30",
+ "pulled_on": "2026-12-01",
  "window": [
-  "2026-11-02",
-  "2026-11-30"
+  "2026-11-03",
+  "2026-12-01"
  ],
  "countries": [
   {
    "key": "US",
-   "views": 7358,
-   "share": 0.641
+   "views": 7276,
+   "share": 0.638
   },
   {
    "key": "IN",
@@ -17,13 +17,13 @@
   },
   {
    "key": "CA",
-   "views": 697,
-   "share": 0.061
+   "views": 721,
+   "share": 0.063
   },
   {
    "key": "GB",
    "views": 510,
-   "share": 0.044
+   "share": 0.045
   },
   {
    "key": "DE",
@@ -69,28 +69,28 @@
  "sources": [
   {
    "key": "SHORTS",
-   "views": 16496,
-   "share": 0.918
+   "views": 16428,
+   "share": 0.919
   },
   {
    "key": "YT_SEARCH",
-   "views": 711,
-   "share": 0.04
+   "views": 678,
+   "share": 0.038
   },
   {
    "key": "YT_OTHER_PAGE",
-   "views": 367,
+   "views": 364,
    "share": 0.02
   },
   {
    "key": "YT_CHANNEL",
-   "views": 296,
-   "share": 0.016
+   "views": 319,
+   "share": 0.018
   },
   {
    "key": "EXT_URL",
-   "views": 46,
-   "share": 0.003
+   "views": 44,
+   "share": 0.002
   },
   {
    "key": "SUBSCRIBER",
@@ -126,140 +126,140 @@
  "subscribed": [
   {
    "key": "UNSUBSCRIBED",
-   "views": 17463,
+   "views": 17384,
    "share": 0.972
   },
   {
    "key": "SUBSCRIBED",
-   "views": 498,
+   "views": 494,
    "share": 0.028
   }
  ],
  "searchTerms": [
   {
    "key": "stoicism",
-   "views": 18,
-   "share": 0.207
+   "views": 15,
+   "share": 0.181
   },
   {
    "key": "stoicism motivation",
    "views": 8,
-   "share": 0.092
+   "share": 0.096
   },
   {
    "key": "blue lotus",
    "views": 5,
-   "share": 0.057
+   "share": 0.06
   },
   {
    "key": "beautiful quotes",
    "views": 4,
-   "share": 0.046
+   "share": 0.048
   },
   {
    "key": "stoic dre",
    "views": 4,
-   "share": 0.046
+   "share": 0.048
   },
   {
    "key": "stoicism marcus aurelius",
    "views": 4,
-   "share": 0.046
+   "share": 0.048
   },
   {
    "key": "epictetus quotes",
    "views": 3,
-   "share": 0.034
+   "share": 0.036
   },
   {
    "key": "marcus aurelius meditations",
    "views": 3,
-   "share": 0.034
-  },
-  {
-   "key": "marcus aurelius stoicism",
-   "views": 3,
-   "share": 0.034
+   "share": 0.036
   },
   {
    "key": "shinchan edit",
    "views": 3,
-   "share": 0.034
+   "share": 0.036
   },
   {
    "key": "shorts",
    "views": 3,
-   "share": 0.034
+   "share": 0.036
   },
   {
    "key": "stoic",
    "views": 3,
-   "share": 0.034
+   "share": 0.036
   },
   {
    "key": "ai terbaik",
    "views": 2,
-   "share": 0.023
+   "share": 0.024
   },
   {
    "key": "burberry london",
    "views": 2,
-   "share": 0.023
+   "share": 0.024
   },
   {
    "key": "english tekst",
    "views": 2,
-   "share": 0.023
+   "share": 0.024
   },
   {
    "key": "everything you're scared to lose was never yours",
    "views": 2,
-   "share": 0.023
+   "share": 0.024
   },
   {
    "key": "marcus aurelius",
    "views": 2,
-   "share": 0.023
+   "share": 0.024
   },
   {
    "key": "modern love david bowie",
    "views": 2,
-   "share": 0.023
+   "share": 0.024
   },
   {
    "key": "mumbai marine drive",
    "views": 2,
-   "share": 0.023
+   "share": 0.024
   },
   {
    "key": "princess diana death reaction",
    "views": 2,
-   "share": 0.023
+   "share": 0.024
   },
   {
    "key": "rich piana",
    "views": 2,
-   "share": 0.023
+   "share": 0.024
   },
   {
    "key": "stoic ben",
    "views": 2,
-   "share": 0.023
+   "share": 0.024
   },
   {
    "key": "stoic journal",
    "views": 2,
-   "share": 0.023
+   "share": 0.024
   },
   {
    "key": "stoic motivation",
    "views": 2,
-   "share": 0.023
+   "share": 0.024
   },
   {
    "key": "stoic poems",
    "views": 2,
-   "share": 0.023
+   "share": 0.024
+  },
+  {
+   "key": "stoicism for self-control",
+   "views": 2,
+   "share": 0.024
   }
  ],
  "searchTermsAllTime": [

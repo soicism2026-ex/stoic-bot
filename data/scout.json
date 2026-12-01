@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30",
+ "updated": "2026-12-01",
  "window": 30,
  "searched": [
   "stoicism",
@@ -9,103 +9,97 @@
   "seneca",
   "epictetus"
  ],
- "videos": 277,
- "outliers": 100,
+ "videos": 276,
+ "outliers": 97,
  "themes": [
   {
    "key": "(none of ours)",
-   "outliers": 76,
-   "medianViews": 102229,
-   "medianScore": 13.7
+   "outliers": 72,
+   "medianViews": 99427,
+   "medianScore": 14.9
   },
   {
    "key": "anger",
-   "outliers": 8,
-   "medianViews": 79332,
-   "medianScore": 9.2
+   "outliers": 7,
+   "medianViews": 39231,
+   "medianScore": 5.6
   },
   {
-   "key": "resilience",
+   "key": "control",
    "outliers": 5,
-   "medianViews": 167805,
-   "medianScore": 13.0
+   "medianViews": 71596,
+   "medianScore": 4.8
   },
   {
    "key": "desire",
    "outliers": 4,
-   "medianViews": 175518,
-   "medianScore": 24.8
-  },
-  {
-   "key": "control",
-   "outliers": 3,
-   "medianViews": 70644,
-   "medianScore": 15.9
+   "medianViews": 178165,
+   "medianScore": 24.4
   },
   {
    "key": "ego",
+   "outliers": 4,
+   "medianViews": 59956,
+   "medianScore": 16.9
+  },
+  {
+   "key": "resilience",
    "outliers": 3,
-   "medianViews": 50842,
-   "medianScore": 23.3
+   "medianViews": 65484,
+   "medianScore": 5.6
   },
   {
    "key": "mortality",
    "outliers": 2,
-   "medianViews": 357294,
-   "medianScore": 13.8
+   "medianViews": 361505,
+   "medianScore": 13.5
   },
   {
    "key": "time",
    "outliers": 2,
-   "medianViews": 196643,
+   "medianViews": 203794,
    "medianScore": 6.2
   },
   {
    "key": "friendship",
    "outliers": 2,
-   "medianViews": 86399,
-   "medianScore": 5.5
-  },
-  {
-   "key": "adversity",
-   "outliers": 1,
-   "medianViews": 358617,
-   "medianScore": 170.8
+   "medianViews": 96416,
+   "medianScore": 6.0
   },
   {
    "key": "discipline",
    "outliers": 1,
-   "medianViews": 50842,
-   "medianScore": 23.3
+   "medianViews": 50857,
+   "medianScore": 23.2
   }
  ],
  "authors": [
   {
    "key": "Marcus Aurelius",
-   "outliers": 18,
-   "medianViews": 46625,
-   "medianScore": 16.9
+   "outliers": 19,
+   "medianViews": 49451,
+   "medianScore": 15.6
   },
   {
    "key": "Seneca",
-   "outliers": 8,
-   "medianViews": 43961,
-   "medianScore": 25.8
+   "outliers": 7,
+   "medianViews": 43249,
+   "medianScore": 26.2
   },
   {
    "key": "Epictetus",
    "outliers": 4,
-   "medianViews": 56020,
-   "medianScore": 44.2
+   "medianViews": 56046,
+   "medianScore": 43.9
   }
  ],
  "top": [
   {
    "title": "A Strong Man Can Handle the Truth  | Marcus Aurelius",
    "channel": "Midnight Quotes",
-   "views": 283727,
+   "views": 283789,
    "subscribers": 1490,
-   "score": 190.4,
+   "score": 190.5,
    "published": "2026-11-16",
    "seconds": 7,
    "themes": [
@@ -117,9 +111,9 @@
   {
    "title": "The Gamemaker Who Let Katniss Win #hungergames",
    "channel": "Frame By Frame",
-   "views": 472729,
-   "subscribers": 2720,
-   "score": 173.8,
+   "views": 512036,
+   "subscribers": 2740,
+   "score": 186.9,
    "published": "2026-11-09",
    "seconds": 37,
    "themes": [],
@@ -127,26 +121,11 @@
    "url": "https://youtube.com/shorts/3kLvWzfTf5g"
   },
   {
-   "title": "Two Philosophers, One Truth About Pain#Motivation #Mindset #Suffering #Stoic",
-   "channel": "Stoicaz",
-   "views": 358617,
-   "subscribers": 2100,
-   "score": 170.8,
-   "published": "2026-11-08",
-   "seconds": 7,
-   "themes": [
-    "resilience",
-    "adversity"
-   ],
-   "author": null,
-   "url": "https://youtube.com/shorts/y9cpLhSZH98"
-  },
-  {
    "title": "THE DEFINITION OF AURA 👑🗿 #highisle #elderscrolls #warriormindset #stoic #shorts",
    "channel": "SouryaFXs",
-   "views": 147991,
-   "subscribers": 146,
-   "score": 148.0,
+   "views": 178622,
+   "subscribers": 177,
+   "score": 178.6,
    "published": "2026-11-26",
    "seconds": 17,
    "themes": [],
@@ -156,9 +135,9 @@
   {
    "title": "#philosophy #philosopher #seneca  #literature #illusion #quotes",
    "channel": "Hikma Thoughts",
-   "views": 152320,
-   "subscribers": 1080,
-   "score": 141.0,
+   "views": 167910,
+   "subscribers": 1110,
+   "score": 151.3,
    "published": "2026-11-20",
    "seconds": 7,
    "themes": [],
@@ -166,11 +145,23 @@
    "url": "https://youtube.com/shorts/ivPJZbNbn8s"
   },
   {
+   "title": "5 Things You Must NEVER Give A Woman | Stoicism",
+   "channel": "The Mind Uncovered",
+   "views": 300778,
+   "subscribers": 2200,
+   "score": 136.7,
+   "published": "2026-11-26",
+   "seconds": 148,
+   "themes": [],
+   "author": null,
+   "url": "https://youtube.com/shorts/SQHrXUlMtXY"
+  },
+  {
    "title": "#CriticalThinking #DeepThoughts #Philosophy #DeepQuotes #LifeQuotes #Poetry #Human #love",
    "channel": "The Experienced Stoic",
-   "views": 468753,
-   "subscribers": 3530,
-   "score": 132.8,
+   "views": 469447,
+   "subscribers": 3560,
+   "score": 131.9,
    "published": "2026-11-10",
    "seconds": 7,
    "themes": [],
@@ -178,11 +169,23 @@
    "url": "https://youtube.com/shorts/uxuZiDPm_rc"
   },
   {
+   "title": "La humildad | Séneca",
+   "channel": "Danny Mena",
+   "views": 124537,
+   "subscribers": 961,
+   "score": 124.5,
+   "published": "2026-11-29",
+   "seconds": 171,
+   "themes": [],
+   "author": null,
+   "url": "https://youtube.com/shorts/E4ME5uQcVHk"
+  },
+  {
    "title": "#CriticalThinking #DeepThoughts #Philosophy #DeepQuotes #LifeQuotes #Poetry #Human",
    "channel": "The Experienced Stoic",
-   "views": 416337,
-   "subscribers": 3530,
-   "score": 117.9,
+   "views": 416492,
+   "subscribers": 3560,
+   "score": 117.0,
    "published": "2026-11-20",
    "seconds": 6,
    "themes": [],
@@ -190,11 +193,23 @@
    "url": "https://youtube.com/shorts/VDu5ww84Ow8"
   },
   {
+   "title": "—Marcus Aurelius | STOIC | i2y talk #quotes #wiseadvise",
+   "channel": "I2y Talk",
+   "views": 106026,
+   "subscribers": 122,
+   "score": 106.0,
+   "published": "2026-11-29",
+   "seconds": 6,
+   "themes": [],
+   "author": "Marcus Aurelius",
+   "url": "https://youtube.com/shorts/dJboqXD5JTw"
+  },
+  {
    "title": "You've Mistaken Comfort for Peace. 🏛️ | Marcus Aurelius",
    "channel": "Midnight Quotes",
-   "views": 143816,
+   "views": 143867,
    "subscribers": 1490,
-   "score": 96.5,
+   "score": 96.6,
    "published": "2026-11-08",
    "seconds": 7,
    "themes": [],
@@ -204,7 +219,7 @@
   {
    "title": "Peace Won't Come Until You Do This 🔥 | Seneca #Seneca #Stoicism #Shorts #StoicWisdom #Motivation",
    "channel": "Quotes seeds",
-   "views": 93258,
+   "views": 93290,
    "subscribers": 627,
    "score": 93.3,
    "published": "2026-11-18",
@@ -214,9 +229,21 @@
    "url": "https://youtube.com/shorts/JiJVpSeuA_o"
   },
   {
+   "title": "Elimina estos 6 hábitos y fortalece tu carácter. Estoicismo #shorts #reflexiones",
+   "channel": "El Camino del Sabio",
+   "views": 486308,
+   "subscribers": 5740,
+   "score": 84.7,
+   "published": "2026-11-06",
+   "seconds": 93,
+   "themes": [],
+   "author": null,
+   "url": "https://youtube.com/shorts/R6zLaRuX2gA"
+  },
+  {
    "title": "It Is Better to Know the Worst Than Live in a Fool's Paradise 🖤 | Dostoevsky",
    "channel": "Midnight Quotes",
-   "views": 117654,
+   "views": 117689,
    "subscribers": 1490,
    "score": 79.0,
    "published": "2026-11-14",
@@ -228,8 +255,8 @@
   {
    "title": "Stop Worrying About What You Cannot Control | Epictetus #shorts",
    "channel": "Daily life quotes",
-   "views": 71573,
-   "subscribers": 801,
+   "views": 71596,
+   "subscribers": 815,
    "score": 71.6,
    "published": "2026-11-06",
    "seconds": 6,
@@ -242,50 +269,14 @@
   {
    "title": "The Philosopher Who Laughed Too Hard #history #greekphilosopher #historicalstories",
    "channel": "Stories hub",
-   "views": 2182782,
-   "subscribers": 33900,
-   "score": 64.4,
+   "views": 2224388,
+   "subscribers": 34000,
+   "score": 65.4,
    "published": "2026-11-07",
    "seconds": 16,
    "themes": [],
    "author": null,
    "url": "https://youtube.com/shorts/l1tXkXyDIzs"
-  },
-  {
-   "title": "#CriticalThinking #DeepThoughts #Philosophy #DeepQuotes #LifeQuotes #Poetry #Human",
-   "channel": "The Experienced Stoic",
-   "views": 171701,
-   "subscribers": 3530,
-   "score": 48.6,
-   "published": "2026-11-22",
-   "seconds": 6,
-   "themes": [],
-   "author": null,
-   "url": "https://youtube.com/shorts/d4Hr8fruEUM"
-  },
-  {
-   "title": "THE EPICTETUS #motivation",
-   "channel": "Poor did it",
-   "views": 182482,
-   "subscribers": 3810,
-   "score": 47.9,
-   "published": "2026-11-17",
-   "seconds": 25,
-   "themes": [],
-   "author": "Epictetus",
-   "url": "https://youtube.com/shorts/x-7QEjWz_dw"
-  },
-  {
-   "title": "Marcus Aurelius on Why the World Doesn't Care About You #phylosophy  #stoicism",
-   "channel": "Socrates & Synapses",
-   "views": 44334,
-   "subscribers": 324,
-   "score": 44.3,
-   "published": "2026-11-14",
-   "seconds": 7,
-   "themes": [],
-   "author": "Marcus Aurelius",
-   "url": "https://youtube.com/shorts/Q9vaxQElJ4M"
   }
  ]
 }
