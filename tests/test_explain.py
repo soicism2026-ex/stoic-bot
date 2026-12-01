@@ -117,13 +117,70 @@ def test_explain_length_and_voice():
                                          "so notice it, take the shame off it, and ask what is yours to do tonight.")
 
 
+def test_the_explained_card_has_its_own_copy_and_the_journal_test_card_is_unchanged(monkeypatch):
+    assert journal_cta.EXPLAINED_CARD_LINES == ("THE STOIC RESET", "30 days to the man you keep promising to be",
+                                                "Day one starts tonight. Link on our channel page")
+    assert journal_cta.CARD_LINES == ("THE STOIC RESET", "30 days. One page a day.", "Link on our channel page")
+    assert journal_cta.card_text() == "|".join(journal_cta.CARD_LINES)
+    monkeypatch.setenv("REEL_EDIT_LOOK", "painted")
+    for explained, want in ((True, journal_cta.EXPLAINED_CARD_LINES), (False, journal_cta.CARD_LINES)):
+        c = _content()
+        c["_journalCta"] = True
+        c["_explained"] = explained
+        c.update(_explain="e", _pitch_spoken="p", _explain_red=[])
+        pack = {}
+        daily_post._type_edit(pack, c, "edit")
+        assert pack["REEL_END_CARD"] == "|".join(want)
+    # the longer lines fit 1080 px inside the safe margins, with the follow line under the card
+    f = T.font(T.AUTHOR_FONT)
+    sub_fs = T.END_CARD_SUB_FS
+    while sub_fs > 36 and max(f.width(l, sub_fs) for l in journal_cta.EXPLAINED_CARD_LINES[1:]) > T.END_CARD_MAX_W:
+        sub_fs -= 2
+    assert sub_fs >= 36 and max(f.width(l, sub_fs) for l in journal_cta.EXPLAINED_CARD_LINES[1:]) <= T.END_CARD_MAX_W
+    ev = "\n".join(T.end_card_events(list(journal_cta.EXPLAINED_CARD_LINES), journal_cta.CARD_ACCENT, 20.0, 24.0, follow=True))
+    assert "30 days to the man you keep promising to be" in ev and "Day one starts tonight." in ev
+    assert "tomorrow" in ev.lower()
+
+
+def test_the_explained_card_has_its_own_copy_and_the_journal_test_card_is_unchanged(monkeypatch):
+    assert journal_cta.EXPLAINED_CARD_LINES == ("THE STOIC RESET", "30 days to the man you keep promising to be",
+                                                "Day one starts tonight. Link on our channel page")
+    assert journal_cta.CARD_LINES == ("THE STOIC RESET", "30 days. One page a day.", "Link on our channel page")
+    assert journal_cta.card_text() == "|".join(journal_cta.CARD_LINES)
+    monkeypatch.setenv("REEL_EDIT_LOOK", "painted")
+    for explained, want in ((True, journal_cta.EXPLAINED_CARD_LINES), (False, journal_cta.CARD_LINES)):
+        c = _content()
+        c["_journalCta"] = True
+        c["_explained"] = explained
+        c.update(_explain="e", _pitch_spoken="p", _explain_red=[])
+        pack = {}
+        daily_post._type_edit(pack, c, "edit")
+        assert pack["REEL_END_CARD"] == "|".join(want)
+    # the longer lines fit 1080 px inside the safe margins, with the follow line under the card
+    f = T.font(T.AUTHOR_FONT)
+    sub_fs = T.END_CARD_SUB_FS
+    while sub_fs > 36 and max(f.width(l, sub_fs) for l in journal_cta.EXPLAINED_CARD_LINES[1:]) > T.END_CARD_MAX_W:
+        sub_fs -= 2
+    assert sub_fs >= 36 and max(f.width(l, sub_fs) for l in journal_cta.EXPLAINED_CARD_LINES[1:]) <= T.END_CARD_MAX_W
+    ev = "\n".join(T.end_card_events(list(journal_cta.EXPLAINED_CARD_LINES), journal_cta.CARD_ACCENT, 20.0, 24.0, follow=True))
+    assert "30 days to the man you keep promising to be" in ev and "Day one starts tonight." in ev
+    assert "tomorrow" in ev.lower()
+
+
 def test_pitch_rules():
-    assert "words; 8-18" in _p(pitch="The Stoic Reset is here.")
-    assert "words; 8-18" in _p(pitch="The Stoic Reset " + " ".join(["more"] * 18))
+    assert "words; 10-24" in _p(pitch="The Stoic Reset is here.")
+    assert "words; 10-24" in _p(pitch="The Stoic Reset " + " ".join(["more"] * 22))      # 25 words
+    assert "words" not in " ".join(_p(pitch="The Stoic Reset " + " ".join(["more"] * 21)))   # 24 words
     assert "Stoic Reset" in _p(pitch="If this one landed, the journal has thirty days of practice for you.")
-    for bad in ("forever", "guarantee", "guaranteed", "change your life", "transform", "last chance", "limited",
-                "only today", "hurry"):
+    for bad in ("forever", "guarantee", "guaranteed", "transform", "last chance", "limited",
+                "only today", "hurry", "overnight", "instantly", "100%", "spots left"):
         assert bad in _p(pitch=f"If this landed, the Stoic Reset will {bad} things for you today."), bad
+    assert "will change" in _p(pitch="Thirty days of the Stoic Reset will change your life, so start tonight with page one.")
+    for ok in ("Thirty days of practice with the Stoic Reset can change your life, so start tonight with page one.",
+               "Do this for thirty days and it stops being advice. It becomes who you are. The Stoic Reset. Day one is tonight.",
+               "The Stoic Reset is thirty days of showing up. Day one starts tonight, and you decide who you become."):
+        assert _p(pitch=ok) == [] or all("pitch" not in x for x in _p(pitch=ok)), ok
+    assert "Day <number>" in _p(pitch="The Stoic Reset is thirty days of showing up, and Day 9 is where it gets real for you.")
     assert "Day <number>" in _p(pitch="If this landed, the Stoic Reset starts with Day 1 of thirty days.")
     assert "Day <number>" in _p(pitch="If this landed, the Stoic Reset starts at day 12 of thirty days.")
 
@@ -362,7 +419,7 @@ def test_the_journal_rides_every_explained_short_and_only_the_third_otherwise(mo
         _on(monkeypatch)
         pack = {}
         daily_post._type_edit(pack, c, "edit")
-        assert pack["REEL_END_CARD"] == journal_cta.card_text()
+        assert pack["REEL_END_CARD"] == journal_cta.card_text(explained=True)
         assert pack["REEL_EXPLAIN_TEXT"] == EXPLAIN and pack["REEL_PITCH_TEXT"] == PITCH
         assert pack["REEL_EXPLAIN_RED"] == "shame"
     # a Short that is not explained sets none of it
