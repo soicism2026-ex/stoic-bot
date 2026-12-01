@@ -10,6 +10,11 @@
 # CACHE: this workflow's own `longform-stills-*` key (never the Shorts' `stills-*`), so each night
 # restores the last night's paintings and the long video's own neuron ledger. A workflow_run
 # run has a read-only cache token: its guard only DISPATCHES a normal run (`-f step=paint`).
+# RE-RENDER (owner 2026-12-01: "the long form video needs some text to audio and better edits"):
+#   `gh workflow run long-form.yml -f step=rerender -f date=2026-11-24` cuts an UPLOADED video again with
+#   the current edit (captions, motion, crossfades, part cards, end card): voice takes + word timings from
+#   the voice cache (re-voiced ONCE if none exist, then cached), stills from the cache (never paints),
+#   uploaded as a NEW private preview, recorded in data/long_form/state.json (`current_preview`), HQ card filed.
 # EVERY OTHER SUNDAY (the gate in scripts/long_form.py counts weeks from 2026-11-29):
 #   EVERY night of a long-video week (the gate: Monday to Sunday before the long Sunday),
 #   20:47 / 21:47 / 22:47 UTC and after each edit-preview run: paint the stills with the
@@ -41,8 +46,12 @@ on:
       step:
         description: What to run
         type: choice
-        options: [all, script, paint, render]
+        options: [all, script, paint, render, rerender]
         default: all
+      date:
+        description: "With step rerender: the script date of the uploaded video to cut again (e.g. 2026-11-24)"
+        type: string
+        default: ""
       force:
         description: Ignore the every-other-week gate and the spare-painting rule (eats into the Shorts' allowance)
         type: boolean
@@ -100,7 +109,9 @@ jobs:
           python-version: '3.12'
       - name: Is it a long-video week?
         id: gate
-        run: python3 scripts/long_form.py gate $FORCE >> "$GITHUB_OUTPUT"
+        run: |
+          if [ "$STEP" = rerender ]; then FORCE=--force; fi
+          python3 scripts/long_form.py gate $FORCE >> "$GITHUB_OUTPUT"
       - name: Install ffmpeg + fonts
         if: steps.gate.outputs.run == 'true'
         timeout-minutes: 20
@@ -157,6 +168,21 @@ jobs:
         run: |
           python3 scripts/long_form.py render --out "$RUNNER_TEMP/long"
           python3 scripts/long_form.py upload --out "$RUNNER_TEMP/long"
+      - name: Re-render an uploaded video (new PRIVATE preview; voice and stills from the cache, nothing painted)
+        if: steps.gate.outputs.run == 'true' && env.STEP == 'rerender'
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          MUSIC_KEY: ${{ secrets.MUSIC_KEY }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          REEL_STILL_CACHE: data/still_cache
+          REEL_PAINT_SIZE: 1920x1088
+          REEL_INSPECT_RETRIES: '0'
+          PROMO_ENABLED: '1'
+          PROMO_PRODUCT_NAME: The Stoic Reset
+          RERENDER_DATE: ${{ inputs.date }}
+        run: python3 scripts/long_form.py rerender --date "$RERENDER_DATE" --out "$RUNNER_TEMP/long"
       - name: Commit the script, the state and the HQ card
         if: always() && steps.gate.outputs.run == 'true'
         run: |

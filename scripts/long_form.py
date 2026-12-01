@@ -14,6 +14,7 @@ the script fits in, the approved music bed.
     python3 scripts/long_form.py paint-status [--gh-output]             # unfinished=true while the next long video lacks paintings (wallpapers yield)
     python3 scripts/long_form.py render [--out DIR]                     # voice + stills -> long_form.mp4, thumbnail
     python3 scripts/long_form.py upload [--out DIR]                     # YouTube, PRIVATE until the owner says yes
+    python3 scripts/long_form.py rerender --date D [--out DIR] [--no-upload]  # cut an uploaded video again (voice + stills from cache) -> a NEW private preview
     python3 scripts/long_form.py approve [--redo]                       # the owner's answer to the preview card
 
 THE FIRST ONE IS A PRIVATE PREVIEW. `upload` is PRIVATE unless
@@ -48,7 +49,8 @@ GAP = 0.55                               # silence between parts (s)
 MIN_WORDS, MAX_WORDS, MAX_CHARS = 650, 750, 4500
 MIN_QUOTES, MAX_QUOTES = 4, 6
 MIN_SCENES = 30
-MUSIC_VOLUME = 0.10                      # a low bed under the voice
+MUSIC_VOLUME = 0.10                      # a low bed under the voice (ducked further by the sidechain, lifted at the cards)
+MAX_SHOT = 5.5                           # the longest cut (doctrine 7); see long_form_edit
 ANCHOR = dt.date(2026, 11, 29)           # the first long-video Sunday; then every 14 days
 THEMES = ["anger", "discipline", "letting go", "fear", "time", "control", "resilience", "ego"]
 CARD_RED = "EF3B2D"
@@ -224,18 +226,81 @@ def voice_check(script: dict, remaining: int | None) -> tuple[bool, str]:
     return True, f"ElevenLabs budget ok ({remaining} characters left, need about {need})"
 
 
+def _take_key(text: str) -> str:
+    import hashlib
+    import tts
+    return hashlib.sha1(json.dumps({"v": "lf1", "voice": tts._EL_VOICE_ID, "model": tts._EL_MODEL,
+                                    "text": text.strip()}, sort_keys=True).encode("utf-8")).hexdigest()
+
+
+def _take_dir() -> Path | None:
+    import tts
+    return tts._voice_cache_dir()
+
+
+def load_take(text: str, out: Path) -> list | None:
+    """A part's voice take and its word timings from the voice cache (None = not there)."""
+    import tts
+    d = _take_dir()
+    if d is None:
+        return None
+    key = _take_key(text)
+    try:
+        mp3, meta = d / f"lf_{key}.mp3", d / f"lf_{key}.json"
+        if not (mp3.exists() and meta.exists()):
+            return None
+        words = [(w, float(x), float(y)) for w, x, y in json.loads(meta.read_text(encoding="utf-8"))["words"]]
+        if not words or tts._audio_duration(mp3) < 0.5:
+            return None
+        import shutil
+        shutil.copyfile(mp3, out)
+        return words
+    except Exception as e:  # noqa: BLE001  a bad entry is a miss
+        print(f"long-form: voice cache unreadable ({e})")
+        return None
+
+
+def save_take(text: str, f: Path, words: list) -> None:
+    d = _take_dir()
+    if d is None or not words:
+        return
+    try:
+        import shutil
+        key = _take_key(text)
+        shutil.copyfile(f, d / f"lf_{key}.mp3")
+        (d / f"lf_{key}.json").write_text(json.dumps({"words": [[w, a, b] for w, a, b in words]}), encoding="utf-8")
+    except Exception as e:  # noqa: BLE001
+        print(f"long-form: could not keep the voice take ({e})")
+
+
+def voice_cached(script: dict) -> bool:
+    """Is every part's narration (audio AND word timings) in the voice cache? Then voicing it spends
+    no ElevenLabs characters."""
+    import tempfile
+    with tempfile.TemporaryDirectory() as t:
+        return all(load_take(text, Path(t) / "x.mp3") for text in spoken_parts(script))
+
+
 def narrate(script: dict, work: Path, synth=None) -> dict:
-    """Voice every part (one request each), join them with a short gap.
-    Returns {audio, starts: [start of each part], ends, duration}."""
+    """Voice every part (one request each, or its cached take), join them with a short gap.
+    Returns {audio, starts, ends, duration, words: [[(word, start, end)] per part, part-relative]}.
+    Each take and its word timings are kept in the voice cache, so a re-render spends nothing."""
     import tts
     import proc
     synth = synth or (lambda text, out: tts._synthesize_elevenlabs(text, out, tts._EL_VOICE_ID))
     work.mkdir(parents=True, exist_ok=True)
-    files, durs = [], []
+    files, durs, words = [], [], []
     for i, text in enumerate(spoken_parts(script)):
         f = work / f"voice_{i:02d}.mp3"
-        synth(text, f)
+        got = load_take(text, f)
+        if got is None:
+            res = synth(text, f)
+            got = list(res[1]) if isinstance(res, tuple) and len(res) > 1 and res[1] else []
+            save_take(text, f, got)
+        else:
+            print(f"long-form: part {i}: narration from the cache (no characters spent)")
         files.append(f)
+        words.append(got)
         durs.append(tts._audio_duration(f))
     starts, t = [], 0.0
     for d in durs:
@@ -249,7 +314,8 @@ def narrate(script: dict, work: Path, synth=None) -> dict:
     out = work / "narration.m4a"
     proc.run(["ffmpeg", "-v", "error", "-y", *ins, "-filter_complex", graph, "-map", "[out]",
               "-c:a", "aac", "-b:a", "192k", str(out)], check=True, capture_output=True, timeout=600)
-    return {"audio": out, "starts": starts, "ends": [round(s + d, 3) for s, d in zip(starts, durs)], "duration": round(t, 3)}
+    return {"audio": out, "starts": starts, "ends": [round(s + d, 3) for s, d in zip(starts, durs)], "duration": round(t, 3),
+            "words": words}
 
 
 def chapters_from(script: dict, starts: list[float]) -> list[tuple[float, str]]:
@@ -272,6 +338,8 @@ def description(script: dict, chapters: list[tuple[float, str]]) -> str:
 
 # ------------------------------------------------------------------ the pictures
 def shot_plan(duration: float) -> list[float]:
+    """The PAINTING plan: one painting per ~9 s (what the nights paint and cache). The cut is
+    finer (plan_cuts: <= MAX_SHOT s), and reuses these paintings."""
     n = max(1, round(duration / SHOT_SECONDS))
     return [duration / n] * n
 
@@ -408,17 +476,36 @@ def quote_card(part: dict, out: Path) -> Path:
     return out
 
 
-def video_graph(n_shots: int, shot_dur: list[float], cards: list[tuple[float, float]]) -> str:
-    """The filter graph: n looped stills (inputs 0..n-1) each with its own camera move, joined, graded
-    and bloomed, then the quote cards (inputs n..) faded over their spoken ranges -> [vout]."""
+def video_graph(n_shots: int, shot_dur: list[float], cards: list[tuple[float, float]], trans: list[float] | None = None,
+                flips: list[bool] | None = None, ass: str | None = None, fontsdir: str | None = None,
+                total: float | None = None) -> str:
+    """The filter graph: n looped stills (inputs 0..n-1) each with its own camera move, joined,
+    graded and bloomed, then the quote cards (inputs n..) faded over their spoken ranges, then the
+    captions/cards/end card (an .ass file) and a fade in/out -> [vout].
+
+    `shot_dur` are the input clips' lengths; `trans[k]` is the overlap between shot k and k+1
+    (a crossfade inside a part, a dip to dark between parts: > FADE). Without `trans` the shots are
+    simply joined (the old hard cut)."""
     import painter
+    import long_form_edit as lfe
     seg = []
     for i in range(n_shots):
         frames = max(2, round(shot_dur[i] * 30))
-        seg.append(f"[{i}:v]scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},"
+        flip = "hflip," if flips and flips[i] else ""
+        seg.append(f"[{i}:v]scale={W}:{H}:force_original_aspect_ratio=increase:flags=lanczos,crop={W}:{H},{flip}"
                    f"setsar=1,fps=30,trim=0:end={shot_dur[i]:.3f},setpts=PTS-STARTPTS,"
-                   f"{painter.motion_filter(i, frames)}[s{i}]")
-    seg.append("".join(f"[s{i}]" for i in range(n_shots)) + f"concat=n={n_shots}:v=1[raw]")
+                   f"{painter.motion_filter(i, frames)},format=yuv420p[s{i}]")
+    if trans and n_shots > 1:
+        acc, last = shot_dur[0], "s0"
+        for k in range(n_shots - 1):
+            x = trans[k]
+            kind = "fadeblack" if x > lfe.FADE + 1e-6 else "fade"
+            seg.append(f"[{last}][s{k + 1}]xfade=transition={kind}:duration={x:.3f}:offset={acc - x:.3f}[x{k}]")
+            acc = acc - x + shot_dur[k + 1]
+            last = f"x{k}"
+        seg.append(f"[{last}]null[raw]")
+    else:
+        seg.append("".join(f"[s{i}]" for i in range(n_shots)) + f"concat=n={n_shots}:v=1[raw]")
     seg.append(f"[raw]{','.join(painter.grade_parts(0.0, 0.0))}[graded]")
     seg.append(painter.enhance_graph("graded", "enh"))
     last = "enh"
@@ -428,8 +515,19 @@ def video_graph(n_shots: int, shot_dur: list[float], cards: list[tuple[float, fl
                    f"setpts=PTS+{a:.3f}/TB[c{k}]")
         seg.append(f"[{last}][c{k}]overlay=enable='between(t,{a:.3f},{b:.3f})':eof_action=pass[o{k}]")
         last = f"o{k}"
-    seg.append(f"[{last}]format=yuv420p[vout]")
+    tail = []
+    if ass:
+        tail.append(f"ass='{_filter_path(ass)}'" + (f":fontsdir='{_filter_path(fontsdir)}'" if fontsdir else ""))
+    if total:
+        tail.append("fade=t=in:st=0:d=0.6")
+        tail.append(f"fade=t=out:st={max(0.0, total - 1.5):.2f}:d=1.5")
+    tail.append("format=yuv420p")
+    seg.append(f"[{last}]{','.join(tail)}[vout]")
     return ";".join(seg)
+
+
+def _filter_path(p) -> str:
+    return str(p).replace("\\", "/").replace(":", "\\:").replace("'", "\\'")
 
 
 def thumbnail(script: dict, still: Path, out: Path) -> Path:
@@ -452,10 +550,6 @@ def thumbnail(script: dict, still: Path, out: Path) -> Path:
 
 # ------------------------------------------------------------------ render / upload
 def cmd_render(a) -> int:
-    import proc
-    import tts
-    import master
-    import imagegen
     path = current_script_path()
     if not path:
         done = load_state().get("uploaded", [])
@@ -466,61 +560,152 @@ def cmd_render(a) -> int:
             return 0
         print("long-form: no script waiting (run `script` first)")
         return 1
+    return render_script(path, Path(a.out))
+
+
+def render_script(path: Path, out: Path) -> int:
+    """Voice (or the cached takes), stills (cached only: never paints), the edit, mastering,
+    thumbnail, meta.json. Used by `render` and `rerender`."""
+    import proc
+    import tts
+    import master
+    import long_form_edit as lfe
     script = json.loads(path.read_text(encoding="utf-8"))
     bad = validate_script(script)
     if bad:
         print("long-form: the script is invalid:\n  " + "\n  ".join(bad))
         return 1
-    ok, why = voice_check(script, tts._el_credits_remaining() if tts._EL_KEY else None)
-    print(f"long-form: {why}")
-    if not ok:
-        return 1
-    out = Path(a.out)
+    if voice_cached(script):
+        print("long-form: every part's narration and word timings are in the voice cache: no ElevenLabs characters spent")
+    else:
+        ok, why = voice_check(script, tts._el_credits_remaining() if tts._EL_KEY else None)
+        print(f"long-form: {why}")
+        if not ok:
+            return 1
     out.mkdir(parents=True, exist_ok=True)
     voice = narrate(script, out)
-    shots = shot_plan(voice["duration"] + 1.5)
+    total = round(voice["duration"] + lfe.END_SECONDS, 2)      # the narration, then the end card
     # The Sunday render NEVER paints in the day (the allowance belongs to the Shorts): only
     # what the nights cached; a scene still unpainted gets the nearest painted picture.
-    got = paint_shots(script, len(shots), painter_fn=_cached_only)
+    n_paint = shot_count(script)
+    got = paint_shots(script, n_paint, painter_fn=_cached_only)
     lacking = sum(1 for g in got if not g)
     if lacking:
         print(f"long-form: {lacking} of {len(got)} scenes fell back to a neighbouring painting "
               "(not in the cache; the render does not paint)")
-    stills = fill_gaps(got)
+    base = fill_gaps(got)
+    plan = lfe.plan_cuts(voice, total)
+    picks = lfe.assign_stills(base, len(plan["cuts"]))
+    bounds = lfe.part_bounds(voice, total)
+    chunks = lfe.caption_plan(script, voice)
+    cards_ass = lfe.part_cards(script, voice, bounds)
+    end = (round(voice["duration"] + 0.6, 2), total - 0.2)
+    ass = out / "long_form.ass"
+    ass.write_text(lfe.build_ass(chunks, cards_ass, end), encoding="utf-8")
+    print(f"long-form: {len(chunks)} caption chunks, {len(cards_ass)} part cards, {len(picks)} shots "
+          f"(longest cut {max(b - a for a, b, _ in plan['cuts']):.1f} s)")
     cards = []
     inputs = []
-    for i, s in enumerate(stills):
-        inputs += ["-loop", "1", "-framerate", "30", "-t", f"{shots[i]:.3f}", "-i", str(s)]
+    for i, (s, _) in enumerate(picks):
+        inputs += ["-loop", "1", "-framerate", "30", "-t", f"{plan['lengths'][i]:.3f}", "-i", str(s)]
     for i, p in enumerate(script["parts"]):
         if p.get("kind") == "quote":
             png = quote_card(p, out / f"card_{i:02d}.png")
             a0, b0 = voice["starts"][i], voice["ends"][i] + 0.4
             cards.append((a0, b0))
             inputs += ["-loop", "1", "-framerate", "30", "-t", f"{b0 - a0 + 0.1:.3f}", "-i", str(png)]
-    audio_in = len(stills) + len(cards)
-    music = _music(out, voice["duration"])
+    audio_in = len(picks) + len(cards)
+    music = _music(out, total)
     inputs += ["-i", str(voice["audio"])]
-    a_graph = f"[{audio_in}:a]aresample=44100[v]"
     if music:
         inputs += ["-stream_loop", "-1", "-i", str(music)]
-        a_graph += (f";[{audio_in + 1}:a]aresample=44100,volume={MUSIC_VOLUME},atrim=0:{voice['duration']:.2f}[m];"
-                    f"[v][m]amix=inputs=2:duration=first:normalize=0[aout]")
+        lifts = [(c["start"] - 1.2, c["end"]) for c in cards_ass] + [(end[0] - 0.5, total)]
+        a_graph = lfe.music_graph(str(audio_in), str(audio_in + 1), MUSIC_VOLUME, total, lifts)
     else:
-        a_graph += ";[v]anull[aout]"
+        a_graph = f"[{audio_in}:a]aresample=44100,apad=whole_dur={total:.2f},atrim=0:{total:.2f}[aout]"
     video = out / "long_form.mp4"
-    graph = video_graph(len(stills), shots, cards) + ";" + a_graph
+    graph = video_graph(len(picks), plan["lengths"], cards, trans=plan["trans"], flips=[f for _, f in picks],
+                        ass=str(ass), fontsdir=str(ROOT / "assets" / "fonts" / "ttf"), total=total) + ";" + a_graph
     proc.run(["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", graph, "-map", "[vout]", "-map", "[aout]",
-              "-t", f"{voice['duration']:.2f}", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
+              "-t", f"{total:.2f}", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",
               "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(video)],
              check=True, capture_output=True, timeout=3000)
     print("long-form: mastering to -14 LUFS:", master.master(video))
-    thumbnail(script, stills[0], out / "thumbnail.jpg")
+    thumbnail(script, base[0], out / "thumbnail.jpg")
     chs = chapters_from(script, voice["starts"])
     (out / "meta.json").write_text(json.dumps({
         "script": path.name, "title": script["title"], "tags": script.get("tags", []),
         "description": description(script, chs), "chapters": [[t, c] for t, c in chs],
-        "duration": voice["duration"]}, indent=1, ensure_ascii=False), encoding="utf-8")
-    print(f"long-form: rendered {video} ({voice['duration'] / 60:.1f} min, {len(stills)} shots)")
+        "duration": total}, indent=1, ensure_ascii=False), encoding="utf-8")
+    print(f"long-form: rendered {video} ({total / 60:.1f} min, {len(picks)} shots)")
+    return 0
+
+
+# ------------------------------------------------------------------ re-render an uploaded video
+def rerender_script_path(date: str) -> Path | None:
+    """The script of a given date (a video that was already uploaded is still a script on disk)."""
+    p = DIR / f"{date}.json"
+    return p if p.exists() else None
+
+
+def record_preview(st: dict, date: str, res: dict) -> dict:
+    """File a re-rendered private upload as the CURRENT preview. Earlier uploads stay listed
+    (never deleted here: the owner deletes them in YouTube Studio)."""
+    st.setdefault("previews", [])
+    if not st["previews"]:
+        for u in st.get("uploaded", []):
+            if u.get("date") == date:
+                st["previews"].append({"date": date, "video_id": u["video_id"], "cut": 1})
+    cut = max([p.get("cut", 1) for p in st["previews"] if p.get("date") == date] or [0]) + 1
+    entry = {"date": date, "video_id": res["video_id"], "url": res["url"], "cut": cut,
+             "at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
+    st["previews"].append(entry)
+    st["current_preview"] = entry
+    return entry
+
+
+def preview_ask_id(cut: int) -> str:
+    return "long-form-preview" if cut <= 1 else f"long-form-preview-{cut}"
+
+
+def file_rerender_card(st: dict, entry: dict, title: str) -> None:
+    """The HQ card for the new cut (a fresh card, like the first one); the card of the cut it
+    replaces is closed with a pointer to the new video."""
+    import hq_outbox
+    card = preview_card(title, entry["url"])
+    card["title"] = f"Long video, new cut {entry['cut']}: publish it?"
+    card["pitch"] = (f"The long video is cut again, with captions that follow Brian word by word, motion on every shot, "
+                     f"soft crossfades, a title card at each part and an end card. PRIVATE preview: {entry['url']}")
+    card["why"] = "Nothing goes public until you say so. The first cut stays private on the channel until you delete it."
+    for prev in st.get("previews", []):
+        if prev.get("date") == entry["date"] and prev.get("cut", 1) < entry["cut"]:
+            hq_outbox.append({"ask": preview_ask_id(prev.get("cut", 1)), "closed": True, "status": "answered",
+                              "outcome": f"Replaced by cut {entry['cut']}: {entry['url']}"})
+    hq_outbox.append({"ask": preview_ask_id(entry["cut"]), "create": card})
+
+
+def cmd_rerender(a) -> int:
+    """Cut an already uploaded video again: voice and stills from the cache (never paints), then a
+    NEW private upload recorded as the current preview in the state, and its HQ card."""
+    path = rerender_script_path(a.date)
+    if not path:
+        print(f"long-form: no script for {a.date} in data/long_form/")
+        return 1
+    out = Path(a.out)
+    rc = render_script(path, out)
+    if rc or a.no_upload:
+        return rc
+    import publish
+    meta = json.loads((out / "meta.json").read_text(encoding="utf-8"))
+    res = publish.publish_longform(out / "long_form.mp4", meta["title"], meta["description"], meta["tags"], privacy="private")
+    thumb = out / "thumbnail.jpg"
+    if thumb.exists():
+        publish.set_thumbnail(res["video_id"], thumb)
+    st = load_state()
+    entry = record_preview(st, a.date, res)
+    file_rerender_card(st, entry, meta["title"])
+    save_state(st)
+    print(f"long-form: re-rendered {a.date}: new PRIVATE preview (cut {entry['cut']}): {res['url']}")
     return 0
 
 
@@ -554,6 +739,10 @@ def cmd_upload(a) -> int:
     date = Path(meta["script"]).stem
     st.setdefault("uploaded", []).append({"date": date, "video_id": res["video_id"], "privacy": mode})
     st.setdefault("scripts", []).append({"date": date, "theme": json.loads((DIR / meta["script"]).read_text())["theme"]})
+    if mode == "private" and not st.get("current_preview"):
+        entry = {"date": date, "video_id": res["video_id"], "url": res["url"], "cut": 1}
+        st["current_preview"] = entry
+        st.setdefault("previews", []).append(entry)
     if not st.get("first_preview_sent") and mode == "private":
         file_preview_card(meta["title"], res["url"])
         st["first_preview_sent"] = True
@@ -692,9 +881,11 @@ def main(argv=None) -> int:
     rd = sub.add_parser("ready"); rd.add_argument("--gh-output", action="store_true")
     for name in ("render", "upload"):
         r = sub.add_parser(name); r.add_argument("--out", default=str(ROOT / "data" / "long_form" / "out"))
+    rr = sub.add_parser("rerender"); rr.add_argument("--date", required=True)
+    rr.add_argument("--out", default=str(ROOT / "data" / "long_form" / "out")); rr.add_argument("--no-upload", action="store_true")
     ap_ = sub.add_parser("approve"); ap_.add_argument("--redo", action="store_true")
     ns = ap.parse_args(argv)
-    return {"script": cmd_script, "gate": cmd_gate, "paint": cmd_paint, "paint-status": cmd_paint_status, "ready": cmd_ready, "render": cmd_render,
+    return {"script": cmd_script, "gate": cmd_gate, "paint": cmd_paint, "paint-status": cmd_paint_status, "ready": cmd_ready, "render": cmd_render, "rerender": cmd_rerender,
             "upload": cmd_upload, "approve": cmd_approve}[ns.cmd](ns)
 
 

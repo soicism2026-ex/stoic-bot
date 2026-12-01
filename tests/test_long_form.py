@@ -517,3 +517,269 @@ def test_the_paint_run_goes_on_to_render_when_the_painting_is_complete():
     assert "steps.ready.outputs.render == 'true'" in render["if"] and "env.STEP == 'render'" in render["if"]
     assert "long_form.py upload" in render["run"]
     assert next(i for i, s in enumerate(steps) if s is ready) < next(i for i, s in enumerate(steps) if s is render)
+
+
+# ------------------------------------------------------------------ the edit (owner 2026-12-01: text with the voice, better edits)
+import long_form_edit as lfe  # noqa: E402
+
+
+def _words(text, start=0.0, per=0.3, pause_after=None):
+    """Fake word timings: `per` s a word; a pause (s) after the tokens listed in pause_after."""
+    out, t = [], start
+    for w in text.split():
+        out.append((w, round(t, 3), round(t + per * 0.9, 3)))
+        t += per + (pause_after or {}).get(w, 0.0)
+    return out
+
+
+def _voice_for(script, per=0.3):
+    """A voice dict as narrate() makes it, with fake word timings for every part."""
+    words, starts, ends, t = [], [], [], 0.0
+    for text in lf.spoken_parts(script):
+        w = _words(text, per=per)
+        words.append(w)
+        starts.append(round(t, 3))
+        d = w[-1][2] + 0.1
+        ends.append(round(t + d, 3))
+        t += d + lf.GAP
+    return {"starts": starts, "ends": ends, "duration": round(t, 3), "words": words, "audio": None}
+
+
+def test_caption_chunks_hold_six_to_nine_words_and_follow_the_timings():
+    text = ("You know the feeling. Someone cuts you off in traffic and your whole body answers before you do. "
+            "Ninety seconds later the anger is still there.")
+    words = _words(text)
+    chunks = lfe.caption_chunks(words)
+    assert [w for c in chunks for w in c["words"]] == words                  # every word, in order, once
+    assert all(lfe.CAP_MIN <= len(c["words"]) <= lfe.CAP_MAX for c in chunks[:-1])
+    assert all(1 <= len(c["words"]) <= lfe.CAP_MAX + 2 for c in chunks)
+    for c in chunks:                                                        # a chunk spans exactly its words
+        assert c["start"] == c["words"][0][1] and c["end"] >= c["words"][-1][2]
+    for a, b in zip(chunks, chunks[1:]):
+        assert a["end"] <= b["start"] + 1e-9
+
+
+def test_a_long_pause_ends_a_chunk_and_an_orphan_joins_the_one_before():
+    words = _words("one two three four five six seven eight nine ten", pause_after={"four": 1.5})
+    chunks = lfe.caption_chunks(words)
+    assert [len(c["words"]) for c in chunks] == [4, 6]
+    tail = lfe.caption_chunks(_words("a b c d e f g h Done."))                  # 9 words: one chunk, no orphan
+    assert [len(c["words"]) for c in tail] == [9]
+    orphan = lfe.caption_chunks(_words("a b c d e f g h i. Yes."))
+    assert [len(c["words"]) for c in orphan] == [10]                            # the 2-word orphan joined
+
+
+def test_captions_skip_quote_parts_and_sit_on_the_videos_clock(script):
+    voice = _voice_for(script)
+    chunks = lfe.caption_plan(script, voice)
+    quote_ranges = [(voice["starts"][i], voice["ends"][i]) for i, p in enumerate(script["parts"]) if p["kind"] == "quote"]
+    assert quote_ranges and chunks
+    for c in chunks:
+        assert script["parts"][c["part"]]["kind"] == "narration"
+        assert not any(a - 1e-6 <= c["start"] < b for a, b in quote_ranges)  # no caption starts inside a quote part
+        assert not any(c["start"] < b and c["end"] > a + 0.31 for a, b in quote_ranges)
+    narr = [i for i, p in enumerate(script["parts"]) if p["kind"] == "narration"]
+    n_words = sum(len(c["words"]) for c in chunks)
+    assert n_words == sum(len(voice["words"][i]) for i in narr)
+
+
+def test_the_ass_file_has_gold_spoken_words_part_cards_and_the_end_card(script):
+    voice = _voice_for(script)
+    total = voice["duration"] + lfe.END_SECONDS
+    bounds = lfe.part_bounds(voice, total)
+    cards = lfe.part_cards(script, voice, bounds)
+    chapters = [p["chapter"] for p in script["parts"] if p.get("chapter")]
+    assert [c["heading"] for c in cards] == chapters                          # a card at each section
+    assert cards[0]["start"] == lfe.COLD_CARD_AT and 4 <= cards[0]["start"] <= 6   # the cold open: title by ~5 s
+    assert all(c["start"] < c["end"] for c in cards) and cards[1]["start"] > bounds[1]
+    ass = lfe.build_ass(lfe.caption_plan(script, voice), cards, (voice["duration"] + 0.6, total - 0.2))
+    assert "PlayResX: 1920" in ass and "Cormorant Garamond Bold" in ass and "Cinzel SemiBold" in ass
+    assert "&H4CBFF3&" in ass                                                # the spoken word in the channel gold
+    for h in chapters:
+        assert h.upper() in ass
+    assert "FOLLOW FOR MORE" in ass and "30 days to the man you keep promising to be" in ass and "Link on our channel page" in ass
+    for banned in ("guarantee", "last chance", "hurry", "forever", "overnight"):
+        assert banned not in ass.lower()
+    for line in ass.splitlines():                                           # captions stay inside the title-safe area
+        if line.startswith("Dialogue: 2") and ",Cap," in line and "\\pos(960," in line:
+            y = int(line.split("\\pos(960,")[1].split(")")[0])
+            if y > 900:
+                assert 1080 - 108 <= y <= 1080 - 54      # the caption baseline (the end card sits higher)
+
+
+def test_no_shot_is_held_longer_than_the_limit_and_parts_open_on_a_dip(script):
+    voice = _voice_for(script)
+    total = voice["duration"] + lfe.END_SECONDS
+    plan = lfe.plan_cuts(voice, total)
+    cuts = plan["cuts"]
+    assert cuts[0][0] == 0.0 and cuts[-1][1] == pytest.approx(total, abs=1e-3)
+    assert all(b - a <= lfe.MAX_SHOT + 1e-6 for a, b, _ in cuts)             # the cut itself
+    assert all(L <= lfe.MAX_SHOT + lfe.DIP + 1e-6 for L in plan["lengths"])
+    # what the viewer sees of a shot: its cut plus half of each transition, still ~6 s at most
+    for k, (a, b, _) in enumerate(cuts):
+        seen = b - a + (plan["trans"][k - 1] / 2 if k else 0) + (plan["trans"][k] / 2 if k < len(plan["trans"]) else 0)
+        assert seen <= 6.5
+    for a, b in zip(cuts, cuts[1:]):
+        assert b[0] == pytest.approx(a[1], abs=1e-3)                         # the cuts tile the timeline
+    dips = [k for k, x in enumerate(plan["trans"]) if x == lfe.DIP]
+    assert len(dips) == len(script["parts"]) - 1                             # a dip to dark between every two parts
+    assert all(x in (lfe.FADE, lfe.DIP) for x in plan["trans"])
+    assert len(cuts) >= 40                                                   # a ~5 min video is cut often
+
+
+def test_stills_are_reused_in_story_order_and_a_repeat_is_mirrored():
+    base = [Path(f"s{i}.png") for i in range(4)]
+    got = lfe.assign_stills(base, 8)
+    assert [s for s, _ in got] == [base[0], base[0], base[1], base[1], base[2], base[2], base[3], base[3]]
+    assert [f for _, f in got] == [False, True] * 4
+    assert [f for _, f in lfe.assign_stills(base, 4)] == [False] * 4          # no repeat, no mirror
+    import painter
+    assert len({painter.MOVES[k % len(painter.MOVES)] for k in range(8)}) >= 6    # the moves vary shot to shot
+    assert all(painter.MOVES[k % 8] != painter.MOVES[(k + 1) % 8] for k in range(40))
+
+
+def test_the_edit_graph_crossfades_dips_and_renders_with_captions(sandbox, script):
+    """A real ffmpeg run of the new graph: 3 shots, a crossfade, a dip, a quote card, the .ass, the fades."""
+    from PIL import Image
+    stills = []
+    for i, c in enumerate([(120, 60, 40), (40, 90, 120), (90, 120, 50)]):
+        p = sandbox / f"e{i}.png"
+        Image.new("RGB", (1920, 1088), c).save(p)
+        stills.append(p)
+    lengths, trans = [1.6, 2.1, 1.0], [lfe.FADE, lfe.DIP]
+    g = lf.video_graph(3, lengths, [(0.2, 1.4)], trans=trans, flips=[False, True, False], total=3.4,
+                       ass=str(sandbox / "t.ass"), fontsdir=str(ROOT / "assets" / "fonts" / "ttf"))
+    assert g.count("xfade=") == 2 and "transition=fade:" in g and "transition=fadeblack" in g and g.count("hflip") == 1
+    assert "ass='" in g and "fade=t=out" in g and g.endswith("[vout]")
+    words = _words("Anger costs more than the insult ever did", per=0.3)
+    (sandbox / "t.ass").write_text(lfe.build_ass(lfe.caption_chunks(words), [{"n": 1, "heading": "The bill", "start": 0.2, "end": 1.4}],
+                                                 (2.4, 3.2)), encoding="utf-8")
+    card = lf.quote_card(next(p for p in script["parts"] if p["kind"] == "quote"), sandbox / "card.png")
+    inputs = []
+    for s, L in zip(stills, lengths):
+        inputs += ["-loop", "1", "-framerate", "30", "-t", f"{L}", "-i", str(s)]
+    inputs += ["-loop", "1", "-framerate", "30", "-t", "1.4", "-i", str(card)]
+    out = sandbox / "e.mp4"
+    r = subprocess.run(["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", g, "-map", "[vout]", "-t", "3.4",
+                        "-c:v", "libx264", "-pix_fmt", "yuv420p", str(out)], capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr[-800:]
+    probe = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height,duration",
+                            "-of", "csv=p=0", str(out)], capture_output=True, text=True).stdout.strip()
+    assert probe.startswith("1920,1080")
+
+
+def test_the_music_graph_ducks_under_the_voice_and_lifts_at_the_cards(sandbox):
+    g = lfe.music_graph("0", "1", 0.10, 6.0, [(1.0, 3.0)])
+    assert "sidechaincompress" in g and "clip(min((t-1.00)" in g and "eval=frame" in g and g.endswith("[aout]")
+    inputs = ["-f", "lavfi", "-i", "sine=frequency=300:duration=6", "-f", "lavfi", "-i", "sine=frequency=110:duration=6"]
+    out = sandbox / "a.m4a"
+    r = subprocess.run(["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", g, "-map", "[aout]", "-t", "6", str(out)],
+                       capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr[-600:]
+    assert out.exists() and out.stat().st_size > 1000
+
+
+# ------------------------------------------------------------------ voice takes and their word timings are kept
+def test_narrate_keeps_every_take_with_its_words_and_a_second_run_spends_nothing(sandbox, script, monkeypatch):
+    monkeypatch.setenv("REEL_STILL_CACHE", str(sandbox / "cache"))
+    import tts
+    monkeypatch.setattr(tts, "_VOICE_PRUNED", set(), raising=False)
+    calls = []
+
+    def synth(text, out):
+        calls.append(text)
+        _tone(out, 1.0)
+        return out, _words(text, per=0.05)
+    small = {"parts": script["parts"][:2]}
+    assert not lf.voice_cached(small)
+    first = lf.narrate(small, sandbox / "v1", synth=synth)
+    assert len(calls) == 2 and first["words"][0][0][0] == script["parts"][0]["text"].split()[0]
+    assert lf.voice_cached(small)
+    second = lf.narrate(small, sandbox / "v2", synth=lambda *a: pytest.fail("a cached take must not be voiced again"))
+    assert len(calls) == 2 and second["words"] == first["words"] and second["duration"] == pytest.approx(first["duration"], abs=0.05)
+
+
+# ------------------------------------------------------------------ re-render an uploaded video
+def test_rerender_picks_the_script_by_date_never_paints_and_records_the_new_preview(sandbox, monkeypatch, script, capsys):
+    (sandbox / "2026-11-24.json").write_text(json.dumps(script))
+    lf.save_state({"public_after_approval": True, "first_preview_sent": True,
+                   "uploaded": [{"date": "2026-11-24", "video_id": "OLD1", "privacy": "private"}], "scripts": []})
+    out = sandbox / "rr"
+    seen = {}
+
+    def fake_render(path, o):
+        seen["path"] = path
+        o.mkdir(parents=True, exist_ok=True)
+        (o / "long_form.mp4").write_bytes(b"x")
+        (o / "thumbnail.jpg").write_bytes(b"x")
+        (o / "meta.json").write_text(json.dumps({"script": path.name, "title": "T", "tags": [], "description": "D"}))
+        return 0
+    monkeypatch.setattr(lf, "render_script", fake_render)
+    import painter
+    monkeypatch.setattr(painter, "painted_still", lambda *a, **k: pytest.fail("a re-render never paints"))
+
+    def fake_pub(video, title, desc, tags, privacy="public"):
+        seen["privacy"] = privacy
+        return {"video_id": "NEW2", "url": "https://youtube.com/watch?v=NEW2"}
+    monkeypatch.setattr(publish, "publish_longform", fake_pub)
+    monkeypatch.setattr(publish, "set_thumbnail", lambda *a, **k: True)
+    assert lf.main(["rerender", "--date", "2026-11-24", "--out", str(out)]) == 0
+    assert seen["path"].name == "2026-11-24.json" and seen["privacy"] == "private"     # private even once approved
+    st = lf.load_state()
+    assert st["current_preview"]["video_id"] == "NEW2" and st["current_preview"]["cut"] == 2
+    assert [p["video_id"] for p in st["previews"]] == ["OLD1", "NEW2"]                  # the old one is never dropped
+    assert st["uploaded"] == [{"date": "2026-11-24", "video_id": "OLD1", "privacy": "private"}]   # no second upload row
+    lines = [json.loads(x) for x in (sandbox / "outbox.jsonl").read_text().splitlines()]
+    assert lines[0]["ask"] == "long-form-preview" and lines[0]["closed"] and "NEW2" in lines[0]["outcome"]
+    assert lines[1]["ask"] == "long-form-preview-2" and "NEW2" in lines[1]["create"]["pitch"]
+    assert [o["id"] for o in lines[1]["create"]["options"]] == ["publish", "redo"]
+    assert lf.main(["rerender", "--date", "2030-01-01", "--out", str(out)]) == 1        # no such script
+    assert "no script for 2030-01-01" in capsys.readouterr().out
+
+
+def test_rerender_without_upload_renders_only(sandbox, monkeypatch, script):
+    (sandbox / "2026-11-24.json").write_text(json.dumps(script))
+    monkeypatch.setattr(lf, "render_script", lambda p, o: 0)
+    monkeypatch.setattr(publish, "publish_longform", lambda *a, **k: pytest.fail("no upload with --no-upload"))
+    assert lf.main(["rerender", "--date", "2026-11-24", "--no-upload"]) == 0
+
+
+def test_the_rerender_workflow_step_dispatches_with_a_date_and_never_paints():
+    wf = (ROOT / ".github" / "workflows" / "long-form.yml").read_text()
+    assert "options: [all, script, paint, render, rerender]" in wf and "      date:" in wf
+    assert "long_form.py rerender --date" in wf and "env.STEP == 'rerender'" in wf
+    step = wf[wf.index("Re-render an uploaded video"):wf.index("Commit the script, the state")]
+    assert "ELEVENLABS_API_KEY" in step and "YOUTUBE_REFRESH_TOKEN" in step and "CLOUDFLARE" not in step   # no painting key
+    assert "step=rerender" in wf and "FORCE=--force" in wf                       # the gate is forced open for it
+    for name in ("Paint the stills", "Write the next script"):
+        i = wf.index(name)
+        assert "rerender" not in wf[i:wf.index("run:", i)]
+
+
+def test_a_real_render_pass_captions_every_part_that_is_not_a_quote(sandbox, monkeypatch, script):
+    """render_script end to end with fakes for the voice, the stills and mastering: the .ass, the graph and
+    the meta are written, the video exists, and nothing is painted or voiced for real."""
+    from PIL import Image
+    script = {**script, "parts": script["parts"][:4]}      # narration, narration, quote, narration: all three kinds of part
+    (sandbox / "s.json").write_text(json.dumps(script))
+    still = sandbox / "still.png"
+    Image.new("RGB", (1920, 1088), (60, 70, 80)).save(still)
+    voice = _voice_for(script, per=0.004)
+    voice["audio"] = sandbox / "n.m4a"
+    _tone(voice["audio"], voice["duration"])
+    monkeypatch.setattr(lf, "voice_cached", lambda s: True)
+    monkeypatch.setattr(lf, "narrate", lambda s, w, synth=None: voice)
+    monkeypatch.setattr(lf, "paint_shots", lambda s, n, limit=None, painter_fn=None: [still] * n)
+    monkeypatch.setattr(lf, "_music", lambda w, s: None)
+    import master
+    monkeypatch.setattr(master, "master", lambda p: "ok")
+    monkeypatch.setattr(lfe, "END_SECONDS", 1.0)
+    monkeypatch.setattr(lfe, "MAX_SHOT", 100.0)            # few shots: the graph runs fast
+    monkeypatch.setattr(lf, "validate_script", lambda s: [])
+    monkeypatch.setattr(lf, "shot_count", lambda s: 3)
+    out = sandbox / "o"
+    assert lf.render_script(sandbox / "s.json", out) == 0
+    ass = (out / "long_form.ass").read_text()
+    assert ass.count("Dialogue:") > 20 and "FOLLOW FOR MORE" in ass
+    meta = json.loads((out / "meta.json").read_text())
+    assert meta["script"] == "s.json" and (out / "long_form.mp4").exists() and (out / "thumbnail.jpg").exists()
