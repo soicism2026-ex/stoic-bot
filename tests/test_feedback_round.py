@@ -250,3 +250,26 @@ def test_the_digest_groups_by_short_and_sorts_by_likes(tmp_path):
     md = out.read_text(encoding="utf-8")
     assert md.index("Hook one") < md.index("Hook two") and "First quote." in md
     assert md.index("top") < md.index("mid") < md.index("low") and "outside" not in md and "Some Viewer" not in md
+
+
+def test_comments_are_kept_even_when_replies_are_off(monkeypatch):
+    """The digest must not depend on the reply model: with replies off the bot
+    still fetches and keeps the feedback Shorts' comments."""
+    import importlib, sys as _sys
+    _sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+    rc = importlib.import_module("reply_to_comments")
+    stored = []
+    monkeypatch.setattr(rc.llm, "available", lambda feature: False)
+    monkeypatch.setattr(rc.llm, "skip_note", lambda feature: "replies off")
+    monkeypatch.setattr(rc.audience_comments, "feedback_video_ids", lambda path: {"vidA"})
+    monkeypatch.setattr(rc, "_yt_service", lambda: object())
+    monkeypatch.setattr(rc, "_get_own_channel_id", lambda yt: "me")
+
+    def fake_fetch(yt, vid, replied, own_channel_id="", stats=None, keep=None):
+        if keep is not None:
+            keep.append({"comment_id": "c1", "video_id": vid, "text": "loved the explanation"})
+        return []
+    monkeypatch.setattr(rc, "_fetch_top_comments", fake_fetch)
+    monkeypatch.setattr(rc.audience_comments, "store", lambda rows: stored.extend(rows) or len(rows))
+    rc.main()
+    assert stored and stored[0]["comment_id"] == "c1"

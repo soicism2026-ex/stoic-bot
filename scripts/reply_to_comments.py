@@ -376,6 +376,37 @@ def _generate_reply(comment_text: str, video_title: str) -> str:
 # Main
 # ---------------------------------------------------------------------------
 
+def keep_feedback_comments_only() -> int:
+    """With replies off, still fetch and keep the comments on the feedback
+    Shorts (data/audience_comments.csv), so the digest never misses a day.
+    Returns how many new comments were kept; never raises."""
+    try:
+        feedback_vids = sorted(audience_comments.feedback_video_ids(POSTS_CSV))
+    except Exception as e:  # noqa: BLE001
+        print(f"  [audience] could not read the feedback Shorts: {e}")
+        return 0
+    if not feedback_vids:
+        return 0
+    try:
+        yt = _yt_service()
+    except Exception as e:  # noqa: BLE001
+        print(f"  [audience] YouTube auth failed, comments not kept this run: {e}")
+        return 0
+    own = _get_own_channel_id(yt)
+    kept: list[dict] = []
+    for vid in feedback_vids:
+        _fetch_top_comments(yt, vid, set(), own_channel_id=own, stats={}, keep=kept)
+    if not kept:
+        return 0
+    try:
+        n = audience_comments.store(kept)
+        print(f"  [audience] {n} new comment(s) kept ({len(kept)} seen on the feedback Shorts; replies off)")
+        return n
+    except Exception as e:  # noqa: BLE001
+        print(f"  [audience] could not keep comments: {e}")
+        return 0
+
+
 def main():
     print("=== Comment auto-reply ===")
 
@@ -385,6 +416,9 @@ def main():
     # point of the screen is that a real person answers a real comment.
     if not llm.available("replies"):
         print(llm.skip_note("replies"))
+        # Replies need the model; keeping what viewers wrote on the feedback
+        # Shorts does not (owner 2026-12-02: "get actual feedback on the videos").
+        keep_feedback_comments_only()
         print("  Nothing posted. No comment is marked as replied, so the "
               "backlog is intact whenever calls come back.")
         return
