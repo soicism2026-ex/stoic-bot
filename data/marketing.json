@@ -1,15 +1,15 @@
 {
  "audience": {
-  "pulled_on": "2026-11-30",
+  "pulled_on": "2026-12-01",
   "window": [
-   "2026-11-02",
-   "2026-11-30"
+   "2026-11-03",
+   "2026-12-01"
   ],
   "countries": [
    {
     "key": "US",
-    "views": 7358,
-    "share": 0.641
+    "views": 7276,
+    "share": 0.638
    },
    {
     "key": "IN",
@@ -18,13 +18,13 @@
    },
    {
     "key": "CA",
-    "views": 697,
-    "share": 0.061
+    "views": 721,
+    "share": 0.063
    },
    {
     "key": "GB",
     "views": 510,
-    "share": 0.044
+    "share": 0.045
    },
    {
     "key": "DE",
@@ -70,28 +70,28 @@
   "sources": [
    {
     "key": "SHORTS",
-    "views": 16496,
-    "share": 0.918
+    "views": 16428,
+    "share": 0.919
    },
    {
     "key": "YT_SEARCH",
-    "views": 711,
-    "share": 0.04
+    "views": 678,
+    "share": 0.038
    },
    {
     "key": "YT_OTHER_PAGE",
-    "views": 367,
+    "views": 364,
     "share": 0.02
    },
    {
     "key": "YT_CHANNEL",
-    "views": 296,
-    "share": 0.016
+    "views": 319,
+    "share": 0.018
    },
    {
     "key": "EXT_URL",
-    "views": 46,
-    "share": 0.003
+    "views": 44,
+    "share": 0.002
    },
    {
     "key": "SUBSCRIBER",
@@ -127,140 +127,140 @@
   "subscribed": [
    {
     "key": "UNSUBSCRIBED",
-    "views": 17463,
+    "views": 17384,
     "share": 0.972
    },
    {
     "key": "SUBSCRIBED",
-    "views": 498,
+    "views": 494,
     "share": 0.028
    }
   ],
   "searchTerms": [
    {
     "key": "stoicism",
-    "views": 18,
-    "share": 0.207
+    "views": 15,
+    "share": 0.181
    },
    {
     "key": "stoicism motivation",
     "views": 8,
-    "share": 0.092
+    "share": 0.096
    },
    {
     "key": "blue lotus",
     "views": 5,
-    "share": 0.057
+    "share": 0.06
    },
    {
     "key": "beautiful quotes",
     "views": 4,
-    "share": 0.046
+    "share": 0.048
    },
    {
     "key": "stoic dre",
     "views": 4,
-    "share": 0.046
+    "share": 0.048
    },
    {
     "key": "stoicism marcus aurelius",
     "views": 4,
-    "share": 0.046
+    "share": 0.048
    },
    {
     "key": "epictetus quotes",
     "views": 3,
-    "share": 0.034
+    "share": 0.036
    },
    {
     "key": "marcus aurelius meditations",
     "views": 3,
-    "share": 0.034
-   },
-   {
-    "key": "marcus aurelius stoicism",
-    "views": 3,
-    "share": 0.034
+    "share": 0.036
    },
    {
     "key": "shinchan edit",
     "views": 3,
-    "share": 0.034
+    "share": 0.036
    },
    {
     "key": "shorts",
     "views": 3,
-    "share": 0.034
+    "share": 0.036
    },
    {
     "key": "stoic",
     "views": 3,
-    "share": 0.034
+    "share": 0.036
    },
    {
     "key": "ai terbaik",
     "views": 2,
-    "share": 0.023
+    "share": 0.024
    },
    {
     "key": "burberry london",
     "views": 2,
-    "share": 0.023
+    "share": 0.024
    },
    {
     "key": "english tekst",
     "views": 2,
-    "share": 0.023
+    "share": 0.024
    },
    {
     "key": "everything you're scared to lose was never yours",
     "views": 2,
-    "share": 0.023
+    "share": 0.024
    },
    {
     "key": "marcus aurelius",
     "views": 2,
-    "share": 0.023
+    "share": 0.024
    },
    {
     "key": "modern love david bowie",
     "views": 2,
-    "share": 0.023
+    "share": 0.024
    },
    {
     "key": "mumbai marine drive",
     "views": 2,
-    "share": 0.023
+    "share": 0.024
    },
    {
     "key": "princess diana death reaction",
     "views": 2,
-    "share": 0.023
+    "share": 0.024
    },
    {
     "key": "rich piana",
     "views": 2,
-    "share": 0.023
+    "share": 0.024
    },
    {
     "key": "stoic ben",
     "views": 2,
-    "share": 0.023
+    "share": 0.024
    },
    {
     "key": "stoic journal",
     "views": 2,
-    "share": 0.023
+    "share": 0.024
    },
    {
     "key": "stoic motivation",
     "views": 2,
-    "share": 0.023
+    "share": 0.024
    },
    {
     "key": "stoic poems",
     "views": 2,
-    "share": 0.023
+    "share": 0.024
+   },
+   {
+    "key": "stoicism for self-control",
+    "views": 2,
+    "share": 0.024
    }
   ],
   "searchTermsAllTime": [
@@ -391,18 +391,18 @@
    }
   ]
  },
- "updated": "2026-11-30",
+ "updated": "2026-12-02",
  "source": "scripts/marketer.py (Cicero, free)",
  "funnel": {
-  "asOf": "2026-11-30",
+  "asOf": "2026-12-02",
   "subscribers": 294,
-  "viewsPerDay": 178,
-  "viewsPerDayBefore": 582,
-  "subsPerDay": 0.6,
+  "viewsPerDay": 170,
+  "viewsPerDayBefore": 376,
+  "subsPerDay": 0.3,
   "subsPerDayBefore": 1.0,
-  "subsPer1kViews": 3.2,
+  "subsPer1kViews": 1.7,
   "likesPer100Views": 4.5,
-  "viewsChange": -0.69
+  "viewsChange": -0.55
  },
  "hours": [
   {
@@ -419,26 +419,26 @@
   },
   {
    "band": "08-11",
-   "posts": 86,
-   "lift": 1.13,
-   "stalled": 12
+   "posts": 87,
+   "lift": 1.11,
+   "stalled": 13
   },
   {
    "band": "12-15",
-   "posts": 32,
-   "lift": 0.68,
+   "posts": 33,
+   "lift": 0.69,
    "stalled": 7
   },
   {
    "band": "16-19",
-   "posts": 60,
-   "lift": 0.68,
+   "posts": 61,
+   "lift": 0.72,
    "stalled": 11
   },
   {
    "band": "20-23",
-   "posts": 51,
-   "lift": 0.81,
+   "posts": 52,
+   "lift": 0.75,
    "stalled": 10
   }
  ],
@@ -563,7 +563,7 @@
    "id": "follow-line",
    "kind": "subs_per_1k",
    "question": "Does a follow line at the end of every description turn more viewers into subscribers?",
-   "change": 1.77,
+   "change": 1.48,
    "why": "98% of views come from people who don't follow the channel (Glaux, 28 days to 11-06); it gains about 1.5 subscribers a day and 1,000 by the end of 2027 needs 1.8. The cheapest ask there is.",
    "measure": "New subscribers per 1,000 views, the 14 days after against the 14 before (channel_stats.csv).",
    "ask": "idea-follow-line",
@@ -579,10 +579,10 @@
     "per1k": 1.81
    },
    "during": {
-    "days": 8,
+    "days": 10,
     "subs": 4,
-    "views": 1245,
-    "per1k": 3.21,
+    "views": 1491,
+    "per1k": 2.68,
     "ends": "2026-12-06"
    }
   },
@@ -651,9 +651,9 @@
     "share": 0.0359
    },
    "during": {
-    "views": 66,
-    "of": 997,
-    "share": 0.0662,
+    "views": 78,
+    "of": 1222,
+    "share": 0.0638,
     "ends": "2026-12-06"
    }
   },
@@ -662,11 +662,11 @@
    "kind": "views_before_after",
    "age": 1,
    "question": "Did the Nov 16 changes (news-tied hooks, no comment line) cost views?",
-   "change": 0.4,
+   "change": "Nov 20-22, and again Nov 24-30: Shorts open with their own hooks (Fama's news tie-ins paused) and the description's question ends with 'Share your thoughts in the comments.' again. The painted look, the red key words and the owner's personal Shorts stay.",
    "why": "Shorts posted since Nov 16 average about 105 views on day one, against 186 in October and 265 for the first painted Shorts (Nov 12-15). The Nov 16 changes (news-tied hooks from Fama, and the description no longer ending its question with 'Share your thoughts in the comments.') line up with the drop.",
    "measure": "median day-1 and day-3 views of the Shorts posted Nov 24-30 against those posted Nov 16-19 (the first run: Nov 20-21)",
    "ask": "idea-undo-nov16",
-   "status": "running",
+   "status": "done",
    "proposed": "2026-11-19",
    "started": "2026-11-24",
    "end": "2026-11-30",
@@ -682,17 +682,16 @@
     "window": "2026-11-20 to 2026-11-22"
    },
    "extended": "2026-11-24: owner, in the HQ: \"Keep the old hooks and the comment line?: Test 7 more days\"",
-   "during": {
-    "shorts": 18,
-    "median": 44,
-    "ends": "2026-12-01"
-   }
+   "ended": "2026-12-01",
+   "verdict": "loss",
+   "adopted": "none: back to the news tie-ins and the question without the ask, by the end date",
+   "result": "Second run Nov 24-30: median day-1 views 42 on 20 Shorts vs 109 on the 12 of Nov 16-19 (0.39x). Putting the old hooks and the comment ask back did not bring views back (the first run's 1.5x on 6 Shorts was noise), so there is nothing to revert: the pause ended on its own at its end date and the tie-ins return."
   },
   {
    "id": "video-bg",
    "kind": "views_before_after",
    "question": "Do animated backgrounds bring more views than painted stills?",
-   "change": 0.19,
+   "change": 0.2,
    "why": "owner's choice in the HQ, 2026-11-22",
    "measure": "day-3 views of the video Short against the same day's painted Shorts, over the month",
    "ask": "video-storyboard",
@@ -706,8 +705,8 @@
     "median": 237
    },
    "during": {
-    "shorts": 13,
-    "median": 44,
+    "shorts": 19,
+    "median": 48,
     "ends": "2026-12-23"
    }
   },
@@ -724,8 +723,8 @@
    "proposed": "2026-11-23",
    "result": "Withdrawn 2026-11-30: the paused-tie-in run did no better than the news-hook run, so a week more of it would not change the answer.",
    "before": {
-    "shorts": 37,
-    "median": 92
+    "shorts": 35,
+    "median": 67
    }
   },
   {
@@ -741,19 +740,19 @@
     "2026-11-24"
    ],
    "ask": "idea-journal-cta",
-   "status": "running",
+   "status": "done",
    "proposed": "2026-11-24",
    "started": "2026-11-25",
-   "end": "2026-12-08",
+   "end": "2026-11-30",
    "approved": "2026-11-24: owner, in chat: \"we need to entice people to buy something off gum road on the shorts\"",
+   "endedEarly": "2026-12-01: superseded by the explained Short (owner, in the HQ: \"The explained Short, take 2: switch on?\": \"Switch on, with the follow line\"). Every Short now ends with the journal line and card, so the third-against-the-others comparison stops; judge it on Nov 25-30.",
+   "ended": "2026-12-01",
+   "verdict": "loss",
+   "adopted": "none: the 19:00 Short pitch ended 2026-11-30 by its end date",
+   "result": "The 19:00 Short with the pitch got 0.51x of the day's other Shorts at 3 days over 4 days, against 1.22x for the third Short before (0.42x). Gumroad sales for ?ref=short-cta are not readable by the bot: check Gumroad's dashboard. Nothing to revert: the test switched itself off at its end date, and the explained Short (owner's Go, from Dec 1) now carries the journal line on every Short.",
    "before": {
     "days": 9,
     "median": 1.22
-   },
-   "during": {
-    "days": 3,
-    "median": 0.64,
-    "ends": "2026-12-08"
    }
   }
  ],
@@ -767,14 +766,14 @@
    "start": "2027-01-01",
    "deadline": "2027-12-31",
    "started": false,
-   "daysLeft": 396,
+   "daysLeft": 394,
    "targets": [
     {
      "metric": "views",
      "target": 1000000,
      "have": 0,
      "pct": 0.0,
-     "pace": 660.6,
+     "pace": 629.6,
      "needed": 2739.7,
      "status": "starts",
      "onPace": false,
@@ -785,7 +784,7 @@
      "target": 1000,
      "have": 294,
      "pct": 29.4,
-     "pace": 1.5,
+     "pace": 1.4,
      "needed": 1.8,
      "status": "behind",
      "label": "Subscribers"
@@ -800,7 +799,7 @@
        "target": 100000,
        "have": 0,
        "pct": 0.0,
-       "pace": 660.6,
+       "pace": 629.6,
        "needed": 1111.1,
        "status": "starts",
        "onPace": false,
@@ -811,7 +810,7 @@
        "target": 450,
        "have": 294,
        "pct": 65.33,
-       "pace": 1.5,
+       "pace": 1.4,
        "needed": 1.3,
        "status": "on track",
        "label": "Subscribers"
@@ -828,7 +827,7 @@
        "target": 300000,
        "have": 0,
        "pct": 0.0,
-       "pace": 660.6,
+       "pace": 629.6,
        "needed": 1657.5,
        "status": "starts",
        "onPace": false,
@@ -839,9 +838,9 @@
        "target": 600,
        "have": 294,
        "pct": 49.0,
-       "pace": 1.5,
-       "needed": 1.4,
-       "status": "on track",
+       "pace": 1.4,
+       "needed": 1.5,
+       "status": "behind",
        "label": "Subscribers"
       }
      ],
@@ -856,7 +855,7 @@
        "target": 600000,
        "have": 0,
        "pct": 0.0,
-       "pace": 660.6,
+       "pace": 629.6,
        "needed": 2197.8,
        "status": "starts",
        "onPace": false,
@@ -867,7 +866,7 @@
        "target": 800,
        "have": 294,
        "pct": 36.75,
-       "pace": 1.5,
+       "pace": 1.4,
        "needed": 1.7,
        "status": "behind",
        "label": "Subscribers"
@@ -884,7 +883,7 @@
        "target": 1000000,
        "have": 0,
        "pct": 0.0,
-       "pace": 660.6,
+       "pace": 629.6,
        "needed": 2739.7,
        "status": "starts",
        "onPace": false,
@@ -895,7 +894,7 @@
        "target": 1000,
        "have": 294,
        "pct": 29.4,
-       "pace": 1.5,
+       "pace": 1.4,
        "needed": 1.8,
        "status": "behind",
        "label": "Subscribers"
@@ -913,7 +912,7 @@
       "target": 100000,
       "have": 0,
       "pct": 0.0,
-      "pace": 660.6,
+      "pace": 629.6,
       "needed": 1111.1,
       "status": "starts",
       "onPace": false,
@@ -924,7 +923,7 @@
       "target": 450,
       "have": 294,
       "pct": 65.33,
-      "pace": 1.5,
+      "pace": 1.4,
       "needed": 1.3,
       "status": "on track",
       "label": "Subscribers"
@@ -936,5 +935,5 @@
    "onTrack": false
   }
  },
- "note": "178 views a day (-69% on last week) · 0.6 new subscribers a day · goal: behind · testing: Does a follow line at the end of every description turn more viewers into subscribers? (+4 more)"
+ "note": "170 views a day (-55% on last week) · 0.3 new subscribers a day · goal: behind · testing: Does a follow line at the end of every description turn more viewers into subscribers? (+2 more)"
 }

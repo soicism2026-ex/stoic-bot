@@ -1,12 +1,12 @@
 # Marketing: how the channel reaches people
 
-_Updated 2026-11-30 by Cicero (scripts/marketer.py, free, no paid API)._
+_Updated 2026-12-02 by Cicero (scripts/marketer.py, free, no paid API)._
 
 ## The funnel
 
-- Views a day, last 7 days: **178** (the 7 before: 582, -69%)
-- New subscribers a day: **0.6** (the 7 before: 1.0); 294 in all
-- Subscribers per 1,000 views: 3.2
+- Views a day, last 7 days: **170** (the 7 before: 376, -55%)
+- New subscribers a day: **0.3** (the 7 before: 1.0); 294 in all
+- Subscribers per 1,000 views: 1.7
 - Likes per 100 views (Shorts of the last 14 days): 4.5
 
 ## Reach by upload hour (UTC)
@@ -17,12 +17,12 @@ Each Short's day-1 views against the Shorts aired within a week of it.
 |---|---|---|---|
 | 00-03 | 104 | 1.21x | 15 |
 | 04-07 | 29 | 1.01x | 5 |
-| 08-11 | 86 | 1.13x | 12 |
-| 12-15 | 32 | 0.68x | 7 |
-| 16-19 | 60 | 0.68x | 11 |
-| 20-23 | 51 | 0.81x | 10 |
+| 08-11 | 87 | 1.11x | 13 |
+| 12-15 | 33 | 0.69x | 7 |
+| 16-19 | 61 | 0.72x | 11 |
+| 20-23 | 52 | 0.75x | 10 |
 
-## Who watches (last 28 days, pulled 2026-11-30)
+## Who watches (last 28 days, pulled 2026-12-01)
 
 - Countries: US 64%, IN 16%, CA 6%, GB 4%, DE 3%, ZA 2%
 - How they find the Shorts: SHORTS 92%, YT_SEARCH 4%, YT_OTHER_PAGE 2%, YT_CHANNEL 2%, EXT_URL 0%
@@ -32,8 +32,8 @@ Each Short's day-1 views against the Shorts aired within a week of it.
 ## The goal
 
 - **A million views and 1,000 subscribers in 2027** (by 2027-12-31)
-- Views in 2027: 0 of 1,000,000 (starts; 661 a day now, 2,740 needed)
-- Subscribers: 294 of 1,000 (behind; 1.5 a day now, 1.8 needed)
+- Views in 2027: 0 of 1,000,000 (starts; 630 a day now, 2,740 needed)
+- Subscribers: 294 of 1,000 (behind; 1.4 a day now, 1.8 needed)
 - Next checkpoint 2027-03-31: behind
 - Every test below is judged by whether it moves these numbers.
 
@@ -87,7 +87,7 @@ Each Short's day-1 views against the Shorts aired within a week of it.
 ### Does a follow line at the end of every description turn more viewers into subscribers?
 
 - Status: **running** since 2026-11-22
-- Change: 1.77
+- Change: 1.48
 - Why: 98% of views come from people who don't follow the channel (Glaux, 28 days to 11-06); it gains about 1.5 subscribers a day and 1,000 by the end of 2027 needs 1.8. The cheapest ask there is.
 - Judged by: New subscribers per 1,000 views, the 14 days after against the 14 before (channel_stats.csv).
 
@@ -115,25 +115,25 @@ Each Short's day-1 views against the Shorts aired within a week of it.
 - Change: Each Short's title carries the search its quote answers, e.g. "How to control your emotions | Marcus Aurelius" style: the hook, then the search, then the author. The description lead, hashtag and tags stay as in test search-phrases.
 - Why: Test search-phrases put the searches in descriptions, hashtags and tags; the title is the field YouTube weighs most for search, and the owner said yes to it once that test ends.
 - Judged by: The share of views from YouTube search, the 14 days after against the 14 before (same measure as search-phrases).
-- Share of views: 0.0359 before, 0.0662 during
+- Share of views: 0.0359 before, 0.0638 during
 
 ### Did the Nov 16 changes (news-tied hooks, no comment line) cost views?
 
-- Status: **running** since 2026-11-24
-- Change: 0.4
+- Status: **done** since 2026-11-24
+- Change: Nov 20-22, and again Nov 24-30: Shorts open with their own hooks (Fama's news tie-ins paused) and the description's question ends with 'Share your thoughts in the comments.' again. The painted look, the red key words and the owner's personal Shorts stay.
 - Why: Shorts posted since Nov 16 average about 105 views on day one, against 186 in October and 265 for the first painted Shorts (Nov 12-15). The Nov 16 changes (news-tied hooks from Fama, and the description no longer ending its question with 'Share your thoughts in the comments.') line up with the drop.
 - Judged by: median day-1 and day-3 views of the Shorts posted Nov 24-30 against those posted Nov 16-19 (the first run: Nov 20-21)
 - Before: median 109 views at 1 days over 12 Shorts
-- During: median 44 views at 1 days over 18 Shorts (ends 2026-12-01)
+- Verdict: **loss** (Nov 20-22, and again Nov 24-30: Shorts open with their own hooks (Fama's news tie-ins paused) and the description's question ends with 'Share your thoughts in the comments.' again. The painted look, the red key words and the owner's personal Shorts stay.x)
 
 ### Do animated backgrounds bring more views than painted stills?
 
 - Status: **running** since 2026-11-23
-- Change: 0.19
+- Change: 0.2
 - Why: owner's choice in the HQ, 2026-11-22
 - Judged by: day-3 views of the video Short against the same day's painted Shorts, over the month
 - Before: median 237 views at 3 days over 35 Shorts
-- During: median 44 views at 3 days over 13 Shorts (ends 2026-12-23)
+- During: median 48 views at 3 days over 19 Shorts (ends 2026-12-23)
 
 ### Do Shorts with their own hooks and the comment ask beat news-tied hooks over a full week?
 
@@ -141,14 +141,14 @@ Each Short's day-1 views against the Shorts aired within a week of it.
 - Change: If the owner says Go: keep Fama's news tie-ins paused (the topical test ends) and keep ' Share your thoughts in the comments.' on the question line, for 7 days.
 - Why: The 3-day undo test: 163 day-1 views on 6 Shorts vs 109 on the 12 from Nov 16-19 (1.5x); the news-tied test sits at 147 views at 3 days vs 336 before.
 - Judged by: Median day-1 views of the Shorts of the 7 days against Nov 16-19 and against the 14 days before Nov 16.
-- Before: median 92 views at 1 days over 37 Shorts
+- Before: median 67 views at 1 days over 35 Shorts
 
 ### Does a closing pitch for the journal sell without costing views?
 
-- Status: **running** since 2026-11-25
+- Status: **done** since 2026-11-25
 - Change: The day's third Short (19:00 UTC), from 2026-11-25 for 14 days: Brian reads one closing line after the quote ("If this one hit home, the Stoic Reset is thirty days of exactly this."), a card in the last 2.5 s says THE STOIC RESET / 30 days. One page a day. / Link on our channel page, its pinned comment is the pitch, and its description keeps the journal line with the link https://soicism.gumroad.com/l/cslosv?ref=short-cta. The other Shorts stay as they are. Nothing in it promises more than the product is: a 30-day guided journal, C$5.99.
 - Why: Owner, 2026-11-24, in chat: "we need to entice peopl to buy something off gum road on the shorts. And we have to make it feel like they need it or itll chnage thier life forever". The channel has 98% unsubscribed viewers and no sale path inside a Short; the line and card ask once, plainly, and the tracking link shows what it sells.
 - Judged by: Views at 3 days of the pitch Short over the median of the day's other Shorts, the 14 days against the days since the third Short began (2026-11-13). Sales: the owner reads Gumroad's dashboard for ref short-cta (the bot has no Gumroad key yet; idea-gumroad-hq asks for one). Retention is not yet read per Short. Days where the pitch Short or the others aired unpainted go in `exclude`.
 - Before: median 1.22x over 9 days
-- During: median 0.64x over 3 days (ends 2026-12-08)
+- Verdict: **loss** (The day's third Short (19:00 UTC), from 2026-11-25 for 14 days: Brian reads one closing line after the quote ("If this one hit home, the Stoic Reset is thirty days of exactly this."), a card in the last 2.5 s says THE STOIC RESET / 30 days. One page a day. / Link on our channel page, its pinned comment is the pitch, and its description keeps the journal line with the link https://soicism.gumroad.com/l/cslosv?ref=short-cta. The other Shorts stay as they are. Nothing in it promises more than the product is: a 30-day guided journal, C$5.99.x)
 
