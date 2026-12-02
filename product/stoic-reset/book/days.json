@@ -3,10 +3,38 @@
  "subtitle": "A Novel in Thirty Days",
  "author": "Forged in Stoicism",
  "parts": [
-  {"n": 1, "title": "The Noise", "days": [1, 7]},
-  {"n": 2, "title": "The Weight", "days": [8, 14]},
-  {"n": 3, "title": "The Work", "days": [15, 22]},
-  {"n": 4, "title": "The Man", "days": [23, 30]}
+  {
+   "n": 1,
+   "title": "The Noise",
+   "days": [
+    1,
+    7
+   ]
+  },
+  {
+   "n": 2,
+   "title": "The Weight",
+   "days": [
+    8,
+    14
+   ]
+  },
+  {
+   "n": 3,
+   "title": "The Work",
+   "days": [
+    15,
+    22
+   ]
+  },
+  {
+   "n": 4,
+   "title": "The Man",
+   "days": [
+    23,
+    30
+   ]
+  }
  ],
  "days": [
   {
@@ -41,34 +69,884 @@
     "One hour tomorrow is yours. What is it for?"
    ]
   },
-  {"n": 2, "title": "The Morning Ledger"},
-  {"n": 3, "title": "What Is Yours"},
-  {"n": 4, "title": "Danny"},
-  {"n": 5, "title": "The Bathhouse"},
-  {"n": 6, "title": "The Gym Bag"},
-  {"n": 7, "title": "Sunday Night"},
-  {"n": 8, "title": "Everyone Else"},
-  {"n": 9, "title": "The Comment"},
-  {"n": 10, "title": "Three A.M. Again"},
-  {"n": 11, "title": "Maya"},
-  {"n": 12, "title": "Out of Bed"},
-  {"n": 13, "title": "Enough"},
-  {"n": 14, "title": "Rain"},
-  {"n": 15, "title": "Cold Water"},
-  {"n": 16, "title": "The Long Way Home"},
-  {"n": 17, "title": "Fewer Words"},
-  {"n": 18, "title": "The Hard Conversation"},
-  {"n": 19, "title": "Ruth"},
-  {"n": 20, "title": "The Stopped Watch"},
-  {"n": 21, "title": "The Fall"},
-  {"n": 22, "title": "Again"},
-  {"n": 23, "title": "The View From Above"},
-  {"n": 24, "title": "Kindness"},
-  {"n": 25, "title": "Danny Answers"},
-  {"n": 26, "title": "The Last Pencil Mark"},
-  {"n": 27, "title": "Night Review"},
-  {"n": 28, "title": "What It Is For"},
-  {"n": 29, "title": "A Letter to Next December"},
-  {"n": 30, "title": "Decide Who You Are"}
+  {
+   "n": 2,
+   "title": "The Morning Ledger",
+   "story": [
+    "The phone was in the kitchen, so for the first time in about four years Leo woke up to nothing.",
+    "No glow. No thumb moving before his eyes had opened. Just a grey ceiling and, downstairs, the laundrette starting its first dryer of the day. He had set the old clock radio his mother had given him as a joke, and a man was reading out the traffic as though it were a list of casualties. Leo lay still and waited for the dread to arrive. It did arrive, but late, like a bus.",
+    "He had not looked underneath the first book. That was what he found when he went back to the box before work: the thin Seneca had been lying on top of two others, wrapped in a sheet of the local paper from last March. A Marcus Aurelius with a cracked blue spine. An Epictetus the size of a hymn book. In the corner of certain pages, in pencil, tiny numbers. 1 was in the Seneca. 2 was in the blue one.",
+    "His grandfather had marked his own thirty days. Leo put the Marcus in his coat pocket and did not examine why.",
+    "On the 7:42 a man two seats along played a video with the sound on. A woman tutted. The man looked at her as if she had tutted at the weather. Leo, who would normally have spent the next ten minutes composing a speech to both of them, found the page with the 2 in the corner because it was something to do with his hands.",
+    "There was a pencil mark beside the first lines: a square bracket, and two words in the old man's square capitals.",
+    "He read the lines through once, and then he looked up, and the bus did not change at all, and yet he saw it differently. The man with the video was the busybody. The woman was possibly the arrogant one, although she might simply have been tired. Leo found that he was almost looking forward to the rest of the list.",
+    "At work it came at ten past nine, on schedule. Gareth, from the next desk, leaned over and said, “Per my last email,” in the voice of a man who had been saving it. Leo felt the old heat rise up his neck and then felt something new meet it, like a hand laid flat on a stove. Gareth was in the book. Gareth had been in the book for two thousand years.",
+    "“Sorry,” Leo said. “I’ll check it now.”",
+    "Gareth blinked. He had come armed for a fight and been handed a door. He went back to his screen, and for a little while the office seemed less like a place where Leo was losing and more like a place where things were just happening to people.",
+    "At lunch he saw Gareth eating alone at the far end of the break room, a sandwich in cling film, reading the same email over and over with his lips slightly moving. Leo did not go and sit with him. He was not that far along. But he noticed. That was all, and it was not nothing.",
+    "On the bus home he read the lines again. Somebody had pressed a pencil hard enough here that the paper had dented. Two thousand years of people had gone to work expecting to be irritated, and the ones who survived it had done it by expecting.",
+    "He did not feel better exactly. He felt prepared, which was a different thing, and cheaper, and lasted longer."
+   ],
+   "letterAfter": 5,
+   "letter": {
+    "text": "by saying to thyself, I shall meet with the busybody, the ungrateful, arrogant, deceitful, envious, unsocial.",
+    "cite": "Marcus Aurelius, Meditations 2.1, trans. George Long",
+    "margin": "Tomas, in pencil: “EVERY MORNING.”"
+   },
+   "practice": "Tonight, before bed, name the two people you are most likely to find difficult tomorrow. Next to each, write one sentence beginning “They do this because...”. Read it again when you wake.",
+   "prompts": [
+    "Who is the busybody, the ungrateful one, the arrogant one in your week? Name them plainly.",
+    "What do you usually do in the first ten seconds of being irritated?",
+    "What would it cost you to be ready for them, just once?"
+   ]
+  },
+  {
+   "n": 3,
+   "title": "What Is Yours",
+   "story": [
+    "The email came at 11:05 and was called Organisational Update, which in Leo’s experience meant that something was about to be taken away.",
+    "It said there would be a restructure in the new year. It said no decisions had been made. It said the leadership team valued everyone. By 11:20 the whole floor had read it four times and nobody had said a word, and the silence had the exact texture of a room full of people looking at their phones.",
+    "Leo did what he always did. He got up and went to the stairwell and spent twenty minutes reading everything the internet knew about restructures, which was a great deal and all of it bad. He read about notice periods. He read about a man on a forum who had been let go on a Friday and found his keycard dead on Monday. By the time he came back to his desk he had been made redundant in his head, had failed to find work, had moved back in with his mother and had begun, in a small way, to resent his own funeral.",
+    "That evening the book was waiting on the arm of the sofa, the pale Epictetus with its hymn-book spine. He found the 3 in the corner of a page right at the front.",
+    "Somebody had been at this page for years. The pencil lines were layered, one on top of another, in different weights, as if the old man had gone over it every time life had given him a reason. In the margin, a single bracket, drawn so firmly it had nearly gone through. Leo took an envelope from the pile on the counter, turned it over, and read.",
+    "Slavish. It was a good word. It was exactly how he had felt in the stairwell.",
+    "He turned the envelope over and drew a line down the middle, and felt faintly ridiculous. On the left he wrote: MINE. On the right: NOT MINE.",
+    "Under NOT MINE he put the restructure. He put what Ines in leadership thought of him. He put what the forum man’s boss had decided. He put the economy, and the new year, and whether Maya was seeing someone. The right-hand column filled quickly, and every item in it was something he had spent real hours of his life on.",
+    "Under MINE it was harder. He sat with the pen for a long time. In the end it said: Whether I update my CV tonight. Whether I answer Danny. Whether I get up at seven. How I talk to Gareth. What I do with the next hour.",
+    "Five lines. It was not a lot. It was, he noticed, entirely enough to be going on with.",
+    "He did not update his CV. He did open the file, and look at it, and change one date. That was in column one. That was his. Then he put the envelope on the fridge under the magnet shaped like a bus, and went to bed, and for the first time that week the restructure was on the right side of the line where it belonged."
+   ],
+   "letterAfter": 4,
+   "letter": {
+    "text": "And the things in our power are by nature free, not subject to restraint nor hindrance: but the things not in our power are weak, slavish, subject to restraint, in the power of others.",
+    "cite": "Epictetus, Encheiridion 1, trans. George Long",
+    "margin": "Tomas, in pencil: “IN MY POWER.”"
+   },
+   "practice": "Take an envelope or the back of a bill. Draw a line down the middle. Write MINE on one side, NOT MINE on the other. Sort everything that is on your mind tonight. Circle one thing from MINE and do its first five minutes.",
+   "prompts": [
+    "What is on your NOT MINE list that you have been giving hours to?",
+    "What is on your MINE list that you have been giving none?",
+    "What is the first five minutes of the one you circled?"
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Danny",
+   "story": [
+    "Leo had read the message so many times that he could have recited it in his sleep. Maybe he had.",
+    "Danny, Saturday, 6:12 p.m.: Mum’s 60th is the 27th. You coming? Also the flat has to be cleared by the 31st and I’ve done every box of it on my own, so. Let me know. Then a gap, where something warmer might once have gone.",
+    "The thing was, Leo knew Danny was right. That was what made it so unbearable. He had meant to go to the flat. He had meant to go three separate Saturdays, and three separate Saturdays something had come up, and the something had always turned out to be a screen. And now Danny, four years older and always a little ahead on the road, had done it all and put it in a message with a full stop after “so.”",
+    "It was Thursday. He opened the message at his desk, and the heat came up from his chest like something boiling over a pan. He typed: I didn’t realise I was on trial. He typed: You never asked me what I wanted to keep. He typed: Of course you did it on your own, you wouldn’t let anyone help. He deleted all three and the screen went white and quiet and he sat there with his hands shaking over the keys.",
+    "At home he did the washing up too loudly. He put a plate away so hard that the cupboard door bounced open again.",
+    "He found the 4 in the corner of a page in the Marcus, and sat down on the kitchen floor with his back against the cupboard, because it seemed the right place to be told something.",
+    "There was a pencil line down the margin of the passage. Next to it, so faint Leo had to tilt the page to the lamp: DANNY?",
+    "Leo looked at the word for a long time. His grandfather had never, as far as he knew, said a word about Danny to him. Had never said a word about anything. But somewhere, at some point, he had sat with this page and thought of his grandsons.",
+    "The reading was not kind. It did not say Danny was right. It did not say he was wrong. It said something that felt more like an accountant going through a bill: here is what the thing did to you, and here is what your anger did to you on top of it, and the second number is bigger.",
+    "He thought about the afternoon. A message had cost him one second of reading. His anger over it had cost him the rest of the day, an appetite, a plate, and the best part of a meeting.",
+    "He did not answer. Not yet. But he opened the message, and rubbed out the line he had typed, and put in its place the only thing that was true: I’m sorry about the flat.",
+    "He did not send it. He left it in the box, a small light on a hill, and went to bed with the phone in the kitchen. It was a start. Tomas would have said it in three words, probably. Leo had needed eighty."
+   ],
+   "letterAfter": 6,
+   "letter": {
+    "text": "consider how much more pain is brought on us by the anger and vexation caused by such acts than by the acts themselves, at which we are angry and vexed",
+    "cite": "Marcus Aurelius, Meditations 11.18, trans. George Long",
+    "margin": "Tomas, in pencil: “DANNY?”"
+   },
+   "practice": "Write the angriest version of the reply you owe someone. Do not send it. Then write a second version with only one sentence in it, the truest one. Leave it unsent until tomorrow morning.",
+   "prompts": [
+    "What did the thing itself cost you, and what did your anger cost on top?",
+    "Who is the message you have not answered?",
+    "What is the one true sentence under the angry ones?"
+   ]
+  },
+  {
+   "n": 5,
+   "title": "The Bathhouse",
+   "story": [
+    "The flat was loud in the way that old flats are loud: the laundrette dryers underneath, the barber’s radio next door, the man upstairs who walked as if he were carrying a piano. On Friday evening all three were at it together.",
+    "Leo had planned to read. He had the Seneca on his knee and a mug going cold. He read one sentence, and the dryer thumped, and a song he half knew began in the barber’s, and he read the same sentence again. He felt, after ten minutes, the old conviction rising: it was the noise. He could not think in this place. He could not do anything in this place. If he had a quiet flat, a quiet life, a quiet hour, he would be someone different.",
+    "He nearly gave up. Instead, for no better reason than that the 5 was in the corner of the page, he turned to it.",
+    "The letter was from a man who lived over a public bath. Leo started laughing at the second line. By the fourth he had stopped. Seneca had been writing to a friend about all the noises: the man grunting over his weights, the slap of the masseur’s hand, the bathers shrieking and splashing, the hair-plucker with his voice like a gull, the pastry-seller, the sausage-seller, a whole city at his window. Leo had a laundrette and a barber and a piano. He felt, for the first time in a month, slightly overdramatic, and it was a pleasant feeling.",
+    "The old man had underlined something further down, in a firmer pencil than usual. Then he had drawn a little arrow from it to the margin and written a single word. Leo read it.",
+    "WORDS. That was the whole note.",
+    "He sat there with the mug. The dryer thumped. The barber’s radio played its song. And Leo noticed, slowly, as if looking at a thing in his own hand he had not known was there, that the noises were not the problem. The noises were not asking him for anything. It was never the dryer that wrecked his evening. It was the other noise, the one with words in it. The messages. The pings. The headlines. The man in the sports car telling him what he would never be. That was the sound he could not stand against, because it was always talking to him.",
+    "He took his mug to the window and opened it, which he had not done in weeks. The flat filled with noise. The whole street came in: a pigeon, a delivery van, the barber laughing at something, a child’s scooter on the pavement.",
+    "Nothing in it wanted him to answer.",
+    "He stood there for ten minutes with the window open and the cold air coming in on his hands, and did nothing but listen. It was not peace. But it was not an enemy either. It was just a street.",
+    "Afterwards he went back to the chair and read the page again, and the sentence that had been impossible an hour ago went in easily. The dryer was still thumping. He had barely noticed."
+   ],
+   "letterAfter": 4,
+   "letter": {
+    "text": "Words seem to distract me more than noises; for words demand attention, but noises merely fill the ears and beat upon them.",
+    "cite": "Seneca, Moral Letters to Lucilius, Letter 56, trans. Richard M. Gummere",
+    "margin": "Tomas, in pencil: “WORDS.”"
+   },
+   "practice": "For ten minutes today, open a window and listen to the street without doing anything else. Notice every sound that does not want you to answer. Then turn off one thing that does.",
+   "prompts": [
+    "What is the noise in your life that has words in it?",
+    "What is the noise that only fills your ears and asks for nothing?",
+    "What is one thing with words that you could silence for a whole evening?"
+   ]
+  },
+  {
+   "n": 6,
+   "title": "The Gym Bag",
+   "story": [
+    "The gym bag had been there since the second of the month, and Leo had stepped over it on eleven separate occasions. He had counted without meaning to.",
+    "It sat inside the door, a black holdall with a split zip, packed once, in a burst of resolve, with trainers and shorts and a towel that still had the shop’s fold lines in it. It was no longer a bag. It was a rebuke with a handle.",
+    "On Saturday afternoon he found the 6 in the corner of a page in the Epictetus and was annoyed to find the page was about figs.",
+    "It was a few lines, and Epictetus put them as a question. Would a fig tree be expected to have its fruit ready in an hour? And would a man expect the fruit of his own mind in so short a time, and so easily?",
+    "In the margin Tomas had written: FIGS TAKE TIME. And under that, almost squeezed off the page: SO DO BUSES.",
+    "Leo laughed out loud in the empty kitchen. It sounded strange, like a drawer opening in a house nobody lived in.",
+    "He had been waiting, he realised, to feel ready. He had thought the first session would be the beginning of a new man, and that the new man would have to arrive in the right shorts. Meanwhile the old man had stepped over a bag eleven times and called it a plan.",
+    "He did not go for an hour. He did not decide to build anything. He told himself, with the dryness of someone talking to a toddler, that he would go down to the gym on the corner and stay for ten minutes. He would not even change into the shorts.",
+    "The gym was empty apart from an old man in a grey tracksuit who was doing slow lat pulldowns with a face like a man reading the post. He did not look at Leo. He did not look at the mirror. Leo found a bench and did a set of something he half remembered, and his arms shook, and he did another, and nothing happened to his body at all. The mirror showed the same man. The weights were exactly as heavy as they had been in March.",
+    "He was out in eleven minutes. On the pavement outside, with his bag over his shoulder, he felt a small, ridiculous, undeniable pride, like a plant putting up one green shoot and daring anyone to notice.",
+    "On the way back, he realised he had not looked at the other man’s weights. He had not compared. He had stood in a gym for eleven minutes with a man who had clearly done this for forty years, and the whole time Leo had been in the only competition that was real.",
+    "It was not a fig. It was not even a flower. But he had planted something, and the old man’s pencil said what to do next, which was nothing, except to come back tomorrow."
+   ],
+   "letterAfter": 3,
+   "letter": {
+    "text": "Is then the fruit of a fig-tree not perfected suddenly and in one hour, and would you possess the fruit of a man's mind in so short a time and so easily?",
+    "cite": "Epictetus, Discourses 1.15, trans. George Long",
+    "margin": "Tomas, in pencil: “FIGS TAKE TIME.”"
+   },
+   "practice": "Choose the smallest version of the thing you keep stepping over. Ten minutes. Do it tomorrow at a set time and do not judge it. The only thing you are measuring is whether you came.",
+   "prompts": [
+    "What have you been stepping over?",
+    "What would the ten-minute version look like?",
+    "Who are you comparing yourself to, and why is that the wrong contest?"
+   ]
+  },
+  {
+   "n": 7,
+   "title": "Sunday Night",
+   "story": [
+    "By Sunday night the week had a shape, and Leo could see it for the first time because he was not standing inside it.",
+    "He sat at the kitchen table. The phone lay on the counter by the kettle, a rectangle of dark glass, patient as a dog. It had slept there for seven nights. He had not died of it. He had not even been very much bothered by it after Wednesday, which was either a sign of progress or a sign that he was a man who could be trained, like anything else.",
+    "The Seneca was open in front of him at the page with the 7 in the corner. The man who wrote it had been, if the notes were anything to go by, very rich, very tired, and very good at telling himself the truth in a short space.",
+    "Somebody had put a pencil tick against the line near the top. Not a line this time. A small, crisp tick, like a man ticking a job on a work sheet. Next to it: SUNDAY.",
+    "Leo thought about the old man doing this on Sundays, in a flat that smelled of engine oil and soap, with a stopped watch on the table and the telly off.",
+    "The idea was simple, almost insultingly so. You do not have to wait for the end of your life to see how things have gone. You can take a look at the account every night. See what went in, see what went out. Close the day.",
+    "He took a clean sheet of paper and wrote the date at the top. Then three headings, because three was what he could manage. WENT WELL. WENT BADLY. NEXT.",
+    "Under WENT WELL: The phone slept. I did not shout at Gareth. I went to the gym for eleven minutes. I looked at a fig and it was not about figs.",
+    "Under WENT BADLY: Still did not answer Danny. Spent forty minutes on the forum on Thursday after all. Ate cereal for dinner twice.",
+    "He read the second column back, and waited for the old feeling, the sinking one, the sense of being a case. It did not come. Written down, in a plain list, the bad things looked like what they were: a few lines in a ledger. They were not a verdict. They could be carried forward.",
+    "Under NEXT he wrote just one thing: Answer Danny. Then, because he was getting good at honesty, he added: By Wednesday.",
+    "He folded the paper and put it in the book at the page for Day 8. Seven days had gone. They were his, or at least he knew where they had gone, and that was nearly the same."
+   ],
+   "letterAfter": 3,
+   "letter": {
+    "text": "Let us postpone nothing. Let us balance life’s account every day.",
+    "cite": "Seneca, Moral Letters to Lucilius, Letter 101, trans. Richard M. Gummere",
+    "margin": "Tomas, in pencil: “SUNDAY.”"
+   },
+   "practice": "Tonight, take a sheet of paper and write three headings: WENT WELL, WENT BADLY, NEXT. Fill each with real lines, not fine ones. Fold it and put it somewhere you will find it tomorrow.",
+   "prompts": [
+    "What went well this week that you would normally skip over?",
+    "What went badly, written as plainly as a line in a ledger?",
+    "What is the one thing you will carry forward, and by when?"
+   ]
+  },
+  {
+   "n": 8,
+   "title": "Everyone Else",
+   "story": [
+    "On Monday, at ten to one, Leo allowed himself the phone.",
+    "It was a rule he had made on Saturday, with the pride of a man making a law: the phone slept in the kitchen at night, and at work it was permitted for ten minutes after lunch. He sat on the low wall behind the car park with a sandwich and opened it as though checking the weather in other people’s countries.",
+    "Callum had bought a house. There was a photograph of a key in his hand and a grin so wide it looked sore. Priyesh, who had sat behind Leo in Geography and drawn horses in the margins of his exercise book, was now a Director of something, in a blazer, with a lanyard. Somebody Leo had shared a flat with at nineteen had run a half marathon for charity and raised four thousand pounds, and had used the word “humbled” twice.",
+    "Leo ate his sandwich. The sandwich tasted of nothing. He scrolled on, and his shoulders rose a little with every photograph until they were nearly at his ears, and the feeling arrived that he knew so well it had practically a smell: the feeling of standing at the back of a room full of people who had been given a handout he had never received.",
+    "What was it his grandfather used to say? Nothing, of course. He never said it. Tomas had mended buses for forty-one years, lying on his back on a creeper board under the belly of a thing that weighed eleven tons, and the only thing he could see was the bolt in front of his face.",
+    "He found the 8 in the corner of a page of the Marcus that evening, at the kitchen table, with the phone on its counter. The page had been written for a man at the summit of the world, an emperor with armies and a city of a million people and every neighbour’s business at his fingertips. He had written this for himself, to keep himself from looking sideways.",
+    "Beside it Tomas had drawn two short pencil lines, as if on either side of a road, and between them, in capitals so small they might have been a note to himself on a repair sheet: EYES FRONT.",
+    "Leo read it slowly. He had always thought that the question was how to catch up. He had never once considered that the question might be where to look.",
+    "He did not need Callum’s house. He did not even want it, not really; he had a flat, and a laundrette beneath it, and a fridge with an envelope on the front. What he wanted was to feel that his life was moving, and the only motion he had ever measured it against was someone else’s. The comparison had been the whole noise. Under the noise there was nothing at all, just a man in a kitchen with a pencil.",
+    "He turned the page over and wrote on the back of the Sunday sheet, under NEXT: One bolt. Then, because he was a person of method, he added what the bolt was: Answer the email from Ines properly. Eat lunch without a screen.",
+    "It was not much. But it was in front of his face, and he could reach it."
+   ],
+   "letterAfter": 6,
+   "letter": {
+    "text": "How much trouble he avoids who does not look to see what his neighbor says or does or thinks, but only to what he does himself, that it may be just and pure;",
+    "cite": "Marcus Aurelius, Meditations 4.18, trans. George Long",
+    "margin": "Tomas, in pencil: “EYES FRONT.”"
+   },
+   "practice": "Choose one task for tomorrow and write it where you will see it. Every time you catch yourself glancing at someone else’s road, put a hand flat on the table and bring your eyes back to the one bolt in front of you.",
+   "prompts": [
+    "Whose life have you been checking this week, and what did it cost you?",
+    "What is the one bolt in front of your face?",
+    "What would you do with an hour if nobody could see it?"
+   ]
+  },
+  {
+   "n": 9,
+   "title": "The Comment",
+   "story": [
+    "“Nice of you to join us,” Gareth said, and it was 9:02.",
+    "He said it lightly, to the room, not unkindly, as men say such things. Eleven people looked up, and then looked down again, and the meeting went on. Leo sat in his chair with his coat still half on and felt the old burn climb the back of his neck.",
+    "It was a very small thing. He knew it was a very small thing. He had been two minutes late, because the bus had stopped at a light, and Gareth had been making the same joke about lateness since 2019, usually at the expense of whoever was nearest. And still, the whole meeting went past him as if through glass. He heard nothing about the quarter. He rehearsed, instead, a speech in which he said to Gareth, mildly and with devastating clarity, exactly what kind of man Gareth was.",
+    "All afternoon it stayed lodged in him. By four o’clock the sentence had grown. Nice of you to join us had become: you do not matter, you are not reliable, you are the kind of person who is always a bit late to everything, to the job, to the life, to his own grandfather’s flat.",
+    "That last part was not Gareth’s, of course. Gareth knew nothing about it. That part Leo had brought himself.",
+    "The 9 was in a thin, short page in the Epictetus that evening. He had been reading it standing up, in his coat, while the kettle boiled.",
+    "He got to the middle of it and stopped.",
+    "There was no mark in the margin this time. There was only, under the passage, a small neat tick, the kind Tomas used at the end of a job. As if the old man had been through it, and tested it, and found it sound.",
+    "Leo put the book down on the counter and did something he had never done. He tried to replay the meeting like a recording. Not what it had felt like; what had actually come out of the air. A man had said six words. The words were: Nice of you to join us. That was all that existed. Everything after that was Leo’s, built from scratch in his own head, with materials he had supplied.",
+    "It was almost funny. He had been insulted by a man for seven hours, and the man had only spoken for two seconds. The other seven hours and fifty-eight minutes had been his own.",
+    "He wrote the six words on a card and underneath wrote, in plain biro: He said these. I added the rest.",
+    "He did not feel the burn go out of his neck. But he felt, for a moment, that he could see where it started, and where it stopped being anyone’s fault. Gareth had thrown a pebble. Leo had built a wall out of it, and then lived inside."
+   ],
+   "letterAfter": 6,
+   "letter": {
+    "text": "it is not he who reviles you or strikes you, who insults you, but it is your opinion about these things as being insulting.",
+    "cite": "Epictetus, Encheiridion 20, trans. George Long",
+    "margin": "Tomas, in pencil: “SIX WORDS. NO MORE.”"
+   },
+   "practice": "The next time something stings, write down only what a camera would have recorded: the exact words, the exact action. Then, on a second line, write the verdict you added. Read both lines aloud.",
+   "prompts": [
+    "What did someone actually say or do this week, with nothing added?",
+    "What did you add to it, and where did you get the materials?",
+    "What would you feel if you had only the first part?"
+   ]
+  },
+  {
+   "n": 10,
+   "title": "Three A.M. Again",
+   "story": [
+    "At 3:07 on Thursday morning, Leo was awake in the dark and certain that his life was over.",
+    "It came in the usual order. First the restructure, which would take his job. Then the money, which would run out by March. Then the flat, which would go to somebody who did not leave their gym bag in the doorway. Then the long walk back to his mother’s, with a rucksack, past the school he had once been good at. The message from Danny stood at the end of the sequence like a final unpaid bill.",
+    "He had not answered it by Wednesday. It was Thursday now, and he had not even tried. He lay there and added it to the pile, and the pile was heavier than the bed.",
+    "He did not go to the phone. The phone was in the kitchen, and the kitchen was a long way off at this hour, and anyway there was nothing on it that could help. He got up instead and turned on the lamp and took the book from the sill where he had left it.",
+    "The 10 was in the corner of a page of the Seneca, folded back on itself. When he opened it, he found something he had not seen on any other page. Down the whole margin ran a column of tiny tally marks, in groups of five, with a stroke through each group. He counted them. There were thirty-seven strokes. At the bottom, small, in capitals: HOW MANY CAME?",
+    "He understood it in about four seconds. He sat on the edge of the bed with the page in his hand and the lamp throwing his shadow across the wall.",
+    "Seneca had written it to a man who was afraid of a trial, and a ruin, and a death, and all the things a man is afraid of at three in the morning. And he had told him, very gently, as one friend to another, that most of it was not there.",
+    "Leo took a pen. On the back of the Sunday sheet he drew three columns. In the first he wrote the fears. In the second he left a space for whether they had happened. In the third, what he had done about it.",
+    "He did not have to guess, because he had been afraid before. There had been the exam in the spring, when he had been certain he would fail, and he had scraped a pass. There had been the winter his mother lost her job. There had been Maya, whom he had been afraid of losing for months before he lost her, and had spent every one of those months already grieving a thing that was still in the room.",
+    "Most of the things he had been afraid of had never come. The ones that did had come in a different shape, and he had survived it. He wrote CAME? at the head of the second column and sat looking at the line of blanks.",
+    "The restructure was not a fact. It was an email with a lot of words in it. His money would last until March at the rate he was spending it now, and he had not yet looked at what he was spending it on.",
+    "He put the pen down at four. The window was still black. But he turned off the lamp, and lay on his back, and the fear was there as before and it was not quite as big, in the way a thing is not quite as big when you have measured it."
+   ],
+   "letterAfter": 6,
+   "letter": {
+    "text": "There are more things, Lucilius, likely to frighten us than there are to crush us; we suffer more often in imagination than in reality.",
+    "cite": "Seneca, Moral Letters to Lucilius, Letter 13, trans. Richard M. Gummere",
+    "margin": "Tomas, in pencil: “HOW MANY CAME?”"
+   },
+   "practice": "When the next fear arrives, take a sheet and draw three columns: FEARED, CAME, WHAT I DID. Fill in five old fears from your own life first. Then add tonight's, and look at the shape of the page.",
+   "prompts": [
+    "What are you afraid of that has not happened?",
+    "Of the things you have feared before, how many came, and how many came as you pictured them?",
+    "What is one real thing you can do about tonight's fear in the morning?"
+   ]
+  },
+  {
+   "n": 11,
+   "title": "Maya",
+   "story": [
+    "There was a grey hoodie at the back of the wardrobe, behind the winter coats, and for six months Leo had been walking around it.",
+    "It was not his. It was Maya’s. It had a small hole in the cuff where she chewed it when she was reading, and a faint smell that he could not describe and could always identify, like a room in a house you grew up in. She had left it in March, in the middle of an ordinary week, along with a toothbrush, a book on the history of salt, and the sentence “I want to feel like someone’s priority, and not someone’s bookmark.”",
+    "It had not been cruel. That was the hard part. She had said it in the kitchen, kindly, with her coat on, and he had said something about how he was just very busy, and she had nodded as though that were the answer to a different question. He had not been angry. He had been, for about eight months, slowly and quietly absent.",
+    "On Thursday evening he took the hoodie out. He did not intend to. He had been looking for a screwdriver. It came out in his hand with a clink of hangers, and he stood there in the dim bedroom and held it to his chest like a person holding a dead bird.",
+    "He took it into the kitchen. He sat down with the 11 page open on the table and the hoodie on the next chair like a guest.",
+    "It was one of the shortest pages in the book. Leo read it twice, because it only took a moment, and then a third time because it did not seem to be talking to him. It seemed to be talking to a different Leo, a calmer one, who had already learned it.",
+    "Tomas had put a heavy pencil line under one word and left nothing else on the page. The word was restored.",
+    "In the end it was not the passage that undid him. It was the thought of his grandfather, who had lost a wife at fifty-six and had gone back to work on the Monday, and who had never, as far as Leo knew, said she was gone. Tomas had said, once, at a family lunch, in the voice of a man giving the time: “I had her thirty-one years.” Then he had passed the potatoes.",
+    "Had. It was the other word. It had taken Leo most of the year to hear it.",
+    "He had lost Maya. That was what he had been saying to himself every morning since March, in the voice of a man reporting a theft. And it had made him bitter and had made her into a thing that had been taken from him by some invisible hand.",
+    "But she had not been taken. She had been given, and she had come, and she had stayed for almost two years, and she had given him a great many things: a book on salt that he had actually enjoyed, a way of laughing at himself, a trip to the coast in the rain. And he had not noticed that he was being given them. Now they were being returned.",
+    "He folded the hoodie and put it in a bag. He did not send a message yet. But he wrote a line on a card and put it in with the hoodie, in his own hand: Thank you for the two years."
+   ],
+   "letterAfter": 6,
+   "letter": {
+    "text": "Never say about any thing, I have lost it, but say I have restored it.",
+    "cite": "Epictetus, Encheiridion 11, trans. George Long",
+    "margin": "Tomas, in pencil: “HAD HER THIRTY-ONE YEARS.”"
+   },
+   "practice": "Choose one thing or person you describe as “lost.” Finish this sentence on paper: “I was given ___, and I return it with thanks.” Write three lines and read them back slowly.",
+   "prompts": [
+    "What do you talk about as lost that was really given?",
+    "What did that person or thing give you that you did not notice at the time?",
+    "Is there something to return, with thanks, in words or in a bag?"
+   ]
+  },
+  {
+   "n": 12,
+   "title": "Out of Bed",
+   "story": [
+    "The alarm went at ten past six on Friday, in total darkness, and Leo did what he had done every morning since he was fourteen. He turned it off and told himself it was a negotiation.",
+    "It was not a negotiation. It was a man lying under a duvet, in the dark, inventing excuses with great skill. He was tired. It was too early. It was cold, and the floor was colder. There would be time to do it later. The very thought of the bus, the office, the screen and its small bright demands lay on his chest like a sandbag.",
+    "He did, though, know the next move. The book was on the bedside table and the little 12 was in the corner, and for the first time in his life he had a page that was waiting for him specifically in this exact misery. He lay on his side and read it by the light of a torch.",
+    "Tomas, who had risen at half past four for forty-one years, had left no mark in the margin of this page. He had not needed one. At the very top, where the page began, the old man had drawn something in pencil and then half rubbed it out: a small bus, in profile, with its wheels turning.",
+    "It was a very short reading. A man in a bed. A voice that said it was warm in here. Another voice that said: and have you been made for this, to lie in the covers and keep warm?",
+    "The odd thing was that the book did not tell him to be disciplined. It did not call him lazy, or mention tough men, or sunrise. It said nothing about willpower. It said, only, that he was getting up for the work of a human being, and asked why he was dissatisfied to be doing the thing he was made for.",
+    "Leo thought about it. He thought about what a human being did. A human being fed the neighbour’s cat, and sent the email, and answered a brother. A human being got out from under the warm and went and stood at a kitchen counter. It was not much. It was not the Colosseum. But it was work, and it was his, and nobody would do it if he stayed in bed.",
+    "He counted to three, which was cheating, and put his feet on the floor.",
+    "The cold came up through his heels like news. For a moment he stood there with his hands on his thighs, a man in a T-shirt in an unlit room, perfectly ridiculous, and then he went to the kitchen and put the kettle on and stood beside the phone, which was where it had slept. It lay on the counter, face down, dark and dumb. It was a quarter past six. The day had not yet asked him for anything.",
+    "The man from upstairs came down the stairs with his piano feet and stopped on the landing, surprised to see the kitchen light on below. Leo raised his mug through the open door, an absurd little toast, and the man raised a hand, and went out into the dark with his bag.",
+    "It was nothing. It was not a story. But he had been up before the world and nothing had come and taken him, and the page said that was all it was, a person getting up to do the work of a person. He drank the tea standing. It tasted, he noticed, of tea."
+   ],
+   "letterAfter": 2,
+   "letter": {
+    "text": "when thou risest unwillingly, let this thought be present,—I am rising to the work of a human being. Why then am I dissatisfied if I am going to do the things for which I exist and for which I was brought into the world? Or have I been made for this, to lie in the bed-clothes and keep myself warm?",
+    "cite": "Marcus Aurelius, Meditations 5.1, trans. George Long",
+    "margin": "Tomas, in pencil: “UP.”"
+   },
+   "practice": "Tonight, put your phone and your shoes where you will see them in the morning. When the alarm goes, count three and put your feet on the floor. Before you do anything else, say aloud one human thing you will do today.",
+   "prompts": [
+    "What is the first lie you tell yourself in bed?",
+    "What is the work of a human being, for you, today?",
+    "What changes if you simply count three and get up?"
+   ]
+  },
+  {
+   "n": 13,
+   "title": "Enough",
+   "story": [
+    "The trainers were a hundred and forty pounds, reduced from two hundred and ten, in a shop that smelled of rubber and ambition.",
+    "They were white and grey with a thin stripe of orange, and they sat on a shelf at eye level in the bright light as if they had been waiting. Leo stood in front of them for four minutes on Saturday with a hand basket on his arm. He did not need them. He had a pair, grey, a bit scuffed, which he had bought in a rush two years ago and which had done exactly what shoes do. The new ones would not make him run any faster. Probably.",
+    "He knew it was a story. He knew that in the story, a man bought the shoes, and went home, and became the person who had the shoes. A fresh start with a receipt. He had bought the same story a number of times. There was a rowing machine in his mother’s garage that proved it.",
+    "He put them in the basket. He walked to the till. He stood in the queue behind a woman with a pushchair and felt, very distinctly, the tightness at the top of his chest that he used to get before an exam, the feeling of being on the edge of something and about to be told he had missed it.",
+    "He took them out of the basket and put them on the shelf by the till, with a casual air, as if he had never held them. Then he walked out, and nobody stopped him, and nobody gave him a medal.",
+    "He found the 13 that afternoon in the Seneca. It was a short page, plain, from a man who, as far as Leo could tell, owned enormous amounts of property and spent most of his life explaining to his friends that it was beside the point.",
+    "Tomas’s pencil marks were light on this one. A faint line down the side, and a word: ENOUGH. It was a word he had apparently found worth writing in capitals. Next to it, as if answering a question, was a short list in a hand that was not the usual square one. It had been written with an unsteady, much older pencil. Two shirts. One good coat. The flat. A bus pass.",
+    "Leo sat with the list for a long time.",
+    "Everything Tomas had owned had fitted in a single box, and then a flat, and a stopped watch. He had not been a poor man. He had been a man who had stopped counting. That was a very different thing, and it seemed to be the one the page was talking about, as if wealth and need had nothing to do with it, and what you had was only a question of whether you were still reaching.",
+    "It was easy to think this on a sofa. Leo made himself take the idea to the test. He took out the envelope, turned it over, and wrote at the top: ENOUGH. Underneath, in a column, he wrote the things that his twelve-year-old self would have given anything to be told he would have: A bed that was his. A job. A mother who rang on Sundays. A brother who had cleared a flat on his own and still sent the message. Shoes that fit.",
+    "He looked at the last one. He looked down at his scuffed grey trainers, which were by the door, beside the black holdall.",
+    "They would do. They would do for another year."
+   ],
+   "letterAfter": 6,
+   "letter": {
+    "text": "not the man who has too little, but the man who craves more, that is poor.",
+    "cite": "Seneca, Moral Letters to Lucilius, Letter 2, trans. Richard M. Gummere",
+    "margin": "Tomas, in pencil: “ENOUGH.”"
+   },
+   "practice": "Write ENOUGH at the top of a page. List five things you have that your younger self would have called a miracle. Before you buy anything this week, read the list.",
+   "prompts": [
+    "What do you believe you need that you already have a version of?",
+    "What would your twelve-year-old self say about your list?",
+    "What are you still reaching for, and what is it covering?"
+   ]
+  },
+  {
+   "n": 14,
+   "title": "Rain",
+   "story": [
+    "It rained on Sunday. It rained the way it only does when a man has made a plan.",
+    "The plan had been simple: a run, the first proper one, five kilometres by the canal, in the grey trainers, at nine o’clock. He had put the clothes out the night before. He had even told himself what music to play. And at ten to nine the window was streaming and the sky was the colour of a wet slate, and every part of him, every sensible, tired, warm part, said: that’s that, then.",
+    "He stood in the kitchen with a mug and felt the plan go, with the small deflating sound of a thing that was never going to happen. It would have been so easy. It was Sunday. Everybody knew about the weather.",
+    "The 14 in the corner of the Marcus page was a single line, in pencil, heavy and slanted, as if drawn on the move. Under the passage, in Tomas’s capitals: BUSES RUN IN RAIN.",
+    "Leo read it standing by the kettle. It was one of those passages you realise, a moment after reading, you have been reading your whole life without knowing it. The mind turns whatever stands in its way into something that moves it forward. The obstacle on the road becomes the road.",
+    "He thought, without wanting to, of an old man lying on a wet garage floor under a bus at half past five on a January morning, with a torch in his teeth, and no intention at all of waiting for better weather.",
+    "He put his shoes on.",
+    "He ran for eleven minutes before he stopped being angry, and for seventeen before he started to like it. The canal path was empty, and the rain came across it in sheets, and it was cold and it hurt, and the weather had removed from the world every possible reason for anybody to watch him. There was nobody on the towpath to be better than. He ran like a man being let off a lead.",
+    "He did not make the full five. At about three kilometres a bus, a big red old thing, went over the bridge above him, throwing up a fan of spray, and he found that he had stopped and was looking up at it, with the water running into his eyes. He turned and walked back the long way, past the depot on Hollis Road, a low brick building with the gates open and a light on in a small office.",
+    "He did not go in. He stood by the gates for a minute with his hands on his knees, steaming. It was the first time since the funeral that he had seen the place. A man in a high-vis coat was hosing the forecourt as if it had not been raining for six hours.",
+    "It would have been very easy to go back to bed. It was almost funny. The thing that should have stopped him had been the thing that took him here.",
+    "By the time he reached home he was soaked to the skin and ridiculously happy, and had no earthly idea why. He stood in the hall dripping onto the mat, in front of the bag, and said out loud, to nobody, “Fine.”"
+   ],
+   "letterAfter": 3,
+   "letter": {
+    "text": "for the mind converts and changes every hindrance to its activity into an aid; and so that which is a hindrance is made a furtherance to an act; and that which is an obstacle on the road helps us on this road.",
+    "cite": "Marcus Aurelius, Meditations 5.20, trans. George Long",
+    "margin": "Tomas, in pencil: “BUSES RUN IN RAIN.”"
+   },
+   "practice": "Next time a plan collapses, stand still for a breath and ask one question: what does this make possible that was not possible before? Then do the smallest version of that thing.",
+   "prompts": [
+    "What plan has been rained off recently, and what did you do with the hour?",
+    "What is standing in the way of something you want, right now?",
+    "What would it be to treat that thing as the road?"
+   ]
+  },
+  {
+   "n": 15,
+   "title": "Cold Water",
+   "story": [
+    "The shower in Leo’s flat took ninety seconds to get hot, and on Monday morning he decided not to wait for it.",
+    "This was not a decision, strictly speaking. He had been reading, on the bus, a page about a Roman who set aside a few days at a time to live on almost nothing: the plainest food, the roughest clothes, the hardest bed. It sounded to Leo like a very particular kind of madness, the kind that only the rich can afford, since they have the choice. But the page had a pencil line next to it, and a little 15 in the corner, and the line was under a question.",
+    "Is this the condition that I feared?",
+    "It was a small question. It had a way of sounding smaller each time he read it. He thought of the things he had spent whole years of his life avoiding: the cold, the hunger, the embarrassment of being seen in a bad coat. And he thought of the old man in the pencil capitals beside it, who had written, in the margin: TRY IT.",
+    "So on Monday morning, at ten to seven, he stood in the bathroom with his hand on the tap and a feeling in his stomach like the top of a high wall, and turned it to cold.",
+    "The first three seconds were unspeakable. His chest locked. A sound came out of him that his neighbour must have mistaken for a death. The water hit his shoulders like a thrown plank and every cell in his body filed a complaint in unison. And somewhere under the shouting there was a clear small voice, which was his own, saying: Is this the condition I feared?",
+    "It was. It was exactly the condition. It was cold water on a man for thirty seconds. It was no more than that. He stood there with his teeth clenched and his hands braced on the tiles, and he watched the fear for a moment as though it were standing a little way off, a large thing, a bit overdressed, now seen in daylight to be wearing a very small hat.",
+    "He laughed. It came out as a gasp. He turned off the tap at forty seconds, which was embarrassingly short, and got out, steaming, and stood on the mat with his skin burning like a good slap. It was twenty past seven. The day had not even started, and already he had done something that scared him and found it had been mostly an idea.",
+    "He ate porridge for breakfast, with no sugar, for no reason except that the page had said plain food and he was in the mood to be slightly absurd. He wore the old coat to work, the one with the cuff that had gone. Gareth looked at it and said nothing, which was a small miracle in itself.",
+    "At lunch he realised what he had been doing for years. Whenever a thing frightened him, he made a rule to avoid it, and then he forgot it was a rule, and began to believe that the thing was simply the way the world was. Cold was bad. Early was bad. Plain food was bad. A whole house of small rules, and he had been living in it with the heating on.",
+    "In the evening he went back to the bathroom and turned the tap once more, and stood in it for a minute. Nothing in him complained this time. He counted to sixty, and when he stepped out he felt as though he had been handed back something that had always been his."
+   ],
+   "letterAfter": 1,
+   "letter": {
+    "text": "Set aside a certain number of days, during which you shall be content with the scantiest and cheapest fare, with coarse and rough dress, saying to yourself the while: “Is this the condition that I feared?”",
+    "cite": "Seneca, Moral Letters to Lucilius, Letter 18, trans. Richard M. Gummere",
+    "margin": "Tomas, in pencil: “TRY IT.”"
+   },
+   "practice": "Choose one small discomfort you have been dodging: thirty seconds of cold water at the end of a shower, a plain meal, a walk without headphones. Do it tomorrow. When it is at its worst, say, “Is this the condition that I feared?”",
+   "prompts": [
+    "What small discomfort have you made into a rule?",
+    "When you did it, or when you think about doing it, how big was the thing really?",
+    "What else is wearing a very small hat?"
+   ]
+  },
+  {
+   "n": 16,
+   "title": "The Long Way Home",
+   "story": [
+    "On Tuesday the bus was twelve minutes late, and Leo got off at the third stop and walked.",
+    "He had not planned it. But the bus had stood at the lights with its engine ticking and its windows steamed, and the people on it had the look of passengers on a ship that has stopped for reasons nobody will say. And he was twenty-six and had two working legs and a bag, and the walk was three miles.",
+    "The streets at six o’clock were full of the evening: shop shutters coming down, kids on bikes, a man selling roses from a bucket outside the station. He walked fast for the first mile. He walked slower in the second, because it had turned into a pleasure. In the third, his feet hurt a bit and he was strangely proud of them.",
+    "He had been doing it all week, or nearly. The cold shower on Monday. The gym on Saturday and Sunday for eleven minutes, then fifteen, then twenty. The porridge. The phone in the kitchen. Nothing worth writing about. But he had been, on each of those occasions, slightly more of a man who did these things than the day before, and he was beginning to suspect that was all there was to it.",
+    "The 16 was in the Epictetus, in a part of the book where the margin was almost black with pencil. It was clearly one of the old man’s favourite pages. There was a line under almost every sentence, and one whole paragraph had been bracketed twice, as if he had gone back to it on a bad day. In the very margin, in the capitals: THE HABIT OF WALKING BY WALKING.",
+    "Leo read the lines with his coat still on. They were almost embarrassingly simple. Nobody becomes anything by thinking about it. A man becomes a runner by running, and a reader by reading, and a writer by writing. The person you are is only the sum of the little actions you repeat, and when you stop, the person goes.",
+    "He thought about the message from Danny. It was the thing he had been avoiding for two weeks. And he understood, sitting on the edge of the sofa with his boots still on, that he had been trying to become a man who answered his brother by feeling like one. He had been waiting for the feeling to arrive, as if it were a parcel. But there was only one way a man became someone who answered a message. He answered one.",
+    "Not that one, not yet. Maybe not this week. But he had another message in the phone, from his mother, that he had read on Friday and not replied to, a photograph of a cake with a question mark. He went into the kitchen and picked up the phone, which was a surprise to both of them, and wrote: Looks amazing. I’ll bring something. L x.",
+    "It took nine seconds. He put the phone back face down, exactly where it had been.",
+    "It was a very small repetition. It was a walking step, the first in a different direction. But he felt it take, somewhere underneath the ordinary day, like the click of a bolt going home."
+   ],
+   "letterAfter": 4,
+   "letter": {
+    "text": "the habit of walking by walking, the habit of running by running. If you would be a good reader, read; if a writer, write.",
+    "cite": "Epictetus, Discourses 2.18, trans. George Long",
+    "margin": "Tomas, in pencil: “WALKING BY WALKING.”"
+   },
+   "practice": "Pick one small action of the person you want to be, such as answering a short message, doing one press-up, writing one line. Do the smallest possible version of it today, and again tomorrow. Count the days.",
+   "prompts": [
+    "Who are you trying to become by feeling, rather than doing?",
+    "What is the smallest repetition that belongs to that person?",
+    "What would a week of that do?"
+   ]
+  },
+  {
+   "n": 17,
+   "title": "Fewer Words",
+   "story": [
+    "On Wednesday Leo said as few words as possible.",
+    "He had not announced it. It was just a thing he had been turning over since breakfast, a line in the old Epictetus about silence being the general rule, and he thought he would try it as one tries a coat on: for the morning, to see if it fitted. The whole of the first half-hour he said only what was needed. Good morning. Yes. Tea, please. He felt like a tourist in his own life.",
+    "The meeting was at ten. He sat at the end of the table with his hands folded and listened. It was the first time in months he had heard what other people were saying without composing his next sentence. Gareth was holding forth about a deadline, and then about a different deadline, and then about the way things used to be done, and as the minutes went by Leo noticed that he could feel the exact shape of the noise. It was not an argument. It was a man filling a silence, because silence was frightening.",
+    "He had done it himself a hundred times. He had talked through whole dinners, whole dates, with the air of a man trying to keep a boat afloat by bailing it with his mouth.",
+    "He thought, with a flash, of his grandfather. Tomas had said perhaps forty words a week. Leo had always taken it as a failing, a sort of closed door, a thing the family had to forgive. But the old man had been in the room for all of it, listening, and Leo had never once felt that Tomas was not paying attention. It occurred to him now that what he had called silence might have been very full.",
+    "The 17 was there in the margin of a page in the Epictetus, and the pencil line next to it was longer than he had expected. Tomas had written, with the heaviness of long experience: SAY LESS. NOTICE MORE. And under it, in a different pencil: LISTEN TO THE BUS.",
+    "Pia, from the data team, caught him in the corridor at four. She was twenty-three, in her first job, in a jumper too big for her, and she stood there with a laptop against her chest and said, “Can I ask you something?” He said, “Of course.” And then he did the thing that the day had taught him, which was to say nothing at all, and let the silence go on a second longer than was comfortable.",
+    "She looked at him. And then she told him, in a rush, that she was not sure she was good at this, that she had made an error in the quarterly file and had been too frightened to say so for a week, and that she had not known who to tell.",
+    "Leo was quiet for a moment. The corridor was empty and smelled faintly of carpet cleaner.",
+    "“Thank you for telling me,” he said. It was five words. He had never spent five words so well.",
+    "They went and looked at the file together. It was an easy fix. At the end of it she said, “You’re the first person here who’s not just waited for me to stop talking,” and he said nothing, because there was nothing it would have improved."
+   ],
+   "letterAfter": 5,
+   "letter": {
+    "text": "And let silence be the general rule, or let only what is necessary be said, and in few words.",
+    "cite": "Epictetus, Encheiridion 33, trans. George Long",
+    "margin": "Tomas, in pencil: “SAY LESS. NOTICE MORE.”"
+   },
+   "practice": "In one conversation today, ask a question and then wait. Count five slow breaths if you need to. Do not fill the gap. Notice what people say when the silence is allowed to stay.",
+   "prompts": [
+    "How much of your talking is filling a silence?",
+    "Whose silence have you misread as absence?",
+    "What did you hear the last time you really let someone finish?"
+   ]
+  },
+  {
+   "n": 18,
+   "title": "The Hard Conversation",
+   "story": [
+    "On Thursday morning Leo had to tell Pia that the same file had gone wrong again.",
+    "He had put it off for most of the day before. It was not a disaster. A column had been misread and a total double-counted, and the director’s summary now said a figure that was twelve thousand pounds out. It had been caught by Ines herself, in a tone of ice. And Leo was the one whose name was at the bottom of the review, and who had told Pia, on Wednesday, that it would be all right.",
+    "He felt two things at once. First, a hot little flame of irritation, the kind that wants to say: this is the second time. And, beneath it, something that surprised him, a fear that he was going to be the kind of person who said it.",
+    "He remembered the man who had taught him to do this job. Not Gareth. A tired, mild man called Ken, who had left two years ago, and who had once looked at a catastrophe of Leo’s with no change in his expression whatever, and said, “Right. Show me where it went off.” And they had gone through it together, and Leo had learned more in twenty minutes than in the previous three months.",
+    "The 18 was a short page in the blue Marcus, with a line down the whole length of the margin and the pencil mark very sharp. Beside it Tomas had put two words, and underlined the first: TEACH, THEN BEAR.",
+    "It was almost a joke. It was the whole of the thing. If you can, show them the way. If you cannot, remember that patience was given to you for exactly this. There was no third column for making them feel it.",
+    "“Do you have a minute?” he said to Pia, at half past ten, in the same corridor, with the same carpet. He had written three sentences on the back of his hand in biro, which he thought was the most Stoic thing he had ever done. What happened. What I need. What I can do.",
+    "She went white. “It’s the double count, isn’t it. I knew I’d do it.”",
+    "“It’s a double count,” Leo said. “It’s fixable. Show me where it went off.”",
+    "They stood at the monitor together and went down the file. Her mistake was a real one, an easy and a human one. She had trusted the formula in the sheet she had been given. He showed her how to check the last cell against the first. He showed her how he had once made exactly the same error, in March, and not told anyone.",
+    "It took eleven minutes. By the end of it she was explaining the check back to him, with her finger on the screen, faster than he could follow.",
+    "“I’m sorry,” she said. “It won’t happen again.”",
+    "“It might,” said Leo. “That’s allowed. Just tell me sooner.” And he felt, with surprise, that he meant it, and that the flame had gone out somewhere along the way without his having had to put it out."
+   ],
+   "letterAfter": 4,
+   "letter": {
+    "text": "If thou art able, correct by teaching those who do wrong; but if thou canst not, remember that indulgence is given to thee for this purpose.",
+    "cite": "Marcus Aurelius, Meditations 9.11, trans. George Long",
+    "margin": "Tomas, in pencil: “TEACH, THEN BEAR.”"
+   },
+   "practice": "Think of a hard conversation you owe someone. On a card, write three sentences: what happened, what I need, what I can offer. Say them aloud once. Then have the conversation within two days.",
+   "prompts": [
+    "Who do you need to correct, and what have you been telling yourself about why you cannot?",
+    "What would it be to show them rather than to blame them?",
+    "Who once did this kindly for you?"
+   ]
+  },
+  {
+   "n": 19,
+   "title": "Ruth",
+   "story": [
+    "The depot on Hollis Road smelled the way Leo remembered it: diesel, wet concrete, the sweetish edge of old tea.",
+    "He went on Friday at five, with the book in his coat. The gates were open. A fleet of buses stood in rows under the sodium lights with their faces blank and their destination boards dark, like a congregation. A man in a high-vis jacket nodded at him without interest and went on with what he was doing, which was kicking a tyre.",
+    "The office was at the back, a glass box on stilts, with a heater going and a woman at the desk who was perhaps sixty-five and doing a crossword in biro. She looked up. She looked at Leo for three whole seconds, and then she took her glasses off and said, quite calmly, “You’ve got his ears.”",
+    "Her name was Ruth. She had been the depot’s dispatcher for thirty-four years. She made him tea in a chipped mug with a bus on it and sat him down in a chair that had clearly been somebody’s for a long time.",
+    "“He used to sit there,” she said. “Tea break, ten o’clock. Every day for thirty years. With a little book.”",
+    "Leo said that he had the book. He took it out, and she did not take it from him, but looked at the soft cover, the gilt almost worn away, and nodded slowly, as if confirming the date of something.",
+    "“I thought he left it to you,” she said. “He said he would.”",
+    "She told him things then, in no order, and Leo sat very still. How Tomas had once got a bus going in the snow at half past four in the morning, on his own, with a hairdryer and a length of washing line, and refused to be thanked. How he had left a flask of tea on her desk every Monday for thirty-one years without a word, because the year her husband had gone into hospital she had forgotten to eat. How he had a way of listening that made a person tell him things they had never intended to tell anyone.",
+    "“Forty words a week,” Leo said.",
+    "“Is that what they’re saying now?” She laughed, a short, dry sound. “He said all he needed. He talked about you boys more than you’d think.”",
+    "Leo looked down into the mug. It was a ridiculous thing to feel at his age, in a glass box, in front of a stranger. It felt like having a hand put on the back of his head.",
+    "“Could I ask,” he said eventually, “about the watch? It stopped at ten to six.”",
+    "“Ten to six,” said Ruth. “That’s when his shift began. Ten to six, to the minute. The day he retired he took it off and set it on my desk and said, ‘Well, that’s that, then.’ I never saw him wind it again.”",
+    "She took out a battered tin from a drawer, and in the tin there was a spanner, an old one, black with age and rubbed bright where a thumb went. “Take it,” she said. “He’d want it in a hand.”",
+    "He found the 19 in the Marcus on the bus home, and it was like being told by a stranger a thing he had known for years: that a person is a long list of those who were good to him, and that most of them never made speeches.",
+    "On the step, as he left, Ruth said, “Same time next Friday. I’ll put the kettle on.” It was not a question, and he did not treat it as one."
+   ],
+   "letterAfter": 14,
+   "letter": {
+    "text": "To the gods I am indebted for having good grandfathers, good parents, a good sister, good teachers, good associates, good kinsmen and friends, nearly everything good.",
+    "cite": "Marcus Aurelius, Meditations 1.17, trans. George Long",
+    "margin": "Tomas, in pencil: “THANK THEM.”"
+   },
+   "practice": "Write down three people who shaped you without ever making a speech. Choose one. Send them a message today that is only two sentences long: what they did, and what it meant.",
+   "prompts": [
+    "Who was good to you, quietly, before you were old enough to notice?",
+    "What did they do that you now do without knowing where you learned it?",
+    "What would it cost you to tell them?"
+   ]
+  },
+  {
+   "n": 20,
+   "title": "The Stopped Watch",
+   "story": [
+    "On Saturday Leo took the watch to the repair stall in the arcade, a place the size of a wardrobe, run by a man called Mr Okafor, who looked at it for a long time through a loupe and then at Leo and then at the watch again.",
+    "“Where did you find this?”",
+    "“It was my grandfather’s.”",
+    "“Hm.” Mr Okafor turned it over. “Seventy years old, near enough. Good movement. Someone looked after it.” He pressed his thumbnail into the back of the case and it popped open with a click. “It’s not broken,” he said. “It has just run down.”",
+    "Leo stared at him. “It stopped at ten to six.”",
+    "“Yes,” said Mr Okafor, patiently. “Because it wasn’t wound. A watch is a thing that has to be wound. It doesn’t go on by itself.” He gave the crown eleven slow turns, between finger and thumb, with his lips moving slightly, as if saying a prayer, and held it to Leo’s ear.",
+    "It ticked.",
+    "It was a tiny, ordinary, dry, steady sound, like a very small man walking up a stair. Leo had not heard it in all the time he had owned it. He had not known that it had a voice at all.",
+    "“Twelve pounds for the strap,” said Mr Okafor, “and the rest is free. It’s what I would want.” He set the time against a clock on the wall. “There. It is five past eleven. It is Saturday.”",
+    "Leo stood in the arcade with the watch on his wrist, feeling it knock gently against the bone.",
+    "He had spent a month with the old man’s stopped hands in a box, and he thought he understood now why Tomas had stopped winding it. It was not grief. It was not even tidiness. It was a decision, made at the end of forty-one years, that from now on the time would be his own. And now it had gone round again, back to him, and he did not know what to do with it, except to feel its weight.",
+    "That evening, with the watch on the table beside the book, he found the 20 and read it standing up.",
+    "It was a short, grave page. He read it three times and did not need a pencil to tell him what it meant. But Tomas had left one all the same, a line in the margin so straight that he must have used a ruler, and four words in capitals: THE WATCH IS WOUND.",
+    "It was not about death. Leo noticed that straight away, and was surprised. It was about the other side of the coin, the part that gets forgotten: while you live, while it is in your power, be good. The ten thousand years were never coming. That was not a threat. It was the only reason to start.",
+    "He wrote a date on a sticky note and put it on the door: the 27th. Underneath he wrote: Mum’s birthday. Danny. Do not be late."
+   ],
+   "letterAfter": 11,
+   "letter": {
+    "text": "Do not act as if thou wert going to live ten thousand years. Death hangs over thee. While thou livest, while it is in thy power, be good.",
+    "cite": "Marcus Aurelius, Meditations 4.17, trans. George Long",
+    "margin": "Tomas, in pencil: “THE WATCH IS WOUND.”"
+   },
+   "practice": "Take the one thing you keep postponing and put a date on it. Write the date on something you will see every day this week. Then do the first twenty minutes before you sleep.",
+   "prompts": [
+    "What have you been treating as though you had ten thousand years?",
+    "What is the date you could put on it?",
+    "What is the first twenty minutes?"
+   ]
+  },
+  {
+   "n": 21,
+   "title": "The Fall",
+   "story": [
+    "The bad day began on Sunday with a lie, and the lie was: just this once.",
+    "He woke at nine, three hours later than he had planned. The sun was already high and the light on the ceiling had the flat look of a morning that had begun without him. He told himself that he deserved it. It had been a long week. He had been up at six on seven of the last eight days. He would have a lazy start, and then he would run.",
+    "By half past ten he had not run. The phone, which he had gone into the kitchen to fetch for “one quick thing,” was in his hand. He sat on the kitchen floor with his back against the cabinet and scrolled through everyone’s Sunday: their brunches, their dogs, their sunlit lakes. One thing had become an hour had become three. When he looked up the day had gone to the colour of weak tea.",
+    "He ate cereal for lunch. He ate cereal for tea. At half past four, his mother rang to ask what he was bringing to the birthday, and he said something sharp and sudden about how she always did this, and she said, in a very small voice, “Always did what?” and he said he had to go.",
+    "By evening the shame had come. It came as it always came, as a perfectly reasonable argument. Twenty days. Twenty days of the book, the shower, the walking, the gym, and here he was on the floor with his phone like a dog who has been through the bins. He was a fraud. It had all been a mood. The man in the pencil margins was a stranger he had borrowed from a dead man’s box, and the moment it got difficult he had slid straight back.",
+    "He opened the book at the 21 not because he wanted to, but because it was the next page, and he did not know any other way of closing the day.",
+    "There were no marks in the margin. There was no tick, no capital, no bracket. It was the cleanest page in the whole book. And it took him a moment to understand what that meant: that Tomas had not needed to write anything. He had known what it said. He had probably said it to himself on many days.",
+    "Leo read it three times. He did not find in it a word of reproach. He had been ready for one. It was not a sermon on weakness. It was something else, practical, almost brisk, the kind of instruction you give a man who has fallen off a ladder: when you have failed, return.",
+    "Return. Not start again from the beginning. Not do penance. Return, and be content with the greater part of what you do.",
+    "He sat there on the sofa for a long time. It was not forgiveness, exactly. It was more like being told he had been looking at the wrong ledger.",
+    "Then he took the phone, and for the first time that day used it on purpose. He rang his mother. “I was rude,” he said. “I’m sorry. I’m bringing the good cake. I’ll bring it myself.” She said, “All right, love.” And that was all, and it was enough."
+   ],
+   "letterAfter": 5,
+   "letter": {
+    "text": "but when thou hast failed, return back again, and be content if the greater part of what thou doest is consistent with man's nature, and love this to which thou returnest;",
+    "cite": "Marcus Aurelius, Meditations 5.9, trans. George Long"
+   },
+   "practice": "When you fail at something today, set a timer for one hour. Before it goes, do the smallest right thing in the direction you meant to go. Do not make a speech about it. Just return.",
+   "prompts": [
+    "What is the story you tell yourself when you slip?",
+    "What would it be to return, rather than to restart or to punish yourself?",
+    "What is the smallest right thing within your reach this hour?"
+   ]
+  },
+  {
+   "n": 22,
+   "title": "Again",
+   "story": [
+    "On Monday morning Leo got up at six and nobody gave him a medal.",
+    "There was no drum roll. There was no music. The alarm went off in the dark, as ordinary as a tap running, and he put his feet on the floor, and it was cold, and he was twenty-two days into a thirty-day experiment and there was a stain on the kitchen counter where he had spilled tea on Sunday. The day went on as if Sunday had never happened. He found that this was, on balance, a mercy.",
+    "He had looked at the sheet in the book before bed, the one with WENT WELL and WENT BADLY, and in the NEXT column of the previous week he had written, as a last line, one word, in capitals, without being sure why: AGAIN.",
+    "Now he knew why. It was a word with two kinds of meaning, depending on the day. One kind said: you failed, so start from zero. The other said: nothing was lost; here is the same road, and here is the next step.",
+    "He read the 22 over the porridge. It was an odd page, a little comic, and for a moment he thought the old man had made a mistake. Marcus had told himself not to come back to philosophy as if she were a master. Come back, he said, like a man with sore eyes: a bit of sponge, a bit of egg, and on with it, like a person with a minor complaint.",
+    "Leo laughed, properly, with his mouth full. It was the first thing in weeks that had made him laugh out loud. The great Emperor, who had written for himself the grandest lines in the language, had also been a man with a sponge and a bit of egg.",
+    "Beside it, in the margin, Tomas had written two words, in a fine neat hand as if for a customer: NO FUSS.",
+    "That was the whole of it, then. Not a new man. Not a new beginning with a chart. Just the next ordinary thing, done without ceremony, as a person might put a plaster on a finger and carry on.",
+    "He rinsed the bowl. He did not tell himself a story about it. He took the grey trainers and the holdall, which had not moved from the door in twenty-two days except to be carried and brought back, and went out, and ran for twenty minutes along the canal in the thin morning light. It was no better than the first time. It was slower. He did not mind.",
+    "On the way home he realised something obvious: he had been afraid of the break in the chain. He had been treating twenty days as something that could be dropped and smashed. But it had not been a chain. It had been a road, and he had stepped off it for a day, and a road does not mind.",
+    "He stood in the hall and the watch on his wrist said ten to eight, and it was moving, and so was he."
+   ],
+   "letterAfter": 4,
+   "letter": {
+    "text": "and do not return to philosophy as if she were a master, but act like those who have sore eyes and apply a bit of sponge and egg, or as another applies a plaster, or drenching with water.",
+    "cite": "Marcus Aurelius, Meditations 5.9, trans. George Long",
+    "margin": "Tomas, in pencil: “NO FUSS.”"
+   },
+   "practice": "Choose a word to say whenever you have stepped off the road: “Again.” Say it aloud, and do the next small thing at once. No review, no speech, no sponge and egg required.",
+   "prompts": [
+    "What have you stopped doing that you would like to do again?",
+    "What is the next ordinary step, without ceremony?",
+    "What chain are you afraid of breaking, and what if it is a road?"
+   ]
+  },
+  {
+   "n": 23,
+   "title": "The View From Above",
+   "story": [
+    "There was a place Tomas used to take them, when they were small: the roof of the multi-storey car park on Fenner Street, level seven, where nobody parked because the ramp was too steep.",
+    "Leo went there on Tuesday evening, on foot, up the long concrete spiral that smelled of cold and old oil, with his hands in his pockets and the Marcus in his coat. He had not been since he was eleven. He did not know why he had come, except that the walls of his flat had begun to feel very close, and the problem of the message sat in them like damp.",
+    "At the top there was nothing but sky and a low wall and a wind that went straight through him. He walked to the edge and looked down.",
+    "The whole town was there. It lay under him in the dusk like something that had been spilt: streets in neat orange lines, the canal a dull strip of pewter, the roofs of the old terraces packed together like the backs of sleeping animals. Headlights moved along the ring road in two slow rivers, one red, one white. A train went across the viaduct, lit from end to end, with no sound at all.",
+    "He found the depot easily. It was a small yellow square at the edge of things, and there was a bus coming out of it, no bigger than a grain of rice.",
+    "He remembered Tomas standing exactly here, with a hand on each of their shoulders, saying nothing, while the sun went down. Danny had been twelve and bored. Leo had been eight and had thought the town was a toy. They had looked for their own street and not been able to find it, and Tomas had said, in the way of a man making a joke: “There. That’s it.” And pointed at nothing.",
+    "He opened the book to the 23 in the wind, holding it flat against his chest with one hand. The page was at the very back of his grandfather’s pencil country, and the pencil had changed there. It was lighter, looser, as though the old man were thinking while he drew.",
+    "There were no capitals. Only a bracket in the margin, and a few small pencil dots in the white space under it, like windows in a distant block of flats.",
+    "Leo read the lines through twice and then put the book down on the wall and looked, slowly, at what they described.",
+    "It was easy from here to see the herds of people, as the page called them, all the countless solemnities and voyages, the weddings and the funerals, the men at their shops, the women at their windows, a whole town of people all being sure about something. Each one was at the centre of a story as large as Leo’s. Each one was sure that theirs was the one that mattered. And the whole of it, seen from level seven in the wind, was as quiet and small and lit as a tray of candles.",
+    "He took out his phone, which he had brought for the first time in weeks, and held it in front of him against all those lights. Danny’s message sat at the top of the screen, three weeks old. From here it was a single line of grey. It looked like exactly what it was: two men who loved each other, a long way down, not speaking.",
+    "He put the phone away. He stood there for a few more minutes, until the cold had a grip on his ears, and then he walked back down the spiral at a good pace, and for the first time in three weeks he was not afraid of it."
+   ],
+   "letterAfter": 7,
+   "letter": {
+    "text": "Look down from above on the countless herds of men and their countless solemnities, and the infinitely varied voyagings in storms and calms, and the differences among those who are born, who live together, and die.",
+    "cite": "Marcus Aurelius, Meditations 9.30, trans. George Long",
+    "margin": "Tomas, in pencil: “THERE. THAT’S IT.”"
+   },
+   "practice": "Take sixty seconds, tonight or tomorrow, to look at your biggest problem from above: from a hundred feet, from ten years, from the top of a tall building. What is its size? What else is in the picture? Write one line about what you see.",
+   "prompts": [
+    "What problem would look different from the roof of the tallest building in your town?",
+    "Who else is in the picture that you have been leaving out?",
+    "What would you do tomorrow if this were the size you can see from here?"
+   ]
+  },
+  {
+   "n": 24,
+   "title": "Kindness",
+   "story": [
+    "Leo had been performing kindness at Gareth for three weeks, and it was beginning to show.",
+    "It was not that it was fake, exactly. It was a thing that is hard to describe, and he had noticed it on Monday when he held a door: a small tightening round the mouth, a slight air of being a very tolerant man. It was the smile of a person who has read something and is putting it into practice. He had been so pleased with himself for not shouting that he had forgotten there was a person to be kind to.",
+    "On Wednesday Gareth came in late. He did not make a joke. He sat down at his desk without taking off his coat and stared at the screen for a long time, and nothing happened on the screen. Leo noticed it because, for once, it was he who was watching, not the other way round.",
+    "At ten past ten Gareth’s phone rang. He looked at it, and then picked up, and said very quietly, “Not now, Dad,” and then, after a pause, “Yes. I know. I’ll come on Sunday.” And put it down, and went on staring.",
+    "The 24 was in the Marcus, at the top of a page whose pencil lines were mostly rubbed out. Leo had found it that morning on the bus and had thought it was about something else. A good disposition is invincible, it said, if it be genuine, and not an affected smile and acting a part.",
+    "He had stopped reading at the last two words. They had gone into him like a pin.",
+    "Beside them, the old man had written one word, and then, as if he had not been satisfied, written it again underneath. TRULY. TRULY.",
+    "So Leo got up. It was not a speech. He went to the machine in the corridor and made two coffees, and put the second one on Gareth’s desk, and said, “Rough morning?”",
+    "Gareth looked up. His face had the dry papery look of a man who has not slept. For a moment he seemed to be deciding whether it was a trap.",
+    "“My dad’s in a home,” he said. “Over in Harlow. He’s eighty-one. He doesn’t always know me. I go at weekends, but I never know what to say, so I just…” He made a movement with his hand, a brushing, smoothing movement, as if tidying a bed.",
+    "“That’s why you eat at your desk,” said Leo. “You ring him at lunch.”",
+    "Gareth stared. “How do you know that?”",
+    "“I watched you.” It was the truest thing he had said in the office in a year.",
+    "Gareth laughed, abruptly, with a sound like a cough, and wiped his eye with a knuckle. “Don’t tell Ines I’m human,” he said. “It’ll ruin the quarter.”",
+    "They drank the coffee. They did not talk about it again. But when Leo went back to his own desk, he found that the tightness at his mouth had gone, and that something in the room had stopped bracing."
+   ],
+   "letterAfter": 4,
+   "letter": {
+    "text": "consider that a good disposition is invincible if it be genuine, and not an affected smile and acting a part.",
+    "cite": "Marcus Aurelius, Meditations 11.18, trans. George Long",
+    "margin": "Tomas, in pencil: “TRULY. TRULY.”"
+   },
+   "practice": "Do one kind thing today that nobody will know was a lesson. Not a smile at a person. A cup of something, a question, an offer. Notice whether you are performing it. If you are, ask a real question instead.",
+   "prompts": [
+    "Where have you been kind in a way that was really a performance?",
+    "Who near you is carrying something you have not asked about?",
+    "What is one genuine question you could ask today?"
+   ]
+  },
+  {
+   "n": 25,
+   "title": "Danny Answers",
+   "story": [
+    "He rang. That was the whole of it. After three weeks of drafts and tactics and speeches, on Thursday evening, standing at the kitchen counter with the Marcus open beside the kettle, Leo rang his brother.",
+    "It rang once. Danny answered. He did not say hello. He said, “Is someone dead?” and Leo laughed so hard he had to put a hand on the counter.",
+    "“No,” he said. “Nobody. I got your message.”",
+    "“Which one?”",
+    "“The one about the flat. Three weeks ago. I’m sorry. I’m so sorry. I’ve been… I don’t know what I’ve been. I’m at the flat if you want. I mean I can be. I can be there in half an hour.”",
+    "There was a silence on the line. It was the longest one he had ever heard. He could hear a television somewhere behind Danny, and a child’s voice, his nephew, saying something about a dinosaur.",
+    "“It’s a mess,” said Danny at last. “There’s still all the kitchen.”",
+    "“I’ll do the kitchen.”",
+    "“There’s a lot of kitchen, Leo.”",
+    "“I know.”",
+    "He took the book. He had not meant to, but it was in his hand as he went out of the door, and he read the 25 on the bus with his forehead against the cold glass. It was the second half of the page that had been Day 2’s, the part about the feet and the hands and the eyelids, and it was very short. It said, more or less, that two people were made to work together, and that to be vexed and turn away was to act against yourself. Tomas had drawn two small pencil hands, one on each side of the passage. They were not holding. They were reaching.",
+    "The flat was on the third floor, and it was nearly empty. Danny was on his knees in the kitchen, in a T-shirt gone grey at the neck, wrapping plates in newspaper. He looked up at the door and Leo stood in it, with his coat on, not knowing what to do with his hands.",
+    "“You came,” said Danny.",
+    "“You said it was a lot of kitchen.”",
+    "Danny gave a short laugh. He sat back on his heels. “I wasn’t angry, you know,” he said. “I was just tired. I did the whole thing on my own and I kept thinking, he’s not here, he’s not here. And then I thought, right, I’m here. And that’s sort of enough. Isn’t it?”",
+    "“I should’ve been here.”",
+    "“Yeah.” Danny looked at him. “But you are now.”",
+    "Leo took off his coat and knelt on the lino and picked up a plate. They did not say much more. They wrapped forty-one plates in the local paper. At some point Danny handed him a mug with a chip in it and said, “That’s the one he always had,” and Leo said, “I know. I’ve had tea out of it,” and they both looked at it for a while.",
+    "They were done at ten. In the drawer by the cooker, behind a roll of string, was a key on a loop of twine, with a paper tag in Tomas’s capitals. ALLOTMENT. PLOT 14."
+   ],
+   "letterAfter": 10,
+   "letter": {
+    "text": "To act against one another, then, is contrary to nature; and it is acting against one another to be vexed and to turn away.",
+    "cite": "Marcus Aurelius, Meditations 2.1, trans. George Long",
+    "margin": "Tomas, in pencil: “TWO HANDS.”"
+   },
+   "practice": "Call, don't write. Choose one person you have been avoiding and ring them tonight. Begin with one true sentence, such as “I’ve been meaning to say sorry.” Then listen.",
+   "prompts": [
+    "Who are you not speaking to, and what is the real reason?",
+    "What is the first true sentence you would say?",
+    "What is the work you could do together instead of the argument?"
+   ]
+  },
+  {
+   "n": 26,
+   "title": "The Last Pencil Mark",
+   "story": [
+    "He had been putting off the 26 for three days, and when he finally opened it, on Friday night, he understood why.",
+    "It was the last page with a mark on it. He had known this since the first week. He had turned the corners in the book, idly, in the early nights, looking for the little pencilled numbers, and had seen that after 26 there were four pages with a number and nothing else, as clean as a field of snow. Tomas had marked his way up to a point and then stopped.",
+    "He had not asked himself what it meant. It had seemed something that belonged to the end of the month, like paying a bill.",
+    "Now he sat at the table with the book flat under the lamp, and Danny’s old mug of tea, chipped at the rim, going cold beside it. The phone was on the counter. The watch was ticking on his wrist. It was a quarter to ten.",
+    "The page was the one about love. It was a short passage in the middle of a long run of other short passages, and it said that a man should love only what happens to him, the whole of it, spun, as the old Greeks had it, from the thread of his own life. For what, it asked, is more suitable?",
+    "It was not a comfortable page, and it was not meant to be. Leo thought of the stopped watch. He thought of the hoodie in its bag, and the flat in its boxes, and a bus in the snow at half past four, and a man who had said perhaps forty words a week. He thought: it is all of it mine. It is the thread I was given. There is no other.",
+    "Beside the passage was a pencil underline. It began firm and clean, going across the line, and then, halfway along, it began to slope. It wavered. It was the line of a hand that had grown tired, or unwell. It stopped before the end of the sentence, as if the pencil had been put down for a moment. And never picked up.",
+    "Below the underline, tiny, in the old square capitals, just three words: STILL AT IT.",
+    "Leo sat very still.",
+    "It took him a minute, and then a few more, to see what he was looking at. The numbers in the corners, he saw now, were not one set. They were layered, one on top of another, in different pencils, in different weights. There was a dark 26, and under it a lighter one, and under that, almost invisible, a third. Tomas had not read the thirty days once. He had read them over and over. Perhaps every winter. Perhaps, for years. He had kept coming back to the same thirty pages as one comes back to a well.",
+    "STILL AT IT. It was not a boast. It was not a farewell. It was an old man in a flat, on an ordinary evening, writing in a margin that he had not finished, and that he did not expect to.",
+    "Leo put his hand flat on the page, over the unfinished line. The paper was thin and a little warm from the lamp. It occurred to him that he had spent the month reading the book as if it were a lesson from a dead man. And it was not. It was a conversation from a living one, who had been in the middle of something, and was passing it on.",
+    "He got a pencil from the drawer. He did not write anything. But he finished the line, very carefully, to the end of the sentence, in a hand he did not recognise as his own."
+   ],
+   "letterAfter": 4,
+   "letter": {
+    "text": "Love that only which happens to thee and is spun with the thread of thy destiny. For what is more suitable?",
+    "cite": "Marcus Aurelius, Meditations 7.57, trans. George Long",
+    "margin": "Tomas, in pencil: “STILL AT IT.”"
+   },
+   "practice": "Choose something that was handed to you: a skill, an object, a way of doing things. Spend ten minutes today doing it exactly as the person who gave it to you did. Then write one line about what you now understand.",
+   "prompts": [
+    "What did someone hand you, without a speech?",
+    "Which of their habits is already in your hands?",
+    "What would you want to pass on without saying a word?"
+   ]
+  },
+  {
+   "n": 27,
+   "title": "Night Review",
+   "story": [
+    "His mother’s sixtieth birthday party was held in the back room of a pub called the Anchor, with thirty-one guests and a banner from a party shop that read HAPPY 60TH SANDRA with the S slightly lower than the rest.",
+    "Leo carried the cake in by himself. It was a lemon one, and he had made it, badly, on Friday night, from a recipe on a card, and the top had cracked down the middle. His mother looked at it for a moment as though at a small, very welcome accident, and then she put both hands on his face and said, “You’re thinner.” It was the nearest she came to saying anything, and it was enough.",
+    "Danny made a toast. It was a good one: dry and short, with a joke about the Anchor’s carpet. At the end of it, in a voice that did not quite match the rest, he said, “To the people who’d rather be somewhere else, and came.” He looked at Leo as he said it. The room laughed, and he sat down, and under the table Leo’s foot found his, and for no reason they both pressed.",
+    "At eleven he walked home, a little drunk and entirely sober, in the cold. He sat at the kitchen table with the lamp on and the phone face down by the kettle, and took out the big sheet of paper on which, twenty-seven days ago, he had begun his first honest column.",
+    "He knew what the page ought to say. It was the version of the story in which the month is a success: a man arrives at the end of thirty days improved, transfigured, radiant. He could feel the shape of that sentence in his head like a coat he was supposed to put on.",
+    "The 27 was waiting in the Seneca. It was a long, oddly modest letter. A man who had written some of the most severe things in his language said, near the top, that he felt himself changing, and then at once, in the next breath, checked himself. He did not yet assure himself. He did not indulge the hope. He knew perfectly well how much was still to be mended. It was only that he could see his own faults now, which he had not been able to before, and that was a sign.",
+    "There was nothing in the margin. The pencil had stopped the night before, at the 26, and this page was clean, which was almost a kindness: it left the next line to him.",
+    "Leo took a pen and divided the sheet into three. KEPT. DROPPED. NEXT.",
+    "Under KEPT: The phone sleeps in the kitchen. Up at six on most days. Gym, four times a week, give or take. The ledger on Sundays. The cold at the end of the shower. Answering messages. Danny.",
+    "Under DROPPED: Most of the forum. About half of the comparing. A lot of what Gareth thinks about me, which turns out to be very little.",
+    "Then, because the page had asked for honesty and he had promised, he made a fourth column. It said STILL HERE. Under it he wrote: The restructure is not decided. I still miss Maya at four in the afternoon. I still check the phone more than I say. I am not a new man.",
+    "He looked at that last line for a long time. He did not cross it out. It was not a failure. It was the true shape of the thing: a man, a month in, who could see his faults. Reformed, perhaps, in a small way. Not transformed. Not yet. Possibly not ever, and that was all right.",
+    "Under NEXT he wrote one line: Do it again."
+   ],
+   "letterAfter": 5,
+   "letter": {
+    "text": "I feel, my dear Lucilius, that I am being not only reformed, but transformed. I do not yet, however, assure myself, or indulge the hope, that there are no elements left in me which need to be changed.",
+    "cite": "Seneca, Moral Letters to Lucilius, Letter 6, trans. Richard M. Gummere"
+   },
+   "practice": "Look back over your last month on a single sheet. Write four headings: KEPT, DROPPED, NEXT, STILL HERE. Fill each honestly, in plain lines. Do not decide anything tonight. Just look at it.",
+   "prompts": [
+    "What have you actually kept from this month, not merely intended?",
+    "What is still here, and are you willing to say so?",
+    "What is the one next step, and when?"
+   ]
+  },
+  {
+   "n": 28,
+   "title": "What It Is For",
+   "story": [
+    "Plot fourteen was at the bottom of the allotments, at the end of a long cinder path, behind a gate that stuck.",
+    "They went on Sunday morning, the two of them, in their oldest clothes, with the key on its twine and two borrowed spades. It was a raw, bright day. Frost still lay on the shady side of every shed, and the plots ran off down the slope like the squares of a patchwork quilt that had been left out in all weathers. Somebody’s radio was playing, far away.",
+    "It was not what they had expected. They had expected ruin. But the plot was in good order, as if Tomas had left it for a short holiday. Eight neat beds under a skin of straw. A water butt with a lid. A tiny greenhouse patched with tape, and a fig tree, bare and grey, in a half-barrel by the door, with a luggage label tied to a branch that said, in capitals: WAIT.",
+    "Danny looked at it and made a noise that was not a word. He went and sat on an upturned bucket.",
+    "“He never told me about this,” he said.",
+    "“He never told anyone anything.”",
+    "“No. But I thought I knew where he was, you know? All those weekends. I thought he was at the pub.” Danny rubbed his face with a gloved hand. “He was here. Just digging. By himself.”",
+    "Leo took one of the spades and put it into the first bed. It went in with a good heavy crunch through the straw, into earth as dark as chocolate. He turned a spadeful over. A worm, startled, began to retreat. He did another, and another. His back began to warm. After a few minutes Danny stood up without a word and began on the next bed.",
+    "The 28 was in his pocket, folded in the book. He had read it on the way. It was very short. Look within, it said. Within is the fountain of good, and it will always bubble up, if you will always dig.",
+    "There was nothing in the margin. Leo, who had never in his life written in a book, borrowed the stub of pencil from the greenhouse shelf and, after a moment, wrote one word himself, in capitals that did not look like his: DIG.",
+    "They worked for two hours. They did not say much, but they said what was needed. There was a point when they both stopped and straightened and looked at what they had done: two long dark rows in the pale field. There was no point at all in it. It was December in the soil. Nothing would be planted for months.",
+    "“What’s it for?” said Danny, half to himself, wiping his forehead. “All this.”",
+    "Leo leaned on the spade. He thought about it properly. He thought: it is not for the plot, and not for the fig. It is for the men who dig. A man is for something, and it is rarely a large thing. It is to be the one who turns up with a spade. It is to be the one who rings. It is to leave a bed in better order than he found it.",
+    "“It’s for being the kind of people who do it,” he said. And Danny looked at him, and smiled, and picked up his spade again."
+   ],
+   "letterAfter": 8,
+   "letter": {
+    "text": "Look within. Within is the fountain of good, and it will ever bubble up, if thou wilt ever dig.",
+    "cite": "Marcus Aurelius, Meditations 7.59, trans. George Long"
+   },
+   "practice": "Finish this sentence in writing, three different ways: “I am for ___.” Choose the answer that is smaller and truer. Put it on a card and do one thing today that belongs to it.",
+   "prompts": [
+    "What are you for, in the small ordinary sense?",
+    "What would you do this week if that were all you had to be?",
+    "What would you be proud to leave in better order than you found it?"
+   ]
+  },
+  {
+   "n": 29,
+   "title": "A Letter to Next December",
+   "story": [
+    "On Monday, at the kitchen table, with the lamp on and the kettle going, Leo wrote a letter to a man who did not exist yet.",
+    "It was the Seneca’s fault. Somewhere in the second half of the month he had begun to notice how many of the letters in the book were addressed to a friend, and how plain the friend’s part of the correspondence must have been: a man in a province, tired and a bit behind, getting a letter from a more patient man a long way away. And he thought: who writes to me? Who will be there in a year, when I have forgotten what this felt like?",
+    "He found an envelope. He took the good pen, the one with the black cap that had been a Christmas present and never used. He wrote the date at the top, and then, below it: To Leo, next December.",
+    "The 29 was on the table beside him, in the Marcus, with the pencil number almost rubbed away. The page had no mark on it. It was a short and rather stern little passage, and it was addressed, as nearly all of that book was addressed, to the writer himself. It did not ask a question. It said: remember how long you have been putting this off.",
+    "He read it and then he turned the page face down, and began to write.",
+    "“Dear Leo. I hope you are well. I do not know what kind of year you have had. I do not know if the restructure happened or whether you are still at the desk by the radiator. I do not know whether Danny still has the bike, whether you ever got the fig to leaf, whether you ever learned to cook anything but porridge.",
+    "“I want to tell you what it was like, the thirty days, in case you have forgotten. It was not like anything. It was a lot of small tasks and one or two good surprises. I cried once, on a Thursday, over a hoodie. I laughed out loud in a kitchen over a sponge and an egg. I learned that a watch is a thing that has to be wound.",
+    "“Here is what I want you to remember. You are not behind. There was never a line to be behind. You have a body, a flat, a brother, a mother who rings on Sundays, and a handful of hours every day that are yours if you keep hold of them. That is a lot. Do not tell yourself it is not.",
+    "“Here is what I want you to do. Get up. Answer the message. Wind the watch. Go back to the allotment in March and see if the fig has taken.",
+    "“And if you have stopped, if you have gone back to the old way, the phone in the bed, the long nights, the man in the sports car, do not be ashamed. Return. It is a very short road. It is the same road. You know the way.",
+    "“Yours, ever, in the middle of it, Leo.”",
+    "He read it back, and found that he had written more than he meant, and meant more than he had written. He put it in the envelope. He did not seal it. He wrote the date on the front, a year ahead, and propped it against the kettle where it would be the first thing he saw when he woke on the thirtieth. And he went to bed with the phone, as usual, in the kitchen, in the dark, with a letter."
+   ],
+   "letterAfter": 4,
+   "letter": {
+    "text": "Remember how long thou hast been putting off these things, and how often thou hast received an opportunity from the gods, and yet dost not use it.",
+    "cite": "Marcus Aurelius, Meditations 2.4, trans. George Long"
+   },
+   "practice": "Write a letter to yourself a year from now. Say where you are, what you hope, what you are afraid of, and one thing to do. Seal it, put the date on the front, and set a reminder to open it.",
+   "prompts": [
+    "Who will you be, a year from now, if you simply keep going?",
+    "What do you most want that person to remember?",
+    "Where will you put this letter so that you will find it?"
+   ]
+  },
+  {
+   "n": 30,
+   "title": "Decide Who You Are",
+   "story": [
+    "He woke at ten to six, without the alarm, in the dark, to the sound of the dryer starting downstairs.",
+    "The letter was by the kettle, propped where he had left it, a pale oblong in the gloom. He did not take it. He stood in the kitchen in his bare feet, on the cold lino, with the phone lying face down and quiet beside the sugar bowl, and the watch ticking on his wrist, and he was aware of an odd, quiet, ordinary feeling that took him a minute to place. It was not triumph. It was more like standing at the door of a house that you have lived in for years and seeing, for the first time, where the light switch is.",
+    "On the table was the card. He had left it out. It had lain in the front of the book for thirty days, and its edges had gone soft. LEO — THIRTY DAYS. ONE PAGE A DAY. THEN DECIDE WHO YOU ARE.",
+    "Then decide. He had been afraid of that last word, he realised, since the first night. It was the only word on the card that asked him to do something he could not do by drifting. For thirty days he had been reading, and walking, and writing, and being surprised. But a decision was something else. It was a door, and the man in the book had left him standing in front of it.",
+    "He made tea. He sat down at the table, with the lamp on and the dark still pressing at the window, and opened the Epictetus at the last of the pencil numbers: the 30, in the corner of a page near the middle, very faint, in the old man’s patient pencil.",
+    "There was nothing in the margin. There was no pencil mark at all. It was the cleanest page in the book, and he felt, reading it, the exact weight of its cleanness. This one had been left for him.",
+    "It was not gentle. It did not say that he was doing well. It did not say a word about lessons or about the thirty days. It said: think it right to live as a full-grown man. Take what appears to you the best, and make it law. And if anything hard is put in front of you, remember that this is the contest, now, and that it cannot be put off.",
+    "He read it twice. Then he took the card and turned it over. On the back, in the pencil from the drawer, he began to write, not slowly and not quickly, the way a man writes who has known the answer for a while and is only now willing to put it down.",
+    "I am the man who gets up. I am the man who answers. I am the man who looks first at the thing in front of him, and does it, and does it again.",
+    "It was not grand. It was three sentences on the back of a card. It would not stop the restructure. It would not change the fact that, on some bad night, he would be on the floor with his phone again. He knew that, and it did not matter. He had a road, and he knew the way back to it.",
+    "He propped the card against the book, the old man’s capitals facing the room, and his own, small, on the back.",
+    "Then he took the watch off and wound it, eleven slow turns, out of habit. He put it back on. He drank his tea standing at the window. The sky was beginning, very faintly, to lighten over the roof of the laundrette.",
+    "It was ten to six, and the watch said so, and for once, so did he."
+   ],
+   "letterAfter": 4,
+   "letter": {
+    "text": "Immediately then think it right to live as a full-grown man, and one who is making proficiency, and let every thing which appears to you to be the best be to you a law which must not be transgressed. And if any thing laborious, or pleasant or glorious or inglorious be presented to you, remember that now is the contest, now are the Olympic games, and they cannot be deferred; and that it depends on one defeat and one giving way that progress is either lost or maintained.",
+    "cite": "Epictetus, Encheiridion 50, trans. George Long"
+   },
+   "practice": "Write the sentences that begin “I am the person who...”, three of them, in plain words. Put them where you will see them. Today, do one thing that is true to the first.",
+   "prompts": [
+    "Who are you deciding to be?",
+    "What is the first thing you will do today that belongs to that person?",
+    "What will you say to yourself on the day you slip, and what will you do next?"
+   ]
+  }
  ]
 }
