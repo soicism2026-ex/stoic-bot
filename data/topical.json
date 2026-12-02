@@ -1,25 +1,27 @@
 {
- "forPost": 115,
- "airDay": "2026-12-01",
- "decidedAt": "2026-12-01T20:11:09Z",
+ "forPost": 116,
+ "airDay": "2026-12-02",
+ "decidedAt": "2026-12-02T03:55:24Z",
  "trend": {
-  "topic": "2026 Copa Libertadores final",
-  "score": 0.0,
-  "source": "wikipedia-news",
+  "topic": "colossal biosciences dire wolf",
+  "score": 200.0,
+  "source": "google-trends",
   "headlines": [
-   "In association football, the Copa Libertadores concludes with Palmeiras defeating Estudiantes de La Plata in the final."
+   "Colossal Introduces Two More Dire Wolf Pups In Second Gene Line",
+   "De-extinction company announces birth of two more dire wolves",
+   "There Are Two More Dire Wolf Puppies In the World"
   ]
  },
- "edit": "stone_arch",
- "theme": "duty",
- "hook": "Team up or fall apart?",
- "punch": "Team",
- "lead": "Copa Libertadores winners rely on each other",
- "question": "Do you support others?",
+ "edit": "outstripped_yourself",
+ "theme": "ego",
+ "hook": "Compare to others?",
+ "punch": "Compare",
+ "lead": "Colossal Biosciences makes progress",
+ "question": "Outdoing yourself or others?",
  "tags": [
-  "Copa Libertadores",
-  "football",
-  "teamwork"
+  "dire wolf",
+  "colossal biosciences",
+  "de-extinction"
  ],
  "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
 }
