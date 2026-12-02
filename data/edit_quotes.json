@@ -2708,6 +2708,16 @@
    "man climbing",
    "sunrise"
   ],
+  "scenes": [
+   "{man} sprinting on the sand track of an ancient stadium in a short linen tunic and leather sandals, stone arches behind him, bright morning sun",
+   "{man} running along a Roman road in a plain wool tunic and leather sandals, ancient Rome behind him, low morning sun",
+   "Two bare footprints pressed deep in dry golden sand, low raking dawn light",
+   "Ancient Greek runner alone on an empty stone track at dawn, bare-chested in a white linen loincloth, golden light",
+   "A toppled marble statue lying in tall grass among Roman ruins, lit by warm afternoon sun",
+   "Worn marble stairs climbing between stone walls, warm morning sun",
+   "{man} climbing worn marble stairs in a plain wool tunic and leather sandals, ancient Rome, dawn light",
+   "Sunrise over the hills and terracotta rooftops of ancient Rome, golden dawn light"
+  ],
   "explain": "Stop measuring yourself against everyone else. The only person to beat is who you were last month, and you've probably already done it. Name one thing you've improved.",
   "pitch": "Beat who you were last month, then do it again for thirty days. That's the Stoic Reset. Start tonight."
  },
