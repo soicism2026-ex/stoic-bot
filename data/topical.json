@@ -1,27 +1,27 @@
 {
- "forPost": 116,
+ "forPost": 117,
  "airDay": "2026-12-02",
- "decidedAt": "2026-12-02T03:55:24Z",
+ "decidedAt": "2026-12-02T13:04:33Z",
  "trend": {
-  "topic": "colossal biosciences dire wolf",
-  "score": 200.0,
+  "topic": "national signing day 2026",
+  "score": 500.0,
   "source": "google-trends",
   "headlines": [
-   "Colossal Introduces Two More Dire Wolf Pups In Second Gene Line",
-   "De-extinction company announces birth of two more dire wolves",
-   "There Are Two More Dire Wolf Puppies In the World"
+   "What to watch for during recruiting's early signing period",
+   "College football recruiting rankings 2027: Top classes emerge during National Signing Day 2026",
+   "Signing Day Eve intel: Maryland and rev share, prospects not signing"
   ]
  },
- "edit": "outstripped_yourself",
- "theme": "ego",
- "hook": "Compare to others?",
- "punch": "Compare",
- "lead": "Colossal Biosciences makes progress",
- "question": "Outdoing yourself or others?",
+ "edit": "you_can_choose",
+ "theme": "duty",
+ "hook": "Choose your path",
+ "punch": "Choose",
+ "lead": "National Signing Day 2026",
+ "question": "Team or solo?",
  "tags": [
-  "dire wolf",
-  "colossal biosciences",
-  "de-extinction"
+  "national signing day",
+  "college football",
+  "recruiting"
  ],
  "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
 }
