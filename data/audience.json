@@ -1,34 +1,34 @@
 {
- "pulled_on": "2026-12-01",
+ "pulled_on": "2026-12-02",
  "window": [
-  "2026-11-03",
-  "2026-12-01"
+  "2026-11-04",
+  "2026-12-02"
  ],
  "countries": [
   {
    "key": "US",
-   "views": 7276,
-   "share": 0.638
+   "views": 7048,
+   "share": 0.637
   },
   {
    "key": "IN",
-   "views": 1831,
-   "share": 0.16
+   "views": 1712,
+   "share": 0.155
   },
   {
    "key": "CA",
    "views": 721,
-   "share": 0.063
+   "share": 0.065
   },
   {
    "key": "GB",
    "views": 510,
-   "share": 0.045
+   "share": 0.046
   },
   {
    "key": "DE",
    "views": 322,
-   "share": 0.028
+   "share": 0.029
   },
   {
    "key": "ZA",
@@ -38,12 +38,12 @@
   {
    "key": "PH",
    "views": 153,
-   "share": 0.013
+   "share": 0.014
   },
   {
    "key": "AU",
    "views": 131,
-   "share": 0.011
+   "share": 0.012
   },
   {
    "key": "NL",
@@ -53,7 +53,7 @@
   {
    "key": "IT",
    "views": 84,
-   "share": 0.007
+   "share": 0.008
   },
   {
    "key": "PL",
@@ -69,37 +69,37 @@
  "sources": [
   {
    "key": "SHORTS",
-   "views": 16428,
-   "share": 0.919
+   "views": 15829,
+   "share": 0.92
   },
   {
    "key": "YT_SEARCH",
-   "views": 678,
+   "views": 652,
    "share": 0.038
   },
   {
    "key": "YT_OTHER_PAGE",
-   "views": 364,
-   "share": 0.02
+   "views": 354,
+   "share": 0.021
   },
   {
    "key": "YT_CHANNEL",
-   "views": 319,
-   "share": 0.018
+   "views": 278,
+   "share": 0.016
   },
   {
    "key": "EXT_URL",
-   "views": 44,
+   "views": 42,
    "share": 0.002
   },
   {
    "key": "SUBSCRIBER",
-   "views": 26,
+   "views": 25,
    "share": 0.001
   },
   {
    "key": "PLAYLIST",
-   "views": 11,
+   "views": 12,
    "share": 0.001
   },
   {
@@ -126,12 +126,12 @@
  "subscribed": [
   {
    "key": "UNSUBSCRIBED",
-   "views": 17384,
+   "views": 16718,
    "share": 0.972
   },
   {
    "key": "SUBSCRIBED",
-   "views": 494,
+   "views": 482,
    "share": 0.028
   }
  ],
@@ -139,127 +139,127 @@
   {
    "key": "stoicism",
    "views": 15,
-   "share": 0.181
+   "share": 0.185
   },
   {
    "key": "stoicism motivation",
    "views": 8,
-   "share": 0.096
+   "share": 0.099
   },
   {
    "key": "blue lotus",
    "views": 5,
-   "share": 0.06
+   "share": 0.062
   },
   {
    "key": "beautiful quotes",
    "views": 4,
-   "share": 0.048
+   "share": 0.049
   },
   {
    "key": "stoic dre",
    "views": 4,
-   "share": 0.048
-  },
-  {
-   "key": "stoicism marcus aurelius",
-   "views": 4,
-   "share": 0.048
+   "share": 0.049
   },
   {
    "key": "epictetus quotes",
    "views": 3,
-   "share": 0.036
+   "share": 0.037
   },
   {
    "key": "marcus aurelius meditations",
    "views": 3,
-   "share": 0.036
+   "share": 0.037
   },
   {
    "key": "shinchan edit",
    "views": 3,
-   "share": 0.036
+   "share": 0.037
   },
   {
    "key": "shorts",
    "views": 3,
-   "share": 0.036
+   "share": 0.037
   },
   {
-   "key": "stoic",
+   "key": "stoicism marcus aurelius",
    "views": 3,
-   "share": 0.036
+   "share": 0.037
   },
   {
    "key": "ai terbaik",
    "views": 2,
-   "share": 0.024
+   "share": 0.025
   },
   {
    "key": "burberry london",
    "views": 2,
-   "share": 0.024
+   "share": 0.025
   },
   {
    "key": "english tekst",
    "views": 2,
-   "share": 0.024
+   "share": 0.025
   },
   {
    "key": "everything you're scared to lose was never yours",
    "views": 2,
-   "share": 0.024
+   "share": 0.025
+  },
+  {
+   "key": "hard times motivation",
+   "views": 2,
+   "share": 0.025
   },
   {
    "key": "marcus aurelius",
    "views": 2,
-   "share": 0.024
+   "share": 0.025
   },
   {
    "key": "modern love david bowie",
    "views": 2,
-   "share": 0.024
+   "share": 0.025
   },
   {
    "key": "mumbai marine drive",
    "views": 2,
-   "share": 0.024
+   "share": 0.025
   },
   {
    "key": "princess diana death reaction",
    "views": 2,
-   "share": 0.024
+   "share": 0.025
   },
   {
    "key": "rich piana",
    "views": 2,
-   "share": 0.024
+   "share": 0.025
   },
   {
    "key": "stoic ben",
    "views": 2,
-   "share": 0.024
+   "share": 0.025
   },
   {
    "key": "stoic journal",
    "views": 2,
-   "share": 0.024
+   "share": 0.025
   },
   {
    "key": "stoic motivation",
    "views": 2,
-   "share": 0.024
+   "share": 0.025
   },
   {
    "key": "stoic poems",
    "views": 2,
-   "share": 0.024
+   "share": 0.025
   },
   {
    "key": "stoicism for self-control",
    "views": 2,
-   "share": 0.024
+   "share": 0.025
   }
  ],
  "searchTermsAllTime": [
