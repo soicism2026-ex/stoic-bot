@@ -20,3 +20,15 @@ def _undo_nov16_off(request, monkeypatch):
         return
     import edits
     monkeypatch.setattr(edits, "undo_nov16_active", lambda day=None: False)
+
+
+@pytest.fixture(autouse=True)
+def _feedback_round_off(request, monkeypatch):
+    """The feedback round (Dec 2-4, 2026; data/feedback_ask.json) is live in the
+    real config, and the real clock sits inside it today. Every other test
+    describes the normal behaviour, so it runs with the round off; only
+    tests/test_feedback_round.py sees the real file."""
+    if request.module.__name__.endswith("test_feedback_round"):
+        return
+    import feedback_ask
+    monkeypatch.setattr(feedback_ask, "CONFIG", ROOT / "data" / "_no_feedback_round.json")

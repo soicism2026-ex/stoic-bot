@@ -26,6 +26,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 import llm  # noqa: E402
+import audience_comments  # noqa: E402
 POSTS_CSV    = ROOT / "data" / "posts.csv"
 REPLIED_CSV  = ROOT / "data" / "replied_comments.csv"
 TOKEN_URI    = "https://oauth2.googleapis.com/token"
@@ -184,7 +185,8 @@ def _get_own_channel_id(yt) -> str:
 
 
 def _fetch_top_comments(yt, video_id: str, replied_ids: set,
-                        own_channel_id: str = "", stats: dict | None = None) -> list[dict]:
+                        own_channel_id: str = "", stats: dict | None = None,
+                        keep: list | None = None) -> list[dict]:
     """Return filtered, ranked comment thread items for a single video."""
     try:
         resp = yt.commentThreads().list(
@@ -224,6 +226,10 @@ def _fetch_top_comments(yt, video_id: str, replied_ids: set,
         )
         if is_own:
             _skip("own"); continue
+        if keep is not None:    # the feedback round: every viewer comment is kept, replied-to or not
+            row = audience_comments.row_from_item(item, video_id)
+            if row:
+                keep.append(row)
         if cid in replied_ids:
             _skip("already_replied"); continue
         if len(text) < MIN_COMMENT_LEN:
@@ -411,10 +417,20 @@ def main():
     # Gather candidate comments across all recent videos
     candidates: list[tuple[dict, str, str]] = []  # (item, video_id, video_title)
     stats: dict = {}
+    feedback_vids = audience_comments.feedback_video_ids(POSTS_CSV)
+    kept: list[dict] = []
     for vid in video_ids:
-        items = _fetch_top_comments(yt, vid, replied_ids, own_channel_id=own_channel_id, stats=stats)
+        items = _fetch_top_comments(yt, vid, replied_ids, own_channel_id=own_channel_id, stats=stats,
+                                    keep=kept if vid in feedback_vids else None)
         for item in items:
             candidates.append((item, vid, vid))  # real title filled in below
+
+    if kept:
+        try:
+            print(f"  [audience] {audience_comments.store(kept)} new comment(s) kept "
+                  f"({len(kept)} seen on the feedback Shorts)")
+        except Exception as e:  # noqa: BLE001  keeping comments never stops the replies
+            print(f"  [audience] could not keep comments: {e}")
 
     # Fetch video titles for context
     if candidates:

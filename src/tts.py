@@ -972,14 +972,16 @@ def _concat_with_gaps(paths: list, gaps: list, lead: float, out_path: Path) -> N
 def synthesize_explained(story: str, quote: str, explain: str, pitch: str, out_path: Path,
                          voice_id: str = None, lead_silence: float = 0.0,
                          read_beat: float | None = None, explain_beat: float | None = None,
-                         use_cache: bool = True) -> tuple:
+                         use_cache: bool = True, ask: str = "") -> tuple:
     """The explained Short's narration (owner 2026-11-29): the hook and story,
     a breath, the quote, a short beat, the explanation, then the pitch line
-    (spoken straight after it, as one take).
+    (spoken straight after it, as one take). `ask` (the feedback round,
+    src/feedback_ask.py) is spoken between the explanation and the pitch.
 
     Returns (out_path, word_timings, quote_appear_seconds, segments): word
     timings for every part, and segments = {quote_start, quote_end,
-    explain_start, explain_end, pitch_start, pitch_end} in seconds. Raises on
+    explain_start, explain_end, [ask_start, ask_end,] pitch_start, pitch_end}
+    in seconds. Raises on
     any failure: the caller falls back to today's format (a plain Short beats
     a failed post). `use_cache` False is for a bad read being voiced again."""
     story, quote = (story or "").strip(), (quote or "").strip()
@@ -989,7 +991,8 @@ def synthesize_explained(story: str, quote: str, explain: str, pitch: str, out_p
     lead = max(0.0, float(lead_silence))
     beat = READ_BEAT if read_beat is None else max(0.0, float(read_beat))
     ebeat = EXPLAIN_BEAT if explain_beat is None else max(0.0, float(explain_beat))
-    tail = f"{explain} {pitch}"
+    ask = (ask or "").strip()
+    tail = f"{explain} {ask} {pitch}" if ask else f"{explain} {pitch}"
     parts, gaps = [story, quote, tail], [beat, ebeat]
     key = voice_cache_key(voice_id, parts, gaps, lead)
     if use_cache:
@@ -1017,13 +1020,16 @@ def synthesize_explained(story: str, quote: str, explain: str, pitch: str, out_p
         tail_t = [(w, a + s_tail, b + s_tail) for w, a, b in t2]
         if len(tail_t) < 2:
             raise RuntimeError("the explanation came back without word timings")
-        n_e = min(n_e, len(tail_t) - 1)
+        n_a = len(ask.split())
+        n_e = min(n_e, len(tail_t) - 1 - n_a)
         q_t = [(w, a + s_quote, b + s_quote) for w, a, b in t1]
         segments = {
             "quote_start": q_t[0][1] if q_t else s_quote, "quote_end": q_t[-1][2] if q_t else s_quote + d1,
             "explain_start": tail_t[0][1], "explain_end": tail_t[n_e - 1][2],
-            "pitch_start": tail_t[n_e][1], "pitch_end": tail_t[-1][2],
+            "pitch_start": tail_t[n_e + n_a][1], "pitch_end": tail_t[-1][2],
         }
+        if n_a:
+            segments["ask_start"], segments["ask_end"] = tail_t[n_e][1], tail_t[n_e + n_a - 1][2]
         print(f"  tts: explained narration — hook {quote_appear:.1f}s, quote {segments['quote_start']:.1f}-"
               f"{segments['quote_end']:.1f}s, explanation {segments['explain_start']:.1f}-"
               f"{segments['explain_end']:.1f}s, pitch {segments['pitch_start']:.1f}-"

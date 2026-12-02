@@ -34,5 +34,6 @@ money, is proposed as an open idea card and waits for his Go.
    `queued`/`proposed` ledger entry. Ideas come from the funnel (subscribers per
    1,000 views, likes per 100), reach by hour, Glaux's search terms (`data/audience.json`), the scout (`data/scout.md`)
    and what won before. Never a second test on the same measure while one runs.
+4b. From 2026-12-05 (the feedback round, owner 2026-12-02): run `python3 scripts/feedback_digest.py` once (it writes `data/feedback_digest.md` and logs the count), read it, and log one HQ line (`hq_outbox.py log --who Cicero --kind done`) with the top three requests for what to make next and what people said they enjoyed; commit the digest.
 5. `python3 -m pytest -q tests/test_marketer.py tests/test_descriptions.py tests/test_search_phrases.py tests/test_edits.py`,
    commit "marketing: Cicero's shift", push to main (merge origin/main first, never force). The outbox lines are the report. Reply with them and stop.

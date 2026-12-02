@@ -37,6 +37,7 @@ import render as render_mod               # noqa: E402
 import master as master_mod               # noqa: E402
 import edit_type                          # noqa: E402
 import journal_cta                        # noqa: E402
+import feedback_ask                       # noqa: E402
 import promo                              # noqa: E402
 import music as music_mod                 # noqa: E402
 import backgrounds                        # noqa: E402
@@ -346,7 +347,8 @@ def _type_edit(pack: dict, content: dict, fmt: str) -> None:
             pack["REEL_END_CARD_SECONDS"] = str(journal_cta.CARD_SECONDS)
         if content.get("_explained"):
             # What the renderer finds in the narration after the quote (src/render.py).
-            pack["REEL_EXPLAIN_TEXT"] = content["_explain"]
+            # The feedback round's spoken ask follows the explanation and is captioned like it.
+            pack["REEL_EXPLAIN_TEXT"] = f"{content['_explain']} {content.get('_ask_spoken') or ''}".strip()
             pack["REEL_EXPLAIN_RED"] = ",".join(content.get("_explain_red") or [])
             pack["REEL_PITCH_TEXT"] = content["_pitch_spoken"]
         top = content.get("_topical")
@@ -510,14 +512,17 @@ def explained_plan(content: dict, spoken_quote: bool, lesson_text: str) -> tuple
     return explain, pitch or journal_cta.CLOSING_LINE
 
 
-def apply_explained_journal(content: dict, pitch_text: str) -> None:
+def apply_explained_journal(content: dict, pitch_text: str, ask_text: str = "") -> None:
     """The journal rides on EVERY explained Short (owner 2026-11-29): its end
     card (via _journalCta, see _type_edit), the description's tracking link,
-    and the pitch line as the pinned comment."""
+    and the pitch line as the pinned comment. During the feedback round
+    (src/feedback_ask.py) Brian also says `ask_text` after the explanation and
+    the pinned comment is the feedback question instead of the pitch."""
     content["_explained"] = True
+    content["_ask_spoken"] = ask_text
     content["_journalCta"] = True
     content["_pitch_spoken"] = pitch_text
-    content["pinned_comment"] = journal_cta.pinned_for(pitch_text)
+    content["pinned_comment"] = feedback_ask.pinned() or journal_cta.pinned_for(pitch_text)
 
 
 def _render_with_env(
@@ -902,24 +907,33 @@ def main():
     # day's third; a quote with no `explain` airs in today's format.
     explain_text, pitch_text = explained_plan(content, spoken_quote, f"{content.get('voiceover_lesson', '')}{cta}")
     orig_pinned = content.get("pinned_comment")
+    # The feedback round (owner 2026-12-02): Brian asks what people enjoyed and
+    # want next; a Short that speaks its quote says it (after the explanation
+    # when explained, else closing the narration). Off outside the window.
+    ask_text = feedback_ask.spoken() if (content.get("format") == "edit" and spoken_quote) else ""
 
     def _plain_journal():
         # Cicero's test "journal-cta" (owner 2026-11-24): the day's third Short
         # closes with one line for the journal; its card, comment and tracking
         # link follow below. Nothing changes unless the ledger test is running.
         nonlocal act3
-        for k in ("_explained", "_journalCta", "_explain", "_pitch_spoken"):
+        for k in ("_explained", "_journalCta", "_explain", "_pitch_spoken", "_ask_spoken"):
             content.pop(k, None)
         if orig_pinned is not None:
             content["pinned_comment"] = orig_pinned
+        if ask_text and ask_text not in act3:
+            act3 = f"{act3} {ask_text}".strip()
+            print(f"  [feedback] ask added after the quote: {ask_text!r}")
         if content.get("format") == "edit" and journal_cta.active(POSTS_TODAY):
             content["_journalCta"] = True
             content["pinned_comment"] = journal_cta.PINNED
             act3 = f"{act3} {journal_cta.CLOSING_LINE}".strip()
             print(f"  [journal-cta] closing line added: {journal_cta.CLOSING_LINE!r}")
+        if content.get("format") == "edit" and feedback_ask.pinned():
+            content["pinned_comment"] = feedback_ask.pinned()
 
     if explain_text:
-        apply_explained_journal(content, pitch_text)
+        apply_explained_journal(content, pitch_text, ask_text)
         print(f"  [explain] explained format: {len(explain_text.split())}-word explanation, pitch {pitch_text!r}")
     else:
         _plain_journal()
@@ -935,7 +949,7 @@ def main():
                 p, t, qa, _seg = tts_mod.synthesize_explained(
                     act1, content["quote"].strip(), explain_text, pitch_text, audio_path,
                     voice_id=voice["id"], lead_silence=lead, read_beat=QUOTE_BREATH,
-                    use_cache=not fresh)
+                    use_cache=not fresh, ask=ask_text)
                 return p, t, qa
             except Exception as e:  # noqa: BLE001  a plain Short beats a failed post
                 print(f"  [explain] narration failed ({type(e).__name__}: {str(e)[:160]}): today's format")
@@ -957,7 +971,7 @@ def main():
     # runs. The same words missed twice is the listener's blind spot (an odd
     # name), not the voice's, so it airs. Any failure to listen fails open.
     def _script():
-        return (f"{act1} {act3} {explain_text} {pitch_text}" if explained["on"] else f"{act1} {act3}")
+        return (f"{act1} {act3} {explain_text} {ask_text} {pitch_text}".replace("  ", " ") if explained["on"] else f"{act1} {act3}")
     script = _script()
     heard = listen_check.check(audio_path, script)
     print(f"  [listen-check] {heard.summary()}")

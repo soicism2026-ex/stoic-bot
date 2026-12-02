@@ -380,6 +380,11 @@ def description(content: dict) -> str:
         parts = [f"{hook}." if hook else "", content["caption"]]
     else:
         line = QUESTION_LINE.format(question=ask) + (ASK_SUFFIX if undo_nov16_active() else "") if ask else ""
+        try:                    # the feedback round (owner 2026-12-02): its own line, the ask once
+            import feedback_ask
+            line = feedback_ask.description() or line
+        except Exception:  # noqa: BLE001
+            pass
         parts = [body, line,
                  f"\u201c{content['quote'].strip()}\u201d\n{source}"]
     parts.insert(0, search_lead(content))            # only once the owner said yes

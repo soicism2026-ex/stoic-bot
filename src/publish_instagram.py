@@ -177,6 +177,11 @@ def caption(hook: str, quote: str, author: str, citation: str = "",
                 ask += edits.ASK_SUFFIX
         except Exception:  # noqa: BLE001
             pass
+    try:                            # the feedback round (owner 2026-12-02)
+        import feedback_ask
+        ask = feedback_ask.description() or ask
+    except Exception:  # noqa: BLE001
+        pass
     opening = [body.strip(), ask] if body.strip() else [f"{hook}." if hook else ""]
     parts = [*opening, f"“{quote.strip()}”\n{source}" if quote.strip() else "",
              FOLLOW_LINE, BIO_LINE if points_to_bio() else "", credit.strip(), " ".join(hashtags(tags))]
