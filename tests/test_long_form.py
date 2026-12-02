@@ -468,16 +468,95 @@ def test_a_paint_run_that_completes_the_paintings_renders_in_the_same_run(waitin
     n = lf.shot_count(waiting)
     _cache_scene(0, waiting)
     lf.main(["ready", "--gh-output"])
-    assert out.read_text().strip() == "render=false"              # one scene cached, the rest to paint tonight
+    assert out.read_text().splitlines()[0] == "render=false"              # one scene cached, the rest to paint tonight
     out.write_text("")
     for i in range(n):
         _cache_scene(i, waiting)
     lf.main(["ready", "--gh-output"])
-    assert out.read_text().strip() == "render=true"
+    assert out.read_text().splitlines()[0] == "render=true"
     out.write_text("")
     monkeypatch.setattr(lf, "current_script_path", lambda: None)
     lf.main(["ready", "--gh-output"])
-    assert out.read_text().strip() == "render=false"              # nothing waiting
+    assert out.read_text().splitlines()[0] == "render=false"              # nothing waiting
+
+
+def _preview_state(**over):
+    st = {"public_after_approval": False, "uploaded": [{"date": "2026-11-24", "video_id": "x", "privacy": "private"}],
+          "current_preview": {"date": "2026-11-24", "video_id": "y", "url": "u", "cut": 2}}
+    st.update(over)
+    return st
+
+
+def test_an_unapproved_preview_short_of_paintings_is_unfinished_and_painted_in_the_spare_window(waiting, monkeypatch, capsys):
+    import spare_paint
+    lf.save_state(_preview_state())
+    assert lf.current_script_path() is None                        # uploaded: not a script awaiting its first upload
+    assert lf.paintable_script_path().stem == "2026-11-24"
+    busy, why = lf.paint_unfinished(_dt.date(2026, 12, 2))          # an off week: wallpapers still yield
+    assert busy and "preview" in why
+    capsys.readouterr()
+    assert lf.main(["gate", "--date", "2026-12-02"]) == 0 and "run=true" in capsys.readouterr().out
+    # outside the spare rule nothing is painted
+    monkeypatch.setattr(spare_paint, "check", lambda: (False, "busy"))
+    called = []
+    monkeypatch.setattr(lf, "paint_shots", lambda *a, **k: called.append(1) or [])
+    lf.main(["paint"])
+    assert not called
+    # inside it, the preview's missing scenes are painted, resuming night by night
+    monkeypatch.setattr(spare_paint, "check", lambda: (True, "ok"))
+    monkeypatch.setattr(lf, "paint_shots", lambda script, n, limit=None: called.append(n) or [None] * n)
+    lf.main(["paint", "--limit", "3"])
+    assert called == [lf.shot_count(waiting)]
+
+
+def test_ready_asks_for_a_rerender_only_once_the_preview_is_fully_painted(waiting, tmp_path, monkeypatch):
+    out = tmp_path / "gh_out"
+    monkeypatch.setenv("GITHUB_OUTPUT", str(out))
+    lf.save_state(_preview_state())
+    _cache_scene(0, waiting)
+    lf.main(["ready", "--gh-output"])
+    assert "rerender=false" in out.read_text() and "render=false" in out.read_text()
+    out.write_text("")
+    for i in range(lf.shot_count(waiting)):
+        _cache_scene(i, waiting)
+    lf.main(["ready", "--gh-output"])
+    txt = out.read_text()
+    assert "rerender=true" in txt and "rerender_date=2026-11-24" in txt and "render=false" in txt
+
+
+def test_a_rerender_that_finds_every_scene_painted_marks_the_preview_complete(waiting, monkeypatch, tmp_path):
+    import hq_outbox
+    import publish
+    lf.save_state(_preview_state())
+    for i in range(lf.shot_count(waiting)):
+        _cache_scene(i, waiting)
+    out = tmp_path / "out"
+    out.mkdir()
+    (out / "meta.json").write_text(json.dumps({"title": "T", "description": "d", "tags": []}))
+    monkeypatch.setattr(lf, "render_script", lambda path, o: 0)
+    monkeypatch.setattr(publish, "publish_longform", lambda *a, **k: {"video_id": "z", "url": "https://youtube.com/watch?v=z"})
+    monkeypatch.setattr(hq_outbox, "append", lambda *a, **k: None)
+    assert lf.main(["rerender", "--date", "2026-11-24", "--out", str(out)]) == 0
+    st = lf.load_state()
+    assert st["current_preview"]["cut"] >= 2 and st["current_preview"]["complete"] is True
+    assert lf.unfinished_preview_path() is None                    # nothing left to paint: wallpapers run again
+    assert not lf.paint_unfinished(_dt.date(2026, 12, 2))[0]
+
+
+def test_an_approved_preview_is_left_alone(waiting):
+    lf.save_state(_preview_state(public_after_approval=True))
+    assert lf.unfinished_preview_path() is None and lf.paintable_script_path() is None
+    assert not lf.paint_unfinished(_dt.date(2026, 12, 2))[0]
+    lf.save_state(_preview_state(current_preview={"date": "2026-11-24", "cut": 2, "complete": True}))
+    assert lf.unfinished_preview_path() is None
+
+
+def test_the_paint_run_goes_on_to_rerender_an_unfinished_preview():
+    text, wf = _wf("long-form.yml")
+    steps = wf["jobs"]["long-video"]["steps"]
+    rr = next(s for s in steps if "long_form.py rerender" in s.get("run", ""))
+    assert "steps.ready.outputs.rerender == 'true'" in rr["if"] and "env.STEP == 'rerender'" in rr["if"]
+    assert "steps.ready.outputs.rerender_date" in rr["env"]["RERENDER_DATE"]
 
 
 def _wf(name):

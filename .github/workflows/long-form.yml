@@ -169,7 +169,7 @@ jobs:
           python3 scripts/long_form.py render --out "$RUNNER_TEMP/long"
           python3 scripts/long_form.py upload --out "$RUNNER_TEMP/long"
       - name: Re-render an uploaded video (new PRIVATE preview; voice and stills from the cache, nothing painted)
-        if: steps.gate.outputs.run == 'true' && env.STEP == 'rerender'
+        if: steps.gate.outputs.run == 'true' && (env.STEP == 'rerender' || steps.ready.outputs.rerender == 'true')
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
           MUSIC_KEY: ${{ secrets.MUSIC_KEY }}
@@ -181,7 +181,7 @@ jobs:
           REEL_INSPECT_RETRIES: '0'
           PROMO_ENABLED: '1'
           PROMO_PRODUCT_NAME: The Stoic Reset
-          RERENDER_DATE: ${{ inputs.date }}
+          RERENDER_DATE: ${{ steps.ready.outputs.rerender_date || inputs.date }}
         run: python3 scripts/long_form.py rerender --date "$RERENDER_DATE" --out "$RUNNER_TEMP/long"
       - name: Commit the script, the state and the HQ card
         if: always() && steps.gate.outputs.run == 'true'

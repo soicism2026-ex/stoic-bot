@@ -50,7 +50,7 @@ if ! have_ffmpeg; then
   exit 1
 fi
 ffmpeg -hide_banner -version | head -1
-ffmpeg -hide_banner -filters 2>/dev/null | grep -qE '^ ... (subtitles|ass) ' \
+ffmpeg -hide_banner -filters 2>/dev/null | grep -qwE 'subtitles|ass' \
   || echo "::warning::this ffmpeg has no libass, so captions and karaoke text will fail"
 [ -f /usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf ] \
   || echo "::warning::DejaVu Sans Bold is missing; text falls back to another font"

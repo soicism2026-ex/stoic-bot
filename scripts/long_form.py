@@ -215,6 +215,27 @@ def current_script_path() -> Path | None:
     return None
 
 
+def unfinished_preview_path(st: dict | None = None) -> Path | None:
+    """The script of the CURRENT private preview while the owner has not approved it and its cut
+    still leans on neighbouring paintings (no `complete` mark). It was uploaded, so
+    `current_script_path` skips it; the nightly paint (spare window only) goes on painting its
+    missing scenes and the run that finishes them re-renders it. Never a script the owner approved."""
+    st = st if st is not None else load_state()
+    if st.get("public_after_approval"):
+        return None
+    cur = st.get("current_preview") or {}
+    if not cur.get("date") or cur.get("complete"):
+        return None
+    p = DIR / f"{cur['date']}.json"
+    return p if p.exists() else None
+
+
+def paintable_script_path() -> Path | None:
+    """What the nightly paint works on: the script waiting for its first upload, else the
+    unapproved preview that is still short of paintings."""
+    return current_script_path() or unfinished_preview_path()
+
+
 # ------------------------------------------------------------------ the voice
 def voice_check(script: dict, remaining: int | None) -> tuple[bool, str]:
     """Can the month's ElevenLabs characters cover this script? Plainly no when unknown."""
@@ -421,6 +442,9 @@ def paint_unfinished(today: dt.date | None = None) -> tuple[bool, str]:
     path = current_script_path()
     if path:
         return True, f"the long video {path.stem} is written and not uploaded yet"
+    prev = unfinished_preview_path()
+    if prev:
+        return True, f"the long video {prev.stem} is an unapproved preview still short of paintings"
     if is_long_week(today) and today.weekday() != 6:
         return True, "a long video is due this week and its script is not written yet"
     return False, "no long video is waiting for paintings"
@@ -703,6 +727,11 @@ def cmd_rerender(a) -> int:
         publish.set_thumbnail(res["video_id"], thumb)
     st = load_state()
     entry = record_preview(st, a.date, res)
+    try:
+        if not unpainted(json.loads(path.read_text(encoding="utf-8")))[0]:
+            entry["complete"] = True   # every scene painted: the nightly paint has nothing left here
+    except Exception as e:  # noqa: BLE001
+        print(f"long-form: cannot count the scenes ({e}): the preview stays unfinished")
     file_rerender_card(st, entry, meta["title"])
     save_state(st)
     print(f"long-form: re-rendered {a.date}: new PRIVATE preview (cut {entry['cut']}): {res['url']}")
@@ -810,7 +839,7 @@ def cmd_gate(a) -> int:
     day = dt.date.fromisoformat(a.date) if a.date else dt.datetime.now(dt.timezone.utc).date()
     # A long-video week lets a NEW video start; a script that is written and not uploaded
     # runs every night (catch-up) whatever the week: the gate decides when a new one is written.
-    go = bool(a.force) or is_long_week(day) or current_script_path() is not None
+    go = bool(a.force) or is_long_week(day) or paintable_script_path() is not None
     print(f"run={'true' if go else 'false'}")
     return 0
 
@@ -822,7 +851,7 @@ def cmd_paint(a) -> int:
         if not ok:
             print(f"long-form: not painting now: {why}")
             return 0
-    path = current_script_path()
+    path = paintable_script_path()
     if not path:
         print("long-form: no script waiting")
         return 0
@@ -839,9 +868,12 @@ def cmd_paint(a) -> int:
 
 def cmd_ready(a) -> int:
     """After a paint run: render=true when a script is waiting and every scene is cached,
-    so the same run goes on to voice, render and upload (the Sunday slots stay)."""
+    so the same run goes on to voice, render and upload (the Sunday slots stay). For an
+    unapproved preview that is short of paintings: rerender=true (+ rerender_date) once every
+    scene is cached, so the same run cuts it again (a new private cut)."""
     path = current_script_path()
     ready = False
+    again = ""
     if path:
         try:
             missing, n = unpainted(json.loads(path.read_text(encoding="utf-8")))
@@ -849,12 +881,23 @@ def cmd_ready(a) -> int:
             print(f"long-form: {path.stem}: {n - missing}/{n} scenes painted" + (" -> render now" if ready else ""))
         except Exception as e:  # noqa: BLE001
             print(f"long-form: cannot count the scenes ({e}): not rendering")
+    elif unfinished_preview_path():
+        prev = unfinished_preview_path()
+        try:
+            missing, n = unpainted(json.loads(prev.read_text(encoding="utf-8")))
+            print(f"long-form: preview {prev.stem}: {n - missing}/{n} scenes painted" + (" -> re-render now" if not missing else ""))
+            if not missing:
+                again = prev.stem
+        except Exception as e:  # noqa: BLE001
+            print(f"long-form: cannot count the scenes ({e}): not re-rendering")
     else:
         print("long-form: no script waiting: nothing to render")
     out = os.environ.get("GITHUB_OUTPUT")
     if a.gh_output and out:
         with open(out, "a", encoding="utf-8") as f:
             f.write(f"render={'true' if ready else 'false'}\n")
+            f.write(f"rerender={'true' if again else 'false'}\n")
+            f.write(f"rerender_date={again}\n")
     return 0
 
 
