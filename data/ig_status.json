@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-03T20:13:30Z",
+ "checked": "2026-12-03T22:02:30Z",
  "ok": true,
  "problem": null,
  "ownerAction": false,
@@ -19,12 +19,12 @@
  },
  "numbersProblem": "Echo posts through Buffer, so Instagram's own numbers (followers, views) aren't pulled. Each Reel's link is kept.",
  "lastPost": {
-  "at": "2026-12-03T20:13:30Z",
+  "at": "2026-12-03T22:02:30Z",
   "youtube": "eJhTZfXN5c0",
   "title": "\"Winning changes you\" | How to not care what others think — Seneca",
-  "status": "failed",
+  "status": "queued",
   "permalink": null,
-  "reason": "It looks like there was an issue with the media attached to this post. Please check to ensure the media meets all specifications."
+  "reason": null
  },
  "tiktok": {
   "connected": true,
