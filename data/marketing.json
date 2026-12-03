@@ -1,35 +1,35 @@
 {
  "audience": {
-  "pulled_on": "2026-12-01",
+  "pulled_on": "2026-12-02",
   "window": [
-   "2026-11-03",
-   "2026-12-01"
+   "2026-11-04",
+   "2026-12-02"
   ],
   "countries": [
    {
     "key": "US",
-    "views": 7276,
-    "share": 0.638
+    "views": 7048,
+    "share": 0.637
    },
    {
     "key": "IN",
-    "views": 1831,
-    "share": 0.16
+    "views": 1712,
+    "share": 0.155
    },
    {
     "key": "CA",
     "views": 721,
-    "share": 0.063
+    "share": 0.065
    },
    {
     "key": "GB",
     "views": 510,
-    "share": 0.045
+    "share": 0.046
    },
    {
     "key": "DE",
     "views": 322,
-    "share": 0.028
+    "share": 0.029
    },
    {
     "key": "ZA",
@@ -39,12 +39,12 @@
    {
     "key": "PH",
     "views": 153,
-    "share": 0.013
+    "share": 0.014
    },
    {
     "key": "AU",
     "views": 131,
-    "share": 0.011
+    "share": 0.012
    },
    {
     "key": "NL",
@@ -54,7 +54,7 @@
    {
     "key": "IT",
     "views": 84,
-    "share": 0.007
+    "share": 0.008
    },
    {
     "key": "PL",
@@ -70,37 +70,37 @@
   "sources": [
    {
     "key": "SHORTS",
-    "views": 16428,
-    "share": 0.919
+    "views": 15829,
+    "share": 0.92
    },
    {
     "key": "YT_SEARCH",
-    "views": 678,
+    "views": 652,
     "share": 0.038
    },
    {
     "key": "YT_OTHER_PAGE",
-    "views": 364,
-    "share": 0.02
+    "views": 354,
+    "share": 0.021
    },
    {
     "key": "YT_CHANNEL",
-    "views": 319,
-    "share": 0.018
+    "views": 278,
+    "share": 0.016
    },
    {
     "key": "EXT_URL",
-    "views": 44,
+    "views": 42,
     "share": 0.002
    },
    {
     "key": "SUBSCRIBER",
-    "views": 26,
+    "views": 25,
     "share": 0.001
    },
    {
     "key": "PLAYLIST",
-    "views": 11,
+    "views": 12,
     "share": 0.001
    },
    {
@@ -127,12 +127,12 @@
   "subscribed": [
    {
     "key": "UNSUBSCRIBED",
-    "views": 17384,
+    "views": 16718,
     "share": 0.972
    },
    {
     "key": "SUBSCRIBED",
-    "views": 494,
+    "views": 482,
     "share": 0.028
    }
   ],
@@ -140,127 +140,127 @@
    {
     "key": "stoicism",
     "views": 15,
-    "share": 0.181
+    "share": 0.185
    },
    {
     "key": "stoicism motivation",
     "views": 8,
-    "share": 0.096
+    "share": 0.099
    },
    {
     "key": "blue lotus",
     "views": 5,
-    "share": 0.06
+    "share": 0.062
    },
    {
     "key": "beautiful quotes",
     "views": 4,
-    "share": 0.048
+    "share": 0.049
    },
    {
     "key": "stoic dre",
     "views": 4,
-    "share": 0.048
-   },
-   {
-    "key": "stoicism marcus aurelius",
-    "views": 4,
-    "share": 0.048
+    "share": 0.049
    },
    {
     "key": "epictetus quotes",
     "views": 3,
-    "share": 0.036
+    "share": 0.037
    },
    {
     "key": "marcus aurelius meditations",
     "views": 3,
-    "share": 0.036
+    "share": 0.037
    },
    {
     "key": "shinchan edit",
     "views": 3,
-    "share": 0.036
+    "share": 0.037
    },
    {
     "key": "shorts",
     "views": 3,
-    "share": 0.036
+    "share": 0.037
    },
    {
-    "key": "stoic",
+    "key": "stoicism marcus aurelius",
     "views": 3,
-    "share": 0.036
+    "share": 0.037
    },
    {
     "key": "ai terbaik",
     "views": 2,
-    "share": 0.024
+    "share": 0.025
    },
    {
     "key": "burberry london",
     "views": 2,
-    "share": 0.024
+    "share": 0.025
    },
    {
     "key": "english tekst",
     "views": 2,
-    "share": 0.024
+    "share": 0.025
    },
    {
     "key": "everything you're scared to lose was never yours",
     "views": 2,
-    "share": 0.024
+    "share": 0.025
+   },
+   {
+    "key": "hard times motivation",
+    "views": 2,
+    "share": 0.025
    },
    {
     "key": "marcus aurelius",
     "views": 2,
-    "share": 0.024
+    "share": 0.025
    },
    {
     "key": "modern love david bowie",
     "views": 2,
-    "share": 0.024
+    "share": 0.025
    },
    {
     "key": "mumbai marine drive",
     "views": 2,
-    "share": 0.024
+    "share": 0.025
    },
    {
     "key": "princess diana death reaction",
     "views": 2,
-    "share": 0.024
+    "share": 0.025
    },
    {
     "key": "rich piana",
     "views": 2,
-    "share": 0.024
+    "share": 0.025
    },
    {
     "key": "stoic ben",
     "views": 2,
-    "share": 0.024
+    "share": 0.025
    },
    {
     "key": "stoic journal",
     "views": 2,
-    "share": 0.024
+    "share": 0.025
    },
    {
     "key": "stoic motivation",
     "views": 2,
-    "share": 0.024
+    "share": 0.025
    },
    {
     "key": "stoic poems",
     "views": 2,
-    "share": 0.024
+    "share": 0.025
    },
    {
     "key": "stoicism for self-control",
     "views": 2,
-    "share": 0.024
+    "share": 0.025
    }
   ],
   "searchTermsAllTime": [
@@ -391,24 +391,24 @@
    }
   ]
  },
- "updated": "2026-12-02",
+ "updated": "2026-12-03",
  "source": "scripts/marketer.py (Cicero, free)",
  "funnel": {
-  "asOf": "2026-12-02",
+  "asOf": "2026-12-03",
   "subscribers": 294,
-  "viewsPerDay": 170,
-  "viewsPerDayBefore": 376,
-  "subsPerDay": 0.3,
-  "subsPerDayBefore": 1.0,
-  "subsPer1kViews": 1.7,
-  "likesPer100Views": 4.5,
-  "viewsChange": -0.55
+  "viewsPerDay": 160,
+  "viewsPerDayBefore": 375,
+  "subsPerDay": 0.1,
+  "subsPerDayBefore": 1.1,
+  "subsPer1kViews": 0.9,
+  "likesPer100Views": 4.6,
+  "viewsChange": -0.57
  },
  "hours": [
   {
    "band": "00-03",
-   "posts": 104,
-   "lift": 1.21,
+   "posts": 105,
+   "lift": 1.18,
    "stalled": 15
   },
   {
@@ -425,8 +425,8 @@
   },
   {
    "band": "12-15",
-   "posts": 33,
-   "lift": 0.69,
+   "posts": 34,
+   "lift": 0.73,
    "stalled": 7
   },
   {
@@ -563,7 +563,7 @@
    "id": "follow-line",
    "kind": "subs_per_1k",
    "question": "Does a follow line at the end of every description turn more viewers into subscribers?",
-   "change": 1.48,
+   "change": 1.36,
    "why": "98% of views come from people who don't follow the channel (Glaux, 28 days to 11-06); it gains about 1.5 subscribers a day and 1,000 by the end of 2027 needs 1.8. The cheapest ask there is.",
    "measure": "New subscribers per 1,000 views, the 14 days after against the 14 before (channel_stats.csv).",
    "ask": "idea-follow-line",
@@ -579,10 +579,10 @@
     "per1k": 1.81
    },
    "during": {
-    "days": 10,
+    "days": 11,
     "subs": 4,
-    "views": 1491,
-    "per1k": 2.68,
+    "views": 1622,
+    "per1k": 2.47,
     "ends": "2026-12-06"
    }
   },
@@ -651,9 +651,9 @@
     "share": 0.0359
    },
    "during": {
-    "views": 78,
-    "of": 1222,
-    "share": 0.0638,
+    "views": 95,
+    "of": 1533,
+    "share": 0.062,
     "ends": "2026-12-06"
    }
   },
@@ -705,7 +705,7 @@
     "median": 237
    },
    "during": {
-    "shorts": 19,
+    "shorts": 21,
     "median": 48,
     "ends": "2026-12-23"
    }
@@ -723,8 +723,8 @@
    "proposed": "2026-11-23",
    "result": "Withdrawn 2026-11-30: the paused-tie-in run did no better than the news-hook run, so a week more of it would not change the answer.",
    "before": {
-    "shorts": 35,
-    "median": 67
+    "shorts": 34,
+    "median": 59
    }
   },
   {
@@ -766,14 +766,14 @@
    "start": "2027-01-01",
    "deadline": "2027-12-31",
    "started": false,
-   "daysLeft": 394,
+   "daysLeft": 393,
    "targets": [
     {
      "metric": "views",
      "target": 1000000,
      "have": 0,
      "pct": 0.0,
-     "pace": 629.6,
+     "pace": 607.0,
      "needed": 2739.7,
      "status": "starts",
      "onPace": false,
@@ -799,7 +799,7 @@
        "target": 100000,
        "have": 0,
        "pct": 0.0,
-       "pace": 629.6,
+       "pace": 607.0,
        "needed": 1111.1,
        "status": "starts",
        "onPace": false,
@@ -827,7 +827,7 @@
        "target": 300000,
        "have": 0,
        "pct": 0.0,
-       "pace": 629.6,
+       "pace": 607.0,
        "needed": 1657.5,
        "status": "starts",
        "onPace": false,
@@ -855,7 +855,7 @@
        "target": 600000,
        "have": 0,
        "pct": 0.0,
-       "pace": 629.6,
+       "pace": 607.0,
        "needed": 2197.8,
        "status": "starts",
        "onPace": false,
@@ -883,7 +883,7 @@
        "target": 1000000,
        "have": 0,
        "pct": 0.0,
-       "pace": 629.6,
+       "pace": 607.0,
        "needed": 2739.7,
        "status": "starts",
        "onPace": false,
@@ -912,7 +912,7 @@
       "target": 100000,
       "have": 0,
       "pct": 0.0,
-      "pace": 629.6,
+      "pace": 607.0,
       "needed": 1111.1,
       "status": "starts",
       "onPace": false,
@@ -935,5 +935,5 @@
    "onTrack": false
   }
  },
- "note": "170 views a day (-55% on last week) · 0.3 new subscribers a day · goal: behind · testing: Does a follow line at the end of every description turn more viewers into subscribers? (+2 more)"
+ "note": "160 views a day (-57% on last week) · 0.1 new subscribers a day · goal: behind · testing: Does a follow line at the end of every description turn more viewers into subscribers? (+2 more)"
 }
