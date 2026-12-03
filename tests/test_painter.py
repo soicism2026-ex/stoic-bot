@@ -480,3 +480,12 @@ def test_week_two_modern_objects_are_named_as_roman_ones():
     assert "stone terrace" in p("a sentry on a balcony") and "parapet" in p("a metal railing on the wall")
     once = p("a torch on the wall and a boot")
     assert p(once) == once
+
+
+def test_week_three_shorts_and_walking_away():
+    p = painter.period_objects
+    assert p("a runner in black shorts") == "a runner in short wool tunic"
+    assert "short wool tunic" in p("a t-shirt and shorts")
+    assert p("{man} walking away down the lane") == "{man} walking away with his back to the viewer, seen from behind down the lane"
+    once = p("{man} walking away down a road in shorts")
+    assert p(once) == once

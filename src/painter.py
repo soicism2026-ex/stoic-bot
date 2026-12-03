@@ -456,6 +456,13 @@ PERIOD_WORDS = [
     (re.compile(r"\b(?:boots?|shoes?|sneakers?)\b", re.I), "leather sandals"),
     (re.compile(r"\b(?:balcony|balconies)\b", re.I), "stone terrace"),
     (re.compile(r"\b(?:metal |iron )?(?:railings?|handrails?)\b", re.I), "low stone parapet"),
+    # 11-28..12-03 (inspector.csv): a runner came out in a t-shirt and black
+    # shorts twice. Name the garment the Romans wore.
+    (re.compile(r"\b(?:t-shirts?|tank tops?|singlets?|hoodies?|leggings|track ?pants|sweatpants|(?:running |black |white )?shorts)\b", re.I),
+     "short wool tunic"),
+    # 11-30, 12-03: "walking away" painted a man walking TOWARD the viewer.
+    # Say which way he faces.
+    (re.compile(r"\bwalking away\b(?! with his back)", re.I), "walking away with his back to the viewer, seen from behind"),
     (re.compile(r"\blanterns\b", re.I), "torches in iron brackets"),
     (re.compile(r"\blantern\b", re.I), "torch in an iron bracket"),
     (re.compile(r"\b(?:cardigan|sweater|jacket|coat|shirt|trousers|pants|jeans)s?\b", re.I), "wool tunic"),
