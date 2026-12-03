@@ -1,25 +1,27 @@
 {
- "forPost": 118,
+ "forPost": 119,
  "airDay": "2026-12-03",
- "decidedAt": "2026-12-03T01:21:18Z",
+ "decidedAt": "2026-12-03T08:38:12Z",
  "trend": {
-  "topic": "World's largest wildlife crossing opens in California",
-  "score": 93.0,
-  "source": "google-news",
+  "topic": "ca lottery",
+  "score": 10000.0,
+  "source": "google-trends",
   "headlines": [
-   "World's largest wildlife crossing opens in California"
+   "Winning Mega Millions numbers for the $700 million jackpot on Tuesday, Dec. 1, 2026: See all the prizes hit in Ohio",
+   "Winning lottery ticket worth $7.4 million sold in Bay Area",
+   "Mega Millions ticket worth over $7.46 million sold in Menlo Park"
   ]
  },
- "edit": "unhappy_before_its_time",
- "theme": "fear",
- "hook": "Dreading the future of wildlife?",
- "punch": "future",
- "lead": "California's new wildlife crossing",
- "question": "Worrying about tomorrow's problems?",
+ "edit": "golden_bit",
+ "theme": "ego",
+ "hook": "Winning changes you?",
+ "punch": "changes",
+ "lead": "Ca lottery winners",
+ "question": "Does wealth change you?",
  "tags": [
-  "wildlife crossing",
-  "California",
-  "conservation"
+  "ca lottery",
+  "mega millions",
+  "jackpot"
  ],
  "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
 }
