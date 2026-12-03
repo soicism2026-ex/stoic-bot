@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-03T13:01:30Z",
+ "checked": "2026-12-03T20:13:30Z",
  "ok": true,
  "problem": null,
  "ownerAction": false,
@@ -19,17 +19,17 @@
  },
  "numbersProblem": "Echo posts through Buffer, so Instagram's own numbers (followers, views) aren't pulled. Each Reel's link is kept.",
  "lastPost": {
-  "at": "2026-12-03T08:38:05Z",
-  "youtube": "FSFd5ObQqbk",
-  "title": "\"Dreading the future of wildlife\" | How to stop overthinking — Seneca",
-  "status": "published",
-  "permalink": "https://www.instagram.com/reel/Dget-XzNeFL/",
-  "reason": null
+  "at": "2026-12-03T20:13:30Z",
+  "youtube": "eJhTZfXN5c0",
+  "title": "\"Winning changes you\" | How to not care what others think — Seneca",
+  "status": "failed",
+  "permalink": null,
+  "reason": "It looks like there was an issue with the media attached to this post. Please check to ensure the media meets all specifications."
  },
  "tiktok": {
   "connected": true,
-  "posted": 27,
+  "posted": 28,
   "username": "forged.in.stoicis",
-  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7714995982743768328"
+  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7715173714802871572"
  }
 }
