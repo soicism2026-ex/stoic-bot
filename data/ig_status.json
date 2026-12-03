@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-02T18:13:06Z",
+ "checked": "2026-12-03T01:21:19Z",
  "ok": true,
  "problem": null,
  "ownerAction": false,
@@ -7,7 +7,7 @@
  "buffer": {
   "channelId": "6aefac98e29c69a1719afcdf",
   "organizationId": "6aefac80736a55e56b4fd310",
-  "checked": "2026-12-02",
+  "checked": "2026-12-03",
   "name": "forged.in.stoicism",
   "link": "https://instagram.com/forged.in.stoicism"
  },
@@ -19,17 +19,17 @@
  },
  "numbersProblem": "Echo posts through Buffer, so Instagram's own numbers (followers, views) aren't pulled. Each Reel's link is kept.",
  "lastPost": {
-  "at": "2026-12-02T15:35:47Z",
-  "youtube": "GbAFq_Nyi-s",
-  "title": "\"Compare to others\" | How to not care what others think — Seneca",
+  "at": "2026-12-03T01:21:19Z",
+  "youtube": "PS0OWHUgUh4",
+  "title": "\"Choose your path\" | How to stay disciplined — Epictetus",
   "status": "published",
-  "permalink": "https://www.instagram.com/reel/Dgc5B-_MAfr/",
+  "permalink": "https://www.instagram.com/reel/Dgd8CbeToik/",
   "reason": null
  },
  "tiktok": {
   "connected": true,
-  "posted": 25,
+  "posted": 26,
   "username": "forged.in.stoicis",
-  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7714692412102249749"
+  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7714882036116278580"
  }
 }
