@@ -1,27 +1,27 @@
 {
- "forPost": 119,
- "airDay": "2026-12-03",
- "decidedAt": "2026-12-03T08:38:12Z",
+ "forPost": 120,
+ "airDay": "2026-12-04",
+ "decidedAt": "2026-12-03T20:13:40Z",
  "trend": {
-  "topic": "ca lottery",
-  "score": 10000.0,
+  "topic": "home alone meal mcdonalds",
+  "score": 2000.0,
   "source": "google-trends",
   "headlines": [
-   "Winning Mega Millions numbers for the $700 million jackpot on Tuesday, Dec. 1, 2026: See all the prizes hit in Ohio",
-   "Winning lottery ticket worth $7.4 million sold in Bay Area",
-   "Mega Millions ticket worth over $7.46 million sold in Menlo Park"
+   "McDonald’s ‘Home Alone’ Meal Is Here: Price, Collectible Socks And What’s Included",
+   "Food review: McDonald’s new ‘Home Alone’ Meal",
+   "We bought the McDonald's Home Alone meal. Here's how it really is"
   ]
  },
- "edit": "golden_bit",
- "theme": "ego",
- "hook": "Winning changes you?",
- "punch": "changes",
- "lead": "Ca lottery winners",
- "question": "Does wealth change you?",
+ "edit": "proud_of_a_horse",
+ "theme": "desire",
+ "hook": "Proud of a new meal?",
+ "punch": "Proud",
+ "lead": "McDonald's Home Alone meal",
+ "question": "Proud of what you own or eat?",
  "tags": [
-  "ca lottery",
-  "mega millions",
-  "jackpot"
+  "Home Alone",
+  "meal",
+  "McDonalds"
  ],
  "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
 }
