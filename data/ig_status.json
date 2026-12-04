@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-04T15:36:05Z",
+ "checked": "2026-12-04T19:35:21Z",
  "ok": true,
  "problem": null,
  "ownerAction": false,
@@ -19,17 +19,17 @@
  },
  "numbersProblem": "Echo posts through Buffer, so Instagram's own numbers (followers, views) aren't pulled. Each Reel's link is kept.",
  "lastPost": {
-  "at": "2026-12-04T11:29:26Z",
-  "youtube": "HDUD8hRhQ0o",
-  "title": "\"Win and get criticised\" | How to stay disciplined — Marcus Aurelius",
-  "status": "published",
-  "permalink": "https://www.instagram.com/reel/DghmcckqSqz/",
+  "at": "2026-12-04T19:35:21Z",
+  "youtube": "hpM1a0rmA-4",
+  "title": "\"Lost the lottery\" | How to stay calm under pressure — Epictetus",
+  "status": "queued",
+  "permalink": null,
   "reason": null
  },
  "tiktok": {
   "connected": true,
-  "posted": 30,
+  "posted": 31,
   "username": "forged.in.stoicis",
-  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7715410268091682049"
+  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7715535368732413185"
  }
 }
