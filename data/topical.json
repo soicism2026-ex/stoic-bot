@@ -1,25 +1,28 @@
 {
- "forPost": 121,
+ "forPost": 122,
  "airDay": "2026-12-04",
- "decidedAt": "2026-12-04T03:47:03Z",
+ "decidedAt": "2026-12-04T11:29:37Z",
  "trend": {
-  "topic": "2026 Copa Libertadores final",
-  "score": 0.0,
-  "source": "wikipedia-news",
+  "topic": "nc lottery",
+  "score": 200.0,
+  "source": "google-trends",
   "headlines": [
-   "In association football, the Copa Libertadores concludes with Palmeiras defeating Estudiantes de La Plata in the final."
+   "Rutherford County man had to triple check his $1 million win",
+   "Winston-Salem woman wins $2 million after buying lottery ticket at convenience store",
+   "No taxes? How a Triad woman won $2 million in the lottery"
   ]
  },
- "edit": "royal_to_be_abused",
- "theme": "duty",
- "hook": "Win and get criticised?",
- "punch": "criticised",
- "lead": "Palmeiras wins Copa Libertadores",
- "question": "Did good and got flak?",
+ "edit": "what_you_gained",
+ "theme": "resilience",
+ "hook": "Lost the lottery?",
+ "punch": "Lost",
+ "lead": "NC lottery winners",
+ "question": "Lost something valuable?",
  "tags": [
-  "Copa Libertadores",
-  "Palmeiras",
-  "football"
+  "nc lottery",
+  "lottery winners",
+  "loss",
+  "gain"
  ],
  "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
 }
