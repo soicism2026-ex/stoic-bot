@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-03T22:02:30Z",
+ "checked": "2026-12-04T03:46:56Z",
  "ok": true,
  "problem": null,
  "ownerAction": false,
@@ -7,7 +7,7 @@
  "buffer": {
   "channelId": "6aefac98e29c69a1719afcdf",
   "organizationId": "6aefac80736a55e56b4fd310",
-  "checked": "2026-12-03",
+  "checked": "2026-12-04",
   "name": "forged.in.stoicism",
   "link": "https://instagram.com/forged.in.stoicism"
  },
@@ -19,17 +19,17 @@
  },
  "numbersProblem": "Echo posts through Buffer, so Instagram's own numbers (followers, views) aren't pulled. Each Reel's link is kept.",
  "lastPost": {
-  "at": "2026-12-03T22:02:30Z",
-  "youtube": "eJhTZfXN5c0",
-  "title": "\"Winning changes you\" | How to not care what others think — Seneca",
-  "status": "queued",
-  "permalink": null,
+  "at": "2026-12-04T03:46:56Z",
+  "youtube": "bZGg6HXiHbU",
+  "title": "\"Proud of a new meal\" | How to be happy with less — Epictetus",
+  "status": "published",
+  "permalink": "https://www.instagram.com/reel/Dggxdcpup9P/",
   "reason": null
  },
  "tiktok": {
   "connected": true,
-  "posted": 28,
+  "posted": 29,
   "username": "forged.in.stoicis",
-  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7715173714802871572"
+  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7715290397655829812"
  }
 }
