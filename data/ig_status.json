@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-04T03:46:56Z",
+ "checked": "2026-12-04T11:29:26Z",
  "ok": true,
  "problem": null,
  "ownerAction": false,
@@ -19,17 +19,17 @@
  },
  "numbersProblem": "Echo posts through Buffer, so Instagram's own numbers (followers, views) aren't pulled. Each Reel's link is kept.",
  "lastPost": {
-  "at": "2026-12-04T03:46:56Z",
-  "youtube": "bZGg6HXiHbU",
-  "title": "\"Proud of a new meal\" | How to be happy with less — Epictetus",
-  "status": "published",
-  "permalink": "https://www.instagram.com/reel/Dggxdcpup9P/",
+  "at": "2026-12-04T11:29:26Z",
+  "youtube": "HDUD8hRhQ0o",
+  "title": "\"Win and get criticised\" | How to stay disciplined — Marcus Aurelius",
+  "status": "queued",
+  "permalink": null,
   "reason": null
  },
  "tiktok": {
   "connected": true,
-  "posted": 29,
+  "posted": 30,
   "username": "forged.in.stoicis",
-  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7715290397655829812"
+  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7715410268091682049"
  }
 }
