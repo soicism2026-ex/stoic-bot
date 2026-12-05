@@ -1,25 +1,27 @@
 {
- "forPost": 123,
+ "forPost": 124,
  "airDay": "2026-12-05",
- "decidedAt": "2026-12-04T19:35:26Z",
+ "decidedAt": "2026-12-05T01:45:08Z",
  "trend": {
-  "topic": "2026 Copa Libertadores final",
-  "score": 0.0,
-  "source": "wikipedia-news",
+  "topic": "heisman finalists",
+  "score": 500.0,
+  "source": "google-trends",
   "headlines": [
-   "In association football, the Copa Libertadores concludes with Palmeiras defeating Estudiantes de La Plata in the final."
+   "Heisman race after Week 13: Jeremiah Smith will be hard to catch",
+   "Who’s winning Heisman Trophy? Jeremiah Smith may have it locked up entering championship weekend",
+   "Heisman Watch: With favorite Jeremiah Smith not in action, who can make a statement on conference championship weekend?"
   ]
  },
- "edit": "swarm_and_bee",
- "theme": "duty",
- "hook": "Good for your team?",
- "punch": "team",
- "lead": "Palmeiras wins Copa Libertadores",
- "question": "You or the team?",
+ "edit": "make_it_good",
+ "theme": "adversity",
+ "hook": "Facing a tough opponent?",
+ "punch": "opponent",
+ "lead": "Heisman finalists face challenges",
+ "question": "Will you make it good?",
  "tags": [
-  "Copa Libertadores",
-  "Palmeiras",
-  "football"
+  "heisman",
+  "football",
+  "challenges"
  ],
  "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
 }
