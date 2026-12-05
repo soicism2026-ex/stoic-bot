@@ -1,27 +1,5 @@
 {
- "forPost": 124,
- "airDay": "2026-12-05",
- "decidedAt": "2026-12-05T01:45:08Z",
- "trend": {
-  "topic": "heisman finalists",
-  "score": 500.0,
-  "source": "google-trends",
-  "headlines": [
-   "Heisman race after Week 13: Jeremiah Smith will be hard to catch",
-   "Who’s winning Heisman Trophy? Jeremiah Smith may have it locked up entering championship weekend",
-   "Heisman Watch: With favorite Jeremiah Smith not in action, who can make a statement on conference championship weekend?"
-  ]
- },
- "edit": "make_it_good",
- "theme": "adversity",
- "hook": "Facing a tough opponent?",
- "punch": "opponent",
- "lead": "Heisman finalists face challenges",
- "question": "Will you make it good?",
- "tags": [
-  "heisman",
-  "football",
-  "challenges"
- ],
- "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+ "forPost": 125,
+ "decidedAt": "2026-12-05T11:22:15Z",
+ "none": "invented name: Marcus Aurelius"
 }
