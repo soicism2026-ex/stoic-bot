@@ -109,7 +109,8 @@ def topical_for(post_rows: list[dict], now=None) -> dict | None:
     """Fama's plan for THIS post when it is fresh (same forPost, decided under
     20 hours ago), its edit is still unaired and not jammed, and it is whole;
     else None, and the rotation decides as it always did. None while the
-    "undo-nov16" test runs (news tie-ins paused)."""
+    "undo-nov16" test runs (news tie-ins paused), and None for a quote whose
+    hook is under test (`hookSet`: the owner's own hooks win over a trend)."""
     import datetime as dt
     if undo_nov16_active():
         return None
@@ -130,7 +131,7 @@ def topical_for(post_rows: list[dict], now=None) -> dict | None:
             return None
         aired = _aired_quotes(post_rows)
         q = next((x for x in load() if x["id"] == eid), None)
-        if q is None or _already_aired(q, aired):
+        if q is None or _already_aired(q, aired) or q.get("hookSet"):
             return None
         return plan
     except Exception:  # noqa: BLE001  a broken plan never stops a post

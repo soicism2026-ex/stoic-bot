@@ -147,6 +147,19 @@ def test_candidates_simulate_the_rotation(world):
     assert [x["id"] for x in c] == ["e1", "e2"] and c[0]["author"] == "Epictetus"
 
 
+def test_a_hook_under_test_is_never_offered_but_the_rotation_moves_on(world):
+    edits.load()[0]["hookSet"] = "hard-1"                   # owner's hard hooks (Go 2026-12-06)
+    assert [x["id"] for x in fama.candidates([])] == ["e2"]
+
+
+def test_a_plan_for_a_hook_under_test_is_ignored_at_post_time(world):
+    _plan_file(world)                                       # planned before the hook went under test
+    now = dt.datetime(2026, 11, 16, 12, tzinfo=dt.timezone.utc)
+    assert edits.topical_for([], now)["edit"] == "e2"
+    edits.load()[1]["hookSet"] = "hard-1"
+    assert edits.topical_for([], now) is None               # the shelf hook airs, not the trend's
+
+
 def test_plan_writes_the_file_and_keeps_it(world, monkeypatch, capsys):
     p = fama.plan(NOW)
     assert p["edit"] == "e1" and p["forPost"] == 0 and p["trend"]["topic"] == "Black Friday deals"

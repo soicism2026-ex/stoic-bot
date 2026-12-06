@@ -249,8 +249,11 @@ def candidates(rows: list[dict] | None = None, n: int = N_CANDIDATES) -> list[di
         q = edits.rotation_pick(sim)
         if not q:
             break
-        out.append({"id": q["id"], "author": q["author"], "theme": q["theme"],
-                    "quote": q["quote"], "hook": q["hook"]})
+        # A hook under test (`hookSet`, e.g. the owner's 15 hard hooks, Go 2026-12-06) is
+        # never rewritten by a trend: the quote still moves the rotation on, but it is not offered.
+        if not q.get("hookSet"):
+            out.append({"id": q["id"], "author": q["author"], "theme": q["theme"],
+                        "quote": q["quote"], "hook": q["hook"]})
         sim.append({"experiment": f"edit:{q['id']}", "author": q["author"],
                     "theme": q["theme"], "quote": q["quote"]})
     return out
