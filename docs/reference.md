@@ -184,6 +184,8 @@ _Since 2026-11-11 the edits air the painted look (see "Look" at the top: `src/pa
 [full     ] Background music at 7% volume under voiceover
 ```
 
+_Subscribe outro (owner 2026-12-06; `REEL_SUBSCRIBE` 1/0 or `REEL_SUBSCRIBE_FROM` air day, empty = off): after the journal pitch and a 0.35 s beat Brian says "If you liked this content and want to learn more about Stoicism, consider subscribing.", one fixed clip per voice voiced once and kept in the voice cache (`tts.append_subscribe_outro`; the Short airs without it if it cannot be made, explained format only); the words are captioned like the explanation with "subscribing" red (`edit_type.outro_events`), the journal card fades as it begins, "Follow for tomorrow's" moves under it, and the video ends 0.4 s after the last word (`REEL_TAIL`). Cicero's test `subscribe-line`._
+
 Background grade: unsharp sharpen → bloom → film grain → vignette → eq darken → per-clip colour LUT. CINEMATIC mode (`REEL_CINEMATIC`, default on): teal-orange colour balance (cool shadows, warm highlights) + filmic S-curve + warm HALATION on the bloom + deeper vignette; a generative `cinematic_score` bed (deep sub-bass Zimmer-register drone) replaces the ambient bed and every classic post opens with the `cinematic` BRAAAM hook sound.
 
 Thumbnail: 1080×1920 JPEG. Hook text at 130px all-caps (last line in gold #FFB830), layered dark gradient overlay, thin gold separator line, author credit below, gold corner brackets.

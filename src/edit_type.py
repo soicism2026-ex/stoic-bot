@@ -1010,6 +1010,56 @@ def end_follow_wanted(day=None) -> bool:
     return (day or airday.today()) >= start_day
 
 
+# The subscribe outro (owner 2026-12-06): the spoken line shows as it is said,
+# set like the explanation, "subscribing" in red. REEL_SUBSCRIBE=1/0 is
+# explicit (the design lab), else REEL_SUBSCRIBE_FROM=<YYYY-MM-DD> turns it on
+# once the AIR day reaches it. Unset = off: nothing on air changes.
+SUBSCRIBE_RED = ["subscribing"]
+OUTRO_FOLLOW_GAP = 130             # the follow line's baseline under the outro's
+
+
+def subscribe_wanted(day=None) -> bool:
+    import datetime
+    import airday
+    flag = os.environ.get("REEL_SUBSCRIBE", "").strip().lower()
+    if flag in ("1", "true", "yes", "on"):
+        return True
+    if flag in ("0", "false", "no", "off"):
+        return False
+    start = os.environ.get("REEL_SUBSCRIBE_FROM", "").strip()
+    if not start:
+        return False
+    try:
+        start_day = datetime.date.fromisoformat(start)
+    except ValueError:
+        return False
+    return (day or airday.today()) >= start_day
+
+
+def outro_start(times: list) -> float:
+    """When the outro's first chunk appears."""
+    return max(0.0, times[0][0] - EXPLAIN_LEAD_S)
+
+
+def outro_events(words: list, times: list, video_end: float, follow: bool = True) -> list:
+    """The outro: its words as explanation-style karaoke chunks with
+    "subscribing" red, a soft band behind, and (when `follow`) the follow line
+    in the last FOLLOW_SECONDS under the chunk, clear of it and of the handle."""
+    caps = explain_events(words, times, SUBSCRIBE_RED, video_end)
+    if not caps:
+        return []
+    fs = explain_size(words)
+    base = CENTER_Y + fs * 0.32
+    follow_base = min(base + OUTRO_FOLLOW_GAP, FOLLOW_MAX_BASE)
+    start = outro_start(times)
+    band_bottom = (follow_base + 34) if follow else (base + fs * 0.35)
+    out = band_events(base - fs * 1.05, band_bottom, start, video_end, "\\fad(260,200)")
+    out += caps
+    if follow and video_end - FOLLOW_SECONDS > start:
+        out += _follow_line(follow_base, video_end - FOLLOW_SECONDS, video_end)
+    return out
+
+
 def follow_events(block: Block, start: float, end: float) -> list:
     """The follow line under the quote block's author/source, `start`..`end`."""
     if end <= start:

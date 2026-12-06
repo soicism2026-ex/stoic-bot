@@ -770,7 +770,15 @@ def _explain_plan(word_timings: list, quote_end: float) -> dict | None:
         print("  pitch: words not found in narration — today's format")
         return None
     print(f"  explanation {times[0][0]:.1f}s -> {times[-1][1]:.1f}s, pitch from {pitch[0][0]:.1f}s")
-    return {"words": words, "times": times, "red": EXPLAIN_RED, "card_start": max(0.0, pitch[0][0] - 0.1)}
+    plan = {"words": words, "times": times, "red": EXPLAIN_RED, "card_start": max(0.0, pitch[0][0] - 0.1)}
+    if SUBSCRIBE_TEXT:
+        out = _phrase_times(SUBSCRIBE_TEXT, word_timings, pitch[-1][1] + 0.02)
+        if out and len(out) == len(SUBSCRIBE_TEXT.split()):
+            plan["outro"] = {"words": SUBSCRIBE_TEXT.split(), "times": out}
+            print(f"  subscribe outro {out[0][0]:.1f}s -> {out[-1][1]:.1f}s")
+        else:
+            print("  subscribe outro: words not found in narration — none")
+    return plan
 
 
 def _quote_karaoke_event(quote: str, author: str, times: list, hide: float) -> str:
@@ -866,6 +874,8 @@ END_CARD_SECONDS = float(os.environ.get("REEL_END_CARD_SECONDS", "2.5") or 2.5)
 EXPLAIN_TEXT = os.environ.get("REEL_EXPLAIN_TEXT", "").strip()
 EXPLAIN_RED = [w.strip() for w in os.environ.get("REEL_EXPLAIN_RED", "").split(",") if w.strip()]
 PITCH_TEXT = os.environ.get("REEL_PITCH_TEXT", "").strip()
+# The subscribe outro's words (set by daily_post only when the voice has them).
+SUBSCRIBE_TEXT = os.environ.get("REEL_SUBSCRIBE_TEXT", "").strip()
 WATERMARK = os.environ.get("REEL_WATERMARK")
 # The thumbnail is made after the render, once daily_post has put the style
 # pack's env back; v2 matches the video's black-and-white look from here.
@@ -1087,9 +1097,16 @@ def _type_v2_events(hook: str, hook_starts: list, hook_hold: float, quote: str,
         band_quote_span = (quote_span[0], max(quote_span[1], ex_end))
     bands = edit_type.bands(hook_block, hook_span, quote_block, band_quote_span, band_plan)
     # The follow line rides under the card's last line when both are on.
-    card_follow = bool(END_CARD) and video_end >= 3.0 and edit_type.end_follow_wanted()
+    outro = (explain or {}).get("outro")
+    card_end = video_end
+    if outro and card_start is not None:
+        # The journal card stays whole through the pitch and fades as the
+        # outro's first chunk arrives; the follow line moves under the outro.
+        card_end = max(card_start + 0.5, min(video_end, edit_type.outro_start(outro["times"]) - 0.04))
+    card_follow = (bool(END_CARD) and video_end >= 3.0 and edit_type.end_follow_wanted()
+                   and card_end >= video_end)
     if card_start is not None and END_CARD and video_end > END_CARD_SECONDS + 1.0:
-        events += edit_type.end_card_events(END_CARD.split("|"), END_CARD_ACCENT, card_start, video_end,
+        events += edit_type.end_card_events(END_CARD.split("|"), END_CARD_ACCENT, card_start, card_end,
                                             follow=card_follow)
     elif END_CARD and video_end > END_CARD_SECONDS + 1.0:
         events += edit_type.end_card_events(END_CARD.split("|"), END_CARD_ACCENT,
@@ -1098,6 +1115,9 @@ def _type_v2_events(hook: str, hook_starts: list, hook_hold: float, quote: str,
     if (quote_block is not None and not END_CARD and video_end >= 3.0
             and edit_type.end_follow_wanted()):
         events += edit_type.follow_events(quote_block, video_end - edit_type.FOLLOW_SECONDS, video_end)
+    if outro:
+        events += edit_type.outro_events(outro["words"], outro["times"], video_end,
+                                         follow=edit_type.end_follow_wanted() and video_end >= 3.0)
     ends = [s[1] for s in (hook_span, quote_span) if s]
     events += edit_type.watermark_events(edit_type.watermark_text(WATERMARK), 0.0,
                                          video_end or (max(ends) if ends else 0.0))

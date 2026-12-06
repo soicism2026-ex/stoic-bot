@@ -281,6 +281,7 @@ MAX_SCENES = 8
 # (doctrine §7), so the painted shots are cycled (a revisit reuses the same
 # painting, with its own move: no extra paintings) rather than stretched.
 EXPLAIN_MAX_SHOT_SECONDS = 5.0
+SUBSCRIBE_TAIL = "0.4"      # the subscribe line ends this long before the last frame
 
 
 def _paint_edit(pack: dict, content: dict, fmt: str, broll: list, n_flavors: int,
@@ -351,6 +352,11 @@ def _type_edit(pack: dict, content: dict, fmt: str) -> None:
             pack["REEL_EXPLAIN_TEXT"] = f"{content['_explain']} {content.get('_ask_spoken') or ''}".strip()
             pack["REEL_EXPLAIN_RED"] = ",".join(content.get("_explain_red") or [])
             pack["REEL_PITCH_TEXT"] = content["_pitch_spoken"]
+            if content.get("_subscribe"):
+                # The spoken subscribe line after the pitch (src/tts.py): its words are
+                # captioned, and the video ends just after it (the explained tail is 2 s).
+                pack["REEL_SUBSCRIBE_TEXT"] = tts_mod.SUBSCRIBE_TEXT
+                pack["REEL_TAIL"] = content.get("_subscribe_tail") or SUBSCRIBE_TAIL
         top = content.get("_topical")
         if top and top.get("punch"):
             # Fama's hook has its own highlighted word; the quote's gold words stay.
@@ -937,19 +943,27 @@ def main():
         print(f"  [explain] explained format: {len(explain_text.split())}-word explanation, pitch {pitch_text!r}")
     else:
         _plain_journal()
-    explained = {"on": bool(explain_text)}
+    explained = {"on": bool(explain_text), "outro": False}
 
     # Voiceover once; reused across render attempts
     audio_path = ROOT / "data" / f"{today}_voice.mp3"
     def _voice_it(fresh: bool = False):
         # A rehearsal's narration is reused when this Short airs (src/tts.py,
         # the still cache); `fresh` voices it again (a bad listen-check read).
+        explained["outro"] = False
         if explained["on"]:
             try:
                 p, t, qa, _seg = tts_mod.synthesize_explained(
                     act1, content["quote"].strip(), explain_text, pitch_text, audio_path,
                     voice_id=voice["id"], lead_silence=lead, read_beat=QUOTE_BREATH,
                     use_cache=not fresh, ask=ask_text)
+                if edit_type.subscribe_wanted():
+                    # The owner's closing line, one cached clip (src/tts.py):
+                    # the Short airs without it if it cannot be made.
+                    more = tts_mod.append_subscribe_outro(p, t, _seg, voice_id=voice["id"])
+                    if more:
+                        t, _seg = more
+                        explained["outro"] = True
                 return p, t, qa
             except Exception as e:  # noqa: BLE001  a plain Short beats a failed post
                 print(f"  [explain] narration failed ({type(e).__name__}: {str(e)[:160]}): today's format")
@@ -958,7 +972,14 @@ def main():
         return synthesize_two_part(
             act1, act3, audio_path, voice_id=voice["id"], lead_silence=lead,
             read_beat=QUOTE_BREATH if spoken_quote else None, use_cache=not fresh)
+    def _note_subscribe():
+        content["_subscribe"] = bool(explained["outro"])
+        if content["_subscribe"]:
+            # the last frame lands SUBSCRIBE_TAIL s after the last word, whatever silence the clip ends with
+            slack = max(0.0, tts_mod._audio_duration(audio_path) - float(word_timings[-1][2]))
+            content["_subscribe_tail"] = f"{max(0.15, float(SUBSCRIBE_TAIL) - slack):.2f}"
     audio_path, word_timings, quote_appear = _voice_it()
+    _note_subscribe()
     print(f"  voiceover -> {audio_path.name} ({len(word_timings)} word timings, "
           f"quote appears at {quote_appear:.1f}s)")
 
@@ -971,13 +992,17 @@ def main():
     # runs. The same words missed twice is the listener's blind spot (an odd
     # name), not the voice's, so it airs. Any failure to listen fails open.
     def _script():
-        return (f"{act1} {act3} {explain_text} {ask_text} {pitch_text}".replace("  ", " ") if explained["on"] else f"{act1} {act3}")
+        if explained["on"]:
+            spoken = f"{act1} {act3} {explain_text} {ask_text} {pitch_text}".replace("  ", " ")
+            return f"{spoken} {tts_mod.SUBSCRIBE_TEXT}" if explained["outro"] else spoken
+        return f"{act1} {act3}"
     script = _script()
     heard = listen_check.check(audio_path, script)
     print(f"  [listen-check] {heard.summary()}")
     if heard.ok is False:
         print("  [listen-check] voicing it again")
         audio_path, word_timings, quote_appear = _voice_it(fresh=True)
+        _note_subscribe()
         script = _script()
         again = listen_check.check(audio_path, script)
         print(f"  [listen-check] second read: {again.summary()}")

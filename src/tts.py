@@ -1041,6 +1041,84 @@ def synthesize_explained(story: str, quote: str, explain: str, pitch: str, out_p
             t.unlink(missing_ok=True)
 
 
+# ---------------------------------------------------------------------------
+# The subscribe outro (owner 2026-12-06: "add to the end of each reel if you
+# liked this content and want to learn more about stoicism consider
+# subscribing"). One FIXED line, voiced once per voice and reused from the
+# voice cache (the same folder as the narrations: REEL_STILL_CACHE/voice) by
+# every Short, so it costs no ElevenLabs characters after the first time.
+# Whether it airs is edit_type.subscribe_wanted(); a Short without the clip
+# is a normal Short: nothing here ever raises into the post.
+# ---------------------------------------------------------------------------
+SUBSCRIBE_TEXT = "If you liked this content and want to learn more about Stoicism, consider subscribing."
+SUBSCRIBE_BEAT = float(os.environ.get("REEL_SUBSCRIBE_BEAT", "0.35"))   # silence after the journal pitch
+
+
+def _subscribe_clip(voice_id: str | None, out_path: Path):
+    """(timings, duration) of the fixed outro voiced like the narration, from
+    the voice cache when it is there (and kept fresh while it is used), else
+    synthesized once and saved. None when it cannot be made in the same voice
+    as the narration: a different voice at the end would be worse than none."""
+    narrator = LAST_VOICE_NAME
+    key = voice_cache_key(voice_id, [SUBSCRIBE_TEXT], [], 0.0)
+    hit = voice_cache_load(key, out_path)
+    if hit:
+        d = _voice_cache_dir()
+        try:                                   # in use = not stale: the 21-day prune goes by age
+            os.utime(d / f"{key}.mp3")
+            os.utime(d / f"{key}.json")
+        except (OSError, AttributeError, TypeError):
+            pass
+        timings = hit[1]
+    else:
+        _, timings = synthesize_voice(SUBSCRIBE_TEXT, out_path, voice_id=voice_id)
+        timings = list(timings or [])
+        if narrator and LAST_VOICE_NAME != narrator:
+            print(f"  tts: subscribe outro came back in {LAST_VOICE_NAME}, not {narrator}: left out")
+            return None
+        voice_cache_save(key, out_path, timings, 0.0)
+    if narrator and LAST_VOICE_NAME != narrator:
+        return None
+    if len(timings) != len(SUBSCRIBE_TEXT.split()):
+        return None
+    return timings, _audio_duration(out_path)
+
+
+def append_subscribe_outro(audio_path: Path, timings: list, segments: dict,
+                           voice_id: str | None = None):
+    """Add the subscribe line after the journal pitch of an explained
+    narration: a short beat, then the one cached clip. Returns (word timings,
+    segments with outro_start / outro_end) and rewrites `audio_path` to the
+    longer track; None, with the audio untouched, when anything fails."""
+    audio_path = Path(audio_path)
+    clip, joined = audio_path.with_suffix(".outro.mp3"), audio_path.with_suffix(".outro.joined.mp3")
+    try:
+        pitch_end = float((segments or {})["pitch_end"])
+        got = _subscribe_clip(voice_id, clip)
+        if got is None:
+            return None
+        t_clip, _d = got
+        have = _audio_duration(audio_path)
+        beat = max(0.0, SUBSCRIBE_BEAT - max(0.0, have - pitch_end))     # beat counted from the last word
+        _concat_with_gaps([audio_path, clip], [beat], 0.0, joined)
+        offset = have + beat
+        out_t = [(w, a + offset, b + offset) for w, a, b in t_clip]
+        if _audio_duration(joined) < out_t[-1][2] - 0.05:
+            raise RuntimeError("joined audio shorter than its parts")
+        joined.replace(audio_path)
+        seg = dict(segments)
+        seg["outro_start"], seg["outro_end"] = out_t[0][1], out_t[-1][2]
+        print(f"  tts: subscribe outro {seg['outro_start']:.1f}-{seg['outro_end']:.1f}s "
+              f"({seg['outro_start'] - pitch_end:.2f}s after the pitch)")
+        return list(timings) + out_t, seg
+    except Exception as e:  # noqa: BLE001  the Short airs without it
+        print(f"  tts: subscribe outro unavailable ({type(e).__name__}: {str(e)[:120]}): none this time")
+        return None
+    finally:
+        clip.unlink(missing_ok=True)
+        joined.unlink(missing_ok=True)
+
+
 def synthesize_two_part(story: str, lesson: str, out_path: Path,
                         voice_id: str = None, lead_silence: float = 0.0,
                         read_beat: float | None = None, use_cache: bool = True) -> tuple:

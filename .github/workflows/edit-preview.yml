@@ -224,6 +224,8 @@ jobs:
         # Keyed to the air day like the emotional look. Same values in both workflows.
         REEL_EXPLAIN_FROM: "2026-12-01"
         REEL_END_FOLLOW_FROM: "2026-12-01"
+        # The owner's spoken subscribe line after the journal pitch (2026-12-06); empty = off until its frames are approved.
+        REEL_SUBSCRIBE_FROM: ""
         REEL_STILL_CACHE: data/still_cache
         HF_KEY: ${{ secrets.HF_KEY }}
         REEL_EDIT_MUSIC: ${{ inputs.music }}
