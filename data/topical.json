@@ -1,27 +1,5 @@
 {
- "forPost": 127,
- "airDay": "2026-12-06",
- "decidedAt": "2026-12-06T00:58:19Z",
- "trend": {
-  "topic": "holidaze movie",
-  "score": 2000.0,
-  "source": "google-trends",
-  "headlines": [
-   "In a Holidaze review – Netflix’s time-loop Christmas romcom is a surprise winner",
-   "Exclusive: Maddie Ziegler Is No Longer Fazed By People Criticizing Her Teeth",
-   "Meet the Real-Life Loves of the ‘In a Holidaze’ Cast"
-  ]
- },
- "edit": "small_things_first",
- "theme": "discipline",
- "hook": "Stuck in a time loop?",
- "punch": "loop",
- "lead": "In a Holidaze shows",
- "question": "Big change or small step?",
- "tags": [
-  "holidaze",
-  "netflix",
-  "time loop"
- ],
- "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+ "forPost": 128,
+ "decidedAt": "2026-12-06T11:09:37Z",
+ "none": "error: Cloudflare: AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflar"
 }
