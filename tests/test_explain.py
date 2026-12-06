@@ -164,7 +164,7 @@ def test_the_explained_card_has_its_own_copy_and_the_journal_test_card_is_unchan
         sub_fs -= 2
     assert sub_fs >= 36 and max(f.width(l, sub_fs) for l in journal_cta.EXPLAINED_CARD_LINES[1:]) <= T.END_CARD_MAX_W
     ev = "\n".join(T.end_card_events(list(journal_cta.EXPLAINED_CARD_LINES), journal_cta.CARD_ACCENT, 20.0, 24.0, follow=True))
-    assert "30 days to the man you keep promising to be" in ev and "Day one starts tonight." in ev
+    assert "30 days to the man you" in ev and "keep promising to be" in ev and "Day one starts tonight." in ev   # wrapped to the crop
     assert "tomorrow" in ev.lower()
 
 
@@ -189,7 +189,7 @@ def test_the_explained_card_has_its_own_copy_and_the_journal_test_card_is_unchan
         sub_fs -= 2
     assert sub_fs >= 36 and max(f.width(l, sub_fs) for l in journal_cta.EXPLAINED_CARD_LINES[1:]) <= T.END_CARD_MAX_W
     ev = "\n".join(T.end_card_events(list(journal_cta.EXPLAINED_CARD_LINES), journal_cta.CARD_ACCENT, 20.0, 24.0, follow=True))
-    assert "30 days to the man you keep promising to be" in ev and "Day one starts tonight." in ev
+    assert "30 days to the man you" in ev and "keep promising to be" in ev and "Day one starts tonight." in ev
     assert "tomorrow" in ev.lower()
 
 

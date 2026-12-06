@@ -1086,37 +1086,87 @@ END_CARD_MAX_W = 900
 END_CARD_FOLLOW_GAP = 92   # baseline of the follow line under the card's last line
 
 
+END_CARD_SAFE_W = 792           # x 120..960 of the iPhone crop, 24 px of air each side
+END_CARD_FLOOR = 0.8            # a line that cannot fit even wrapped may shrink to this share
+
+
+def wrap_card_line(text: str, f, fs: float, max_w: float = END_CARD_SAFE_W) -> list:
+    """`text` as the fewest lines that fit `max_w` at `fs`, broken at word
+    boundaries so the lines are as even as can be (the widest as narrow as
+    possible). A single word wider than `max_w` stays whole: the caller shrinks."""
+    words = text.split()
+    if not words or f.width(text, fs) <= max_w:
+        return [text]
+    n = len(words)
+    for k in range(2, n + 1):
+        # best[i][j]: the least possible widest line when the first i words make j lines
+        best = {(0, 0): (0.0, [])}
+        for j in range(1, k + 1):
+            for i in range(j, n + 1):
+                cands = []
+                for m in range(j - 1, i):
+                    prev = best.get((m, j - 1))
+                    if prev is None:
+                        continue
+                    w = f.width(" ".join(words[m:i]), fs)
+                    cands.append((max(prev[0], w), prev[1] + [(m, i)]))
+                if cands:
+                    best[(i, j)] = min(cands, key=lambda c: c[0])
+        got = best.get((n, k))
+        if got and got[0] <= max_w:
+            return [" ".join(words[m:i]) for m, i in got[1]]
+    return words
+
+
+def card_layout(lines: list) -> dict:
+    """How the closing card sets its lines: the title (one line, shrunk to fit
+    if need be), then the other lines wrapped to the iPhone-visible width, all
+    at one size. Returns {"title", "fs", "subs", "sub_fs"}."""
+    f_head, f_sub = font(HOOK_FONT), font(AUTHOR_FONT)
+    title = (list(lines) + [""])[0]
+    rest = [l for l in list(lines)[1:] if l and l.strip()]
+    fs = END_CARD_TITLE_FS
+    while fs > END_CARD_TITLE_FS * END_CARD_FLOOR and f_head.width(title, fs) > END_CARD_SAFE_W:
+        fs -= 2
+    sub_fs = END_CARD_SUB_FS
+    while True:
+        subs = [w for l in rest for w in wrap_card_line(l, f_sub, sub_fs)]
+        if (not subs or max(f_sub.width(x, sub_fs) for x in subs) <= END_CARD_SAFE_W
+                or sub_fs <= END_CARD_SUB_FS * END_CARD_FLOOR):
+            break
+        sub_fs -= 2
+    return {"title": title, "fs": fs, "subs": subs, "sub_fs": sub_fs}
+
+
 def end_card_events(lines: list, accent: str, start: float, end: float,
                     follow: bool = False) -> list:
     """A closing card for the last seconds (Cicero's journal-cta test): the
-    title in the hook face with `accent` in the emphasis colour, a line under
-    it and a smaller line under that, centred in the frame, on a soft band.
+    title in the hook face with `accent` in the emphasis colour, and under it
+    the other lines, each wrapped to fit inside the iPhone crop (a long line
+    breaks into two even ones), centred in the frame on a soft band.
     `follow`: also the "Follow for tomorrow's" line (same text and style as
     follow_events) under the card's last line for the last FOLLOW_SECONDS,
     the band grown to hold it. follow=False leaves every event unchanged."""
     if not lines or end <= start:
         return []
-    f_head, f_sub = font(HOOK_FONT), font(AUTHOR_FONT)
-    title, sub1, sub2 = (list(lines) + ["", ""])[:3]
-    fs = END_CARD_TITLE_FS
-    while fs > 80 and f_head.width(title, fs) > END_CARD_MAX_W:
-        fs -= 4
-    sub_fs = END_CARD_SUB_FS
-    while sub_fs > 36 and max(f_sub.width(sub1, sub_fs), f_sub.width(sub2, sub_fs)) > END_CARD_MAX_W:
-        sub_fs -= 2
-    y_title, y_sub1, y_sub2 = 880, 880 + int(sub_fs * 2.3), 880 + int(sub_fs * 3.7)
+    lay = card_layout(lines)
+    title, fs, subs, sub_fs = lay["title"], lay["fs"], lay["subs"], lay["sub_fs"]
+    # the three-line card keeps its place; each extra line moves the top up by half a line
+    # (the block stays centred) and pushes the follow line down by its own height
+    extra = max(0, len(subs) - 2)
+    y_title = 880 - int(sub_fs * 1.4 * extra / 2)
+    ys = [y_title + int(sub_fs * (2.3 + 1.4 * i)) for i in range(len(subs))]
     fade = "\\fad(260,200)"
     accent_c = _c(emphasis_colour())
     shown = " ".join(
         f"{{\\1c{accent_c}}}{_esc(w)}{{\\1c{_c(WHITE)}}}" if accent and w.strip(".,!?").upper() == accent.upper()
         else _esc(w) for w in title.split())
-    last = y_sub2 if sub2 else y_sub1 if sub1 else y_title
+    last = ys[-1] if ys else y_title
     follow_base = min(last + END_CARD_FOLLOW_GAP, FOLLOW_MAX_BASE)
-    band_bottom = (follow_base + 34) if follow else (y_sub2 + 40)
+    band_bottom = (follow_base + 34) if follow else (last + 40)
     out = band_events(y_title - fs * 1.05, band_bottom, start, end, fade)
-    for text, y, face, size, shown_text in ((title, y_title, HOOK_FONT, fs, shown),
-                                            (sub1, y_sub1, AUTHOR_FONT, sub_fs, _esc(sub1)),
-                                            (sub2, y_sub2, AUTHOR_FONT, sub_fs, _esc(sub2))):
+    for text, y, face, size, shown_text in [(title, y_title, HOOK_FONT, fs, shown)] + [
+            (t, y, AUTHOR_FONT, sub_fs, _esc(t)) for t, y in zip(subs, ys)]:
         if not text:
             continue
         yy = _baseline_pos(font(face), size, y)
