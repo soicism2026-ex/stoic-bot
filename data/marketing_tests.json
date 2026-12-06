@@ -98,11 +98,15 @@
    "why": "98% of views come from people who don't follow the channel (Glaux, 28 days to 11-06); it gains about 1.5 subscribers a day and 1,000 by the end of 2027 needs 1.8. The cheapest ask there is.",
    "measure": "New subscribers per 1,000 views, the 14 days after against the 14 before (channel_stats.csv).",
    "ask": "idea-follow-line",
-   "status": "running",
+   "status": "done",
    "proposed": "2026-11-12",
    "start": "2026-11-21",
    "approved": "2026-11-12: within the autonomy rule (words only, reversible); on the owner's Ideas board as idea-follow-line",
-   "started": "2026-11-22"
+   "started": "2026-11-22",
+   "ended": "2026-12-06",
+   "verdict": "win",
+   "adopted": "yes",
+   "result": "Subscribers per 1,000 views 4.7 (17 subscribers on 3,619 views, 14 days) vs 1.81 (20 on 11,051) before: 2.6x. The follow line stays on every description. Note the explained Short began Dec 1 with its own follow line, so part of the lift may be that."
   },
   {
    "id": "third-short",
@@ -149,12 +153,16 @@
    "why": "Test search-phrases put the searches in descriptions, hashtags and tags; the title is the field YouTube weighs most for search, and the owner said yes to it once that test ends.",
    "measure": "The share of views from YouTube search, the 14 days after against the 14 before (same measure as search-phrases).",
    "ask": "idea-titles-search",
-   "status": "running",
+   "status": "done",
    "proposed": "2026-11-13",
    "start": "2026-11-22",
    "use": "titles",
    "approved": "2026-11-16: owner, in the HQ: \"Put the search in the title too: Go\"",
-   "started": "2026-11-22"
+   "started": "2026-11-22",
+   "ended": "2026-12-06",
+   "verdict": "no clear change",
+   "adopted": "titles",
+   "result": "Share of views from YouTube search 7.1% (189 of 2,658 views) vs 3.6% (437 of 12,179) before: about 2x, but on few views, so the verdict reads no clear change. Free, so titles keep the search."
   },
   {
    "id": "undo-nov16",
