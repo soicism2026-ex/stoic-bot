@@ -1,5 +1,27 @@
 {
- "forPost": 128,
- "decidedAt": "2026-12-06T11:09:37Z",
- "none": "error: Cloudflare: AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflar"
+ "forPost": 129,
+ "airDay": "2026-12-07",
+ "decidedAt": "2026-12-06T22:21:36Z",
+ "trend": {
+  "topic": "wizards vs knicks",
+  "score": 1000.0,
+  "source": "google-trends",
+  "headlines": [
+   "Wizards vs. Knicks (Dec 6, 2026) Pregame",
+   "Washington Wizards Rule Out Deandre Ayton vs. New York Knicks",
+   "Five Numbers for Wizards Fans to Bear in Mind with Impending Knicks Nearing"
+  ]
+ },
+ "edit": "left_hand",
+ "theme": "adversity",
+ "hook": "Feeling like you're falling behind the Wizards?",
+ "punch": "behind",
+ "lead": "Wizards vs Knicks shows",
+ "question": "Do you push limits or give up?",
+ "tags": [
+  "wizards",
+  "knicks",
+  "nba"
+ ],
+ "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
 }
