@@ -1592,7 +1592,7 @@
   "author": "Marcus Aurelius",
   "citation": "Meditations 12.6, trans. George Long",
   "quote": "Practise thyself even in the things which thou despairest of accomplishing.",
-  "hook": "Think you'll never be good at it?",
+  "hook": "Feel like you're falling behind?",
   "theme": "adversity",
   "description": "Think you'll never be good at it? Practise it anyway.\n\nMarcus noticed that the left hand, clumsy at most things, holds the reins better than the right, because it's used to it. Skill follows repetition, not talent.\n\nPick the thing you've given up on and give it ten minutes today.",
   "question": "What matters more in life: talent or practice?",
@@ -1616,7 +1616,8 @@
    "{man} lowering the sword at sunset with a quiet grin, chest heaving, warm sunset glow"
   ],
   "explain": "The skill you've given up on may just be untrained. Even your weaker hand can learn to hold the reins with enough practice. Choose one thing you've written off and give it ten minutes today.",
-  "pitch": "Ten minutes on the thing you gave up on, thirty days running. That's the Stoic Reset. Day one is tonight."
+  "pitch": "Ten minutes on the thing you gave up on, thirty days running. That's the Stoic Reset. Day one is tonight.",
+  "hookSet": "hard-1"
  },
  {
   "id": "give_myself_pain",
@@ -1685,7 +1686,7 @@
   "author": "Marcus Aurelius",
   "citation": "Meditations 6.11, trans. George Long",
   "quote": "When thou hast been compelled by circumstances to be disturbed in a manner, quickly return to thyself, and do not continue out of tune longer than the compulsion lasts.",
-  "hook": "Knocked off balance? Get back faster.",
+  "hook": "Tired of starting over every Monday?",
   "theme": "resilience",
   "description": "Everyone gets knocked off balance. The goal isn't to never lose it. It's to come back faster.\n\nMarcus compared it to music: you'll slip out of tune sometimes, and the more often you return to yourself, the better you get at it.\n\nNext time you're thrown, take one breath and ask: what's my next right move?",
   "question": "What helps you reset faster: time alone, or talking it out?",
@@ -1708,15 +1709,16 @@
    "{man} plucking the lyre and hearing a clear tone ring out, a small smile, warm lamp light",
    "{man} playing quietly in a moonlit courtyard, shoulders loose, silver moonlight"
   ],
-  "explain": "You'll get knocked off balance, everybody does. The skill is returning to yourself fast and not staying rattled longer than the event lasts. Take three slow breaths the moment you notice it.",
-  "pitch": "Get back to calm faster every day for thirty days. That's the Stoic Reset. Day one is tonight."
+  "explain": "You'll get knocked off balance, everybody does. The skill is returning to yourself fast, instead of starting over on Monday. Take three slow breaths the moment you notice it.",
+  "pitch": "Return to yourself faster every day for thirty days, instead of starting over. That's the Stoic Reset. Day one is tonight.",
+  "hookSet": "hard-1"
  },
  {
   "id": "smallest_thing",
   "author": "Marcus Aurelius",
   "citation": "Meditations 9.29, trans. George Long",
   "quote": "Be content if the smallest thing goes on well, and consider such an event to be no small matter.",
-  "hook": "Small win today? It's not small.",
+  "hook": "Want to build a life you're proud of?",
   "theme": "resilience",
   "description": "Small wins aren't small. A workout done, a promise kept, a hard conversation handled: that's how big changes get built.\n\nMarcus told himself to be glad when even the smallest thing went well. Progress you notice is progress you keep.\n\nWrite down one thing that went right today.",
   "question": "What was your small win today?",
@@ -1739,8 +1741,9 @@
    "{man} stepping back to see the straight row of bricks, a small grin, golden hour",
    "Wide view of the finished wall glowing in the sunset, {man} small and proud beside it"
   ],
-  "explain": "Don't wave off the small wins. A tidy desk, a kept promise, one honest message all count. Notice one small thing that went well today, and let yourself feel good about it.",
-  "pitch": "Win small for thirty days straight and watch who you turn into. That's the Stoic Reset. Start tonight."
+  "explain": "A life you're proud of is built from small wins. A tidy desk, a kept promise, one honest message all count. Notice one small thing that went well today and let yourself feel good.",
+  "pitch": "Win small for thirty days straight and watch who you turn into. That's the Stoic Reset. Start tonight.",
+  "hookSet": "hard-1"
  },
  {
   "id": "good_today",
@@ -1967,7 +1970,7 @@
   "author": "Marcus Aurelius",
   "citation": "Meditations 11.13, trans. George Long",
   "quote": "Suppose any man shall despise me. Let him look to that himself. But I will look to this, that I be not discovered doing or saying anything deserving of contempt.",
-  "hook": "Someone looks down on you? Let them.",
+  "hook": "Someone disrespected you. Do this.",
   "theme": "ego",
   "description": "Someone looks down on you? That's their business.\n\nMarcus's answer to contempt was to make sure he wasn't doing anything that deserved it. Their opinion is theirs to manage. Your conduct is yours.\n\nSpend your energy on your own behaviour, not on changing their mind.",
   "question": "What matters more to you: being respected, or being worthy of respect?",
@@ -1991,7 +1994,8 @@
    "{man} walking home at sunset, shoulders square and steady, golden hour"
   ],
   "explain": "Someone looks down on you? That's their problem to sort out. Yours is to behave in a way that deserves respect. Do one small thing today you'd be proud of.",
-  "pitch": "Thirty days of doing what you'd be proud of, whoever's watching. That's the Stoic Reset. Start tonight."
+  "pitch": "Thirty days of doing what you'd be proud of, whoever's watching. That's the Stoic Reset. Start tonight.",
+  "hookSet": "hard-1"
  },
  {
   "id": "gladly_change",
@@ -3318,7 +3322,7 @@
   "author": "Epictetus",
   "citation": "Enchiridion 1, trans. George Long",
   "quote": "Straightway then practise saying to every harsh appearance, You are an appearance, and in no manner what you appear to be.",
-  "hook": "Say this to your worst thought.",
+  "hook": "Overthinking everything? Listen.",
   "theme": "fear",
   "description": "Your worst thought isn't a fact. It's a thought.\n\nEpictetus taught a simple practice: when something looks harsh or frightening, remind yourself it's an impression, not necessarily what it seems. Then look at it calmly.\n\nTry it on the next scary thought: name it, question it, then decide.",
   "question": "How often do your worst fears actually come true?",
@@ -3351,7 +3355,8 @@
    "{man} and {epictetus} walking out of the corridor into bright dawn, golden sunrise on their faces"
   ],
   "explain": "When a scary thought shows up at 2am, it's a picture in your head, not a verdict. Say that to it, then check whether it's about something you can actually control.",
-  "pitch": "Talk back to the 2am thought for thirty days and it loses its grip. That's the Stoic Reset. Day one is tonight."
+  "pitch": "Talk back to the 2am thought for thirty days and it loses its grip. That's the Stoic Reset. Day one is tonight.",
+  "hookSet": "hard-1"
  },
  {
   "id": "removing_the_desire",
@@ -3487,7 +3492,7 @@
   "author": "Epictetus",
   "citation": "Enchiridion 35, trans. George Long",
   "quote": "For if it is not right to do it, avoid doing the thing; but if it is right, why are you afraid of those who shall find fault wrongly?",
-  "hook": "Scared of what people will say?",
+  "hook": "Still worried what people think?",
   "theme": "ego",
   "description": "Scared of what people will say? Epictetus had a two-step test.\n\nIf it isn't right, don't do it. If it is right, why fear the people who'll criticise you wrongly? Their wrong opinion doesn't make you wrong.\n\nCheck the action, not the audience.",
   "question": "What stops you more: doubting it's right, or fearing what people will say?",
@@ -3511,14 +3516,15 @@
    "{man} walking home through the market at sunset with his head high, golden hour"
   ],
   "explain": "If it's the right thing, do it, even if some people criticise. If it's the wrong thing, don't. Either way their opinion isn't the question. Ask yourself which one this is.",
-  "pitch": "Thirty days of doing right in the open, whatever they say. That's the Stoic Reset. Day one is tonight."
+  "pitch": "Thirty days of doing right in the open, whatever they say. That's the Stoic Reset. Day one is tonight.",
+  "hookSet": "hard-1"
  },
  {
   "id": "small_things_first",
   "author": "Epictetus",
   "citation": "Discourses I.18, trans. George Long",
   "quote": "We ought to exercise ourselves in small things, and beginning with them to proceed to the greater.",
-  "hook": "Start smaller than you think.",
+  "hook": "Stop procrastinating. Start here.",
   "theme": "discipline",
   "description": "Start smaller than you think.\n\nEpictetus trained his students like athletes: master the small things first, then move to the bigger ones. Discipline is built in reps, not in one heroic day.\n\nPick one tiny habit and do it every day this week.",
   "question": "What's one small habit that changed your life?",
@@ -3543,7 +3549,8 @@
    "Sunrise over rolling hills and a lone marble temple on a ridge, golden dawn light"
   ],
   "explain": "Big change starts small. If you can't hold a tiny habit, a huge one will slip too. Pick the smallest version of your goal and do it today.",
-  "pitch": "Small things first, thirty days in a row. That's the Stoic Reset, and it's how a tiny habit grows up. Start tonight."
+  "pitch": "Small things first, thirty days in a row. That's the Stoic Reset, and it's how a tiny habit grows up. Start tonight.",
+  "hookSet": "hard-1"
  },
  {
   "id": "spit_it_out",
@@ -3656,7 +3663,7 @@
   "author": "Marcus Aurelius",
   "citation": "Meditations 12.22, trans. George Long",
   "quote": "Take away then, when thou choosest, thy opinion, and like a mariner who has doubled the promontory, thou wilt find calm, everything stable, and a waveless bay.",
-  "hook": "Mind in a storm? Change the opinion.",
+  "hook": "Tired of feeling angry all the time?",
   "theme": "resilience",
   "description": "Mind in a storm?\n\nMarcus Aurelius pictured a sailor rounding a headland into a calm bay. Drop the opinion that is churning you, he said, and the water settles.\n\nName the one story you keep telling yourself tonight, then put it down.",
   "question": "What story are you telling yourself that keeps the water rough?",
@@ -3679,8 +3686,9 @@
    "{marcus} standing on a stone harbour wall at sunset, still and thoughtful, the bay shining behind him",
    "{man} sitting on the wall with his feet over calm water, eyes closed and smiling, soft evening sun"
   ],
-  "explain": "Much of the storm is in your opinion of what's happening. Drop the story you've been telling yourself and the water can settle, like a sailor rounding a headland into a calm bay.",
-  "pitch": "Settle your own water for thirty days and see what calm feels like. That's the Stoic Reset. Day one is tonight."
+  "explain": "Anger feels like the other person's doing, but much of the heat is the story you tell about what happened. Drop the story and the water can settle, like a sailor reaching a calm bay.",
+  "pitch": "Settle the storm in your own head for thirty days and see what calm feels like. That's the Stoic Reset. Day one is tonight.",
+  "hookSet": "hard-1"
  },
  {
   "id": "what_an_idea",
@@ -3911,7 +3919,7 @@
   "author": "Epictetus",
   "citation": "Discourses IV.5, trans. George Long",
   "quote": "Why then are you still disturbed and why do you choose to show yourself afraid?",
-  "hook": "Still rattled? Ask yourself why.",
+  "hook": "Anxious about tomorrow?",
   "theme": "fear",
   "description": "Still rattled by something you cannot change?\n\nEpictetus asked a blunt question: why are you still disturbed, and why do you choose to show yourself afraid? He said choose, because the fear is partly a habit.\n\nThis week, catch yourself rehearsing the worst and stop mid-sentence.",
   "question": "What are you still rehearsing in your head that has not happened?",
@@ -3935,14 +3943,15 @@
    "{man} sitting on a stone step beneath the stars, relaxed and smiling, moonlight on his face"
   ],
   "explain": "Nobody can reach in and hurt your character. The fear you feel is partly a habit. Name it out loud today, then ask what's actually in your control right now.",
-  "pitch": "Name the fear every day for thirty days and it shrinks. That's the Stoic Reset. Start tonight."
+  "pitch": "Name the fear every day for thirty days and it shrinks. That's the Stoic Reset. Start tonight.",
+  "hookSet": "hard-1"
  },
  {
   "id": "bear_the_thirst",
   "author": "Epictetus",
   "citation": "Discourses III.10, trans. George Long",
   "quote": "Now is the time for thirst, bear it well; now is the time for hunger, bear it well.",
-  "hook": "Discipline is a bit of thirst.",
+  "hook": "Lost your discipline? Get it back.",
   "theme": "discipline",
   "description": "Discipline is a little bit of thirst.\n\nEpictetus told his students that now is the time to bear hunger and thirst well. Not later, not when it's easy.\n\nPick one small discomfort to do properly today and finish it.",
   "question": "What small discomfort are you dodging that would make you stronger?",
@@ -3966,7 +3975,8 @@
    "{man} finally lifting the clay jug and drinking slowly, shoulders relaxed, warm sunset"
   ],
   "explain": "Thirst, tiredness, discomfort: this is the part where you show yourself what you can handle. Don't wait for it to pass. Stay with one uncomfortable minute today and see you're fine.",
-  "pitch": "One uncomfortable minute a day, thirty days. That's the Stoic Reset, and you'll find out what you can handle. Day one is tonight."
+  "pitch": "One uncomfortable minute a day, thirty days. That's the Stoic Reset, and you'll find out what you can handle. Day one is tonight.",
+  "hookSet": "hard-1"
  },
  {
   "id": "blame_your_opinions",
@@ -4190,7 +4200,7 @@
   "author": "Epictetus",
   "citation": "Discourses IV.12, trans. George Long",
   "quote": "For first, and what causes most trouble, a habit of not attending is formed in you; then a habit of deferring your attention.",
-  "hook": "Can't focus? It starts small.",
+  "hook": "You're not lazy. You're distracted.",
   "theme": "discipline",
   "description": "Can't focus on anything?\n\nEpictetus said the trouble starts when a habit of not attending is formed, followed by a habit of putting it off. It happens a little at a time.\n\nStart the other habit today: one task, full attention, no drifting for twenty minutes.",
   "question": "What was the last thing you gave your full attention to?",
@@ -4214,7 +4224,8 @@
    "{man} putting down his reed at dusk with a deep, satisfied breath, last orange sunlight through the window"
   ],
   "explain": "Losing focus isn't a flaw in you, it's a habit, and habits can be rebuilt. Start with one task for twenty minutes, phone in another room, and watch your attention come back.",
-  "pitch": "Rebuild your focus twenty minutes at a time for thirty days. That's the Stoic Reset. Start tonight."
+  "pitch": "Rebuild your focus twenty minutes at a time for thirty days. That's the Stoic Reset. Start tonight.",
+  "hookSet": "hard-1"
  },
  {
   "id": "you_can_choose",
@@ -4345,7 +4356,7 @@
   "author": "Seneca",
   "citation": "Moral Letters 24, trans. Richard M. Gummere",
   "quote": "Counting even yesterday, all past time is lost time; the very day which we are now spending is shared between ourselves and death.",
-  "hook": "Today is already being spent.",
+  "hook": "You have less time than you think.",
   "theme": "time",
   "description": "Today is already being spent.\n\nSeneca reminded Lucilius that everything behind us is gone, and even the day we are in is shared with death.\n\nThat isn't a threat. It's an invitation to use the part that's still in your hands.",
   "question": "What would you do with today if you remembered it was already running out?",
@@ -4369,7 +4380,8 @@
    "{man} working the soil in a garden at sunset, absorbed and smiling, warm orange sunlight"
   ],
   "explain": "The past is gone, and today is already being used up. That's not scary, it's a nudge. Choose the one thing you'd regret skipping, and do it first today.",
-  "pitch": "Yesterday is gone and today is draining. Spend the next thirty days on what you'd regret skipping. The Stoic Reset starts tonight."
+  "pitch": "Yesterday is gone and today is draining. Spend the next thirty days on what you'd regret skipping. The Stoic Reset starts tonight.",
+  "hookSet": "hard-1"
  },
  {
   "id": "learned_for_yourself",
@@ -4531,7 +4543,7 @@
   "author": "Seneca",
   "citation": "Moral Letters 31, trans. Richard M. Gummere",
   "quote": "It is not enough if you do not shrink from work; ask for it.",
-  "hook": "Don't just accept hard work. Ask.",
+  "hook": "Stop waiting to feel ready.",
   "theme": "discipline",
   "description": "Don't just accept hard work. Ask for it.\n\nSeneca said it's not enough that you don't shrink from the work. Go and ask for it.\n\nPick the harder task today, before anyone assigns it, and see who you become.",
   "question": "What hard task could you volunteer for this week?",
@@ -4555,7 +4567,8 @@
    "{man} drinking water from a clay cup with the crew at sunset, tired and proud, warm golden hour"
   ],
   "explain": "Not running from hard work is a start, but going and asking for it builds you faster. Volunteer for the tough task this week before anyone hands it to you.",
-  "pitch": "Volunteer for the hard thing for thirty days. That's the Stoic Reset, and you become hard to ignore. Day one is tonight."
+  "pitch": "Volunteer for the hard thing for thirty days. That's the Stoic Reset, and you become hard to ignore. Day one is tonight.",
+  "hookSet": "hard-1"
  },
  {
   "id": "keep_it_easy_life_gets_hard",
@@ -5274,7 +5287,7 @@
   "author": "Marcus Aurelius",
   "citation": "Meditations 5.1, trans. George Long",
   "quote": "Dost thou not see the little plants, the little birds, the ants, the spiders, the bees working together to put in order their several parts of the universe?",
-  "hook": "Can't get out of bed?",
+  "hook": "Stop wasting your mornings.",
   "theme": "discipline",
   "description": "Can't get yourself out of bed?\n\nMarcus Aurelius pointed at the plants, the birds, the ants and the bees, all already working to do their own part. You have a part too, and you're not the only one up.\n\nGet one foot on the floor now, then do the first small piece of your day.",
   "question": "What is the first small thing that gets you moving in the morning?",
@@ -5307,7 +5320,8 @@
    "{man} striding out into a blazing sunrise garden, shoulders squared"
   ],
   "explain": "Everything else in the world is already up doing its small job, and so can you. Don't wait to feel ready. Put one foot on the floor and do the first piece.",
-  "pitch": "Be up and doing your small part for thirty days. That's the Stoic Reset, and day one is tonight."
+  "pitch": "Be up and doing your small part for thirty days. That's the Stoic Reset, and day one is tonight.",
+  "hookSet": "hard-1"
  },
  {
   "id": "look_foolish_to_improve",

@@ -71,6 +71,8 @@ SCENE_KEYS = ["scenes", "scenes_emotional"]
 # The plain-English explanation and the journal pitch (owner 2026-11-29):
 # optional, and anywhere after KEYS (Varro writes them; explain_problems()).
 EXPLAIN_KEYS = ["explain", "explain_red", "pitch"]
+# Which hook experiment a quote carries (Cicero's test, 2026-12-06): "hookSet": "hard-1"; anywhere after KEYS.
+HOOKSET_KEYS = ["hookSet"]
 # The owner's own thoughts (2026-11-19): optional, between KEYS and scenes; src/edits.py airs them first.
 PERSONAL_KEYS = ["personal"]
 # The same words tests/test_edits.py checks: these return women's fitness
@@ -241,9 +243,10 @@ def keys_in_order(q: dict) -> bool:
     """KEYS first, in order; then personal / scenes / scenes_emotional in that
     order; the explain keys may sit anywhere after KEYS."""
     allk = list(q.keys())
-    if any(k in EXPLAIN_KEYS for k in allk[:len(KEYS)]):
+    free = EXPLAIN_KEYS + HOOKSET_KEYS
+    if any(k in free for k in allk[:len(KEYS)]):
         return False
-    keys = [k for k in allk if k not in EXPLAIN_KEYS]
+    keys = [k for k in allk if k not in free]
     return keys == KEYS + [k for k in PERSONAL_KEYS + SCENE_KEYS if k in q]
 
 
