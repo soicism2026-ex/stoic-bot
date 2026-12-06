@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-05",
+ "updated": "2026-12-06",
  "window": 30,
  "searched": [
   "stoicism",
@@ -9,103 +9,103 @@
   "seneca",
   "epictetus"
  ],
- "videos": 258,
- "outliers": 93,
+ "videos": 263,
+ "outliers": 95,
  "themes": [
   {
    "key": "(none of ours)",
-   "outliers": 63,
-   "medianViews": 75998,
-   "medianScore": 13.8
+   "outliers": 67,
+   "medianViews": 80977,
+   "medianScore": 20.5
   },
   {
    "key": "anger",
-   "outliers": 11,
-   "medianViews": 52393,
-   "medianScore": 14.6
+   "outliers": 8,
+   "medianViews": 61636,
+   "medianScore": 20.4
   },
   {
    "key": "control",
-   "outliers": 7,
-   "medianViews": 54775,
-   "medianScore": 50.4
-  },
-  {
-   "key": "desire",
-   "outliers": 5,
-   "medianViews": 40562,
-   "medianScore": 20.9
+   "outliers": 8,
+   "medianViews": 59650,
+   "medianScore": 49.3
   },
   {
    "key": "resilience",
    "outliers": 4,
-   "medianViews": 105909,
-   "medianScore": 87.8
+   "medianViews": 268312,
+   "medianScore": 178.6
+  },
+  {
+   "key": "mortality",
+   "outliers": 3,
+   "medianViews": 188624,
+   "medianScore": 17.1
+  },
+  {
+   "key": "desire",
+   "outliers": 3,
+   "medianViews": 32183,
+   "medianScore": 9.4
   },
   {
    "key": "time",
    "outliers": 2,
-   "medianViews": 221782,
+   "medianViews": 226264,
    "medianScore": 6.5
-  },
-  {
-   "key": "mortality",
-   "outliers": 2,
-   "medianViews": 122220,
-   "medianScore": 39.1
   },
   {
    "key": "discipline",
    "outliers": 2,
-   "medianViews": 117493,
-   "medianScore": 14.4
+   "medianViews": 172742,
+   "medianScore": 15.9
   },
   {
    "key": "friendship",
    "outliers": 2,
-   "medianViews": 107774,
-   "medianScore": 6.2
-  },
-  {
-   "key": "ego",
-   "outliers": 2,
-   "medianViews": 45732,
-   "medianScore": 31.8
+   "medianViews": 108450,
+   "medianScore": 6.1
   },
   {
    "key": "adversity",
    "outliers": 1,
-   "medianViews": 359426,
+   "medianViews": 359508,
    "medianScore": 167.2
+  },
+  {
+   "key": "ego",
+   "outliers": 1,
+   "medianViews": 50912,
+   "medianScore": 23.0
   }
  ],
  "authors": [
   {
    "key": "Marcus Aurelius",
-   "outliers": 20,
-   "medianViews": 44590,
-   "medianScore": 16.2
+   "outliers": 21,
+   "medianViews": 44259,
+   "medianScore": 20.5
   },
   {
    "key": "Seneca",
-   "outliers": 10,
-   "medianViews": 58525,
-   "medianScore": 32.4
+   "outliers": 11,
+   "medianViews": 53904,
+   "medianScore": 28.9
   },
   {
    "key": "Epictetus",
-   "outliers": 3,
-   "medianViews": 71669,
-   "medianScore": 48.6
+   "outliers": 2,
+   "medianViews": 147707,
+   "medianScore": 60.4
   }
  ],
  "top": [
   {
    "title": "THE DEFINITION OF AURA 👑🗿 #highisle #elderscrolls #warriormindset #stoic #shorts",
    "channel": "SouryaFXs",
-   "views": 273374,
-   "subscribers": 248,
-   "score": 273.4,
+   "views": 290800,
+   "subscribers": 260,
+   "score": 290.8,
    "published": "2026-11-26",
    "seconds": 17,
    "themes": [],
@@ -115,9 +115,9 @@
   {
    "title": "Nobody Can Control You When You Drop These Two Things — Seneca #shorts #seneca #stoicism #quotes",
    "channel": "Mind Control & Calm",
-   "views": 259825,
-   "subscribers": 1040,
-   "score": 249.8,
+   "views": 275171,
+   "subscribers": 1080,
+   "score": 254.8,
    "published": "2026-12-01",
    "seconds": 7,
    "themes": [
@@ -127,23 +127,11 @@
    "url": "https://youtube.com/shorts/DVLaAvs4OSc"
   },
   {
-   "title": "The Gamemaker Who Let Katniss Win #hungergames",
-   "channel": "Frame By Frame",
-   "views": 565552,
-   "subscribers": 2780,
-   "score": 203.4,
-   "published": "2026-11-09",
-   "seconds": 37,
-   "themes": [],
-   "author": null,
-   "url": "https://youtube.com/shorts/3kLvWzfTf5g"
-  },
-  {
    "title": "Carl Jung on God #shorts  #motivation #stoicphilosophy #stoicism #mentalstrength #philosophy",
    "channel": "Empire of Self",
-   "views": 180616,
-   "subscribers": 236,
-   "score": 180.6,
+   "views": 251846,
+   "subscribers": 301,
+   "score": 251.8,
    "published": "2026-11-29",
    "seconds": 17,
    "themes": [
@@ -153,9 +141,35 @@
    "url": "https://youtube.com/shorts/wjLCRXCO-VU"
   },
   {
+   "title": "The Gamemaker Who Let Katniss Win #hungergames",
+   "channel": "Frame By Frame",
+   "views": 572679,
+   "subscribers": 2800,
+   "score": 204.5,
+   "published": "2026-11-09",
+   "seconds": 37,
+   "themes": [],
+   "author": null,
+   "url": "https://youtube.com/shorts/3kLvWzfTf5g"
+  },
+  {
+   "title": "A Strong Man Can Handle the Truth  | Marcus Aurelius",
+   "channel": "Midnight Quotes",
+   "views": 284779,
+   "subscribers": 1500,
+   "score": 189.9,
+   "published": "2026-11-16",
+   "seconds": 7,
+   "themes": [
+    "resilience"
+   ],
+   "author": "Marcus Aurelius",
+   "url": "https://youtube.com/shorts/POmYZnKPHdo"
+  },
+  {
    "title": "Two Philosophers, One Truth About Pain#Motivation #Mindset #Suffering #Stoic",
    "channel": "Stoicaz",
-   "views": 359426,
+   "views": 359508,
    "subscribers": 2150,
    "score": 167.2,
    "published": "2026-11-08",
@@ -170,9 +184,9 @@
   {
    "title": "3 MOMENTOS EN LOS QUE DEBES QUEDARTE CALLADO | Estoicismo #filosofia #estoicismo",
    "channel": "Voz De Estoicismo ",
-   "views": 198175,
-   "subscribers": 1490,
-   "score": 133.0,
+   "views": 208084,
+   "subscribers": 1530,
+   "score": 136.0,
    "published": "2026-11-25",
    "seconds": 93,
    "themes": [],
@@ -180,11 +194,23 @@
    "url": "https://youtube.com/shorts/mDs_kybCWrg"
   },
   {
+   "title": "#CriticalThinking #DeepThoughts #Philosophy #DeepQuotes #LifeQuotes #Poetry #Human #love",
+   "channel": "The Experienced Stoic",
+   "views": 473056,
+   "subscribers": 3630,
+   "score": 130.3,
+   "published": "2026-11-10",
+   "seconds": 7,
+   "themes": [],
+   "author": null,
+   "url": "https://youtube.com/shorts/uxuZiDPm_rc"
+  },
+  {
    "title": "La humildad | Séneca",
    "channel": "Danny Mena",
-   "views": 141474,
-   "subscribers": 1070,
-   "score": 132.2,
+   "views": 141832,
+   "subscribers": 1090,
+   "score": 130.1,
    "published": "2026-11-29",
    "seconds": 171,
    "themes": [],
@@ -194,9 +220,9 @@
   {
    "title": "5 Things You Must NEVER Give A Woman | Stoicism",
    "channel": "The Mind Uncovered",
-   "views": 612414,
-   "subscribers": 4730,
-   "score": 129.5,
+   "views": 646985,
+   "subscribers": 5080,
+   "score": 127.4,
    "published": "2026-11-26",
    "seconds": 148,
    "themes": [],
@@ -206,9 +232,9 @@
   {
    "title": "—Marcus Aurelius | STOIC | i2y talk #quotes #wiseadvise",
    "channel": "I2y Talk",
-   "views": 120379,
-   "subscribers": 174,
-   "score": 120.4,
+   "views": 121561,
+   "subscribers": 176,
+   "score": 121.6,
    "published": "2026-11-29",
    "seconds": 6,
    "themes": [],
@@ -218,9 +244,9 @@
   {
    "title": "You've Mistaken Comfort for Peace. 🏛️ | Marcus Aurelius",
    "channel": "Midnight Quotes",
-   "views": 144049,
+   "views": 144116,
    "subscribers": 1500,
-   "score": 96.0,
+   "score": 96.1,
    "published": "2026-11-08",
    "seconds": 7,
    "themes": [],
@@ -230,8 +256,8 @@
   {
    "title": "Peace Won't Come Until You Do This 🔥 | Seneca #Seneca #Stoicism #Shorts #StoicWisdom #Motivation",
    "channel": "Quotes seeds",
-   "views": 93391,
-   "subscribers": 652,
+   "views": 93418,
+   "subscribers": 655,
    "score": 93.4,
    "published": "2026-11-18",
    "seconds": 6,
@@ -240,10 +266,25 @@
    "url": "https://youtube.com/shorts/JiJVpSeuA_o"
   },
   {
+   "title": "Stop Letting Others Control Your Emotions | Marcus Aurelius",
+   "channel": "SILENT ASCENT ",
+   "views": 84223,
+   "subscribers": 104,
+   "score": 84.2,
+   "published": "2026-12-03",
+   "seconds": 8,
+   "themes": [
+    "control",
+    "anger"
+   ],
+   "author": "Marcus Aurelius",
+   "url": "https://youtube.com/shorts/3Aj8qAJxSjY"
+  },
+  {
    "title": "Stop Worrying About What You Cannot Control | Epictetus #shorts",
    "channel": "Daily life quotes",
-   "views": 71669,
-   "subscribers": 840,
+   "views": 71688,
+   "subscribers": 842,
    "score": 71.7,
    "published": "2026-11-06",
    "seconds": 6,
@@ -252,44 +293,6 @@
    ],
    "author": "Epictetus",
    "url": "https://youtube.com/shorts/9-GtI4lwuMk"
-  },
-  {
-   "title": "The Philosopher Who Laughed Too Hard #history #greekphilosopher #historicalstories",
-   "channel": "Stories hub",
-   "views": 2370749,
-   "subscribers": 34300,
-   "score": 69.1,
-   "published": "2026-11-07",
-   "seconds": 16,
-   "themes": [],
-   "author": null,
-   "url": "https://youtube.com/shorts/l1tXkXyDIzs"
-  },
-  {
-   "title": "7 Things You Should Never Tolerate as You Get Older | Stoic Wisdom #wisdom #psychology",
-   "channel": "Infinite Wisdom",
-   "views": 104057,
-   "subscribers": 1630,
-   "score": 63.8,
-   "published": "2026-11-28",
-   "seconds": 153,
-   "themes": [],
-   "author": null,
-   "url": "https://youtube.com/shorts/DgmTPsAxEP8"
-  },
-  {
-   "title": "DEATH BEFORE SURRENDER ⚔️🛡️ #lordsofthefallen #darkcrusader #warriormindset #stoic #shorts",
-   "channel": "SouryaFXs",
-   "views": 60997,
-   "subscribers": 248,
-   "score": 61.0,
-   "published": "2026-11-29",
-   "seconds": 16,
-   "themes": [
-    "mortality"
-   ],
-   "author": null,
-   "url": "https://youtube.com/shorts/IgYVts-k5NE"
   }
  ]
 }
