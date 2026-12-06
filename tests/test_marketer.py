@@ -244,3 +244,88 @@ def test_the_new_look_is_judged_by_age_matched_views_before_and_after():
     ledger = json.loads((ROOT / "data" / "marketing_tests.json").read_text(encoding="utf-8"))
     t = next(t for t in ledger["tests"] if t["id"] == "new-look")
     assert t["kind"] == "views_before_after" and t["status"] in ("running", "done") and t["started"] == "2026-11-12"
+
+
+# ---- test "hard-hooks": the hookSet against the same days' other Shorts ------
+
+def _hs_world(hooks=None, set_views=(400, 600), other_views=(100, 100)):
+    """Three air days (Dec 6-8): per day one hookSet Short and one other."""
+    quotes = [{"id": f"q{i}", "hook": f"Hard hook {i}?", "hookSet": "hard-1"} for i in range(3)]
+    quotes += [{"id": f"o{i}", "hook": "Plain"} for i in range(3)]
+    rows, posts = [], []
+    for i in range(3):
+        day = dt.date(2026, 12, 6) + dt.timedelta(days=i)
+        for vid, exp, hook, v1, v3 in ((f"h{i}", f"edit:q{i}", (hooks or {}).get(i, f"Hard hook {i}?"),
+                                        set_views[0], set_views[1]),
+                                       (f"o{i}", f"edit:o{i}", "Plain", other_views[0], other_views[1])):
+            rows.append((vid, f"{day}T07:00", [(1, v1, 0), (3, v3, 0)]))
+            posts.append({"date": day.isoformat(), "video_id": vid, "experiment": exp, "hook": hook})
+    return quotes, posts, mk.Views(_analytics(rows))
+
+
+def test_only_shorts_that_aired_with_the_shelf_hook_count():
+    quotes, posts, views = _hs_world(hooks={0: "  hard HOOK 0? ", 1: "“Hard hook 1?”"})
+    got = mk.hookset_same_day(posts, views, quotes, "hard-1", dt.date(2026, 12, 6), dt.date(2026, 12, 20))
+    assert got["day1"]["set"]["shorts"] == 3 and got["replaced"] == []      # case, space, quotes normalised
+    assert got["day3"]["set"]["median"] == 600 and got["day3"]["others"]["median"] == 100
+    assert got["day3"]["ratio"] == 6.0 and got["days"] == 3
+
+
+def test_a_replaced_hook_is_excluded_and_listed_not_counted_as_other():
+    quotes, posts, views = _hs_world(hooks={0: "Stuck in a time loop?"})
+    got = mk.hookset_same_day(posts, views, quotes, "hard-1", dt.date(2026, 12, 6), dt.date(2026, 12, 20))
+    assert got["day1"]["set"]["shorts"] == 2 and got["day1"]["others"]["shorts"] == 2   # not 3: h0 is not "other"
+    assert got["replaced"] == [{"date": "2026-12-06", "id": "q0", "aired": "Stuck in a time loop?",
+                                "shelf": "Hard hook 0?"}]
+
+
+def test_the_others_are_the_shorts_of_the_same_days_only():
+    quotes, posts, views = _hs_world()
+    rows = _analytics([("far", "2026-12-20T07:00", [(1, 9999, 0), (3, 9999, 0)]),
+                       ("dayless", "2026-12-12T07:00", [(1, 9999, 0), (3, 9999, 0)])])
+    views = mk.Views(_analytics([(f"{k}{i}", f"{dt.date(2026, 12, 6) + dt.timedelta(days=i)}T07:00",
+                                  [(1, v, 0), (3, v, 0)]) for k, v in (("h", 500), ("o", 100)) for i in range(3)])
+                     .__add__(rows))
+    posts += [{"date": "2026-12-20", "video_id": "far", "experiment": "edit:o0", "hook": "Plain"},
+              {"date": "2026-12-12", "video_id": "dayless", "experiment": "edit:o1", "hook": "Plain"}]
+    got = mk.hookset_same_day(posts, views, quotes, "hard-1", dt.date(2026, 12, 6), dt.date(2026, 12, 25))
+    assert got["day3"]["others"] == {"shorts": 3, "median": 100} and got["day3"]["ratio"] == 5.0
+
+
+def test_the_hookset_verdict_needs_enough_shorts_and_waits_for_the_end():
+    quotes, posts, views = _hs_world()
+    test = {"id": "hard-hooks", "kind": "hookset_same_day", "hookSet": "hard-1", "status": "running",
+            "started": "2026-12-06", "end": "2026-12-08"}
+    early = mk.judge(test, posts, views, dt.date(2026, 12, 7), quotes=quotes)
+    assert "verdict" not in early and early["during"]["day3"]["set"]["shorts"] >= 1
+    few = mk.judge({**test, "end": "2026-12-20"}, posts, views, dt.date(2026, 12, 21), quotes=quotes)
+    assert few["verdict"] == "inconclusive"                                  # 3 Shorts a side < 7
+    many_q, many_p = list(quotes), list(posts)
+    rows = []
+    for i in range(3, 10):
+        day = dt.date(2026, 12, 6) + dt.timedelta(days=i)
+        many_q.append({"id": f"q{i}", "hook": f"Hard hook {i}?", "hookSet": "hard-1"})
+        for vid, exp, hook, n in ((f"h{i}", f"edit:q{i}", f"Hard hook {i}?", 400), (f"o{i}", "edit:o0", "Plain", 100)):
+            rows.append((vid, f"{day}T07:00", [(1, n, 0), (3, n, 0)]))
+            many_p.append({"date": day.isoformat(), "video_id": vid, "experiment": exp, "hook": hook})
+    v2 = mk.Views(_analytics(rows) + [r for r in _analytics([(f"{k}{i}", f"{dt.date(2026, 12, 6) + dt.timedelta(days=i)}T07:00",
+                                       [(1, n, 0), (3, n, 0)]) for k, n in (("h", 400), ("o", 100)) for i in range(3)])])
+    big = mk.judge({**test, "end": "2026-12-20"}, many_p, v2, dt.date(2026, 12, 21), quotes=many_q)
+    assert big["verdict"] == "win" and big["ratio"] == 4.0 and big["during"]["day3"]["set"]["shorts"] == 10
+    assert test["id"] == big["id"] and "change" not in big                   # the ledger's description is not clobbered
+
+
+def test_the_real_hard_hooks_entry_loads_validates_and_prints():
+    ledger = json.loads((ROOT / "data" / "marketing_tests.json").read_text(encoding="utf-8"))
+    t = next(t for t in ledger["tests"] if t["id"] == "hard-hooks")
+    assert t["kind"] == "hookset_same_day" and t["hookSet"] == "hard-1" and t["status"] == "running"
+    assert t["started"] == "2026-12-06" and t["end"] == "2027-01-03" and t["ask"] == "idea-hard-hooks"
+    quotes = json.loads((ROOT / "data" / "edit_quotes.json").read_text(encoding="utf-8"))
+    assert sum(1 for q in quotes if q.get("hookSet") == "hard-1") == 14
+    got = mk.judge(t, [], mk.Views([]), dt.date(2026, 12, 7), quotes=quotes)
+    assert got["hookSet"] == "hard-1" and "verdict" not in got
+    r = mk.read(dt.date(2026, 12, 7))
+    text = mk.markdown(r)
+    assert "hookSet hard-1" in text or "No hard-1 Short" in text
+    assert "small_things_first" in text                                      # the replaced hook is listed
+    assert "Change: 14 hooks" in text                                        # the description survives

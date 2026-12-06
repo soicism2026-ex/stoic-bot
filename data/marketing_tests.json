@@ -247,7 +247,7 @@
   },
   {
    "id": "hard-hooks",
-   "kind": "views_before_after",
+   "kind": "hookset_same_day", "hookSet": "hard-1",
    "question": "Do pain-first hooks get more views than the current hooks?",
    "change": "14 hooks that name the viewer's problem in the first second, each on a matching quote (hookSet hard-1); a fifteenth, \"Nobody is coming to save you.\", waits for the owner's call (doctrine 5 bans it as a closer)",
    "why": "Owner, in the HQ, 2026-12-04: \"Add spme more hard hitting hooks like stop procrastinating, want to build a fulfilling life?, tired of feeling angry?, ect so research on good hooks and look for books to read\"; on 2026-12-06 he tapped Go on \"15 hard-hitting hooks: name the pain in the first second\": \"Add these to the hook rotation and match each to a quote about that exact problem. Cicero compares their views with the current hooks after 7 days.\"",

@@ -251,6 +251,56 @@ def subs_per_1k(stats: list[dict], since: dt.date, until: dt.date) -> dict:
             "per1k": round(1000 * subs / views, 2) if views > 0 else None}
 
 
+def _norm_hook(s: str | None) -> str:
+    """A hook for comparing: case, whitespace and quote marks do not count."""
+    t = (s or "").translate({ord(c): None for c in "\"'\u2018\u2019\u201c\u201d`"})
+    return " ".join(t.lower().split())
+
+
+def hookset_same_day(posts: list[dict], views: Views, quotes: list[dict], hook_set: str,
+                     since: dt.date, until: dt.date, ages: tuple = (1, 3)) -> dict:
+    """Shorts of a hook experiment against the other Shorts of the SAME days.
+    A Short is in the set only when its quote carries `hookSet` == hook_set AND
+    it aired with that quote's shelf hook (posts.csv `hook`). One that aired
+    with another hook (a trend hook took its place) is in neither arm: it is
+    listed under `replaced`. The others are the day's remaining edits, so a
+    channel-wide swing (a new subscribe line) hits both sides alike."""
+    shelf = {q.get("id"): q for q in quotes}
+    days: dict[str, dict[str, list[str]]] = defaultdict(lambda: {"set": [], "other": []})
+    replaced = []
+    for r in posts:
+        v, exp = r.get("video_id"), r.get("experiment") or ""
+        if not v or not exp.startswith("edit:") or v not in views.published:
+            continue
+        try:
+            if not since <= _day(r["date"]) < until:
+                continue
+        except (KeyError, ValueError):
+            continue
+        q = shelf.get(exp[5:])
+        if q and q.get("hookSet") == hook_set:
+            if _norm_hook(r.get("hook")) == _norm_hook(q.get("hook")):
+                days[r["date"]]["set"].append(v)
+            else:
+                replaced.append({"date": r["date"], "id": q["id"], "aired": r.get("hook"), "shelf": q.get("hook")})
+        else:
+            days[r["date"]]["other"].append(v)
+    out: dict = {"days": 0, "replaced": replaced}
+    for age in ages:
+        a, b = [], []
+        for d in days.values():
+            if not d["set"]:
+                continue
+            a += [n for n in (views.at_age(v, age) for v in d["set"]) if n is not None]
+            b += [n for n in (views.at_age(v, age) for v in d["other"]) if n is not None]
+        out[f"day{age}"] = {
+            "set": {"shorts": len(a), "median": int(st.median(a)) if a else None},
+            "others": {"shorts": len(b), "median": int(st.median(b)) if b else None},
+            "ratio": round(st.median(a) / st.median(b), 2) if a and b and st.median(b) else None}
+    out["days"] = sum(1 for d in days.values() if d["set"])
+    return out
+
+
 # ---------------------------------------------------------------- the tests
 
 def load_tests() -> dict:
@@ -317,7 +367,7 @@ def source_share(rows: list[dict], source: str, since: dt.date, until: dt.date) 
 
 def judge(test: dict, posts: list[dict], views: Views, today: dt.date,
           analytics: list[dict] | None = None, sources: list[dict] | None = None,
-          stats: list[dict] | None = None) -> dict:
+          stats: list[dict] | None = None, quotes: list[dict] | None = None) -> dict:
     """Where a test stands, in numbers. Kinds: `second_vs_first` (a posting
     time, against the day's other Short), `pinned_question` (the owner's
     description style with its question, viewer comments per 1,000 views on
@@ -326,7 +376,9 @@ def judge(test: dict, posts: list[dict], views: Views, today: dt.date,
     the 14 days before against the 14 after), `views_before_after` (a
     change every Short carries: the edits' median views at the same age,
     the 14 days before against the 14 after) and `subs_per_1k` (subscribers
-    gained per 1,000 views, the 14 days before against the 14 after)."""
+    gained per 1,000 views, the 14 days before against the 14 after) and
+    `hookset_same_day` (the Shorts that aired with a shelf hook of a `hookSet`,
+    against the other Shorts of the same days, median views at 1 and 3 days)."""
     out = {"id": test["id"], "status": test.get("status")}
     start = _day(test["started"]) if test.get("started") else today
     end = start + dt.timedelta(days=TEST_DAYS)
@@ -393,6 +445,32 @@ def judge(test: dict, posts: list[dict], views: Views, today: dt.date,
                 if today >= end and during["shorts"] >= need:
                     out["verdict"] = ("win" if out["change"] >= WIN else "loss" if out["change"] <= LOSE
                                       else "no clear change")
+        return out
+    if test.get("kind") == "hookset_same_day":
+        # Test "hard-hooks": a Short counts only with its shelf hook aired; the
+        # same days' other Shorts are the control (no before/after: channel-wide
+        # changes such as the Dec 7 subscribe line hit both sides).
+        if quotes is None:
+            try:
+                quotes = json.loads((DATA / "edit_quotes.json").read_text(encoding="utf-8"))
+            except Exception:  # noqa: BLE001
+                quotes = []
+        age = int(test.get("age", 3))
+        got = hookset_same_day(posts, views, quotes, test["hookSet"], start,
+                               min(end, today + dt.timedelta(days=1)) if running else end)
+        out["hookSet"] = test["hookSet"]
+        out["replaced"] = got["replaced"]
+        out["during"] = {**got, "age": age, "ends": (end - dt.timedelta(days=1)).isoformat()}
+        arm = got.get(f"day{age}") or {}
+        out["ratio"] = arm.get("ratio")   # not "change": that key is the ledger's description
+        need = min(MIN_TEST_DAYS, max(1, (end - start).days // 2))
+        enough = (arm.get("set") or {}).get("shorts", 0) >= need and (arm.get("others") or {}).get("shorts", 0) >= need
+        if running and today >= end:
+            if not enough or out["ratio"] is None:
+                out["verdict"] = "inconclusive"
+            else:
+                out["verdict"] = ("win" if out["ratio"] >= WIN else "loss" if out["ratio"] <= LOSE
+                                  else "no clear change")
         return out
     if test.get("kind") == "third_vs_others":
         # Test "journal-cta": the day's third Short carries the pitch; the
@@ -575,7 +653,21 @@ def markdown(r: dict) -> str:
             lines.append(f"- Before: {b['comments']} viewer comments on {b['shorts']} Shorts "
                          f"({b['per1k']} per 1,000 views)")
         d = t.get("during") or {}
-        if t.get("kind") == "views_before_after":
+        if t.get("kind") == "hookset_same_day":
+            for n in (1, 3):
+                x = d.get(f"day{n}") or {}
+                if (x.get("set") or {}).get("median") is None:
+                    continue
+                o = x.get("others") or {}
+                lines.append(f"- Day {n}: hookSet {t.get('hookSet')} median {x['set']['median']:,} views over "
+                             f"{x['set']['shorts']} Shorts, the same days' others "
+                             + (f"{o['median']:,} over {o['shorts']}" if o.get("median") is not None else "none yet")
+                             + (f" ({x['ratio']}x)" if x.get("ratio") is not None else ""))
+            if not any(((d.get(f"day{n}") or {}).get("set") or {}).get("median") is not None for n in (1, 3)):
+                lines.append(f"- No {t.get('hookSet')} Short has a view count yet (ends {d.get('ends')}).")
+            for rp in t.get("replaced") or []:
+                lines.append(f"- Not counted: {rp['id']} ({rp['date']}) aired \"{rp['aired']}\" instead of \"{rp['shelf']}\"")
+        elif t.get("kind") == "views_before_after":
             age = t.get("age", 3)
             if b.get("median") is not None:
                 lines.append(f"- Before: median {b['median']:,} views at {age} days over {b['shorts']} Shorts")
@@ -594,7 +686,8 @@ def markdown(r: dict) -> str:
             lines.append(f"- Share of views: {b.get('share')} before"
                          + (f", {d['share']} during" if d.get("share") is not None else ""))
         if t.get("verdict"):
-            lines.append(f"- Verdict: **{t['verdict']}**" + (f" ({t['change']}x)" if t.get("change") else ""))
+            ch = t["ratio"] if t.get("kind") == "hookset_same_day" else t.get("change")
+            lines.append(f"- Verdict: **{t['verdict']}**" + (f" ({ch}x)" if ch else ""))
         lines.append("")
     if r["next"]:
         lines += ["## Next ideas (each is proposed in the HQ first)", ""]
