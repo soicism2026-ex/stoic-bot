@@ -825,7 +825,7 @@ def test_rerender_without_upload_renders_only(sandbox, monkeypatch, script):
 
 def test_the_rerender_workflow_step_dispatches_with_a_date_and_never_paints():
     wf = (ROOT / ".github" / "workflows" / "long-form.yml").read_text()
-    assert "options: [all, script, paint, render, rerender]" in wf and "      date:" in wf
+    assert "options: [all, script, paint, render, rerender, publish]" in wf and "      date:" in wf
     assert "long_form.py rerender --date" in wf and "env.STEP == 'rerender'" in wf
     step = wf[wf.index("Re-render an uploaded video"):wf.index("Commit the script, the state")]
     assert "ELEVENLABS_API_KEY" in step and "YOUTUBE_REFRESH_TOKEN" in step and "CLOUDFLARE" not in step   # no painting key
@@ -879,7 +879,7 @@ class _FakeYT:
         return m
 
 
-def _preview_state(sandbox):
+def _pub_state(sandbox):
     lf.save_state({"public_after_approval": False, "first_preview_sent": True,
                    "uploaded": [{"date": "2026-11-24", "video_id": "OLD", "privacy": "private"}],
                    "previews": [{"video_id": "OLD", "cut": 1}, {"video_id": "NEW", "cut": 2}],
@@ -888,7 +888,7 @@ def _preview_state(sandbox):
 
 
 def test_publish_preview_makes_one_call_sets_state_and_is_idempotent(sandbox):
-    _preview_state(sandbox)
+    _pub_state(sandbox)
     yt = _FakeYT()
     assert lf.cmd_publish_preview(None, yt=yt) == 0
     assert yt.calls == [{"part": "status", "body": {"id": "NEW", "status": {"privacyStatus": "public"}}}]
@@ -913,8 +913,8 @@ def test_publish_step_in_the_workflow_runs_only_the_publish():
     assert "options: [all, script, paint, render, rerender, publish]" in wf
     i = wf.index("\n  publish:\n")
     j = wf.index("\n  guard:\n")
-    job = wf[i:j]
+    job = "\n".join(l for l in wf[i:j].splitlines() if not l.strip().startswith("#"))
     assert "inputs.step == 'publish'" in job and "long_form.py publish-preview" in job
     for bad in ("paint", "render", "ffmpeg", "still_cache", "ELEVENLABS"):
-        assert bad not in job.replace("preview", "").replace("Make the current", "")
+        assert bad not in job
     assert "inputs.step != 'publish'" in wf[j:j + 200]                 # the long-video job never runs for it
