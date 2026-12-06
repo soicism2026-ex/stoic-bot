@@ -788,6 +788,32 @@ def cmd_approve(a) -> int:
     return 0
 
 
+def cmd_publish_preview(a, yt=None) -> int:
+    """Owner 2026-12-04 ("Long video, new cut 2: publish it?": "go"): approve AND make the current
+    private preview public through the YouTube Data API. Idempotent: once `published` is recorded
+    for that video, nothing happens (no API call, no second HQ line)."""
+    st = load_state()
+    cur = st.get("current_preview") or {}
+    vid = cur.get("video_id")
+    if not vid:
+        print("long-form: no current preview to publish")
+        return 1
+    done = st.get("published") or {}
+    if done.get("video_id") == vid:
+        print(f"long-form: already public ({done.get('url') or vid}); nothing to do")
+        return 0
+    import publish
+    publish.set_privacy(vid, "public", yt=yt)
+    url = cur.get("url") or f"https://youtube.com/watch?v={vid}"
+    st["public_after_approval"] = True
+    st["published"] = {"date": dt.date.today().isoformat(), "video_id": vid, "url": url}
+    save_state(st)
+    import hq_outbox
+    hq_outbox.append({"who": "Claude", "kind": "done", "text": f"The long video is public: {url}"})
+    print(f"long-form: public: {url}")
+    return 0
+
+
 def _music(work: Path, seconds: float) -> Path | None:
     try:
         import csv
@@ -927,9 +953,10 @@ def main(argv=None) -> int:
     rr = sub.add_parser("rerender"); rr.add_argument("--date", required=True)
     rr.add_argument("--out", default=str(ROOT / "data" / "long_form" / "out")); rr.add_argument("--no-upload", action="store_true")
     ap_ = sub.add_parser("approve"); ap_.add_argument("--redo", action="store_true")
+    sub.add_parser("publish-preview")
     ns = ap.parse_args(argv)
     return {"script": cmd_script, "gate": cmd_gate, "paint": cmd_paint, "paint-status": cmd_paint_status, "ready": cmd_ready, "render": cmd_render, "rerender": cmd_rerender,
-            "upload": cmd_upload, "approve": cmd_approve}[ns.cmd](ns)
+            "upload": cmd_upload, "approve": cmd_approve, "publish-preview": cmd_publish_preview}[ns.cmd](ns)
 
 
 if __name__ == "__main__":

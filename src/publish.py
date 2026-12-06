@@ -103,6 +103,12 @@ def _upload(video_path: Path, title: str, description: str,
     }
 
 
+def set_privacy(video_id: str, privacy: str = "public", yt=None) -> dict:
+    """Change one video's privacyStatus with ONE videos().update call (part=status)."""
+    yt = yt or _service(extra_scopes=["https://www.googleapis.com/auth/youtube.force-ssl"])
+    return yt.videos().update(part="status", body={"id": video_id, "status": {"privacyStatus": privacy}}).execute()
+
+
 def set_thumbnail(video_id: str, thumb_path) -> bool:
     """Upload a custom thumbnail image for the video.
 

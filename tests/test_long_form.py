@@ -862,3 +862,59 @@ def test_a_real_render_pass_captions_every_part_that_is_not_a_quote(sandbox, mon
     assert ass.count("Dialogue:") > 20 and "FOLLOW FOR MORE" in ass
     meta = json.loads((out / "meta.json").read_text())
     assert meta["script"] == "s.json" and (out / "long_form.mp4").exists() and (out / "thumbnail.jpg").exists()
+
+
+# ------------------------------------------------------------------ publish-preview (owner 2026-12-04: "go")
+class _FakeYT:
+    def __init__(self):
+        self.calls = []
+
+    def videos(self):
+        return self
+
+    def update(self, **kw):
+        self.calls.append(kw)
+        m = MagicMock()
+        m.execute.return_value = {"id": kw["body"]["id"]}
+        return m
+
+
+def _preview_state(sandbox):
+    lf.save_state({"public_after_approval": False, "first_preview_sent": True,
+                   "uploaded": [{"date": "2026-11-24", "video_id": "OLD", "privacy": "private"}],
+                   "previews": [{"video_id": "OLD", "cut": 1}, {"video_id": "NEW", "cut": 2}],
+                   "current_preview": {"date": "2026-11-24", "video_id": "NEW",
+                                       "url": "https://youtube.com/watch?v=NEW", "cut": 2}})
+
+
+def test_publish_preview_makes_one_call_sets_state_and_is_idempotent(sandbox):
+    _preview_state(sandbox)
+    yt = _FakeYT()
+    assert lf.cmd_publish_preview(None, yt=yt) == 0
+    assert yt.calls == [{"part": "status", "body": {"id": "NEW", "status": {"privacyStatus": "public"}}}]
+    st = lf.load_state()
+    assert st["public_after_approval"] is True
+    assert st["published"]["video_id"] == "NEW" and st["published"]["date"] == dt.date.today().isoformat()
+    assert st["uploaded"][0]["privacy"] == "private" and len(st["previews"]) == 2   # untouched
+    lines = [json.loads(x) for x in (sandbox / "outbox.jsonl").read_text().splitlines()]
+    assert len(lines) == 1 and lines[0]["who"] == "Claude" and lines[0]["kind"] == "done"
+    assert lines[0]["text"] == "The long video is public: https://youtube.com/watch?v=NEW"
+    assert lf.cmd_publish_preview(None, yt=yt) == 0                    # second run: nothing
+    assert len(yt.calls) == 1 and len((sandbox / "outbox.jsonl").read_text().splitlines()) == 1
+
+
+def test_publish_preview_without_a_preview_does_nothing(sandbox):
+    yt = _FakeYT()
+    assert lf.cmd_publish_preview(None, yt=yt) == 1 and yt.calls == []
+
+
+def test_publish_step_in_the_workflow_runs_only_the_publish():
+    wf = (ROOT / ".github/workflows/long-form.yml").read_text()
+    assert "options: [all, script, paint, render, rerender, publish]" in wf
+    i = wf.index("\n  publish:\n")
+    j = wf.index("\n  guard:\n")
+    job = wf[i:j]
+    assert "inputs.step == 'publish'" in job and "long_form.py publish-preview" in job
+    for bad in ("paint", "render", "ffmpeg", "still_cache", "ELEVENLABS"):
+        assert bad not in job.replace("preview", "").replace("Make the current", "")
+    assert "inputs.step != 'publish'" in wf[j:j + 200]                 # the long-video job never runs for it

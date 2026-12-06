@@ -431,19 +431,8 @@ jobs:
           if-no-files-found: ignore
           retention-days: 30
 
-      # Channel name + About for search (owner 2026-11-16, Go on the HQ idea
-      # idea-channel-seo). Target in data/channel_branding.json; compares with
-      # the live channel and updates only if different, so after the first
-      # success it does nothing. If YouTube refuses the new name through the
-      # API the About still goes through and the refusal is written to
-      # data/channel_branding_applied.json. Never costs a post.
-      - name: Channel name and About for search
-        continue-on-error: true
-        env:
-          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
-          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
-          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
-        run: python scripts/channel_seo.py apply
+      # Channel name + About for search: STOPPED 2026-12-04 (owner, in the HQ: "Stop"). The bot no
+      # longer touches the channel's name, About or keywords; scripts/channel_seo.py stays, unused.
 
       - name: Commit log and backups
         run: |

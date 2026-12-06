@@ -118,9 +118,8 @@ def test_a_name_youtube_silently_keeps_is_reported(tmp_path):
     assert "kept the old channel name" in res["titleRefused"]
 
 
-def test_the_workflow_runs_it_after_the_post_and_commits_the_record():
+def test_the_workflow_no_longer_applies_it_owner_said_stop_2026_12_04():
     wf = (ROOT / ".github/workflows/daily-short.yml").read_text()
-    i = wf.index("scripts/channel_seo.py apply")
-    assert "continue-on-error: true" in wf[wf.rindex("- name:", 0, i):i]
-    assert "data/channel_branding_applied.json" in wf
-    assert wf.index("Run self-healing post pipeline") < i < wf.index("Commit log and backups")
+    live = "\n".join(l for l in wf.splitlines() if not l.strip().startswith("#"))
+    assert "channel_seo" not in live
+    assert "Channel name and About for search" not in live

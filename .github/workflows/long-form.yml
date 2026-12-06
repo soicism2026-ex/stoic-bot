@@ -46,7 +46,7 @@ on:
       step:
         description: What to run
         type: choice
-        options: [all, script, paint, render, rerender]
+        options: [all, script, paint, render, rerender, publish]
         default: all
       date:
         description: "With step rerender: the script date of the uploaded video to cut again (e.g. 2026-11-24)"
@@ -63,7 +63,39 @@ concurrency:
   group: long-form
   cancel-in-progress: false
 jobs:
+  publish:
+    # Owner 2026-12-04 ("Long video, new cut 2: publish it?": "go"): ONLY makes the current private
+    # preview public (scripts/long_form.py publish-preview). No painting, no render, no cache.
+    if: github.event_name == 'workflow_dispatch' && inputs.step == 'publish'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install deps
+        run: pip install -r requirements.txt
+      - name: Make the current preview public
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: python3 scripts/long_form.py publish-preview
+      - name: Commit the state and the HQ line
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/long_form/*.json data/hq_outbox.jsonl 2>/dev/null || true
+          git diff --staged --quiet || git commit -m "long video: published $(date -u +%F)"
+          for i in 1 2 3; do
+            git push && break
+            git pull --rebase origin main && continue
+          done
   guard:
+    if: github.event_name != 'workflow_dispatch' || inputs.step != 'publish'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
