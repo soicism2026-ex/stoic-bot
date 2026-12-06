@@ -1,5 +1,5 @@
 {
- "public_after_approval": false,
+ "public_after_approval": true,
  "first_preview_sent": true,
  "uploaded": [
   {
@@ -34,5 +34,10 @@
   "url": "https://youtube.com/watch?v=mREa6JQYVC4",
   "cut": 2,
   "at": "2026-12-01T03:33:17Z"
+ },
+ "published": {
+  "date": "2026-12-06",
+  "video_id": "mREa6JQYVC4",
+  "url": "https://youtube.com/watch?v=mREa6JQYVC4"
  }
 }
