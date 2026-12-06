@@ -866,17 +866,36 @@ def test_a_real_render_pass_captions_every_part_that_is_not_a_quote(sandbox, mon
 
 # ------------------------------------------------------------------ publish-preview (owner 2026-12-04: "go")
 class _FakeYT:
-    def __init__(self):
+    """videos().list(part=status) returns what YouTube holds; videos().update records the body."""
+    STATUS = {"uploadStatus": "processed", "privacyStatus": "private", "license": "youtube",
+              "embeddable": True, "publicStatsViewable": True, "madeForKids": False,
+              "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True}
+
+    def __init__(self, items=None):
         self.calls = []
+        self.items = items
 
     def videos(self):
         return self
 
+    def list(self, **kw):
+        self.calls.append(("list", kw))
+        m = MagicMock()
+        m.execute.return_value = {"items": self.items if self.items is not None
+                                  else [{"id": kw["id"], "status": dict(self.STATUS)}]}
+        return m
+
     def update(self, **kw):
-        self.calls.append(kw)
+        self.calls.append(("update", kw))
         m = MagicMock()
         m.execute.return_value = {"id": kw["body"]["id"]}
         return m
+
+
+# Everything the owner's upload set survives; only the visibility changes; YouTube's own fields stay out.
+_PUBLIC_BODY = {"id": "NEW", "status": {"privacyStatus": "public", "license": "youtube", "embeddable": True,
+                                        "publicStatsViewable": True, "selfDeclaredMadeForKids": False,
+                                        "containsSyntheticMedia": True}}
 
 
 def _pub_state(sandbox):
@@ -891,7 +910,8 @@ def test_publish_preview_makes_one_call_sets_state_and_is_idempotent(sandbox):
     _pub_state(sandbox)
     yt = _FakeYT()
     assert lf.cmd_publish_preview(None, yt=yt) == 0
-    assert yt.calls == [{"part": "status", "body": {"id": "NEW", "status": {"privacyStatus": "public"}}}]
+    assert yt.calls == [("list", {"part": "status", "id": "NEW"}),
+                        ("update", {"part": "status", "body": _PUBLIC_BODY})]
     st = lf.load_state()
     assert st["public_after_approval"] is True
     assert st["published"]["video_id"] == "NEW" and st["published"]["date"] == dt.date.today().isoformat()
@@ -900,7 +920,40 @@ def test_publish_preview_makes_one_call_sets_state_and_is_idempotent(sandbox):
     assert len(lines) == 1 and lines[0]["who"] == "Claude" and lines[0]["kind"] == "done"
     assert lines[0]["text"] == "The long video is public: https://youtube.com/watch?v=NEW"
     assert lf.cmd_publish_preview(None, yt=yt) == 0                    # second run: nothing
-    assert len(yt.calls) == 1 and len((sandbox / "outbox.jsonl").read_text().splitlines()) == 1
+    assert len(yt.calls) == 2 and len((sandbox / "outbox.jsonl").read_text().splitlines()) == 1
+
+
+def test_set_privacy_keeps_every_other_setting_and_drops_a_schedule():
+    import publish
+    yt = _FakeYT(items=[{"id": "V", "status": dict(_FakeYT.STATUS, publishAt="2026-12-24T12:00:00Z",
+                                                   failureReason="x", rejectionReason="y")}])
+    publish.set_privacy("V", "public", yt=yt)
+    body = yt.calls[-1][1]["body"]
+    assert body["id"] == "V" and body["status"] == _PUBLIC_BODY["status"]      # publishAt + read-only gone
+    yt = _FakeYT(items=[{"id": "V", "status": dict(_FakeYT.STATUS, privacyStatus="public",
+                                                   publishAt="2026-12-24T12:00:00Z")}])
+    publish.set_privacy("V", "private", yt=yt)
+    st = yt.calls[-1][1]["body"]["status"]
+    assert st["privacyStatus"] == "private" and st["publishAt"] == "2026-12-24T12:00:00Z"
+
+
+def test_set_privacy_refuses_a_missing_video_and_a_bad_value():
+    import publish
+    yt = _FakeYT(items=[])
+    with pytest.raises(RuntimeError):
+        publish.set_privacy("GONE", "public", yt=yt)
+    assert [c[0] for c in yt.calls] == ["list"]                                 # nothing was updated
+    with pytest.raises(ValueError):
+        publish.set_privacy("V", "Public", yt=_FakeYT())
+
+
+def test_a_failed_publish_records_nothing(sandbox):
+    _pub_state(sandbox)
+    with pytest.raises(RuntimeError):
+        lf.cmd_publish_preview(None, yt=_FakeYT(items=[]))
+    st = lf.load_state()
+    assert "published" not in st and st["public_after_approval"] is False
+    assert not (sandbox / "outbox.jsonl").exists() or not (sandbox / "outbox.jsonl").read_text().strip()
 
 
 def test_publish_preview_without_a_preview_does_nothing(sandbox):

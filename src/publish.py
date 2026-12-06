@@ -103,10 +103,30 @@ def _upload(video_path: Path, title: str, description: str,
     }
 
 
+# Fields of `status` that YouTube sets itself; an update must not send them back.
+_STATUS_READ_ONLY = ("uploadStatus", "failureReason", "rejectionReason", "madeForKids")
+
+
 def set_privacy(video_id: str, privacy: str = "public", yt=None) -> dict:
-    """Change one video's privacyStatus with ONE videos().update call (part=status)."""
+    """Change one video's visibility and nothing else.
+
+    videos().update(part="status") REPLACES the whole status object: a body carrying only
+    privacyStatus would clear selfDeclaredMadeForKids (set False at upload), the licence,
+    embedding, public stats and the synthetic-media disclosure. So read the current status
+    first (videos().list, 1 quota unit) and send it back with only privacyStatus changed
+    (videos().update, 50 units). A scheduled publishAt is dropped when the video stops being
+    private (YouTube accepts publishAt only on private videos)."""
+    if privacy not in ("public", "private", "unlisted"):
+        raise ValueError(f"privacy must be public, private or unlisted, not {privacy!r}")
     yt = yt or _service(extra_scopes=["https://www.googleapis.com/auth/youtube.force-ssl"])
-    return yt.videos().update(part="status", body={"id": video_id, "status": {"privacyStatus": privacy}}).execute()
+    items = yt.videos().list(part="status", id=video_id).execute().get("items") or []
+    if not items:
+        raise RuntimeError(f"video {video_id} is not on the channel (or not visible to this token)")
+    status = {k: v for k, v in (items[0].get("status") or {}).items() if k not in _STATUS_READ_ONLY}
+    status["privacyStatus"] = privacy
+    if privacy != "private":
+        status.pop("publishAt", None)
+    return yt.videos().update(part="status", body={"id": video_id, "status": status}).execute()
 
 
 def set_thumbnail(video_id: str, thumb_path) -> bool:
