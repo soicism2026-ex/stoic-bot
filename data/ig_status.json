@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-06T00:58:08Z",
+ "checked": "2026-12-06T11:09:33Z",
  "ok": true,
  "problem": null,
  "ownerAction": false,
@@ -19,17 +19,17 @@
  },
  "numbersProblem": "Echo posts through Buffer, so Instagram's own numbers (followers, views) aren't pulled. Each Reel's link is kept.",
  "lastPost": {
-  "at": "2026-12-06T00:58:08Z",
-  "youtube": "2KLLp9gXehw",
-  "title": "\"Think they did it on purpose\" | How to control your emotions — Marcus Aurelius",
-  "status": "published",
-  "permalink": "https://www.instagram.com/reel/DglnuzwKRdS/",
+  "at": "2026-12-06T11:09:33Z",
+  "youtube": "OitFkLw9COQ",
+  "title": "\"Stuck in a time loop\" | How to stay disciplined — Epictetus",
+  "status": "queued",
+  "permalink": null,
   "reason": null
  },
  "tiktok": {
   "connected": true,
-  "posted": 35,
+  "posted": 36,
   "username": "forged.in.stoicis",
-  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7715989367604399368"
+  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7716147196789296392"
  }
 }
