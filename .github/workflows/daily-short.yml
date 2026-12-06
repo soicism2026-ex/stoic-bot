@@ -286,7 +286,7 @@ jobs:
           REEL_EXPLAIN_FROM: "2026-12-01"
           REEL_END_FOLLOW_FROM: "2026-12-01"
           # The owner's spoken subscribe line after the journal pitch (2026-12-06); empty = off until its frames are approved.
-          REEL_SUBSCRIBE_FROM: ""
+          REEL_SUBSCRIBE_FROM: "2026-12-07"
           REEL_STILL_CACHE: data/still_cache
           # VIDEO BACKGROUNDS test (src/animator.py; owner 2026-11-22: "test
           # cheapest for 1 month"): same Higgsfield key as Kling (HIGGSFIELD_API_KEY is

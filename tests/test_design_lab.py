@@ -61,7 +61,8 @@ def test_the_current_look_is_the_live_channel():
                      for st in job.get("steps", []) if key in (st.get("env") or {})), "")
     want = {"REEL_EDIT_LOOK": live, **({"REEL_EMOTION": "1"} if emotion_from else {}),
             **({"REEL_EXPLAIN": "1"} if env_of("REEL_EXPLAIN_FROM") else {}),
-            **({"REEL_END_FOLLOW": "1"} if env_of("REEL_END_FOLLOW_FROM") else {})}
+            **({"REEL_END_FOLLOW": "1"} if env_of("REEL_END_FOLLOW_FROM") else {}),
+            **({"REEL_SUBSCRIBE": "1"} if env_of("REEL_SUBSCRIBE_FROM") else {})}
     assert lab.LOOKS["current"] == want
     assert lab.LOOKS["plain"] == {"REEL_EDIT_LOOK": live, "REEL_EMOTION": "0"}
     assert lab.LOOKS["old"] == {"REEL_EDIT_LOOK": ""}
@@ -131,7 +132,8 @@ def test_the_emotional_look_is_flagged_and_live_by_the_air_day():
 
 
 def test_explained_follow_look_is_current_plus_explain_and_follow():
-    assert lab.LOOKS["explained_follow"] == {**lab.LOOKS["current"], "REEL_EXPLAIN": "1", "REEL_END_FOLLOW": "1"}
+    cur = {k: v for k, v in lab.LOOKS["current"].items() if k != "REEL_SUBSCRIBE"}   # the Dec 1 look
+    assert lab.LOOKS["explained_follow"] == {**cur, "REEL_EXPLAIN": "1", "REEL_END_FOLLOW": "1"}
     assert lab.LABELS["explained_follow"] == "Explained, journal card + follow line"
     m = lab.matrix("explained_follow", "life_in_rome")
     assert [j["look"] for j in m["include"]] == ["explained_follow"]

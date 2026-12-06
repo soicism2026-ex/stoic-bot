@@ -261,14 +261,16 @@
   },
   {
    "id": "subscribe-line",
-   "kind": "views_before_after",
+   "kind": "subs_per_1k",
    "question": "Does a spoken subscribe line at the end bring more subscribers per 1,000 views without costing views?",
    "change": "Every Short ends with the owner's line in Brian's voice: \"If you liked this content and want to learn more about Stoicism, consider subscribing.\"",
    "why": "Owner, in chat, 2026-12-06: \"add to the end of each reel if you liked this content and want to learn more about stoicism consider subscribing\"",
-   "measure": "subscribers per 1,000 views and median day-3 views of the Shorts from the switch-on day against the 14 days before",
-   "status": "queued",
+   "measure": "New subscribers per 1,000 views, the 14 days from Dec 7 against the 14 before (channel_stats.csv); day-3 views per Short watched alongside, a loss goes to the owner.",
+   "status": "running",
    "proposed": "2026-12-06",
-   "approved": "2026-12-06: owner, in chat: add to the end of each reel ... consider subscribing"
+   "approved": "2026-12-06: owner, in chat: add to the end of each reel ... consider subscribing",
+   "started": "2026-12-07",
+   "end": "2026-12-20"
   }
  ],
  "next": []

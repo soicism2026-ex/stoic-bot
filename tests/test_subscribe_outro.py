@@ -79,15 +79,15 @@ def test_a_bad_date_keeps_it_off(monkeypatch):
     assert T.subscribe_wanted() is False
 
 
-def test_off_in_both_shorts_workflows_and_the_lab_look_exists():
+def test_on_from_dec_7_in_both_shorts_workflows_and_the_lab_looks():
     for wf in ("daily-short.yml", "edit-preview.yml"):
         text = (ROOT / ".github" / "workflows" / wf).read_text()
-        assert re.search(r'^\s+REEL_SUBSCRIBE_FROM: ""\s*$', text, re.M), wf         # off until approved
+        assert re.search(r'^\s+REEL_SUBSCRIBE_FROM: "2026-12-07"\s*$', text, re.M), wf   # owner 2026-12-06
         assert text.index("REEL_END_FOLLOW_FROM") < text.index("REEL_SUBSCRIBE_FROM")
     assert lab.LOOKS["subscribe"]["REEL_SUBSCRIBE"] == "1"
     assert lab.LOOKS["current"] == {"REEL_EDIT_LOOK": "painted", "REEL_EMOTION": "1", "REEL_EXPLAIN": "1",
-                                    "REEL_END_FOLLOW": "1"}
-    assert "REEL_SUBSCRIBE" not in lab.LOOKS["before"]
+                                    "REEL_END_FOLLOW": "1", "REEL_SUBSCRIBE": "1"}       # live from Dec 7
+    assert lab.LOOKS["before"]["REEL_SUBSCRIBE"] == "0"
     assert "REEL_SUBSCRIBE=1" in lab.env_lines("subscribe")
 
 
