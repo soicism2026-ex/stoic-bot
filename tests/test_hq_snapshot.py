@@ -29,7 +29,9 @@ def test_next_cron_daily_weekly_and_weekday_ranges():
 
 def test_producer_schedule_is_read_from_the_live_workflow():
     assert sorted(hq.crons("daily-short.yml")) == sorted(
-        ["0 3 * * *", "0 7 * * *", "0 11 * * *", "0 15 * * *", "0 19 * * *", "0 23 * * *"])
+        ["0 3 * * *", "0 7 * * *", "0 11 * * *", "0 15 * * *", "0 19 * * *", "0 23 * * *",
+         "13 0 * * *", "41 0 * * *", "13 7 * * *", "41 7 * * *", "13 19 * * *", "41 19 * * *",
+         "17 20 * * *"])
     assert hq._env_value("daily-short.yml", "MAX_POSTS_PER_DAY", "x") == "3"
     assert hq._env_value("daily-short.yml", "POST_SLOT_HOURS", "x") == "0,7,19"
     assert hq._env_value("daily-short.yml", "MIN_GAP_HOURS", "x") == "5"
@@ -37,8 +39,8 @@ def test_producer_schedule_is_read_from_the_live_workflow():
 
 def test_next_post_follows_the_cap_slots_and_gap():
     now = t("2026-10-21T00:12:00")
-    # nothing posted today: the first cron of the day
-    assert hq.next_post([], now, t("2026-10-20T15:05:00"))["at"] == "2026-10-21T03:00:00Z"
+    # nothing posted today: the first cron of the day (00:13 since 2026-12-07, just after the 00:00 slot)
+    assert hq.next_post([], now, t("2026-10-20T15:05:00"))["at"] == "2026-10-21T00:13:00Z"
     one = [{"date": "2026-10-21"}]
     # the usual day: first post at 01:30, the second from the 07:00 slot, 5.5 h later
     got = hq.next_post(one, t("2026-10-21T02:00:00"), t("2026-10-21T01:30:00"))
@@ -49,12 +51,13 @@ def test_next_post_follows_the_cap_slots_and_gap():
     # posted at 11:05 (a late first post): 15:00 is under 5 h, so 19:00
     got = hq.next_post(one, t("2026-10-21T11:30:00"), t("2026-10-21T11:05:00"))
     assert got["at"] == "2026-10-21T19:00:00Z"
-    # two posted (three a day since 2026-11-13): the third from the 19:00 slot, posted by the 23:00 cron here
+    # two posted (three a day since 2026-11-13): the third from the 19:00 slot once 5 h have passed
+    # since 15:05, so the 20:17 run (one of the extra runs after the slot opens, 2026-12-07)
     two = [{"date": "2026-10-21"}, {"date": "2026-10-21"}]
-    assert hq.next_post(two, t("2026-10-21T16:00:00"), t("2026-10-21T15:05:00"))["at"] == "2026-10-21T23:00:00Z"
-    # all three posted: tomorrow's first cron
+    assert hq.next_post(two, t("2026-10-21T16:00:00"), t("2026-10-21T15:05:00"))["at"] == "2026-10-21T20:17:00Z"
+    # all three posted: tomorrow's first cron after the gap
     three = two + [{"date": "2026-10-21"}]
-    assert hq.next_post(three, t("2026-10-21T20:00:00"), t("2026-10-21T19:05:00"))["at"] == "2026-10-22T03:00:00Z"
+    assert hq.next_post(three, t("2026-10-21T20:00:00"), t("2026-10-21T19:05:00"))["at"] == "2026-10-22T00:13:00Z"
 
 
 def test_bot_status_reads_runs():

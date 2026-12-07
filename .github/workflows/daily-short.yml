@@ -13,6 +13,19 @@ on:
     - cron: "0 15 * * *"
     - cron: "0 19 * * *"
     - cron: "0 23 * * *"
+    # 2026-12-07: GitHub starts these runs anything from 5 minutes to 4 hours late
+    # (the 19:00 Short went out at 22:17 on Dec 6, which pushed the next day's first
+    # one past 03:00 through MIN_GAP_HOURS). More chances just after each post slot
+    # opens (00/07/19 UTC), off the top of the hour, where GitHub delays least. A run
+    # with nothing to post ends at the slot check; the "Latest post log" step below
+    # keeps two runs close together from posting the same slot twice.
+    - cron: "13 0 * * *"
+    - cron: "41 0 * * *"
+    - cron: "13 7 * * *"
+    - cron: "41 7 * * *"
+    - cron: "13 19 * * *"
+    - cron: "41 19 * * *"
+    - cron: "17 20 * * *"
   workflow_dispatch:
     inputs:
       max_posts:
@@ -42,6 +55,13 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
+
+      # A scheduled run checks out main as it was when GitHub QUEUED it; a run
+      # queued behind another (concurrency group daily-short) would then read a
+      # post log without the post that run just made and could post the same
+      # slot twice. Read the latest log before anything decides.
+      - name: Latest post log
+        run: git pull --ff-only -q origin main || echo "could not fast-forward; using the checked-out log"
 
       # 2026-10-22: apt hung on a stalled mirror for the whole 60-minute job
       # limit, twice, and the afternoon post was lost. The script time-boxes

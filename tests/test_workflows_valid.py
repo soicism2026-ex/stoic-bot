@@ -55,3 +55,22 @@ def test_a_workflow_run_paint_guard_never_paints_it_dispatches():
     for name, cmd in (("long-form.yml", "gh workflow run long-form.yml"), ("wallpapers.yml", "gh workflow run wallpapers.yml")):
         text = (ROOT / ".github" / "workflows" / name).read_text(encoding="utf-8")
         assert "workflow_run" in text and cmd in text and "actions: write" in text
+
+
+def test_daily_short_has_runs_just_after_each_post_slot_and_reads_the_latest_log():
+    """2026-12-07: GitHub started the 19:00 run at 22:17; extra off-the-hour runs just
+    after each slot opens, and a queued run never posts from a stale post log."""
+    import re
+    import yaml
+    wf = (Path(__file__).resolve().parent.parent / ".github" / "workflows" / "daily-short.yml").read_text()
+    crons = re.findall(r'cron:\s*"([^"]+)"', wf)
+    slots = [int(h) for h in re.search(r'POST_SLOT_HOURS:\s*"([^"]+)"', wf).group(1).split(",")]
+    for h in slots:
+        near = [c for c in crons if int(c.split()[1]) == h and 0 < int(c.split()[0]) <= 45]
+        assert len(near) >= 2, (h, crons)                      # two off-the-hour chances per slot
+    doc = yaml.safe_load(wf)
+    steps = next(iter(doc["jobs"].values()))["steps"]
+    names = [s.get("name", s.get("uses", "")) for s in steps]
+    i = names.index("Latest post log")
+    assert "checkout" in names[i - 1] and "git pull --ff-only" in steps[i]["run"]
+    assert re.search(r"concurrency:\s*\n\s*group: daily-short\s*\n\s*cancel-in-progress: false", wf)
