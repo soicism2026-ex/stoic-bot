@@ -1,27 +1,27 @@
 {
- "forPost": 131,
- "airDay": "2026-12-07",
- "decidedAt": "2026-12-07T12:25:16Z",
+ "forPost": 132,
+ "airDay": "2026-12-08",
+ "decidedAt": "2026-12-07T20:33:17Z",
  "trend": {
-  "topic": "marshals",
+  "topic": "man overboard",
   "score": 5000.0,
   "source": "google-trends",
   "headlines": [
-   "‘Marshals’ Boss on Kayce Dutton’s Demons and Midseason Romance: “People Are Rooting for Him”",
-   "‘Marshals’ Boss Explains Major Kayce & Andrea Cliffhanger & Teases What’s Next",
-   "‘Marshals’ Season 2 Twist: Luke Grimes’ Kayce Dutton Starts to Move on from Late Wife Monica"
+   "Cruise Ship Circled for Over 18 Hours After Georgia Firefighter Leo Conlon Went Overboard, Passengers Claim",
+   "‘They waited like eight hours’: Wife questions cruise line after Georgia firefighter goes overboard",
+   "Wife of firefighter who went overboard on Caribbean cruise says she wants details about his final hours"
   ]
  },
- "edit": "first_ridiculed",
- "theme": "ego",
- "hook": "Laughed at for a new show?",
- "punch": "Laughed",
- "lead": "Marshals fans face ridicule",
- "question": "Admiration or ridicule?",
+ "edit": "take_away_the_story",
+ "theme": "anger",
+ "hook": "Still fuming about the delay?",
+ "punch": "fuming",
+ "lead": "Man overboard incident sparks",
+ "question": "Anger or calm?",
  "tags": [
-  "Marshals",
-  "TV",
-  "series"
+  "man overboard",
+  "cruise ship",
+  "delay"
  ],
  "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
 }
