@@ -378,7 +378,13 @@ def judge(test: dict, posts: list[dict], views: Views, today: dt.date,
     the 14 days before against the 14 after) and `subs_per_1k` (subscribers
     gained per 1,000 views, the 14 days before against the 14 after) and
     `hookset_same_day` (the Shorts that aired with a shelf hook of a `hookSet`,
-    against the other Shorts of the same days, median views at 1 and 3 days)."""
+    against the other Shorts of the same days, median views at 1 and 3 days).
+
+    The judged number is `ratio` in every kind (during over before, or the
+    hookSet over the same days' others; the verdict reads it against WIN and
+    LOSE). Never `change`: read() lays these keys over the ledger entry, and
+    the ledger's `change` is the test's description in words (a number there
+    once replaced "Every Short ends with ..." in the read)."""
     out = {"id": test["id"], "status": test.get("status")}
     start = _day(test["started"]) if test.get("started") else today
     end = start + dt.timedelta(days=TEST_DAYS)
@@ -421,9 +427,9 @@ def judge(test: dict, posts: list[dict], views: Views, today: dt.date,
             out["during"] = {**during, "ends": end.isoformat()}
             b, d = out["before"]["per1k"], during["per1k"]
             if b and d is not None:
-                out["change"] = round(d / b, 2)
+                out["ratio"] = round(d / b, 2)
                 if today >= end and during["days"] >= MIN_TEST_DAYS:
-                    out["verdict"] = ("win" if out["change"] >= WIN else "loss" if out["change"] <= LOSE
+                    out["verdict"] = ("win" if out["ratio"] >= WIN else "loss" if out["ratio"] <= LOSE
                                       else "no clear change")
         return out
     if test.get("kind") == "views_before_after":
@@ -440,10 +446,10 @@ def judge(test: dict, posts: list[dict], views: Views, today: dt.date,
             out["during"] = {**during, "ends": end.isoformat()}
             b, d = out["before"]["median"], during["median"]
             if b and d is not None:
-                out["change"] = round(d / b, 2)
+                out["ratio"] = round(d / b, 2)
                 need = min(MIN_TEST_DAYS, (end - start).days) if test.get("end") else MIN_TEST_DAYS
                 if today >= end and during["shorts"] >= need:
-                    out["verdict"] = ("win" if out["change"] >= WIN else "loss" if out["change"] <= LOSE
+                    out["verdict"] = ("win" if out["ratio"] >= WIN else "loss" if out["ratio"] <= LOSE
                                       else "no clear change")
         return out
     if test.get("kind") == "hookset_same_day":
@@ -462,7 +468,7 @@ def judge(test: dict, posts: list[dict], views: Views, today: dt.date,
         out["replaced"] = got["replaced"]
         out["during"] = {**got, "age": age, "ends": (end - dt.timedelta(days=1)).isoformat()}
         arm = got.get(f"day{age}") or {}
-        out["ratio"] = arm.get("ratio")   # not "change": that key is the ledger's description
+        out["ratio"] = arm.get("ratio")
         need = min(MIN_TEST_DAYS, max(1, (end - start).days // 2))
         enough = (arm.get("set") or {}).get("shorts", 0) >= need and (arm.get("others") or {}).get("shorts", 0) >= need
         if running and today >= end:
@@ -489,9 +495,9 @@ def judge(test: dict, posts: list[dict], views: Views, today: dt.date,
         out["during"] = {"days": len(during), "median": med, "ends": (end - dt.timedelta(days=1)).isoformat()}
         need = min(MIN_TEST_DAYS, max(1, (end - start).days // 2))
         if med is not None and out["before"]["median"] and len(during) >= need:
-            out["change"] = round(med / out["before"]["median"], 2)
+            out["ratio"] = round(med / out["before"]["median"], 2)
             if today >= end:
-                out["verdict"] = ("win" if out["change"] >= WIN else "loss" if out["change"] <= LOSE
+                out["verdict"] = ("win" if out["ratio"] >= WIN else "loss" if out["ratio"] <= LOSE
                                   else "no clear change")
         return out
     if test.get("kind") != "second_vs_first":
@@ -504,10 +510,10 @@ def judge(test: dict, posts: list[dict], views: Views, today: dt.date,
     med = round(st.median([d["ratio"] for d in during]), 2) if during else None
     out["during"] = {"days": len(during), "median": med, "ends": end.isoformat()}
     if med is not None and out["before"]["median"] and len(during) >= MIN_TEST_DAYS:
-        change = med / out["before"]["median"]
-        out["change"] = round(change, 2)
+        ratio = med / out["before"]["median"]
+        out["ratio"] = round(ratio, 2)
         if today >= end:
-            out["verdict"] = "win" if change >= WIN else "loss" if change <= LOSE else "no clear change"
+            out["verdict"] = "win" if ratio >= WIN else "loss" if ratio <= LOSE else "no clear change"
     return out
 
 
@@ -587,6 +593,14 @@ def note(r: dict) -> str:
 
 def _arms(t: dict) -> dict:
     return (t.get("during") or {}).get("arms") or {}
+
+
+def _ratio_of(t: dict) -> str:
+    """What a test's judged `ratio` divides, in words."""
+    if t.get("kind") == "hookset_same_day":
+        age = (t.get("during") or {}).get("age", t.get("age", 3))
+        return f"the {t.get('hookSet')} Shorts over the same days' others, at {age} days"
+    return "during over before"
 
 
 def markdown(r: dict) -> str:
@@ -674,6 +688,12 @@ def markdown(r: dict) -> str:
             if d.get("median") is not None:
                 lines.append(f"- During: median {d['median']:,} views at {age} days over {d['shorts']} Shorts "
                              f"(ends {d['ends']})")
+        elif t.get("kind") == "subs_per_1k":
+            for label, x in (("Before", b), ("During", d)):
+                if x.get("per1k") is not None:
+                    lines.append(f"- {label}: {x['per1k']} subscribers per 1,000 views ({x['subs']} on "
+                                 f"{x['views']:,} views over {x['days']} days"
+                                 + (f", ends {x['ends']}" if x.get("ends") else "") + ")")
         else:
             if b.get("median") is not None:
                 lines.append(f"- Before: median {b['median']}x over {b['days']} days")
@@ -685,9 +705,14 @@ def markdown(r: dict) -> str:
         if b.get("share") is not None or d.get("share") is not None:
             lines.append(f"- Share of views: {b.get('share')} before"
                          + (f", {d['share']} during" if d.get("share") is not None else ""))
+        # The judged number is `ratio`; `change` is the description printed above.
+        if t.get("ratio") is not None:
+            lines.append(f"- Ratio: **{t['ratio']}x** ({_ratio_of(t)}; {WIN}x or more is a win, "
+                         f"{LOSE}x or less a loss)")
         if t.get("verdict"):
-            ch = t["ratio"] if t.get("kind") == "hookset_same_day" else t.get("change")
-            lines.append(f"- Verdict: **{t['verdict']}**" + (f" ({ch}x)" if ch else ""))
+            lines.append(f"- Verdict: **{t['verdict']}**")
+        if t.get("result"):
+            lines.append(f"- Result: {t['result']}")
         lines.append("")
     if r["next"]:
         lines += ["## Next ideas (each is proposed in the HQ first)", ""]
