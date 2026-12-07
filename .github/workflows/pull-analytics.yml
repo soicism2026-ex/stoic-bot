@@ -46,12 +46,20 @@ jobs:
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
         run: python scripts/scout.py
+      # Journal and wallpaper sales for the HQ's Channel tab (owner 2026-12-07).
+      # Aggregates only (the repo is public); no token yet or an API error is a
+      # quiet no-op that keeps the last file.
+      - name: Pull Gumroad sales
+        continue-on-error: true
+        env:
+          GUMROAD_ACCESS_TOKEN: ${{ secrets.GUMROAD_ACCESS_TOKEN }}
+        run: python scripts/gumroad_sales.py
       - name: Commit analytics
         run: |
           git config user.name "stoic-bot"
           git config user.email "bot@users.noreply.github.com"
           git add data/analytics.csv data/channel_stats.csv
-          for f in data/audience.json data/traffic_sources.csv data/scout.json data/scout.md; do
+          for f in data/audience.json data/traffic_sources.csv data/scout.json data/scout.md data/sales.json; do
             if [ -f "$f" ]; then git add "$f"; fi
           done
           git diff --staged --quiet && exit 0

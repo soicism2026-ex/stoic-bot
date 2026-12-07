@@ -380,6 +380,35 @@ def wallpapers() -> list[dict]:
     return out
 
 
+def sales(now: dt.datetime) -> dict:
+    """Gumroad sales from data/sales.json (aggregates only; scripts/gumroad_sales.py)."""
+    waiting = {"waiting": "Add your Gumroad key to GitHub to see sales here"}
+    try:
+        raw = json.loads((DATA / "sales.json").read_text(encoding="utf-8"))
+        prods = raw["products"]
+    except (OSError, ValueError, KeyError, TypeError):
+        return waiting
+
+    def window(p, n):
+        lo = (now.date() - dt.timedelta(days=n - 1)).isoformat()
+        rows = [v for d, v in (p.get("days") or {}).items() if d >= lo]
+        return {"count": sum(r.get("count", 0) for r in rows), "cents": sum(r.get("gross_cents", 0) for r in rows)}
+
+    def add(a, b):
+        return {"count": a["count"] + b["count"], "cents": a["cents"] + b["cents"]}
+
+    per, last7, last30, life = [], {"count": 0, "cents": 0}, {"count": 0, "cents": 0}, {"count": 0, "cents": 0}
+    for name, p in sorted(prods.items()):
+        w7, w30 = window(p, 7), window(p, 30)
+        lt = p.get("lifetime") or {}
+        lt = {"count": lt.get("count", 0), "cents": lt.get("gross_cents", 0)}
+        per.append({"name": name, "last7": w7, "last30": w30, "lifetime": lt})
+        last7, last30, life = add(last7, w7), add(last30, w30), add(life, lt)
+    return {"asOf": raw.get("updated"), "currency": raw.get("currency", "usd"), "last7": last7,
+            "last30": last30, "lifetime": life, "products": per,
+            "shortCta": (raw.get("shortCta") or {}).get("count", 0)}
+
+
 def channel(now: dt.datetime) -> dict:
     stats = {}
     for r in _rows("channel_stats.csv"):
@@ -518,6 +547,7 @@ def build(now: dt.datetime | None = None, runs: list[dict] | None = None) -> dic
         "nextOnAir": next_on_air(posts),
         "shelf": shelf_status(now),
         "channel": channel(now),
+        "sales": sales(now),
         "goals": goals_status(now),
         "posts": recent_posts(posts),
         "instagram": instagram(now),

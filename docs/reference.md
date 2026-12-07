@@ -108,7 +108,7 @@ Cloudflare Workers AI's free allowance is 10,000 neurons a day and resets at 00:
 | Workflow | Trigger | Purpose |
 |----------|---------|---------|
 | `daily-short.yml` | cron 13×/day (six through the day + seven just after the 00/07/19 UTC slots open, 2026-12-07) | Main pipeline: post → analytics → prune → reply |
-| `pull-analytics.yml` | cron daily 19:00 UTC, manual | Analytics-only pull, plus Glaux's audience pull (`scripts/audience.py`, since 2026-11-06; the YouTube searches that found us since 2026-11-07) and the scout (`scripts/scout.py`, since 2026-11-07: what's winning on other Stoicism channels) |
+| `pull-analytics.yml` | cron daily 19:00 UTC, manual | Analytics-only pull, plus Glaux's audience pull (`scripts/audience.py`, since 2026-11-06; the YouTube searches that found us since 2026-11-07) and the scout (`scripts/scout.py`, since 2026-11-07: what's winning on other Stoicism channels) and Gumroad sales (`scripts/gumroad_sales.py` → `data/sales.json`, since 2026-12-07; no-op until `GUMROAD_ACCESS_TOKEN` exists) |
 | `strategy-update.yml` | cron daily 10:00 UTC | Frontinus (`scripts/strategist.py --write`): no secrets, no paid API; commits `data/strategy.md` + `data/strategy.json` |
 | `refresh-assets.yml` | manual | Pre-download background clips to `data/hook_preset` |
 | `rethumbnail.yml` | manual | Backfill thumbnails for old videos |
@@ -139,6 +139,7 @@ Cloudflare Workers AI's free allowance is 10,000 neurons a day and resets at 00:
 |--------|---------|
 | `ANTHROPIC_API_KEY` | content.py (Opus), reply_to_comments.py (Haiku) |
 | `ELEVENLABS_API_KEY` | tts.py |
+| `GUMROAD_ACCESS_TOKEN` | gumroad_sales.py (pull-analytics.yml; read-only sales numbers for the HQ; missing = quiet no-op) |
 | `YOUTUBE_CLIENT_ID` | publish.py, analytics.py, reply_to_comments.py |
 | `YOUTUBE_CLIENT_SECRET` | same |
 | `YOUTUBE_REFRESH_TOKEN` | same — must include `youtube.force-ssl` scope for thumbnails + comments |
@@ -211,6 +212,7 @@ Hook (unchanged) -> Brian reads the quote (unchanged) -> a ~0.4 s beat -> Brian 
 |------|----------|
 | `data/decisions.md` | Owner decision log — the channel's cross-session memory. Every chat directive/veto recorded with dates. Claude reads it first and appends new decisions same-turn. |
 | `data/doctrine.md` | The owner's PERMANENT creative standing orders (ICP, hook psychology, format philosophy). Injected into every content generation call. Never overwritten by automation — unlike `data/strategy.md`, which Frontinus (`scripts/strategist.py`) rewrites daily at 10:00 UTC. |
+| `data/sales.json` | Gumroad sales, aggregates only (public repo): per product `lifetime` {count, gross_cents} and per-day `days` {date: {count, gross_cents}} (35-day window, refunds excluded), `shortCta.count` (sales whose referrer has "short-cta"), `totals` last7/last30/lifetime. Written daily by `scripts/gumroad_sales.py`; the HQ `sales` block reads it. Never buyer data. |
 | `data/audience.json` / `data/traffic_sources.csv` | Glaux's audience pull: the last 28 days by country, traffic source, subscribed status; views by day and source (Cicero's playlist test reads the PLAYLIST share). |
 | `data/goals.json` | The goal options asked in the HQ (`asks/goal-2027`: a million views and 1,000 subscribers in 2027, monetized in 2027, a Short past 100,000 views by Mar 31, 1,000 subscribers by the end of 2027), each with its start, deadline, targets and quarterly checkpoints, and `chosen` = the owner's pick. |
 | `data/playlists.json` | Cicero's playlists: each philosopher's playlist id and every edit filed (video id -> author). |
