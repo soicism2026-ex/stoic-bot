@@ -2784,6 +2784,15 @@
    "chess",
    "man reading"
   ],
+  "scenes": [
+   "{man} lifting weights in a sunlit courtyard among sweating men while a stack of scrolls gathers dust on a bench, hard noon sun",
+   "Close-up of {man}'s strong hand beside a scroll left rolled up, noon sun on the papyrus",
+   "{seneca} on the bench with a scroll open on his knee, a wry smile, warm afternoon sun",
+   "Close-up of {seneca}'s finger tracing a line along the scroll, golden afternoon sun",
+   "{man} sitting beside him and unrolling a scroll, curious, golden sun",
+   "{man} reading with frowning concentration, sunlight across the scroll, warm afternoon sun",
+   "{man} and {seneca} walking out together, talking, long shadows at golden sunset"
+  ],
   "explain": "People spend hours on their bodies and almost none on their minds. You can fix that for free. Give your mind ten quiet minutes today, the way you'd give your body a workout.",
   "pitch": "Give your mind the workout you give your body, thirty days running. That's the Stoic Reset. Day one is tonight."
  },
