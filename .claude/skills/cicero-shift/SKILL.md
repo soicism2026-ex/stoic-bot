@@ -14,7 +14,8 @@ Anything that changes the LOOK, the voice, the music, the number of posts a day,
 money, is proposed as an open idea card and waits for his Go.
 
 1. `git fetch origin main && git merge --ff-only origin/main`. The HQ is written through the outbox here (`scripts/hq_outbox.py`): `log` lines, `ask <id> --outcome ... [--closed]` for a card, `ask <new id> --create-json '{...}'` for a new idea card.
-   `python3 scripts/marketer.py` (the funnel, reach by hour, every test's numbers and verdict), `python3 scripts/goals.py`
+   `python3 scripts/marketer.py` (the funnel, reach by hour, every test's numbers and verdict: `Change:` is what the test
+   changed, in words; `Ratio:` is its judged number so far, `ratio` in `data/marketing.json`), `python3 scripts/goals.py`
    (the 2027 goal: a million views and 1,000 subscribers; the pace now against the pace needed; next checkpoint 100,000
    views by Mar 31). Read `data/marketing_tests.json`.
 2. Finished tests (a verdict is present, or `end` has passed): set `status: "done"`, `verdict`, `ended` (today). A win,

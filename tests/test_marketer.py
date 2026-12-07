@@ -74,7 +74,7 @@ def test_a_posting_time_test_uses_the_days_first_short_as_its_control():
     got = mk.judge(test, posts, views, dt.date(2026, 11, 12))
     assert got["before"] == {"days": 10, "median": 0.4}
     assert got["during"]["median"] == 1.0 and got["during"]["days"] == 10
-    assert got["change"] == 2.5 and got["verdict"] == "win"
+    assert got["ratio"] == 2.5 and got["verdict"] == "win" and "change" not in got
     early = mk.judge(test, posts, views, dt.date(2026, 11, 5))
     assert "verdict" not in early                                    # not 14 days yet
     proposed = mk.judge({**test, "status": "proposed", "started": None}, posts, views, TODAY)
@@ -238,7 +238,8 @@ def test_the_new_look_is_judged_by_age_matched_views_before_and_after():
     test = {"id": "new-look", "kind": "views_before_after", "age": 3, "status": "running", "started": "2026-11-12"}
     got = mk.judge(test, posts, views, dt.date(2026, 11, 29))
     assert got["before"] == {"shorts": 14, "median": 200}
-    assert got["during"]["shorts"] == 14 and got["change"] == 1.5 and got["verdict"] == "win"
+    assert got["during"]["shorts"] == 14 and got["ratio"] == 1.5 and got["verdict"] == "win"
+    assert "change" not in got                                               # the ledger's description stays
     early = mk.judge(test, posts, views, dt.date(2026, 11, 20))
     assert "verdict" not in early and early["during"]["median"] == 300
     ledger = json.loads((ROOT / "data" / "marketing_tests.json").read_text(encoding="utf-8"))
@@ -329,3 +330,136 @@ def test_the_real_hard_hooks_entry_loads_validates_and_prints():
     assert "hookSet hard-1" in text or "No hard-1 Short" in text
     assert "small_things_first" in text                                      # the replaced hook is listed
     assert "Change: 14 hooks" in text                                        # the description survives
+
+
+# ---- the ledger's words stay words: the judged number is `ratio` -------------
+# read() lays judge()'s keys over each ledger entry, whose `change` is the
+# test's description. A judge that wrote its ratio under "change" replaced
+# "Every Short ends with ..." with 0.22 in the read (fixed 2026-12-07).
+
+def _read_of(tests):
+    """The smallest read markdown() takes."""
+    return {"updated": "2026-12-06", "funnel": {}, "hours": [], "audience": None, "goal": {},
+            "tests": tests, "next": []}
+
+
+def test_subscribers_per_1000_views_are_judged_14_days_against_14():
+    """Tests follow-line and subscribe-line (kind subs_per_1k): subscribers
+    gained per 1,000 views from the daily channel totals, the 14 days from the
+    start against the 14 before."""
+    start = dt.date(2026, 11, 22)
+    stats, subs, views = [], 300, 100_000
+    for i in range(-14, 15):                                   # one snapshot a day, Nov 8 to Dec 6
+        stats.append({"pulled_on": (start + dt.timedelta(days=i)).isoformat(),
+                      "subscribers": str(subs), "total_views": str(views)})
+        subs += 1 if i < 0 else 3                              # 1 a day before the start, 3 from it
+        views += 1000
+    test = {"id": "follow-line", "kind": "subs_per_1k", "status": "running", "started": start.isoformat(),
+            "question": "Does a follow line turn more viewers into subscribers?",
+            "change": "The last line of every description: \"Follow for tomorrow's.\"", "why": "w", "measure": "m"}
+    got = mk.judge(test, [], mk.Views([]), dt.date(2026, 12, 6), stats=stats)
+    assert got["before"] == {"days": 14, "subs": 13, "views": 13_000, "per1k": 1.0}
+    assert got["during"] == {"days": 15, "subs": 42, "views": 14_000, "per1k": 3.0, "ends": "2026-12-06"}
+    assert got["ratio"] == 3.0 and got["verdict"] == "win" and "change" not in got
+    early = mk.judge(test, [], mk.Views([]), dt.date(2026, 11, 30), stats=stats)
+    assert early["ratio"] == 3.0 and "verdict" not in early                  # a number so far, no verdict yet
+    flat = [dict(r, subscribers="400") if r["pulled_on"] >= start.isoformat() else r for r in stats]
+    lost = mk.judge(test, [], mk.Views([]), dt.date(2026, 12, 6), stats=flat)
+    assert lost["ratio"] == 0.0 and lost["verdict"] == "loss"               # nobody subscribed: still a number
+    md = mk.markdown(_read_of([{**test, **lost}]))
+    assert f"- Change: {test['change']}\n" in md
+    assert "- Before: 1.0 subscribers per 1,000 views (13 on 13,000 views over 14 days)\n" in md
+    assert "- During: 0.0 subscribers per 1,000 views (0 on 14,000 views over 15 days, ends 2026-12-06)\n" in md
+    assert "- Ratio: **0.0x** (during over before; 1.2x or more is a win, 0.85x or less a loss)\n" in md
+    assert "- Verdict: **loss**\n" in md
+
+
+def _every_kind():
+    """One small channel that gives every kind of test that computes a number
+    its number, judged on Dec 3: two Shorts a day in October (second_vs_first),
+    three a day in November (third_vs_others, views_before_after and, with a
+    hard-1 hook on the 07:00 Short from Nov 15, hookset_same_day), the daily
+    channel totals (subs_per_1k) and the traffic sources (traffic_source, which
+    has no ratio), plus a test the ledger already closed."""
+    rows, posts, stats, sources = [], [], [], []
+    for i in range(28):                                        # Oct 1-28: the second Short 0.4x, then 1.0x
+        day = dt.date(2026, 10, 1) + dt.timedelta(days=i)
+        for vid, hh, n in ((f"f{i}", "01", 300), (f"s{i}", "07", 120 if i < 14 else 300)):
+            rows.append((vid, f"{day}T{hh}:00", [(1, n, 3)]))
+            posts.append({"date": day.isoformat(), "video_id": vid, "experiment": "edit:oct"})
+    quotes = [{"id": f"h{k}", "hook": f"Hard hook {k}?", "hookSet": "hard-1"} for k in range(14)]
+    for i in range(28):                                        # Nov 1-28: all 300, then 300 / 900 / 450
+        day = dt.date(2026, 11, 1) + dt.timedelta(days=i)
+        late = i >= 14
+        for vid, hh, n, exp, hook in (
+                (f"m{i}", "01", 300, "edit:plain", "Plain"),
+                (f"h{i}", "07", 900 if late else 300, f"edit:h{i - 14}" if late else "edit:plain",
+                 f"Hard hook {i - 14}?" if late else "Plain"),
+                (f"e{i}", "19", 450 if late else 300, "edit:plain", "Plain")):
+            rows.append((vid, f"{day}T{hh}:00", [(1, n, 3), (3, n, 9)]))
+            posts.append({"date": day.isoformat(), "video_id": vid, "experiment": exp, "hook": hook})
+        sources += [{"date": day.isoformat(), "source": "SHORTS", "views": "400"},
+                    {"date": day.isoformat(), "source": "PLAYLIST", "views": "20" if late else "0"}]
+    subs, views = 300, 100_000
+    for i in range(29):                                        # Nov 1-29: 1 subscriber per 1,000 views, then 2
+        stats.append({"pulled_on": (dt.date(2026, 11, 1) + dt.timedelta(days=i)).isoformat(),
+                      "subscribers": str(subs), "total_views": str(views)})
+        subs += 1 if i < 14 else 2
+        views += 1000
+
+    def entry(id_, kind, **kw):
+        return {"id": id_, "kind": kind, "status": "running", "question": f"Does {id_} work?",
+                "change": f"What {id_} changed, in words: one line for the owner.", "why": f"Why {id_}.",
+                "measure": f"How {id_} is judged.", **kw}
+    ledger = {"tests": [
+        entry("second", "second_vs_first", baselineSince="2026-10-01", started="2026-10-15"),
+        entry("third", "third_vs_others", baselineSince="2026-11-01", started="2026-11-15", end="2026-11-28", age=3),
+        entry("look", "views_before_after", started="2026-11-15", age=3),
+        entry("hooks", "hookset_same_day", hookSet="hard-1", started="2026-11-15", end="2026-11-28", age=3),
+        entry("subs", "subs_per_1k", started="2026-11-15"),
+        entry("playlists", "traffic_source", source="PLAYLIST", started="2026-11-15"),
+        entry("closed", "views_before_after", status="done", started="2026-11-01", verdict="win",
+              result="Median views 450 vs 300 before: 1.5x."),
+    ], "next": []}
+    world = {"posts.csv": posts, "analytics.csv": _analytics(rows), "channel_stats.csv": stats,
+             "traffic_sources.csv": sources}
+    return ledger, world, quotes
+
+
+def test_every_judged_test_keeps_its_description_and_shows_its_ratio(tmp_path, monkeypatch):
+    ledger, world, quotes = _every_kind()
+    monkeypatch.setattr(mk, "DATA", tmp_path)                                # no audience.json; the hookSet's shelf:
+    (tmp_path / "edit_quotes.json").write_text(json.dumps(quotes), encoding="utf-8")
+    monkeypatch.setattr(mk, "load_tests", lambda: ledger)
+    monkeypatch.setattr(mk, "_rows", lambda name: world.get(name, []))
+    r = mk.read(dt.date(2026, 12, 3))
+    got = {t["id"]: t for t in r["tests"]}
+    for t in ledger["tests"]:
+        assert got[t["id"]]["change"] == t["change"], t["id"]                # the ledger's words, never a number
+        assert {k: got[t["id"]][k] for k in ("question", "why", "measure")} == {k: t[k] for k in ("question", "why", "measure")}
+    assert {k: got[k].get("ratio") for k in got} == {"second": 2.5, "third": 0.75, "look": 1.5, "hooks": 2.4,
+                                                     "subs": 2.0, "playlists": None, "closed": None}
+    assert {k: got[k].get("verdict") for k in got} == {"second": "win", "third": "loss", "look": "win",
+                                                       "hooks": "win", "subs": "win", "playlists": "win",
+                                                       "closed": "win"}
+    assert json.loads(json.dumps(r, ensure_ascii=False))["tests"] == r["tests"]      # as written for the HQ
+    md = mk.markdown(r)
+    for t in ledger["tests"]:
+        assert f"- Change: {t['change']}\n" in md, t["id"]
+    assert md.count("- Ratio: **") == 5
+    assert "- Ratio: **2.5x** (during over before; 1.2x or more is a win, 0.85x or less a loss)\n" in md
+    assert "- Ratio: **0.75x** (during over before; " in md
+    assert ("- Ratio: **2.4x** (the hard-1 Shorts over the same days' others, at 3 days; "
+            "1.2x or more is a win, 0.85x or less a loss)\n") in md
+    verdicts = [x for x in md.splitlines() if x.startswith("- Verdict:")]
+    assert len(verdicts) == 7 and set(verdicts) == {"- Verdict: **win**", "- Verdict: **loss**"}   # no words in it
+    assert "- Result: Median views 450 vs 300 before: 1.5x.\n" in md
+
+
+def test_no_judge_branch_writes_the_ledgers_words():
+    """At the source, so a kind no test here builds a world for yet is held to
+    it too: the number goes under `ratio`, the ledger's words stay its own."""
+    import inspect  # noqa: PLC0415
+    src = inspect.getsource(mk.judge)
+    for word in ("question", "change", "why", "measure", "result"):
+        assert f'out["{word}"]' not in src and f"out['{word}']" not in src, word

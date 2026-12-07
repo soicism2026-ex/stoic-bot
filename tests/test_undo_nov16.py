@@ -120,7 +120,7 @@ def test_marketer_takes_explicit_windows_for_a_dated_test():
     got = mk.judge(test, posts, views, D(2026, 11, 25))
     assert got["before"] == {"shorts": 4, "median": 100}
     assert got["during"]["shorts"] == 3 and got["during"]["median"] == 210
-    assert got["change"] == 2.1 and got["verdict"] == "win"
+    assert got["ratio"] == 2.1 and got["verdict"] == "win" and "change" not in got
     # the window ends on its own: a Short aired Nov 23 is not counted
     rows.append(("late", "2026-11-23T03:00", [(0, 5, 0), (1, 5000, 3)]))
     posts.append({"date": "2026-11-23", "video_id": "late", "experiment": "edit:x"})

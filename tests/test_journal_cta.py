@@ -172,7 +172,7 @@ def test_marketer_compares_the_third_short_with_the_days_others():
     got = mk.judge(test, posts, views, D(2026, 12, 20))
     assert got["before"] == {"days": 3, "median": 1.0}
     assert got["during"]["days"] == 7 and got["during"]["median"] == 1.1 and got["during"]["ends"] == "2026-12-08"
-    assert got["change"] == 1.1 and got["verdict"] == "no clear change"
+    assert got["ratio"] == 1.1 and got["verdict"] == "no clear change" and "change" not in got
     early = mk.judge(test, posts, views, D(2026, 11, 30))
     assert "verdict" not in early
     # the pitch costing views shows as a loss
