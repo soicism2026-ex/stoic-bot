@@ -387,6 +387,10 @@ textarea { width: 100%; min-height: 120px; resize: vertical; padding: 12px; bord
         <h2 class="eyebrow" id="h-spark">Views per day, last 30 days</h2>
         <div class="chart" id="spark"><p class="sub">No daily numbers yet.</p></div>
       </section>
+      <section class="block" aria-labelledby="h-sales">
+        <h2 class="eyebrow" id="h-sales">Sales</h2>
+        <div id="sales"><p class="empty">Add your Gumroad key to GitHub to see sales here</p></div>
+      </section>
       <section class="block" aria-labelledby="h-ig">
         <h2 class="eyebrow" id="h-ig">Instagram</h2>
         <div id="ig"><p class="empty">Echo reports here once Instagram is connected.</p></div>
@@ -1125,6 +1129,19 @@ textarea { width: 100%; min-height: 120px; resize: vertical; padding: 12px; bord
     }).join("") + `</div><p class="sub">Covers are public; the zips are private to you (GitHub, signed in). Listing copy and prices: docs/wallpapers.md.</p>`;
   }
 
+  function drawSales() {
+    const el = $("#sales"), g = S.studio && S.studio.sales;
+    if (!el) return;
+    if (!g || g.waiting) { el.innerHTML = `<p class="empty">${esc((g && g.waiting) || "Add your Gumroad key to GitHub to see sales here")}</p>`; return; }
+    const cur = String(g.currency || "usd").toUpperCase();
+    const money = (c) => (c / 100).toLocaleString([], { style: "currency", currency: cur === "USD" ? "USD" : cur, maximumFractionDigits: c % 100 ? 2 : 0 });
+    const tile = (k, w) => `<div class="kpi"><span class="k">${esc(k)}</span><span class="v">${esc(money(w.cents))}</span><span class="d">${esc(nf.format(w.count))} ${w.count === 1 ? "sale" : "sales"}</span></div>`;
+    const lines = (g.products || []).map((p) => `<div class="post"><span class="t">${esc(p.name)}</span><span class="m">${esc(nf.format(p.last7.count))} this week · ${esc(nf.format(p.last30.count))} this month · ${esc(money(p.lifetime.cents))} all time</span><span class="n">${esc(nf.format(p.lifetime.count))}<small>sold</small></span></div>`).join("");
+    el.innerHTML = `<div class="kpis">${tile("This week", g.last7)}${tile("This month", g.last30)}${tile("All time", g.lifetime)}</div>` +
+      (lines ? `<div class="list">${lines}</div>` : "") +
+      (g.shortCta ? `<p class="sub">${esc(nf.format(g.shortCta))} ${g.shortCta === 1 ? "sale" : "sales"} came from the Shorts link in the last 35 days.</p>` : "");
+  }
+
   function drawInstagram() {
     const g = S.studio && S.studio.instagram, el = $("#ig");
     if (!el) return;
@@ -1203,6 +1220,7 @@ textarea { width: 100%; min-height: 120px; resize: vertical; padding: 12px; bord
   function drawChannel() {
     drawInstagram();
     drawWallpapers();
+    drawSales();
     const c = S.studio && S.studio.channel;
     if (!c || !c.subs) return;
     const dSubs = c.subsWeekAgo != null ? c.subs - c.subsWeekAgo : null;
