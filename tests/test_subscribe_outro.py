@@ -430,3 +430,11 @@ def test_the_owners_line_passes_the_listen_check_when_heard_as_wanna():
     import listen_check
     r = listen_check.compare(LINE, LINE.replace("want to", "wanna").lower())
     assert r.ok is True and r.missing == []
+
+
+def test_a_blocked_rehearsal_says_why_instead_of_blaming_elevenlabs():
+    src = (ROOT / "scripts" / "daily_post.py").read_text()
+    i = src.index("two different bad reads: publishing NOTHING this run")
+    assert "blocked.txt" in src[i:i + 900] and "if DRY_RUN:" in src[i:i + 300]
+    wf = (ROOT / ".github" / "workflows" / "edit-preview.yml").read_text()
+    assert wf.index("data/preview/blocked.txt") < wf.index("ElevenLabs did not speak")

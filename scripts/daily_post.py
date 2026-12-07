@@ -1028,6 +1028,14 @@ def main():
         print(f"  [listen-check] second read: {again.summary()}")
         if again.ok is False and again.missing != heard.missing:
             print("  [listen-check] two different bad reads: publishing NOTHING this run")
+            if DRY_RUN:
+                # a rehearsal says WHY nothing was rendered (edit-preview reads it), so
+                # a blocked read is never reported as "ElevenLabs did not speak"
+                out = ROOT / "data" / "preview"
+                out.mkdir(parents=True, exist_ok=True)
+                (out / "blocked.txt").write_text(
+                    f"the listen-check heard two different bad reads ({again.reason}; "
+                    f"missing: {' '.join(again.missing[:8])})\n", encoding="utf-8")
             _append_qa_log(today, 0, [f"listen-check: {again.reason}"], "high", uploaded=False)
             if content.get("_story_id"):
                 stories.record_block(content["_story_id"], today, f"listen-check: {again.reason}"[:200])

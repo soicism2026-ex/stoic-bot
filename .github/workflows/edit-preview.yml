@@ -240,6 +240,10 @@ jobs:
     - name: Confirm Brian actually spoke
       if: env.VOICE == 'brian'
       run: |
+        if [ -f data/preview/blocked.txt ]; then
+          echo "::error::Nothing was rendered: $(cat data/preview/blocked.txt). The voice itself spoke; this was the bot's own check (render log above)."
+          exit 1
+        fi
         spoke=$(cat data/preview/voice.txt 2>/dev/null || echo none)
         echo "voice that spoke: $spoke"
         if [ "$spoke" != Brian ]; then
