@@ -147,6 +147,25 @@
   "looks_do_not_last": {"hook": "looks", "quote": "withstand old age"},
   "loss_by_carelessness": {"hook": "without noticing", "quote": "due to carelessness"},
   "ready_for_use": {"hook": "don't use it", "quote": "ready for use"},
-  "tread_on_the_crowd": {"hook": "the crowd", "quote": "treading under your feet"}
+  "tread_on_the_crowd": {"hook": "the crowd", "quote": "treading under your feet"},
+  "take_away_the_story": {"hook": "angry", "quote": "thy anger is gone"},
+  "not_injured_unless_evil": {"hook": "really that bad", "quote": "not injured"},
+  "reported_not_injured": {"hook": "only heard", "quote": "thou hast been injured"},
+  "poor_souls": {"hook": "Look deeper", "quote": "poor souls"},
+  "go_on_thy_way": {"hook": "Keep walking", "quote": "go on thy way"},
+  "mild_in_temper": {"hook": "insulted", "quote": "mild in temper"},
+  "clothes_and_thief": {"hook": "thief", "quote": "not be angry with the thief"},
+  "anger_sinks_in": {"hook": "wash off", "quote": "anger sinks into the soul"},
+  "fly_from_the_common_sort": {"hook": "like everyone else", "quote": "fly from the common sort"},
+  "make_trial_of_your_power": {"hook": "really", "quote": "Make trial of your power"},
+  "lament_about_the_morrow": {"hook": "scared of tomorrow", "quote": "lament about the morrow"},
+  "bear_a_fever_well": {"hook": "still going", "quote": "bear a fever well"},
+  "forgets_benefits": {"hook": "grudge", "quote": "clings to his injuries"},
+  "banish_all_worry": {"hook": "whole life", "quote": "banishing all worry"},
+  "trouble_attacks_retreaters": {"hook": "run from it", "quote": "retreating army"},
+  "a_blessing_with_anxiety": {"hook": "can't enjoy it", "quote": "brings anxiety"},
+  "annoyed_is_not_injured": {"hook": "Annoyed", "quote": "annoys us does not necessarily injure us"},
+  "the_idle_report": {"hook": "rumour", "quote": "idle report"},
+  "the_day_is_a_life": {"hook": "whole life", "quote": "its sunrise and its sunset"}
  }
 }

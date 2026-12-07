@@ -3571,6 +3571,15 @@
    "closed door",
    "sunrise"
   ],
+  "scenes": [
+   "{man} in a dusty training yard at harsh noon, parched, gazing at a clay jug of water in the shade, hard noon sun",
+   "Close-up of {man}'s cracked lips and sweat on his brow, noon sun",
+   "{epictetus} on a bench in the shade of a portico, arms folded, a faint smile, afternoon sun beyond the columns",
+   "{man} filling his mouth from the jug and turning aside, cheeks puffed, golden afternoon sun",
+   "{man} spitting the water onto the sand, the dark patch drying quickly, golden sun",
+   "{man} wiping his mouth and laughing quietly to himself, warm sunlight",
+   "{man} walking home at sunset, tall and satisfied, golden hour"
+  ],
   "explain": "Do one small hard thing in secret. Rinse and spit, no audience, no credit. That's how you build discipline that doesn't depend on being watched. Try one quiet challenge today.",
   "pitch": "Thirty quiet wins nobody sees. That's the Stoic Reset, and it builds the discipline that stays when no one's watching. Day one is tonight."
  },
@@ -5882,5 +5891,765 @@
   ],
   "explain": "Popular and right aren't always the same thing. If your gut says to go a different way, you're allowed to. Do one thing today because it's right for you, even if nobody's clapping.",
   "pitch": "Do what's right, not what's popular, for thirty days. That's the Stoic Reset, and day one is tonight."
+ },
+ {
+  "id": "take_away_the_story",
+  "author": "Marcus Aurelius",
+  "citation": "Meditations 11.18, trans. George Long",
+  "quote": "Take away these opinions then, and resolve to dismiss thy judgment about an act as if it were something grievous, and thy anger is gone.",
+  "hook": "Still angry about it?",
+  "theme": "anger",
+  "description": "Still angry about something that happened days ago?\n\nMarcus Aurelius noticed that anger leans on a judgment: this was grievous, this was an outrage. Take the judgment away, he said, and the anger goes with it.\n\nBefore you replay it again tonight, say what happened in one flat sentence, with no verdict.",
+  "question": "What are you still angry about that you could describe in one flat sentence?",
+  "visuals": [
+   "man angry",
+   "still:ancient roman man pacing a torchlit courtyard clenching his fists then setting down a clay cup calmly",
+   "clouds moving",
+   "waves rocks",
+   "man walking",
+   "mountain",
+   "water river",
+   "sunrise"
+  ],
+  "scenes": [
+   "{man} pacing a courtyard at dusk, jaw clenched, replaying an argument, hard orange sun on the stone",
+   "Close-up of {man}'s fist tightening around a clay cup, orange dusk light on his knuckles",
+   "{marcus} sitting on a stone bench with an easy, level gaze, warm oil lamp glow on his face",
+   "Close-up of {man}'s fingers opening and setting the cup on the ledge, soft dusk light",
+   "{man} closing his eyes and drawing a long breath, shoulders dropping, last sun on his cheek",
+   "The courtyard settling into evening, a bird crossing a rose sky, golden dusk",
+   "{man} sitting beside {marcus} in easy silence as the first stars show, warm lamplight"
+  ],
+  "scenes_emotional": [
+   "Extreme close-up of {man}'s face twisted with fury and tired eyes, hard torchlight from one side and a rim light",
+   "Close-up of {man}'s fist trembling around a clay cup, torchlight on the knuckles",
+   "Close-up of {man}'s jaw slowly unclenching, calm returning to his eyes, flickering torchlight",
+   "Tiny {man} alone in a vast stone courtyard under an enormous dusk sky, orange sunset",
+   "{marcus} standing nearby with a calm, proud gaze, warm lamplight",
+   "Close-up of {man}'s open hand setting the cup down, relief on his face, warm lamplight",
+   "{man} walking out through a stone arch into blazing golden dawn, arms loose"
+  ],
+  "explain": "Anger leans on a verdict, that this was an outrage. Drop the verdict and much of the heat goes with it. Tonight, describe what happened in one flat sentence, no judgment.",
+  "pitch": "Drop the verdict for thirty days and watch the anger shrink. That's the Stoic Reset. Day one is tonight."
+ },
+ {
+  "id": "not_injured_unless_evil",
+  "author": "Marcus Aurelius",
+  "citation": "Meditations 7.14, trans. George Long",
+  "quote": "But I, unless I think that what has happened is an evil, am not injured.",
+  "hook": "Is it really that bad?",
+  "theme": "resilience",
+  "description": "Is it really as bad as it feels?\n\nMarcus Aurelius put it plainly: unless I think that what has happened is an evil, I am not injured. The event is real. The word evil is what we add.\n\nTonight, name the bad thing in neutral words, and see what is left.",
+  "question": "What would you call this thing if you could not use the word terrible?",
+  "visuals": [
+   "man reading",
+   "still:ancient roman man opening a bad message by an oil lamp then breathing out and folding it",
+   "clouds moving",
+   "waves rocks",
+   "man walking",
+   "mountain",
+   "water river",
+   "sunrise"
+  ],
+  "scenes": [
+   "{man} unrolling a bad message at a wooden table, shoulders sinking, oil lamp glow on his face",
+   "Close-up of {man}'s eyes scanning the line again and again, lamplight",
+   "{marcus} resting a hand on the table beside him, steady and kind, warm lamp glow",
+   "Close-up of {man}'s hand smoothing the papyrus flat, calmer, lamplight",
+   "{man} breathing out slowly and looking up, the first grey dawn at the window",
+   "Dawn spreading over rooftops beyond a stone window, birds rising",
+   "{man} stepping out into the morning street, upright, golden sunrise"
+  ],
+  "scenes_emotional": [
+   "Extreme close-up of {man}'s face crumpling with dread over bad news, hard lamplight from one side and a rim light",
+   "Close-up of {man}'s hands crushing a papyrus, lamplight on his knuckles",
+   "Close-up of {man}'s eyes opening wide with wonder at his own calm breath, lamplight",
+   "Tiny {man} at a window of a huge dark house as dawn begins, golden light",
+   "{marcus} watching with a calm, proud gaze, warm lamplight",
+   "Close-up of {man}'s hand smoothing the papyrus flat, relief in his face, soft dawn",
+   "{man} striding into a blazing sunrise street, head high"
+  ],
+  "explain": "The bad thing is real, but calling it a disaster is something you add. Describe it in plain, neutral words, the way a reporter would. What's left is usually smaller.",
+  "pitch": "Practise the neutral sentence for thirty days. That's the Stoic Reset. Start tonight."
+ },
+ {
+  "id": "reported_not_injured",
+  "author": "Marcus Aurelius",
+  "citation": "Meditations 8.49, trans. George Long",
+  "quote": "This has been reported; but that thou hast been injured, that has not been reported.",
+  "hook": "Hurt by something you only heard?",
+  "theme": "ego",
+  "description": "Hurt by something you only heard about?\n\nMarcus Aurelius drew a thin line: it has been reported that something happened; it has not been reported that you were injured. The injury is something we add.\n\nBefore you act on a rumour today, ask what has actually happened to you.",
+  "question": "What have you been hurt by that you only heard second-hand?",
+  "visuals": [
+   "man listening",
+   "still:ancient roman man hearing a rumour from a friend in a busy market then pausing calmly",
+   "clouds moving",
+   "waves rocks",
+   "man walking",
+   "mountain",
+   "water river",
+   "sunrise"
+  ],
+  "scenes": [
+   "{man} listening to a friend whispering in a crowded market arcade, his face hardening, noon sun on the stalls",
+   "Close-up of the friend's lips close to {man}'s ear, noon sun",
+   "Close-up of {man}'s fist closing, then slowly opening, noon sun on his hand",
+   "{marcus} watching from a shaded archway with a gentle, questioning look, shade beyond the arch, warm sun",
+   "{man} shaking his head and smiling, as if setting down a heavy sack, afternoon sun",
+   "{man} buying a ripe fig from a stall, shoulders loose, golden afternoon sun",
+   "{man} walking home through the market, easy and upright, warm sunset"
+  ],
+  "scenes_emotional": [
+   "Extreme close-up of {man}'s face stung with hurt and rage at a whispered rumour, hard noon sun and a rim light",
+   "Close-up of {man}'s hand gripping a stall's wooden post, noon sun on his knuckles",
+   "Close-up of {man}'s eyes clearing with calm as he questions what he actually knows, noon sun",
+   "Tiny {man} standing in the middle of a vast crowded square under a bright sky, noon sun",
+   "{marcus} with a calm, proud gaze beside him, afternoon light through an arch, warm sun",
+   "Close-up of {man}'s face softening into a quiet smile, golden afternoon sun",
+   "{man} walking out of the market into a blazing sunset, head high"
+  ],
+  "explain": "A rumour tells you something happened, but not that you were harmed. We add the harm ourselves. Before you act on something you only heard, ask what has actually happened to you, in plain terms.",
+  "pitch": "Practise asking that one question for thirty days. That's the Stoic Reset. Day one is tonight."
+ },
+ {
+  "id": "poor_souls",
+  "author": "Marcus Aurelius",
+  "citation": "Meditations 9.27, trans. George Long",
+  "quote": "When another blames thee or hates thee, or when men say about thee anything injurious, approach their poor souls, penetrate within, and see what kind of men they are.",
+  "hook": "Someone's against you? Look deeper.",
+  "theme": "ego",
+  "description": "Someone dislikes you, and it keeps you up at night?\n\nMarcus Aurelius suggested approaching their poor souls and looking inside to see what kind of people they are. Usually it is someone frightened, tired or small.\n\nBefore you answer a critic, picture their worst week.",
+  "question": "Whose opinion costs you the most sleep, and what is their worst week like?",
+  "visuals": [
+   "man criticised",
+   "still:ancient roman man facing a scowling critic in a torchlit hall then seeing a tired anxious man",
+   "clouds moving",
+   "waves rocks",
+   "man walking",
+   "mountain",
+   "water river",
+   "sunrise"
+  ],
+  "scenes": [
+   "{man} facing a scowling critic in a torchlit hall, shoulders tight, flickering torchlight",
+   "Close-up of the critic's furrowed brow and clenched mouth, torchlight on his skin",
+   "{marcus} standing behind {man} with a hand raised toward the critic, calm, warm oil lamp glow",
+   "Close-up of the critic's trembling hands holding a scroll, torchlight revealing his nerves",
+   "{man} looking at the critic with softer eyes, torchlight on both faces",
+   "The critic's shoulders dropping as {man} nods once, warm torchlight",
+   "{man} walking out of the hall into golden dawn, lighter, arms loose"
+  ],
+  "scenes_emotional": [
+   "Extreme close-up of {man}'s face tight with hurt and shame under a critic's glare, hard torchlight from one side and a rim light",
+   "Close-up of the critic's own trembling hands betraying fear, torchlight",
+   "Close-up of {man}'s eyes softening with calm understanding, torchlight",
+   "Tiny {man} facing a vast hall of stern faces, torchlight pooling around him",
+   "{marcus} standing beside {man} with a calm, proud gaze, warm lamplight",
+   "Close-up of {man}'s face breaking into a quiet smile of peace, warm lamplight",
+   "{man} striding out of the hall into blazing sunrise, head high"
+  ],
+  "explain": "People who attack you are often scared, tired or small themselves. When someone dislikes you, picture their hardest week before you answer. You can still disagree, but you'll answer with less of a sting.",
+  "pitch": "Look past the blame for thirty days. That's the Stoic Reset. Day one is tonight."
+ },
+ {
+  "id": "go_on_thy_way",
+  "author": "Marcus Aurelius",
+  "citation": "Meditations 6.26, trans. George Long",
+  "quote": "These it is thy duty to observe, and without being disturbed or showing anger towards those who are angry with thee, to go on thy way and finish that which is set before thee.",
+  "hook": "People angry at you? Keep walking.",
+  "theme": "anger",
+  "description": "Someone is angry with you, and you can feel yourself getting pulled in?\n\nMarcus Aurelius told himself to stay undisturbed, to show no anger back, and to go on his way and finish what was in front of him.\n\nYou don't have to win the argument. Do the next task well and let their anger run out.",
+  "question": "What would you finish today if you stopped arguing with someone?",
+  "visuals": [
+   "man walking calm",
+   "still:ancient roman man walking calmly along a sunlit road past a shouting man, carrying a bundle of tools",
+   "clouds moving",
+   "waves rocks",
+   "man walking",
+   "mountain",
+   "water river",
+   "sunrise"
+  ],
+  "scenes": [
+   "{man} walking steadily down a dusty road as a shouting man waves his arms behind him, hard noon sun",
+   "Close-up of the shouting man's red face, noon sun",
+   "Close-up of {man}'s steady hand on the strap of his tool bag, noon sun on his knuckles",
+   "{marcus} standing at a crossroads with a small, approving smile, warm afternoon sun",
+   "{man} reaching a half-finished stone wall and setting down his tools, golden afternoon sun",
+   "{man} fitting a heavy stone into place, absorbed, golden hour",
+   "{man} resting on the finished wall, shoulders easy, warm sunset"
+  ],
+  "scenes_emotional": [
+   "Extreme close-up of {man}'s face tight with fury at being shouted at, hard noon sun and a rim light",
+   "Close-up of {man}'s hand closing round the strap of a tool bag, noon sun",
+   "Close-up of {man}'s eyes finding calm as he turns away, noon sun",
+   "Tiny {man} walking a long empty road under an enormous sky, golden afternoon sun",
+   "{marcus} watching with a calm, proud gaze from a hillside, warm light, warm sun",
+   "Close-up of {man}'s hands setting a stone in place, peace in his face, golden hour",
+   "{man} striding toward a blazing sunset, tools on his shoulder"
+  ],
+  "explain": "You can't control how angry someone gets, only how you respond. You don't have to win or match their volume. Do the next useful thing and let their anger run out.",
+  "pitch": "Keep walking for thirty days and finish what's in front of you. That's the Stoic Reset. Start tonight."
+ },
+ {
+  "id": "mild_in_temper",
+  "author": "Epictetus",
+  "citation": "Enchiridion 42, trans. George Long",
+  "quote": "If you proceed, then, from these opinions, you will be mild in temper to him who reviles you: for say on each occasion, It seemed so to him.",
+  "hook": "Someone insulted you? Do this.",
+  "theme": "anger",
+  "description": "Someone insulted you, and it's still stuck?\n\nEpictetus offered a sentence for exactly this: It seemed so to him. People act on what seems true to them, even when it's wrong. Say it, and you can stay mild in temper.\n\nNext time someone gets under your skin, say it once, quietly.",
+  "question": "Whose last insult could you answer with: it seemed so to him?",
+  "visuals": [
+   "man insulted",
+   "still:ancient greek man taking a deep breath in a torchlit street after an insult then answering calmly",
+   "clouds moving",
+   "waves rocks",
+   "man walking",
+   "mountain",
+   "water river",
+   "sunrise"
+  ],
+  "scenes": [
+   "{man} standing in a torchlit street as a neighbour mocks him loudly, flickering torchlight",
+   "Close-up of the neighbour's sneer, torchlight on his teeth",
+   "Close-up of {man}'s lips forming a quiet sentence, torchlight on his chin",
+   "{epictetus} on a doorstep with a kind, wry smile, warm oil lamp glow",
+   "{man} answering evenly, hands open, the neighbour blinking in surprise, torchlight",
+   "{man} walking on down the street, shoulders easing, last orange sun",
+   "{man} laughing quietly to himself in a doorway, golden dusk"
+  ],
+  "scenes_emotional": [
+   "Extreme close-up of {man}'s face burning with shame and rage after an insult, hard torchlight from one side and a rim light",
+   "Close-up of {man}'s clenched jaw and wet eyes, torchlight",
+   "Close-up of {man}'s eyes calming as he breathes, torchlight",
+   "Tiny {man} on a long empty street at night under a vast sky, silver moonlight",
+   "{epictetus} with a calm, proud gaze in a doorway, warm lamplight",
+   "Close-up of {man}'s mouth easing into a small smile, warm lamplight",
+   "{man} striding into a blazing sunrise, head high"
+  ],
+  "explain": "People act on what seems true to them, even when they're wrong or rude. The sentence is: it seemed so to him. Say it quietly next time someone gets under your skin.",
+  "pitch": "Practise the calm sentence for thirty days. That's the Stoic Reset. Day one is tonight."
+ },
+ {
+  "id": "clothes_and_thief",
+  "author": "Epictetus",
+  "citation": "Discourses I.18, trans. George Long",
+  "quote": "Do not admire your clothes, and then you will not be angry with the thief.",
+  "hook": "Don't let a thief ruin your day.",
+  "theme": "desire",
+  "description": "Something was taken, and you can't stop being furious about it?\n\nEpictetus said: do not admire your clothes, and you will not be angry with the thief. The more tightly you hold a thing, the more its loss controls you.\n\nHold what you own more loosely today, starting with one thing.",
+  "question": "What do you hold so tightly that losing it would ruin your week?",
+  "visuals": [
+   "man robbed",
+   "still:ancient greek man discovering his cloak stolen from a hook then shrugging and laughing in sunlight",
+   "clouds moving",
+   "waves rocks",
+   "man walking",
+   "mountain",
+   "water river",
+   "sunrise"
+  ],
+  "scenes": [
+   "{man} finding an empty hook where his best cloak hung, fists clenching, harsh morning sun in the doorway",
+   "Close-up of {man}'s hand closing on empty air by the hook, morning sun",
+   "{epictetus} sitting on a low stool, wrapped in a plain wool cloak, unbothered, warm sun",
+   "Close-up of {epictetus}'s weathered hands folded calmly, warm morning sun",
+   "{man} laughing at himself, shoulders loosening, golden sun",
+   "{man} putting on a plain wool cloak and heading out, easy stride, golden morning sun",
+   "{man} sharing bread with {epictetus} on the step, warm sunset"
+  ],
+  "scenes_emotional": [
+   "Extreme close-up of {man}'s face twisted with fury at a theft, hard morning sun from one side and a rim light",
+   "Close-up of {man}'s knuckles whitening on a door frame, morning sun",
+   "Close-up of {man}'s eyes releasing the anger into a surprised calm, sun on his face",
+   "Tiny {man} in a doorway of a plain stone house under a huge dawn sky, golden light",
+   "{epictetus} with a calm, proud gaze nearby, warm sun",
+   "Close-up of {man}'s face breaking into a laugh of release, golden sun",
+   "{man} striding down a road into a blazing sunrise, light in his step"
+  ],
+  "explain": "The tighter you grip something, the more losing it owns you. That doesn't make theft fine, only less ruinous. Pick one thing today and hold it a little more loosely.",
+  "pitch": "Loosen your grip for thirty days. That's the Stoic Reset. Day one is tonight."
+ },
+ {
+  "id": "anger_sinks_in",
+  "author": "Epictetus",
+  "citation": "Discourses IV.13, trans. George Long",
+  "quote": "Profusion which fills the body is quickly gone; but anger sinks into the soul and remains for a long time.",
+  "hook": "Anger doesn't wash off.",
+  "theme": "anger",
+  "description": "Notice how long anger stays with you after the moment is over?\n\nEpictetus compared it to a heavy meal: that passes quickly, but anger sinks into the soul and remains for a long time. It costs more than whatever caused it.\n\nIf you are carrying one today, put it down before bed.",
+  "question": "What anger have you carried for longer than the thing that caused it?",
+  "visuals": [
+   "man carrying",
+   "still:ancient greek man carrying a heavy stone up a hill then setting it down at sunset",
+   "clouds moving",
+   "waves rocks",
+   "man walking",
+   "mountain",
+   "water river",
+   "sunrise"
+  ],
+  "scenes": [
+   "{man} climbing a dusty hillside with a heavy grey stone clutched to his chest, hard noon sun",
+   "Close-up of {man}'s whitened knuckles hugging the stone, noon sun",
+   "{epictetus} sitting on a boulder by the path, gentle and amused, warm afternoon sun",
+   "Close-up of the stone's rough surface and sweat dripping onto it, golden sun",
+   "{man} lowering the stone onto the grass, arms shaking, golden afternoon light, warm sun",
+   "{man} stretching his empty arms to the sky, laughing, warm sun",
+   "{man} walking down the hill unburdened, long shadows, golden sunset"
+  ],
+  "scenes_emotional": [
+   "Extreme close-up of {man}'s face tight with long-held rage and weariness, hard noon sun from one side and a rim light",
+   "Close-up of {man}'s arms trembling around a heavy stone, noon sun",
+   "Close-up of {man}'s eyes filling with relief as the stone drops, golden sun",
+   "Tiny {man} climbing a huge hill under a vast burning sky, golden light, warm sun",
+   "{epictetus} watching with a calm, proud gaze, warm sun",
+   "Close-up of {man}'s face breaking into a tearful smile, golden sun",
+   "{man} striding down a hill toward a blazing sunset, arms swinging free"
+  ],
+  "explain": "Anger lasts far longer than whatever caused it, and weighs more on you than on anyone. If you're carrying one today, name it and put it down before bed.",
+  "pitch": "Put one anger down every night for thirty days. That's the Stoic Reset. Day one is tonight."
+ },
+ {
+  "id": "fly_from_the_common_sort",
+  "author": "Epictetus",
+  "citation": "Discourses III.16, trans. George Long",
+  "quote": "For if you are not yet in this state, fly from your former habits, fly from the common sort, if you intend ever to begin to be something.",
+  "hook": "Stop living like everyone else.",
+  "theme": "discipline",
+  "description": "Doing what everyone else does and wondering why nothing changes?\n\nEpictetus told a student that if he intended ever to begin to be something, he should fly from his former habits and from the common sort. It starts with leaving something behind.\n\nChoose one habit you share with the crowd and drop it for a week.",
+  "question": "Which habit do you share with everyone around you that you would like to drop?",
+  "visuals": [
+   "man leaving",
+   "still:ancient greek man leaving a noisy drinking hall at night for a quiet moonlit road",
+   "clouds moving",
+   "waves rocks",
+   "man walking",
+   "mountain",
+   "water river",
+   "sunrise"
+  ],
+  "scenes": [
+   "{man} sitting among loud drinkers at a torchlit table, a clay cup in his hand, a flicker of restlessness on his face",
+   "Close-up of {man}'s eyes drifting to the open doorway, torchlight",
+   "{epictetus} in the doorway with a steady, silent invitation, cool moonlight behind him",
+   "{man} setting the cup down and rising, torchlight on his shoulders",
+   "{man} stepping out into a quiet moonlit street, drawing breath, silver moonlight",
+   "{man} walking beside {epictetus} under the stars, easy talk, moonlight",
+   "{man} at his own table at dawn working on a scroll, golden sunrise"
+  ],
+  "scenes_emotional": [
+   "Extreme close-up of {man}'s face torn between longing and shame among loud drinkers, hard torchlight from one side and a rim light",
+   "Close-up of {man}'s hand loosening on a clay cup, torchlight",
+   "Close-up of {man}'s eyes turning to the open door with resolve, moonlight",
+   "Tiny {man} walking out of a roaring hall into a vast silent night, silver moonlight",
+   "{epictetus} waiting outside with a calm, proud gaze, moonlight",
+   "Close-up of {man}'s face breaking into a quiet smile of freedom, dawn light",
+   "{man} striding up a road toward a blazing sunrise, head high"
+  ],
+  "explain": "Becoming someone different means leaving some habits behind, especially the ones everyone around you shares. You don't need to be dramatic about it. Pick one habit of the crowd and drop it for a week.",
+  "pitch": "Leave one common habit behind for thirty days. That's the Stoic Reset. Start tonight."
+ },
+ {
+  "id": "make_trial_of_your_power",
+  "author": "Epictetus",
+  "citation": "Discourses IV.7, trans. George Long",
+  "quote": "Make trial of your power, and you will know how far it reaches.",
+  "hook": "How strong are you, really?",
+  "theme": "discipline",
+  "description": "Not sure how strong you really are?\n\nEpictetus said: make trial of your power, and you will know how far it reaches. You can't find the edge by thinking about it. You find it by testing.\n\nPick something a little beyond what you've done and test it today.",
+  "question": "What have you never tested because you were sure you would fail?",
+  "visuals": [
+   "man training",
+   "still:ancient greek man testing a heavy stone on a sunlit training ground, adding weight each time",
+   "clouds moving",
+   "waves rocks",
+   "man walking",
+   "mountain",
+   "water river",
+   "sunrise"
+  ],
+  "scenes": [
+   "{man} straining under a medium stone on a sunlit training ground, sweat shining, hard noon sun",
+   "Close-up of {man}'s forearms flexing as he lifts, noon sun",
+   "{epictetus} on a stone bench watching with a calm, encouraging nod, noon sun beyond the portico",
+   "{man} setting the stone down and picking up a larger one, jaw set, golden afternoon sun",
+   "Close-up of {man}'s fingers digging into the rough stone, sun on his hands",
+   "{man} lifting it to his chest, trembling, then grinning, golden sun",
+   "{man} drinking from a clay cup, tired and astonished, warm sunset"
+  ],
+  "scenes_emotional": [
+   "Extreme close-up of {man}'s face tight with effort and fear before a heavy lift, hard noon sun and a rim light",
+   "Close-up of {man}'s hands gripping a rough stone, noon sun",
+   "Close-up of {man}'s eyes widening in wonder as the stone rises, noon sun",
+   "Tiny {man} on a huge empty training ground under a vast sky, golden afternoon sun",
+   "{epictetus} watching with a calm, proud gaze, warm sun",
+   "Close-up of {man}'s face breaking into a fierce, tearful smile, golden light, warm sun",
+   "{man} striding off the field into a blazing sunset, arms loose"
+  ],
+  "explain": "You find the edge of what you can do by testing it, not by predicting it. Pick something a little past what you've managed before and try it today. Whatever happens, you'll know something true.",
+  "pitch": "Test a little further every day for thirty days. That's the Stoic Reset. Day one is tonight."
+ },
+ {
+  "id": "lament_about_the_morrow",
+  "author": "Epictetus",
+  "citation": "Discourses I.9, trans. George Long",
+  "quote": "When you have been well filled to-day, you sit down and lament about the morrow, how you shall get something to eat.",
+  "hook": "Fed today, scared of tomorrow?",
+  "theme": "fear",
+  "description": "You have enough today, and you're already scared about tomorrow?\n\nEpictetus described a man well fed who sits down to lament about the morrow and how he will eat. Today's comfort is wasted on tomorrow's fear.\n\nTonight, notice one thing that's fine right now and let it be enough.",
+  "question": "What is fine right now that you are not enjoying because of tomorrow?",
+  "visuals": [
+   "man worried",
+   "still:ancient greek man at a full table gazing worriedly at a dark doorway instead of eating",
+   "clouds moving",
+   "waves rocks",
+   "man walking",
+   "mountain",
+   "water river",
+   "sunrise"
+  ],
+  "scenes": [
+   "{man} sitting at a table laden with bread, olives and cheese, staring at the dark doorway, flickering torchlight",
+   "Close-up of {man}'s untouched bread, a worried hand hovering, torchlight",
+   "{epictetus} on the opposite bench breaking bread with relish, warm oil lamp glow",
+   "Close-up of {epictetus}'s hand offering a piece of bread, lamplight",
+   "{man} taking a bite, eyes closing, shoulders easing, torchlight",
+   "{man} and {epictetus} laughing at the table, warm firelight",
+   "{man} stepping out into the starry night with a full stomach and a light heart, silver moonlight"
+  ],
+  "scenes_emotional": [
+   "Extreme close-up of {man}'s face gripped by dread over a full table, hard torchlight from one side and a rim light",
+   "Close-up of {man}'s trembling hand over a loaf of bread, torchlight",
+   "Close-up of {man}'s eyes closing as calm returns with the first bite, torchlight",
+   "Tiny {man} at a long table in a vast dim hall, torchlight pooling around him",
+   "{epictetus} watching with a calm, proud gaze, warm lamplight",
+   "Close-up of {man}'s face breaking into a grateful smile, warm firelight",
+   "{man} striding out under a blazing dawn, arms wide"
+  ],
+  "explain": "Fear of tomorrow can eat today even when everything is fine right now. Notice one good thing in front of you tonight and let it count before you plan ahead.",
+  "pitch": "Enjoy the one fine thing every day for thirty days. That's the Stoic Reset. Day one is tonight."
+ },
+ {
+  "id": "bear_a_fever_well",
+  "author": "Epictetus",
+  "citation": "Discourses III.10, trans. George Long",
+  "quote": "If you bear a fever well, you have all that belongs to a man in a fever.",
+  "hook": "Sick, tired and still going?",
+  "theme": "resilience",
+  "description": "Feeling sick, tired or run down?\n\nEpictetus said that if you bear a fever well, you have everything a person in a fever needs. You don't have to be at your best. You just have to bear it well.\n\nToday, be gentle and steady instead of heroic.",
+  "question": "What would bearing it well look like for you today, not heroically, just steadily?",
+  "visuals": [
+   "man resting",
+   "still:ancient greek man wrapped in a wool blanket by a hearth sipping broth with calm resolve",
+   "clouds moving",
+   "waves rocks",
+   "man walking",
+   "mountain",
+   "water river",
+   "sunrise"
+  ],
+  "scenes": [
+   "{man} wrapped in a wool blanket by a glowing hearth, pale and sweating, firelight on his face",
+   "Close-up of {man}'s hands cupping a clay bowl of warm broth, firelight",
+   "{epictetus} sitting beside the bed with a quiet smile, warm oil lamp glow",
+   "Close-up of {man}'s steady breathing, a damp cloth on his forehead, firelight",
+   "{man} sipping the broth, eyes closing in calm, firelight",
+   "Morning sun spilling through a small window onto the blanket, golden light",
+   "{man} sitting up, color returning, smiling at {epictetus}, warm morning sun"
+  ],
+  "scenes_emotional": [
+   "Extreme close-up of {man}'s face grey with despair and weariness, hard firelight from one side and a rim light",
+   "Close-up of {man}'s trembling hands cupping a bowl, firelight",
+   "Close-up of {man}'s eyes finding calm as he breathes slowly, firelight",
+   "Tiny {man} in a small bed in a huge dark room by a glowing hearth, firelight",
+   "{epictetus} watching with a calm, proud gaze, warm lamplight",
+   "Close-up of {man}'s face easing into a faint smile, golden dawn",
+   "{man} walking to the doorway into a blazing sunrise, wrapped in his blanket, steady"
+  ],
+  "explain": "You don't have to be at your best to do this well. When you're sick, tired or low, bear it with some grace, rest where you can, and skip the heroics.",
+  "pitch": "Bear what comes steadily for thirty days. That's the Stoic Reset. Day one is tonight."
+ },
+ {
+  "id": "forgets_benefits",
+  "author": "Seneca",
+  "citation": "Moral Letters 81, trans. Richard M. Gummere",
+  "quote": "And what is more wretched than a man who forgets his benefits and clings to his injuries?",
+  "hook": "Holding a grudge?",
+  "theme": "ego",
+  "description": "Holding a grudge, and still counting every wrong?\n\nSeneca asked what is more wretched than a man who forgets his benefits and clings to his injuries. The kindnesses fade while the hurts stay sharp.\n\nTonight, remember one good thing a person did for you, and say thanks.",
+  "question": "Who did you something good, and are you still thinking of the bad?",
+  "visuals": [
+   "man grudge",
+   "still:ancient roman man holding a long wooden list of wrongs by lamplight then burning it and smiling",
+   "clouds moving",
+   "waves rocks",
+   "man walking",
+   "mountain",
+   "water river",
+   "sunrise"
+  ],
+  "scenes": [
+   "{man} at a table by an oil lamp counting scratches on a wax tablet, each one a wrong, a bitter set to his mouth",
+   "Close-up of {man}'s stylus pressing a new mark into the wax, lamplight",
+   "{seneca} sitting opposite with a gentle, knowing smile, warm oil lamp glow",
+   "Close-up of {seneca}'s hand sliding a small clay jar of honey toward {man}, lamplight",
+   "{man} remembering a kindness, his face softening, flickering lamplight",
+   "{man} smoothing the wax flat with his thumb, calm, lamplight",
+   "{man} stepping onto a moonlit balcony with a quiet smile, silver moonlight"
+  ],
+  "scenes_emotional": [
+   "Extreme close-up of {man}'s face bitter with sorrow and long-held resentment, hard lamplight from one side and a rim light",
+   "Close-up of {man}'s fingers pressing marks into a wax tablet, lamplight",
+   "Close-up of {man}'s eyes filling with tears of warm memory, lamplight",
+   "Tiny {man} alone at a table in a huge dark room by one lamp, lamplight",
+   "{seneca} watching with a calm, proud gaze, warm lamplight",
+   "Close-up of {man}'s thumb smoothing the wax flat, peace in his face, lamplight",
+   "{man} walking out into a blazing sunrise, head high"
+  ],
+  "explain": "We hold on to hurts and forget kindnesses, which leaves us poorer than we need to be. Tonight, remember one good thing someone did for you and say thank you.",
+  "pitch": "Remember one kindness a day for thirty days. That's the Stoic Reset. Day one is tonight."
+ },
+ {
+  "id": "banish_all_worry",
+  "author": "Seneca",
+  "citation": "Moral Letters 4, trans. Richard M. Gummere",
+  "quote": "For this reason, make life as a whole agreeable to yourself by banishing all worry about it.",
+  "hook": "Worrying about your whole life?",
+  "theme": "fear",
+  "description": "Worrying about your whole life at once?\n\nSeneca urged a friend to make life as a whole agreeable to himself by banishing worry about it. Not by solving everything, but by refusing to carry all of it at once.\n\nPut one worry down tonight and take only today's.",
+  "question": "Which worry are you carrying that belongs to a year from now?",
+  "visuals": [
+   "man worried",
+   "still:ancient roman man setting down a heavy sack of stones at the foot of a hill, breathing in the sunrise",
+   "clouds moving",
+   "waves rocks",
+   "man walking",
+   "mountain",
+   "water river",
+   "sunrise"
+  ],
+  "scenes": [
+   "{man} struggling up a steep path under a huge sack of stones, sweat on his face, hard noon sun",
+   "Close-up of {man}'s shoulder pressed raw by the sack's strap, noon sun",
+   "{seneca} sitting on a boulder ahead with a kind, patient look, warm afternoon sun",
+   "{man} loosening the sack and letting it slide to the grass, golden light, warm sun",
+   "Close-up of {man}'s hand taking out one small stone, golden light, warm sun",
+   "{man} stretching tall as the sun sinks, pocketing the single stone, warm sunset",
+   "{man} walking lightly down the path with {seneca}, long shadows, golden hour"
+  ],
+  "scenes_emotional": [
+   "Extreme close-up of {man}'s face crumpled with exhaustion and dread under a heavy load, hard noon sun from one side and a rim light",
+   "Close-up of {man}'s fingers trembling on a rope strap, noon sun",
+   "Close-up of {man}'s eyes opening wide with wonder at the lifted weight, golden sun",
+   "Tiny {man} on a huge hillside under a vast sky, golden afternoon sun",
+   "{seneca} watching with a calm, proud gaze, warm sun",
+   "Close-up of {man}'s face breaking into a smile of release, golden light, warm sun",
+   "{man} striding down the hill toward a blazing sunset, arms loose"
+  ],
+  "explain": "You were never meant to carry your whole life's worry at once. Take the one that belongs to today. The rest can wait until it's actually needed.",
+  "pitch": "Carry one worry at a time for thirty days. That's the Stoic Reset. Day one is tonight."
+ },
+ {
+  "id": "trouble_attacks_retreaters",
+  "author": "Seneca",
+  "citation": "Moral Letters 78, trans. Richard M. Gummere",
+  "quote": "Just as an enemy is more dangerous to a retreating army, so every trouble that fortune brings attacks us all the harder if we yield and turn our backs.",
+  "hook": "Want to run from it? Don't.",
+  "theme": "resilience",
+  "description": "Tempted to run from a problem and hope it goes away?\n\nSeneca said that an enemy is most dangerous to a retreating army, and trouble hits harder when we yield and turn our backs. Facing it is usually safer than fleeing.\n\nTurn toward the thing you've been avoiding, even for five minutes.",
+  "question": "What are you running from that would be smaller if you turned and faced it?",
+  "visuals": [
+   "man facing",
+   "still:ancient roman soldier turning from a panicked retreat to face the enemy at dawn, shield raised",
+   "clouds moving",
+   "waves rocks",
+   "man walking",
+   "mountain",
+   "water river",
+   "sunrise"
+  ],
+  "scenes": [
+   "{man} running with a crowd of retreating soldiers across a dusty field, panic on his face, hard noon sun",
+   "Close-up of {man}'s sandals pounding the dirt, noon sun",
+   "{seneca} standing alone on a ridge calmly watching, a steady hand raised, golden afternoon sun",
+   "{man} stopping and turning, chest heaving, golden light, warm sun",
+   "{man} raising his wooden shield and planting his feet, jaw set, golden sun",
+   "The line of men turning one by one to stand beside {man}, golden afternoon light, warm sun",
+   "{man} resting against his shield at dusk, exhausted and standing, warm sunset"
+  ],
+  "scenes_emotional": [
+   "Extreme close-up of {man}'s face frozen with fear mid-flight, hard noon sun from one side and a rim light",
+   "Close-up of {man}'s hand tightening on a wooden shield strap, noon sun",
+   "Close-up of {man}'s eyes sharpening into resolve as he turns, noon sun",
+   "Tiny {man} turning to face a vast dusty field under an enormous sky, golden light, warm sun",
+   "{seneca} watching with a calm, proud gaze, warm sun",
+   "Close-up of {man}'s face set in defiant calm, golden sun",
+   "{man} standing tall on the ridge against a blazing sunset, shield at his side"
+  ],
+  "explain": "Running from trouble tends to make it hit harder, because you're showing it your back. Turning toward it, even for five minutes, usually shrinks it. Face one thing today.",
+  "pitch": "Turn toward the hard thing for thirty days. That's the Stoic Reset. Day one is tonight."
+ },
+ {
+  "id": "a_blessing_with_anxiety",
+  "author": "Seneca",
+  "citation": "Moral Letters 14, trans. Richard M. Gummere",
+  "quote": "No man, however, enjoys a blessing that brings anxiety; he is always trying to add a little more.",
+  "hook": "Got it, but can't enjoy it?",
+  "theme": "desire",
+  "description": "You finally got it, and you can't enjoy it?\n\nSeneca noticed that no one enjoys a blessing that brings anxiety, because he is always trying to add a little more. More becomes a treadmill.\n\nToday, enjoy one thing you already have without trying to improve it.",
+  "question": "What do you already have that you have not stopped to enjoy?",
+  "visuals": [
+   "man wealthy",
+   "still:ancient roman man sitting at a feast counting more gold coins while his food goes cold, then walking out into a sunlit garden",
+   "clouds moving",
+   "waves rocks",
+   "man walking",
+   "mountain",
+   "water river",
+   "sunrise"
+  ],
+  "scenes": [
+   "{man} at a lamplit table heaped with gold coins and fruit, counting nervously, his food untouched, oil lamp glow",
+   "Close-up of {man}'s fingers stacking another coin, lamplight",
+   "{seneca} sitting beside him quietly eating a fig with relish, warm lamp glow",
+   "{man} watching the fig, a slow smile, lamplight",
+   "{man} pushing the coins aside and taking a bite of bread, torchlight",
+   "{man} walking into a sunlit garden, bare feet on grass, golden morning",
+   "{man} lying in the shade of an olive tree, eyes closed, warm sun"
+  ],
+  "scenes_emotional": [
+   "Extreme close-up of {man}'s face tight with dread over his stacked coins, hard lamplight from one side and a rim light",
+   "Close-up of {man}'s fingers trembling over a coin stack, lamplight",
+   "Close-up of {man}'s eyes closing in calm as he tastes bread, lamplight",
+   "Tiny {man} alone at a huge table piled with treasure in a vast dim hall, lamplight",
+   "{seneca} watching with a calm, proud gaze, warm lamplight",
+   "Close-up of {man}'s face breaking into a peaceful smile, golden morning sun",
+   "{man} walking into a blazing sunrise garden, arms open"
+  ],
+  "explain": "It's possible to get what you wanted and still feel uneasy, because the mind is already reaching for the next thing. Today, stop and enjoy one thing you already have, without trying to improve it.",
+  "pitch": "Enjoy what you have for thirty days. That's the Stoic Reset. Day one is tonight."
+ },
+ {
+  "id": "annoyed_is_not_injured",
+  "author": "Seneca",
+  "citation": "Moral Letters 47, trans. Richard M. Gummere",
+  "quote": "That which annoys us does not necessarily injure us; but we are driven into wild rage by our luxurious lives, so that whatever does not answer our whims arouses our anger.",
+  "hook": "Annoyed again? It's not harm.",
+  "theme": "anger",
+  "description": "Annoyed by something small, again?\n\nSeneca pointed out that what annoys us doesn't necessarily injure us, but a comfortable life makes us rage at whatever doesn't answer our whims. Comfort makes us more easily offended.\n\nToday, let one small irritation pass without comment.",
+  "question": "What small annoyance has been getting too big a reaction from you lately?",
+  "visuals": [
+   "man annoyed",
+   "still:ancient roman man annoyed by a dripping tap and a barking dog then laughing in a morning garden",
+   "clouds moving",
+   "waves rocks",
+   "man walking",
+   "mountain",
+   "water river",
+   "sunrise"
+  ],
+  "scenes": [
+   "{man} in a small room scowling at a drip falling from a bronze spout into a basin, morning sun through the shutters",
+   "Close-up of {man}'s twitching eye as the drip falls, morning sun",
+   "A dog barking in the lane outside, a fly on a clay jar, bright sun",
+   "{seneca} at the door with a mischievous, knowing smile, warm morning sun",
+   "{man} breathing out and laughing at himself, shoulders loosening, golden light, warm sun",
+   "{man} sitting with a clay cup in the garden, the sounds just sounds, golden sun",
+   "{man} walking out into the street, unbothered, warm afternoon sun"
+  ],
+  "scenes_emotional": [
+   "Extreme close-up of {man}'s face pinched with irritation and anger at small noises, hard morning sun from one side and a rim light",
+   "Close-up of {man}'s clenched hand on a table edge, morning sun",
+   "Close-up of {man}'s eyes softening with calm as he laughs, golden sun",
+   "Tiny {man} in a huge sunlit courtyard filled with ordinary noises, golden light",
+   "{seneca} watching with a calm, proud gaze, warm sun",
+   "Close-up of {man}'s face breaking into a grin of release, golden light, warm sun",
+   "{man} striding down a lane into a blazing sunrise, light-footed"
+  ],
+  "explain": "Most of what annoys us isn't actually hurting us. A comfortable life makes us quick to rage at small things. Today, let one small irritation pass without a word.",
+  "pitch": "Let one small thing pass every day for thirty days. That's the Stoic Reset. Start tonight."
+ },
+ {
+  "id": "the_idle_report",
+  "author": "Seneca",
+  "citation": "Moral Letters 13, trans. Richard M. Gummere",
+  "quote": "And somehow or other it is the idle report that disturbs us most.",
+  "hook": "Worried about a rumour?",
+  "theme": "fear",
+  "description": "Worried about something you heard, not something you saw?\n\nSeneca wrote that somehow it is the idle report that disturbs us most. A rumour can scare us more than a fact, because it has no edges.\n\nBefore you react to what you heard, ask where it came from.",
+  "question": "What rumour or headline have you been carrying that you cannot verify?",
+  "visuals": [
+   "man listening",
+   "still:ancient roman man hearing a loud rumour in a street then checking calmly with an old neighbour",
+   "clouds moving",
+   "waves rocks",
+   "man walking",
+   "mountain",
+   "water river",
+   "sunrise"
+  ],
+  "scenes": [
+   "{man} in a torchlit alley hearing a hurried rumour from a stranger, his eyes widening, flickering torchlight",
+   "Close-up of the stranger's hands waving as he spreads the story, torchlight",
+   "{seneca} on a doorstep slowly shaking his head with a calm half smile, warm oil lamp glow",
+   "{man} knocking on an old neighbour's door and asking a direct question, torchlight",
+   "The neighbour shrugging and handing him a cup of water, warm lamplight",
+   "{man} laughing quietly with relief, shoulders dropping, lamplight",
+   "{man} walking home under the stars, easy and steady, silver moonlight"
+  ],
+  "scenes_emotional": [
+   "Extreme close-up of {man}'s face gripped by fear at a rumour, hard torchlight from one side and a rim light",
+   "Close-up of {man}'s hands shaking around a clay cup, torchlight",
+   "Close-up of {man}'s eyes clearing into calm as he questions it, lamplight",
+   "Tiny {man} in a vast dim street at night full of whispers, silver moonlight",
+   "{seneca} watching with a calm, proud gaze, warm lamplight",
+   "Close-up of {man}'s face releasing into a smile of relief, warm lamplight",
+   "{man} striding home toward a blazing sunrise, head high"
+  ],
+  "explain": "A rumour can frighten you more than a fact because it has no edges. Before it ruins your evening, ask where it came from and whether anyone has checked.",
+  "pitch": "Check the source for thirty days. That's the Stoic Reset. Day one is tonight."
+ },
+ {
+  "id": "the_day_is_a_life",
+  "author": "Seneca",
+  "citation": "Moral Letters 12, trans. Richard M. Gummere",
+  "quote": "The smallest circle of all is the day; but even a day has its beginning and its ending, its sunrise and its sunset.",
+  "hook": "Treat today as a whole life.",
+  "theme": "time",
+  "description": "Feel like you're drifting from one day to the next?\n\nSeneca saw that the smallest circle of all is the day, with its own sunrise and sunset. A day is a small whole life you get to finish.\n\nStart this one on purpose, and finish it before bed.",
+  "question": "If today were a short life, how would you begin it?",
+  "visuals": [
+   "man dawn",
+   "still:ancient roman man watching the sunrise from a hilltop then working through the day and watching the sunset",
+   "clouds moving",
+   "waves rocks",
+   "man walking",
+   "mountain",
+   "water river",
+   "sunrise"
+  ],
+  "scenes": [
+   "{man} standing on a hilltop at first light, arms crossed against the chill, golden sunrise breaking",
+   "Close-up of {man}'s face as the first sun touches it, golden light",
+   "{seneca} sitting beside him on a rock sharing bread, warm morning sun",
+   "{man} working in a vineyard at noon, sleeves rolled, hard sun",
+   "{man} and {seneca} resting under a fig tree in afternoon shade, sun through leaves",
+   "{man} washing his hands in a stream, tired and content, golden hour",
+   "{man} watching the sunset from the same hill, quiet and grateful, warm orange sky"
+  ],
+  "scenes_emotional": [
+   "Extreme close-up of {man}'s face lit with wonder as the first sunrise breaks, hard sunrise light from one side and a rim light",
+   "Close-up of {man}'s hands working soil in the noon sun",
+   "Close-up of {man}'s eyes brimming with quiet peace at the sunset, golden light",
+   "Tiny {man} on a vast hilltop under a huge sunrise sky, golden sun",
+   "{seneca} sitting beside him with a calm, proud gaze, warm sun",
+   "Close-up of {man}'s face softening into a grateful smile, golden hour",
+   "{man} walking down the hill into a blazing sunset, arms open"
+  ],
+  "explain": "Days blur together, but each has a beginning and an end, like a small life. Start this one on purpose with one clear intention and finish it before you sleep.",
+  "pitch": "Treat each day as a small life for thirty days. That's the Stoic Reset. Day one is tonight."
  }
 ]
