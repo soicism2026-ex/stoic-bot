@@ -57,10 +57,45 @@ class Result:
         return f"{verdict}: {gist}" + (f" ({self.reason})" if self.reason else "")
 
 
+# The listener (Scribe) writes some sounds its own way: "want to" as "wanna",
+# "ten" as "10". Both sides are spelled out the same way before they are
+# compared, so only words a viewer would really miss count as missing
+# (2026-12-07: the subscribe line's "want to" heard as "wanna" blocked a post).
+CONTRACTIONS = {"wanna": "want to", "gonna": "going to", "gotta": "got to", "kinda": "kind of",
+                "sorta": "sort of", "outta": "out of", "lemme": "let me", "gimme": "give me",
+                "dunno": "don't know", "lotta": "lot of"}
+_ONES = ("zero one two three four five six seven eight nine ten eleven twelve thirteen "
+         "fourteen fifteen sixteen seventeen eighteen nineteen").split()
+_TENS = "_ _ twenty thirty forty fifty sixty seventy eighty ninety".split()
+
+
+def number_words(n: int) -> list[str]:
+    """12 -> ["twelve"], 30 -> ["thirty"], 365 -> ["three", "hundred", "sixty", "five"]."""
+    if n < 20:
+        return [_ONES[n]]
+    if n < 100:
+        return [_TENS[n // 10]] + ([_ONES[n % 10]] if n % 10 else [])
+    if n < 1000:
+        return [_ONES[n // 100], "hundred"] + (number_words(n % 100) if n % 100 else [])
+    if n < 1_000_000:
+        return number_words(n // 1000) + ["thousand"] + (number_words(n % 1000) if n % 1000 else [])
+    return [str(n)]
+
+
 def words(text: str) -> list[str]:
     t = (text or "").lower().replace("’", "'").replace("‘", "'")
     t = re.sub(r"[^a-z0-9' ]+", " ", t)
-    return [w.strip("'") for w in t.split() if w.strip("'")]
+    out = []
+    for w in (w.strip("'") for w in t.split()):
+        if not w:
+            continue
+        if w in CONTRACTIONS:
+            out.extend(CONTRACTIONS[w].split())
+        elif w.isdigit():
+            out.extend(number_words(int(w)))
+        else:
+            out.append(w)
+    return out
 
 
 def _sim(a: str, b: str) -> float:

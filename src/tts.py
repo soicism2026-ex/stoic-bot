@@ -1076,6 +1076,13 @@ def _subscribe_clip(voice_id: str | None, out_path: Path):
         if narrator and LAST_VOICE_NAME != narrator:
             print(f"  tts: subscribe outro came back in {LAST_VOICE_NAME}, not {narrator}: left out")
             return None
+        # Listened to once here, so each Short's listen-check hears only its own
+        # narration (scripts/daily_post.py): a garbled clip is never cached.
+        import listen_check
+        heard = listen_check.check(out_path, SUBSCRIBE_TEXT)
+        if heard.ok is False:
+            print(f"  tts: subscribe outro misread ({heard.reason}): left out this time")
+            return None
         voice_cache_save(key, out_path, timings, 0.0)
     if narrator and LAST_VOICE_NAME != narrator:
         return None

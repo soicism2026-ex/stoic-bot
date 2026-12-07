@@ -392,3 +392,41 @@ def test_the_video_extends_to_cover_the_outro(monkeypatch):
     # the render's tail comes from REEL_TAIL, and the pack sets it to 0.4 with the line
     assert daily_post.SUBSCRIBE_TAIL == "0.4"
     assert 'float(os.environ.get("REEL_TAIL", "1.0"))' in (ROOT / "src" / "render.py").read_text()
+
+
+# ---- the listen-check (2026-12-07: "want to" heard as "wanna" blocked a rehearsal) ------
+@needs_ffmpeg
+def test_a_misheard_clip_is_never_cached_and_the_short_airs_without_it(monkeypatch, tmp_path):
+    _clean(monkeypatch)
+    posts = []
+    _http(monkeypatch, posts)
+    monkeypatch.setenv("REEL_STILL_CACHE", str(tmp_path / "sc"))
+    import listen_check
+    monkeypatch.setattr(listen_check, "check",
+                        lambda path, script: listen_check.Result(ok=False, reason="2 words in a row not heard"))
+    a, t, seg = _narration(tmp_path, "a.mp3")
+    assert tts.append_subscribe_outro(a, t, seg, voice_id="v") is None
+    voice = tmp_path / "sc" / "voice"
+    assert not voice.exists() or not list(voice.glob("*.mp3"))      # never cached
+    monkeypatch.setattr(listen_check, "check", lambda path, script: listen_check.Result(ok=True))
+    monkeypatch.setattr(tts, "LAST_VOICE_NAME", "Brian")
+    b, t2, seg2 = _narration(tmp_path, "b.mp3")
+    assert tts.append_subscribe_outro(b, t2, seg2, voice_id="v")     # heard right: voiced again, kept
+    assert len(posts) == 2 and len(list(voice.glob("*.mp3"))) == 1
+
+
+def test_the_listen_check_hears_only_the_narration_when_the_outro_is_on(tmp_path):
+    full, alone = tmp_path / "v.mp3", tmp_path / "v.narration.mp3"
+    full.write_bytes(b"x")
+    alone.write_bytes(b"y")
+    assert daily_post.listen_target(full, "spoken words", True, alone) == (alone, "spoken words")
+    assert daily_post.listen_target(full, "spoken words", True, None) == (full, f"spoken words {LINE}")
+    assert daily_post.listen_target(full, "spoken words", True, tmp_path / "gone.mp3") == \
+        (full, f"spoken words {LINE}")
+    assert daily_post.listen_target(full, "spoken words", False, alone) == (full, "spoken words")
+
+
+def test_the_owners_line_passes_the_listen_check_when_heard_as_wanna():
+    import listen_check
+    r = listen_check.compare(LINE, LINE.replace("want to", "wanna").lower())
+    assert r.ok is True and r.missing == []

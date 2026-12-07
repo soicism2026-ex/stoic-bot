@@ -79,3 +79,22 @@ def test_check_sends_the_audio_to_scribe(monkeypatch, tmp_path):
 def test_it_can_be_switched_off(monkeypatch, tmp_path):
     monkeypatch.setenv("LISTEN_CHECK", "0")
     assert lc.check(tmp_path / "missing.mp3", SCRIPT).ok is None
+
+
+def test_a_listener_writing_wanna_or_digits_still_passes():
+    # 2026-12-07: Scribe wrote the owner's "want to" as "wanna" and "ten" as "10",
+    # and a good read was blocked twice: the same sounds are not a dropped word
+    line = "If you liked this content and want to learn more about Stoicism, consider subscribing."
+    r = lc.compare(line, "If you liked this content and wanna learn more about stoicism, consider subscribing.")
+    assert r.ok is True and r.missing == []
+    pitch = "Ten minutes on the thing you gave up on, thirty days running. That's the Stoic Reset."
+    r = lc.compare(pitch, "10 minutes on the thing you gave up on, 30 days running. That's the Stoic Reset.")
+    assert r.ok is True and r.missing == []
+    assert lc.number_words(365) == ["three", "hundred", "sixty", "five"]
+    assert lc.words("Twenty-one, 21!") == ["twenty", "one", "twenty", "one"]
+
+
+def test_a_really_dropped_phrase_still_fails_after_the_spelling_fixes():
+    r = lc.compare("If you liked this content and want to learn more about Stoicism",
+                   "If you liked this content about Stoicism")
+    assert r.ok is False

@@ -367,6 +367,16 @@ INSPECTOR_LOG = ROOT / "data" / "inspector.csv"
 TOPICAL_LOG = ROOT / "data" / "topical_log.csv"
 
 
+def listen_target(audio_path, spoken: str, outro: bool, narration_only=None) -> tuple:
+    """(audio, script) the listen-check compares. The owner's subscribe line is
+    one fixed clip, listened to once when it is made (src/tts.py), so a Short's
+    check hears only its own narration; without that copy, the line joins the
+    script (2026-12-07: the clip's "want to" heard as "wanna" blocked a post)."""
+    if outro and narration_only and Path(narration_only).exists():
+        return Path(narration_only), spoken
+    return audio_path, (f"{spoken} {tts_mod.SUBSCRIBE_TEXT}" if outro else spoken)
+
+
 def _log_topical(today: str, content: dict, upload_result: dict) -> None:
     """One row per LIVE Short that aired on Fama's plan (data/topical_log.csv:
     date, video_id, edit, trend, source, hook). Never stops a post."""
@@ -951,6 +961,7 @@ def main():
         # A rehearsal's narration is reused when this Short airs (src/tts.py,
         # the still cache); `fresh` voices it again (a bad listen-check read).
         explained["outro"] = False
+        explained["narration_only"] = None
         if explained["on"]:
             try:
                 p, t, qa, _seg = tts_mod.synthesize_explained(
@@ -959,11 +970,20 @@ def main():
                     use_cache=not fresh, ask=ask_text)
                 if edit_type.subscribe_wanted():
                     # The owner's closing line, one cached clip (src/tts.py):
-                    # the Short airs without it if it cannot be made.
+                    # the Short airs without it if it cannot be made. The
+                    # narration alone is kept aside for the listen-check.
+                    import shutil
+                    import tempfile
+                    alone = Path(tempfile.gettempdir()) / f"{Path(p).stem}.narration{Path(p).suffix}"
+                    try:
+                        shutil.copyfile(p, alone)
+                    except OSError:
+                        alone = None
                     more = tts_mod.append_subscribe_outro(p, t, _seg, voice_id=voice["id"])
                     if more:
                         t, _seg = more
                         explained["outro"] = True
+                        explained["narration_only"] = alone
                 return p, t, qa
             except Exception as e:  # noqa: BLE001  a plain Short beats a failed post
                 print(f"  [explain] narration failed ({type(e).__name__}: {str(e)[:160]}): today's format")
@@ -994,17 +1014,17 @@ def main():
     def _script():
         if explained["on"]:
             spoken = f"{act1} {act3} {explain_text} {ask_text} {pitch_text}".replace("  ", " ")
-            return f"{spoken} {tts_mod.SUBSCRIBE_TEXT}" if explained["outro"] else spoken
-        return f"{act1} {act3}"
-    script = _script()
-    heard = listen_check.check(audio_path, script)
+            return listen_target(audio_path, spoken, explained["outro"], explained.get("narration_only"))
+        return audio_path, f"{act1} {act3}"
+    heard_path, script = _script()
+    heard = listen_check.check(heard_path, script)
     print(f"  [listen-check] {heard.summary()}")
     if heard.ok is False:
         print("  [listen-check] voicing it again")
         audio_path, word_timings, quote_appear = _voice_it(fresh=True)
         _note_subscribe()
-        script = _script()
-        again = listen_check.check(audio_path, script)
+        heard_path, script = _script()
+        again = listen_check.check(heard_path, script)
         print(f"  [listen-check] second read: {again.summary()}")
         if again.ok is False and again.missing != heard.missing:
             print("  [listen-check] two different bad reads: publishing NOTHING this run")
