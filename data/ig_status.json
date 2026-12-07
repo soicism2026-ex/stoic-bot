@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-07T04:03:36Z",
+ "checked": "2026-12-07T12:25:07Z",
  "ok": true,
  "problem": null,
  "ownerAction": false,
@@ -19,17 +19,17 @@
  },
  "numbersProblem": "Echo posts through Buffer, so Instagram's own numbers (followers, views) aren't pulled. Each Reel's link is kept.",
  "lastPost": {
-  "at": "2026-12-07T04:03:36Z",
-  "youtube": "4ImzB2J8F_E",
-  "title": "\"Feel like you're falling behind\" | How to get through hard times — Marcus Aurelius",
+  "at": "2026-12-07T12:25:07Z",
+  "youtube": "iDiGNwTvzK8",
+  "title": "\"Doing the right thing? Don't hide\" | How to stay disciplined — Epictetus",
   "status": "published",
-  "permalink": "https://www.instagram.com/reel/Dgohv-WBZL9/",
+  "permalink": "https://www.instagram.com/reel/DgpbIwyB-Wg/",
   "reason": null
  },
  "tiktok": {
   "connected": true,
-  "posted": 38,
+  "posted": 39,
   "username": "forged.in.stoicis",
-  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7716408281488444678"
+  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7716537505641794836"
  }
 }
