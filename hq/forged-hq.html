@@ -1130,11 +1130,18 @@ textarea { width: 100%; min-height: 120px; resize: vertical; padding: 12px; bord
   }
 
   function drawSales() {
+    try { drawSalesInner(); } catch (e) { const el = $("#sales"); if (el) el.innerHTML = `<p class="empty">Sales could not be shown.</p>`; }
+  }
+  function drawSalesInner() {
     const el = $("#sales"), g = S.studio && S.studio.sales;
     if (!el) return;
     if (!g || g.waiting) { el.innerHTML = `<p class="empty">${esc((g && g.waiting) || "Add your Gumroad key to GitHub to see sales here")}</p>`; return; }
     const cur = String(g.currency || "usd").toUpperCase();
-    const money = (c) => (c / 100).toLocaleString([], { style: "currency", currency: cur === "USD" ? "USD" : cur, maximumFractionDigits: c % 100 ? 2 : 0 });
+    const money = (c) => {
+      const d = c % 100 ? 2 : 0;   // both bounds set: older Safari throws when only the maximum is below 2
+      try { return (c / 100).toLocaleString([], { style: "currency", currency: cur, minimumFractionDigits: d, maximumFractionDigits: d }); }
+      catch (e) { return `${(c / 100).toFixed(d)} ${cur}`; }
+    };
     const tile = (k, w) => `<div class="kpi"><span class="k">${esc(k)}</span><span class="v">${esc(money(w.cents))}</span><span class="d">${esc(nf.format(w.count))} ${w.count === 1 ? "sale" : "sales"}</span></div>`;
     const lines = (g.products || []).map((p) => `<div class="post"><span class="t">${esc(p.name)}</span><span class="m">${esc(nf.format(p.last7.count))} this week · ${esc(nf.format(p.last30.count))} this month · ${esc(money(p.lifetime.cents))} all time</span><span class="n">${esc(nf.format(p.lifetime.count))}<small>sold</small></span></div>`).join("");
     el.innerHTML = `<div class="kpis">${tile("This week", g.last7)}${tile("This month", g.last30)}${tile("All time", g.lifetime)}</div>` +
