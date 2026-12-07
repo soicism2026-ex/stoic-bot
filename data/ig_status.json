@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-07T12:25:07Z",
+ "checked": "2026-12-07T20:33:06Z",
  "ok": true,
  "problem": null,
  "ownerAction": false,
@@ -19,17 +19,17 @@
  },
  "numbersProblem": "Echo posts through Buffer, so Instagram's own numbers (followers, views) aren't pulled. Each Reel's link is kept.",
  "lastPost": {
-  "at": "2026-12-07T12:25:07Z",
-  "youtube": "iDiGNwTvzK8",
-  "title": "\"Doing the right thing? Don't hide\" | How to stay disciplined — Epictetus",
+  "at": "2026-12-07T20:33:06Z",
+  "youtube": "KVSSW4lKLrM",
+  "title": "\"Laughed at for a new show\" | How to not care what others think — Epictetus",
   "status": "published",
-  "permalink": "https://www.instagram.com/reel/DgpbIwyB-Wg/",
+  "permalink": "https://www.instagram.com/reel/DgqS_hIPVsG/",
   "reason": null
  },
  "tiktok": {
   "connected": true,
-  "posted": 39,
+  "posted": 40,
   "username": "forged.in.stoicis",
-  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7716537505641794836"
+  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7716663281842261254"
  }
 }
