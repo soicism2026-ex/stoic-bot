@@ -14,7 +14,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "data" / "sources"
-FILES = {"Marcus Aurelius": "marcus_long.txt", "Seneca": "seneca_gummere.txt",
+# Seneca has two sources: the Letters (Gummere) and the Dialogues (Aubrey Stewart,
+# 1889: Of Anger, Of the Shortness of Life; Project Gutenberg #64576, header,
+# footer, license and index stripped). A tuple is searched as one corpus.
+FILES = {"Marcus Aurelius": "marcus_long.txt",
+         "Seneca": ("seneca_gummere.txt", "seneca_stewart_dialogues.txt"),
          "Epictetus": "epictetus_long.txt"}
 
 
@@ -33,10 +37,12 @@ _cache = {}
 def corpus(author: str) -> str | None:
     for key, f in FILES.items():
         if key.lower() in author.lower():
-            if f not in _cache:
-                p = SRC / f
-                _cache[f] = norm(p.read_text(encoding="utf-8")) if p.exists() else None
-            return _cache[f]
+            names = (f,) if isinstance(f, str) else f
+            if names not in _cache:
+                ps = [SRC / n for n in names]
+                _cache[names] = (" ".join(norm(p.read_text(encoding="utf-8")) for p in ps)
+                                 if all(p.exists() for p in ps) else None)
+            return _cache[names]
     return None
 
 
@@ -90,7 +96,8 @@ def _locate(text: str, quote: str) -> int:
     words = re.findall(r"[A-Za-z']+", quote)[:12]
     if not words:
         return -1
-    sep = r"[^A-Za-z']+(?:\[\s*\d+\s*\][^A-Za-z']*)?"
+    # Footnote markers "[ 3 ]" / "[3]" and Gutenberg page numbers "{49}".
+    sep = r"[^A-Za-z']+(?:(?:\[\s*\d+\s*\]|\{\d+\})[^A-Za-z']*)*"
     pat = sep.join([r"\s?".join(map(re.escape, words[0]))] + [re.escape(w) for w in words[1:]])
     m = re.search(pat, text, re.I)
     return m.start() if m else -1
@@ -112,9 +119,11 @@ def source_location(quote: str, author: str) -> str | None:
     if "Seneca" in author:
         t = _flat("seneca_gummere.txt")
         i = _locate(t, quote)
+        if i < 0:
+            return _dialogue_location(quote)
         letters = [m.group(1) for m in
                    re.finditer(r"Moral letters to Lucilius — Letter (\d+)\.", t[:max(i, 0)])]
-        return letters[-1] if i >= 0 and letters else None
+        return letters[-1] if letters else None
     if "Epictetus" in author:
         t = _flat("epictetus_long.txt")
         i = _locate(t, quote)
@@ -143,6 +152,33 @@ def source_location(quote: str, author: str) -> str | None:
     return None
 
 
+# Stewart's Dialogues: the Nth "BOOK OF THE DIALOGUES" heading names the work.
+# Chapters are Roman numerals; chapter 1 of Of Anger I and II carries none, so
+# only a marker that is exactly the next number counts ("I. " as a pronoun or
+# a footnote's "ix." can never move the count).
+_DIALOGUES = {"THIRD": ("Of Anger", 1), "FOURTH": ("Of Anger", 2), "FIFTH": ("Of Anger", 3),
+              "TENTH": ("Of the Shortness of Life", None)}
+
+
+def _dialogue_location(quote: str) -> str | None:
+    """'Of Anger 3.36' or 'Of the Shortness of Life 3'; None if not found or not one of those."""
+    t = _flat("seneca_stewart_dialogues.txt")
+    i = _locate(t, quote)
+    if i < 0:
+        return None
+    heads = [(m.start(), m.group(1)) for m in
+             re.finditer(r"THE (\w+) BOOK OF THE DIALOGUES OF L\. ANNAEUS SENECA", t[:i + 1])]
+    if not heads or heads[-1][1] not in _DIALOGUES:
+        return None
+    start, ordinal = heads[-1]
+    work, book = _DIALOGUES[ordinal]
+    cur = 1
+    for m in re.finditer(r"(?<![A-Za-z])([IVXL]{1,6})\. (?=[A-Z“\[])", t[start:i + 4]):
+        if _roman(m.group(1)) == cur + 1:
+            cur += 1
+    return f"{work} {book}.{cur}" if book else f"{work} {cur}"
+
+
 def _roman(r: str) -> int:
     vals = {"I": 1, "V": 5, "X": 10, "L": 50, "C": 100}
     n = 0
@@ -154,7 +190,8 @@ def _roman(r: str) -> int:
 def check_citation(quote: str, author: str, citation: str) -> str:
     """'ok' | 'WRONG (source: X)' | 'unchecked' (an author or work not covered)."""
     m = (re.search(r"Meditations (\d+\.\d+)", citation) if "Marcus" in author else
-         re.search(r"Letters? (\d+)", citation) if "Seneca" in author else
+         re.search(r"(Of Anger \d\.\d+|Of the Shortness of Life \d+)(?=,)", citation)
+         or re.search(r"Letters? (\d+)", citation) if "Seneca" in author else
          re.search(r"((?:Enchiridion|Discourses) [IVX]*\.?\d+)", citation) if "Epictetus" in author
          else None)
     if not m:

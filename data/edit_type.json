@@ -166,6 +166,16 @@
   "a_blessing_with_anxiety": {"hook": "can't enjoy it", "quote": "brings anxiety"},
   "annoyed_is_not_injured": {"hook": "Annoyed", "quote": "annoys us does not necessarily injure us"},
   "the_idle_report": {"hook": "rumour", "quote": "idle report"},
-  "the_day_is_a_life": {"hook": "whole life", "quote": "its sunrise and its sunset"}
+  "the_day_is_a_life": {"hook": "whole life", "quote": "its sunrise and its sunset"},
+  "not_poor_in_days": {"hook": "year", "quote": "wasteful of them"},
+  "long_enough_to_use": {"hook": "what matters", "quote": "long enough"},
+  "distribute_his_life": {"hook": "everyone else", "quote": "distribute his life"},
+  "postponement_waste": {"hook": "later", "quote": "greatest waste of life"},
+  "live_now_straightway": {"hook": "worry", "quote": "live now"},
+  "anger_affects_our_sanity": {"hook": "snap", "quote": "anger affects our sanity"},
+  "pardon_the_whole_mass": {"hook": "nerves", "quote": "pardon the whole mass"},
+  "great_mind_does_not_feel_it": {"hook": "what they said", "quote": "does not feel it"},
+  "anger_and_the_judgment_seat": {"hook": "fuse", "quote": "more gentle"},
+  "no_man_knows_less_of_living": {"hook": "living", "quote": "knows less about living"}
  }
 }

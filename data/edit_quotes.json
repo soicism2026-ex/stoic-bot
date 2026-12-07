@@ -6660,5 +6660,426 @@
   ],
   "explain": "Days blur together, but each has a beginning and an end, like a small life. Start this one on purpose with one clear intention and finish it before you sleep.",
   "pitch": "Treat each day as a small life for thirty days. That's the Stoic Reset. Day one is tonight."
+ },
+ {
+  "id": "not_poor_in_days",
+  "author": "Seneca",
+  "citation": "Of the Shortness of Life 1, trans. Aubrey Stewart",
+  "quote": "We do not receive a short life, but we make it a short one, and we are not poor in days, but wasteful of them.",
+  "hook": "Where did the year go?",
+  "theme": "time",
+  "description": "Feel like the days slip away and you can't say where they went?\n\nSeneca's answer: life is not too short, we lose a great deal of it. That is not a flaw in you. It is what happens to hours nobody planned.\n\nTonight, write down where the last three hours went, and keep one hour of tomorrow for yourself.",
+  "question": "Where did your last free hour go: something you chose, or something that took it?",
+  "visuals": [
+   "man thinking",
+   "still:ancient roman man standing at a window at dusk as the last light fades over rooftops",
+   "clouds moving",
+   "waves rocks",
+   "man walking",
+   "mountain",
+   "water river",
+   "sunrise"
+  ],
+  "scenes": [
+   "{man} standing at a stone window at dusk as the last golden light slides off the rooftops, one hand pressed to his forehead, warm sunset glow",
+   "Close-up of water dripping from a bronze spout into a clay basin, ripples spreading, soft window light",
+   "{man} in a crowded marketplace at noon, carrying a basket of figs for someone else, pushed along by the crowd, hard overcast light",
+   "{seneca} sitting on a stone bench in an olive grove at golden hour, pointing gently at the low sun over the hills, warm light",
+   "{man} walking out of the crowd along a quiet road lined with cypress trees, dawn light turning gold",
+   "{man} sitting on a hillside at sunrise with a loaf of bread and a clay cup beside him, taking an unhurried breath, golden light"
+  ],
+  "scenes_emotional": [
+   "Extreme close-up of {man}'s face at a stone window, longing in his tired eyes as the last sunset glow fades, hard sunset light from one side and a rim light",
+   "Close-up of water dripping from a bronze spout into a clay basin, ripples spreading, warm window light",
+   "Close-up of {man}'s face squeezed between hurrying shoulders in a busy market, tired, hard overcast noon light",
+   "Tiny {man} on a vast hillside under a huge sunset sky, shoulders slumped, golden hour",
+   "{seneca} resting a calm hand on {man}'s shoulder in the olive grove, warm low sun",
+   "Close-up of {man}'s face softening into relief as a deep breath leaves him, soft dawn light",
+   "{man} striding up a sunlit hill at sunrise, arms open, golden light"
+  ],
+  "explain": "Your life is not too short, it just leaks. A little goes to scrolling, a little to worry, a little to favours you never chose. Notice where today's hours go and keep one for yourself.",
+  "explain_red": [
+   "leaks"
+  ],
+  "pitch": "Spend thirty days on purpose instead of by accident. That's the Stoic Reset. Day one is tonight.",
+  "hookSet": "hard-2"
+ },
+ {
+  "id": "long_enough_to_use",
+  "author": "Seneca",
+  "citation": "Of the Shortness of Life 2, trans. Aubrey Stewart",
+  "quote": "Life is long enough, if you know how to use it.",
+  "hook": "No time for what matters?",
+  "theme": "time",
+  "description": "Always feel like there are not enough hours for the things that matter?\n\nSeneca saw that life is long enough when it is used well. It feels short when it is handed out in scraps to whoever asks first.\n\nPick the one thing that matters most this week and give it the first hour of tomorrow.",
+  "question": "What deserves the first hour of your day: work you owe, or work you want?",
+  "visuals": [
+   "man thinking",
+   "still:ancient roman man carrying jars through a busy harbour crowd at noon",
+   "clouds moving",
+   "waves rocks",
+   "man walking",
+   "mountain",
+   "water river",
+   "sunrise"
+  ],
+  "scenes": [
+   "{man} carrying jars of olive oil through a busy harbour at noon, pulled in three directions by shouting merchants, hard overcast light",
+   "Close-up of a hand pouring water from a bronze jug into a clay cup, steady stream, soft window light",
+   "{seneca} sitting on a stone step in a quiet courtyard, unrolling a scroll, soft morning light through a doorway",
+   "{man} planting an olive sapling on a terraced hillside, sleeves rolled, sun climbing",
+   "{man} sharing bread with an old friend at a wooden table, laughing, warm oil lamp glow",
+   "{man} looking at a long road stretching toward golden hills, calm and unhurried, sunrise"
+  ],
+  "scenes_emotional": [
+   "Extreme close-up of {man}'s face, anguish and exhaustion as he is jostled in a harbour crowd, hard overcast noon light and a rim light",
+   "Close-up of {man}'s hand pouring water from a bronze jug into a clay cup, steady stream, window light",
+   "Close-up of {seneca}'s eyes, kind and amused, soft doorway light",
+   "Tiny {man} planting a sapling on a vast terraced hillside under a huge sunrise sky, golden sun",
+   "Close-up of {man}'s face laughing with a friend over bread, warm oil lamp glow",
+   "{man} walking toward golden hills at sunrise, arms loose, peace in his stride"
+  ],
+  "explain": "You probably have more time than you feel you do. It only seems short when every hour goes to whoever asks first. Give the first hour of tomorrow to the one thing that matters.",
+  "explain_red": [
+   "matters"
+  ],
+  "pitch": "Thirty days of choosing where your hours go. That's the Stoic Reset. Day one is tonight.",
+  "hookSet": "hard-2"
+ },
+ {
+  "id": "distribute_his_life",
+  "author": "Seneca",
+  "citation": "Of the Shortness of Life 3, trans. Aubrey Stewart",
+  "quote": "You cannot find any one who wants to distribute his money; yet among how many people does every one distribute his life?",
+  "hook": "Giving your hours to everyone else?",
+  "theme": "time",
+  "description": "Do your days belong to everyone but you?\n\nSeneca noticed that people guard their money fiercely, yet hand out their hours to anyone who asks. Wanting to help is a good thing. It just costs more than it looks.\n\nBefore you agree to the next favour, ask yourself: would I pay money for this?",
+  "question": "Who got most of your hours this week: you, or everyone else?",
+  "visuals": [
+   "man thinking",
+   "still:ancient roman man surrounded by people pulling at his sleeves on a busy street",
+   "clouds moving",
+   "waves rocks",
+   "man walking",
+   "mountain",
+   "water river",
+   "sunrise"
+  ],
+  "scenes": [
+   "{man} at a crowded doorway at noon handing out coins and bread to a line of eager hands, looking exhausted, overcast light",
+   "Close-up of a leather purse of bronze coins held tightly in a fist, hard window light",
+   "{man} surrounded by three friends all pulling his sleeves at once on a busy street, hard noon sun",
+   "{seneca} sitting calmly in a stone courtyard holding up a single bronze coin to the sun, thoughtful, warm afternoon light",
+   "{man} closing a wooden door on a noisy street, sunlight spilling across a quiet room floor",
+   "{man} sitting in a sunlit courtyard with a clay cup of water, shoulders relaxed, smiling, golden hour"
+  ],
+  "scenes_emotional": [
+   "Extreme close-up of {man}'s face, anguish in his worn face as hands tug at him from every side, hard overcast noon light and a rim light",
+   "Close-up of a fist clenched around bronze coins, hard window light",
+   "Close-up of {man}'s eyes, tired and searching, hard noon sun",
+   "Tiny {man} in the middle of a vast crowded forum, hard noon sun",
+   "Close-up of {man}'s hand closing a wooden door, soft window light",
+   "Close-up of {man}'s face breaking into a relieved smile in a quiet courtyard, golden hour"
+  ],
+  "explain": "People guard their money but give their hours to anyone who asks. Helping is good, yet time is the one thing you cannot earn back. Before you say yes, ask what it costs.",
+  "explain_red": [
+   "hours"
+  ],
+  "pitch": "Thirty days of spending your hours on purpose. That's the Stoic Reset. Day one is tonight.",
+  "hookSet": "hard-2"
+ },
+ {
+  "id": "postponement_waste",
+  "author": "Seneca",
+  "citation": "Of the Shortness of Life 9, trans. Aubrey Stewart",
+  "quote": "Postponement is the greatest waste of life: it wrings day after day from us, and takes away the present by promising something hereafter.",
+  "hook": "Saving it for later?",
+  "theme": "discipline",
+  "description": "Keep telling yourself you will start once things calm down?\n\nSeneca said postponement is the greatest waste of life, because it trades today for a promise. Putting things off is human, and it is fixable.\n\nPick one small step you can finish in ten minutes, and do it before tonight is over.",
+  "question": "What have you been saving for later that you could start in ten minutes?",
+  "visuals": [
+   "man thinking",
+   "still:ancient roman man staring at an unfinished wooden bowl at dusk",
+   "clouds moving",
+   "waves rocks",
+   "man walking",
+   "mountain",
+   "water river",
+   "sunrise"
+  ],
+  "scenes": [
+   "{man} sitting at a stone table at dusk with an unfinished wooden bowl and a chisel, staring out of an open window, last sunset light",
+   "Close-up of the unfinished bowl with curls of wood shavings on the table, warm oil lamp glow",
+   "{seneca} leaning in the doorway at golden hour, one hand pointing at the setting sun, calm",
+   "{man} picking up the chisel, the first shaving curling away, sun through the window",
+   "Close-up of {man}'s hands carving, shavings falling, warm lamplight",
+   "{man} holding up the finished bowl at sunrise, smiling, golden light"
+  ],
+  "scenes_emotional": [
+   "Extreme close-up of {man}'s face, restless and haunted by the fading sunset, hard sunset light from one side and a rim light",
+   "Close-up of {man}'s eyes drifting from the unfinished bowl to the window, dusk light",
+   "Close-up of {seneca}'s calm eyes, golden doorway light",
+   "Close-up of {man}'s hand lifting a chisel, resolve in his grip, oil lamp light",
+   "Close-up of {man}'s face lit by an oil lamp, resolve in his eyes as shavings fall",
+   "{man} holding the finished bowl up to the sunrise, arms open, golden light"
+  ],
+  "explain": "Later feels safe, but it quietly takes today from you. You are not lazy, you are waiting for a calm that never comes. Pick one ten-minute step and do it before bed.",
+  "explain_red": [
+   "later"
+  ],
+  "pitch": "Thirty days of starting instead of waiting. That's the Stoic Reset. Day one is tonight.",
+  "hookSet": "hard-2"
+ },
+ {
+  "id": "live_now_straightway",
+  "author": "Seneca",
+  "citation": "Of the Shortness of Life 9, trans. Aubrey Stewart",
+  "quote": "Everything future is uncertain: live now straightway.",
+  "hook": "Losing today to worry about tomorrow?",
+  "theme": "fear",
+  "description": "Lying awake going over everything that could go wrong tomorrow?\n\nSeneca pointed out that everything in the future is uncertain, so the only thing you can actually touch is today. Worrying is not a failure. It is a mind trying to protect you.\n\nTonight, pick the one thing you can do about tomorrow, do it, and leave the rest alone.",
+  "question": "What is one thing you can do tonight that tomorrow's you will thank you for?",
+  "visuals": [
+   "man thinking",
+   "still:ancient roman man lying awake in a dark room beside a flickering oil lamp",
+   "clouds moving",
+   "waves rocks",
+   "man walking",
+   "mountain",
+   "water river",
+   "sunrise"
+  ],
+  "scenes": [
+   "{man} lying awake on a straw bed in a dark room, eyes open, a single oil lamp flickering beside him",
+   "Close-up of a small flame trembling in a clay oil lamp, warm glow",
+   "{man} standing at a window at dusk looking at distant hills in haze, hand on the stone sill, sunset light",
+   "{seneca} beside him at the window, pointing at the glowing oil lamp on the table, warm lamp light",
+   "{man} sitting at a wooden table eating bread and olives, savouring it, warm lamplight",
+   "{man} walking a path at sunrise, breathing deeply, golden light"
+  ],
+  "scenes_emotional": [
+   "Extreme close-up of {man}'s face on a pillow, dread in his open eyes, flickering oil lamp light from one side and a rim light",
+   "Close-up of {man}'s eyes reflecting a small oil lamp flame, dread softening",
+   "Tiny {man} at a vast window at dusk, hills in haze beyond, sunset light",
+   "Close-up of {seneca}'s kind face in warm oil lamp light, calm",
+   "Close-up of {man}'s face tasting bread, a small smile, warm lamplight",
+   "{man} striding onto a hilltop at sunrise, arms wide, golden light"
+  ],
+  "explain": "You cannot plan your way to certainty, and worrying about tomorrow steals tonight too. Do the one thing within your reach right now and let the rest wait for its turn.",
+  "explain_red": [
+   "worrying"
+  ],
+  "pitch": "Thirty days of living in the day you actually have. That's the Stoic Reset. Day one is tonight.",
+  "hookSet": "hard-2"
+ },
+ {
+  "id": "anger_affects_our_sanity",
+  "author": "Seneca",
+  "citation": "Of Anger 3.1, trans. Aubrey Stewart",
+  "quote": "Other vices affect our judgment, anger affects our sanity: others come in mild attacks and grow unnoticed, but men's minds plunge abruptly into anger.",
+  "hook": "Snap before you can think?",
+  "theme": "anger",
+  "description": "Ever lose your temper before you even knew it was coming?\n\nSeneca noticed that most faults creep up slowly, but anger hits all at once and the mind goes under. That is how fast it is for everyone, so it is nothing to be ashamed of.\n\nNext time you feel heat rising, stop talking, breathe out slowly, and answer in a minute.",
+  "question": "When anger hits you, what is the first thing you could do differently?",
+  "visuals": [
+   "man angry",
+   "still:ancient roman man gripping a table edge in a torchlit room during an argument",
+   "clouds moving",
+   "waves rocks",
+   "man walking",
+   "mountain",
+   "water river",
+   "sunrise"
+  ],
+  "scenes": [
+   "{man} gripping the edge of a wooden table in a torchlit room, jaw clenched, an argument raging, torchlight flickering",
+   "Close-up of a clay cup of water shaking in {man}'s hand, torchlight",
+   "{man} stepping out onto a quiet stone terrace at dusk, breathing slowly, cool sunset light",
+   "{seneca} resting beside him at the terrace wall, calm, watching the sky, soft dusk light",
+   "Close-up of a bronze bowl of water settling to stillness, ripples fading, window light",
+   "{man} walking back inside at dawn, shoulders relaxed, golden light"
+  ],
+  "scenes_emotional": [
+   "Extreme close-up of {man}'s face, rage in his clenched jaw and burning eyes, hard torchlight from one side and a rim light",
+   "Close-up of {man}'s clenched fist slowly opening, torchlight",
+   "Close-up of {man}'s face as a long slow breath leaves him, cool dusk light",
+   "Tiny {man} on a vast empty terrace under a huge dusk sky, golden hour",
+   "Close-up of {man}'s eyes softening into calm, soft dusk light",
+   "{man} walking toward the dawn, a calm half-smile, golden sunrise"
+  ],
+  "explain": "Anger arrives all at once, so give it a pause. You do not owe anyone an answer while you are boiling. Breathe out, step away, and come back when the heat has drained.",
+  "explain_red": [
+   "pause"
+  ],
+  "pitch": "Thirty days of choosing your response. That's the Stoic Reset. Day one is tonight.",
+  "hookSet": "hard-2"
+ },
+ {
+  "id": "pardon_the_whole_mass",
+  "author": "Seneca",
+  "citation": "Of Anger 2.10, trans. Aubrey Stewart",
+  "quote": "To avoid being angry with individuals, you must pardon the whole mass, you must grant forgiveness to the entire human race.",
+  "hook": "Everyone getting on your nerves?",
+  "theme": "anger",
+  "description": "Does it feel like everyone is testing your patience today?\n\nSeneca's point: every person slips, because every person is human. Seeing that does not excuse what they did. It spares you the fire in your chest.\n\nPick one person who irritated you today and give them the benefit of the doubt.",
+  "question": "Who could you forgive tonight just to give yourself some peace?",
+  "visuals": [
+   "man angry",
+   "still:ancient roman man jostled in a loud crowded street at noon",
+   "clouds moving",
+   "waves rocks",
+   "man walking",
+   "mountain",
+   "water river",
+   "sunrise"
+  ],
+  "scenes": [
+   "{man} walking through a loud crowded street at noon, jostled by passers-by, jaw tight, hard overcast light",
+   "A stranger's elbow knocking {man}'s basket of figs, figs scattering across the stones, noon sun",
+   "{man} pausing in the street to take a slow breath, eyes closed, sunlight on his face",
+   "{seneca} and {man} sitting on a stone bench in a plaza at golden hour, gesturing kindly toward the crowd, warm light",
+   "An old fruit seller handing {man} a fig with a gap-toothed smile, warm afternoon sun",
+   "{man} walking home down a quiet lane, relaxed and smiling, sunset"
+  ],
+  "scenes_emotional": [
+   "Extreme close-up of {man}'s face, fury building behind clenched teeth in a crowded street, hard overcast noon light and a rim light",
+   "Close-up of {man}'s hand catching a falling fig, noon sun",
+   "Close-up of {man}'s eyes closing as he breathes out, sunlight on his face",
+   "Close-up of {seneca}'s warm gaze, calm and forgiving, golden hour",
+   "Close-up of {man}'s face breaking into a relieved laugh, afternoon sun",
+   "{man} walking home at sunset, arms loose, peace in his stride"
+  ],
+  "explain": "Everyone slips, because everyone is human, you included. Forgiving people does not say what they did was fine. It stops you carrying their mistake around all day.",
+  "explain_red": [
+   "Forgiving"
+  ],
+  "pitch": "Thirty days of letting go of what you were never meant to carry. That's the Stoic Reset. Day one is tonight.",
+  "hookSet": "hard-2"
+ },
+ {
+  "id": "great_mind_does_not_feel_it",
+  "author": "Seneca",
+  "citation": "Of Anger 3.5, trans. Aubrey Stewart",
+  "quote": "The truly great mind, which takes a true estimate of its own value, does not revenge an insult because it does not feel it.",
+  "hook": "Can't shake what they said?",
+  "theme": "ego",
+  "description": "Still replaying what someone said about you?\n\nSeneca wrote that a mind that knows its own worth does not need to hit back, because the insult barely lands. Being stung does not make you weak. It makes you human, and this can be practised.\n\nTonight, say in one sentence what you are worth to yourself, and let their words go.",
+  "question": "What do you know about yourself that their words cannot change?",
+  "visuals": [
+   "man thinking",
+   "still:ancient roman man stopped mid-stride in a busy forum while two men laugh behind him",
+   "clouds moving",
+   "waves rocks",
+   "man walking",
+   "mountain",
+   "water river",
+   "sunrise"
+  ],
+  "scenes": [
+   "{man} stopped mid-stride in a busy forum at noon, face stung, as two men laugh behind him, hard overcast light",
+   "Close-up of {man}'s jaw tightening, hard noon sun",
+   "{seneca} walking beside him under a stone colonnade, calm, shafts of late sun",
+   "{man} standing tall with shoulders back before a high stone wall at golden hour, steady and strong",
+   "Close-up of {man}'s face lifting, a quiet smile, sunset light",
+   "{man} walking on across the forum, steady and unhurried, golden hour"
+  ],
+  "scenes_emotional": [
+   "Extreme close-up of {man}'s face, shame flushing his cheeks as laughter sounds behind him, hard noon light from one side and a rim light",
+   "Close-up of {man}'s eyes filling with tears, hard noon light",
+   "Close-up of {man}'s hand pressed to his chest, a steadying breath, soft doorway light",
+   "Tiny {man} standing tall in a vast forum under a huge sky, golden hour sun",
+   "Close-up of {seneca}'s kind eyes, warm colonnade sunlight",
+   "Close-up of {man}'s face lifting into a calm smile, sunset light"
+  ],
+  "explain": "When you know your own worth, an insult has less to grab. Being stung is human, not weak. Name one thing you know is true about yourself, and let their words slide off.",
+  "explain_red": [
+   "worth"
+  ],
+  "pitch": "Thirty days of building a self that insults slide off. That's the Stoic Reset. Day one is tonight.",
+  "hookSet": "hard-2"
+ },
+ {
+  "id": "anger_and_the_judgment_seat",
+  "author": "Seneca",
+  "citation": "Of Anger 3.36, trans. Aubrey Stewart",
+  "quote": "Anger will cease, and become more gentle, if it knows that every day it will have to appear before the judgment seat.",
+  "hook": "Short fuse lately?",
+  "theme": "anger",
+  "description": "Short fuse lately, snapping at people you care about?\n\nSeneca's habit: every night, review the day and ask where you lost your temper. Anger softens when it knows it will be asked to explain itself. This is not punishment. It is a quiet five minutes.\n\nTonight, name one moment you lost your cool and one thing you will try next time.",
+  "question": "What could you say to calm yourself in the moment you usually snap?",
+  "visuals": [
+   "man angry",
+   "still:ancient roman man sitting on a straw bed at night beside an oil lamp, thinking over his day",
+   "clouds moving",
+   "waves rocks",
+   "man walking",
+   "mountain",
+   "water river",
+   "sunrise"
+  ],
+  "scenes": [
+   "{man} sitting on the edge of a straw bed at night, elbows on knees, replaying the day, a single oil lamp glowing",
+   "{seneca} sitting at a stone table by an oil lamp, quietly looking back over his day, warm lamplight",
+   "Close-up of a flame steadying in a clay oil lamp, warm glow",
+   "{man} resting a hand on his chest, breathing slowly, oil lamp light",
+   "{man} sleeping peacefully on a straw bed, moonlight through the window",
+   "{man} waking at dawn and stretching, golden sunrise through the window"
+  ],
+  "scenes_emotional": [
+   "Extreme close-up of {man}'s face, shame and weariness in his downcast eyes, flickering oil lamp light from one side and a rim light",
+   "Close-up of {man}'s hand pressed to his chest, oil lamp glow",
+   "Close-up of {seneca}'s steady and patient eyes, soft warm lamplight",
+   "Close-up of a lamp flame steadying, reflected in {man}'s calm eyes",
+   "Close-up of {man}'s face asleep, peace on it, moonlight through the window",
+   "{man} stepping out into the dawn, arms wide, golden sunrise"
+  ],
+  "explain": "Review your day each night: where did you snap, and why? Anger softens when it knows it must explain itself. Be kind in the review. The goal is a calmer tomorrow.",
+  "explain_red": [
+   "review"
+  ],
+  "pitch": "Thirty days of ending each day calmer than it began. That's the Stoic Reset. Day one is tonight.",
+  "hookSet": "hard-2"
+ },
+ {
+  "id": "no_man_knows_less_of_living",
+  "author": "Seneca",
+  "citation": "Of the Shortness of Life 7, trans. Aubrey Stewart",
+  "quote": "No man knows less about living than a business man: there is nothing about which it is more difficult to gain knowledge.",
+  "hook": "Busy, but is it living?",
+  "theme": "time",
+  "description": "Busy from morning to night and still feel like you are missing your own life?\n\nSeneca said the always-occupied man knows least about living, because living takes attention and being busy spends it all elsewhere. You are not failing. You are simply full.\n\nTomorrow, leave ten minutes empty on purpose and see what you notice.",
+  "question": "If you cleared one task from tomorrow, what would you do with the time?",
+  "visuals": [
+   "man walking",
+   "still:ancient roman man hurrying through a crowded market with arms full of jars",
+   "clouds moving",
+   "waves rocks",
+   "man walking",
+   "mountain",
+   "water river",
+   "sunrise"
+  ],
+  "scenes": [
+   "{man} hurrying through a market at noon with arms full of clay jars, brow sweating, hard overcast light",
+   "Close-up of a market table crowded with scrolls, jugs and bronze weights, noon sun",
+   "{man} rushing past a fig tree heavy with ripe fruit, eyes fixed on the road ahead, noon sun",
+   "{seneca} sitting under that tree, offering a fig, kindly, dappled sunlight",
+   "{man} slowing and tasting the fig, eyes closed, dappled sun",
+   "{man} and {seneca} sitting in the shade watching the world pass, relaxed, golden hour"
+  ],
+  "scenes_emotional": [
+   "Extreme close-up of {man}'s face, anguish in his straining eyes as he rushes, hard noon light from one side and a rim light",
+   "Close-up of {man}'s hands overflowing with clay jars, noon sun",
+   "Close-up of {man}'s eyes catching a ripe fig on a branch, dappled sun",
+   "Close-up of {seneca}'s smiling eyes under the fig tree, dappled sun",
+   "Close-up of {man}'s face tasting the fig, wonder dawning, dappled sun",
+   "Tiny {man} and {seneca} resting under a huge tree, golden hour"
+  ],
+  "explain": "A packed day is not the same as a lived one. Living takes attention, and being busy spends yours on everything else. Leave ten minutes empty tomorrow and see what you notice.",
+  "explain_red": [
+   "attention"
+  ],
+  "pitch": "Thirty days of making room to live. That's the Stoic Reset. Day one is tonight.",
+  "hookSet": "hard-2"
  }
 ]

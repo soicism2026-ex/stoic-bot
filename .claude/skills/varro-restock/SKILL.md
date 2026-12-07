@@ -40,3 +40,5 @@ once; everything below is the shift.
    varro-<slug> --create-json '{...}'` (an open ask card). Reply with the log line and stop.
 
 **Emotional shots (owner 2026-11-25, live from 2026-11-26):** every new quote also gets `scenes_emotional` (after `scenes`; docs/scene_writing.md rule 8): the same 6-8 beats, shot 1 a close-up of a named person's face with one clear emotion, then eyes, hands, the turn and the release. `shelf.py check` validates it.
+
+**Seneca's dialogues (owner 2026-12-07):** `data/sources/seneca_stewart_dialogues.txt` (Aubrey Stewart: *Of Anger* books 1-3, *Of the Shortness of Life*) is a source like the Letters: mine it for lines that answer the hard-hook problems (anger, putting off, wasted time, worry, what others think); cite "Of Anger 3.36, trans. Aubrey Stewart" or "Of the Shortness of Life 3, trans. Aubrey Stewart"; `hookSet: "hard-2"` marks the 2026-12-07 batch. Never Musonius Rufus or a modern book.

@@ -60,7 +60,9 @@ THEMES = {"discipline", "control", "resilience", "time", "fear", "desire", "ange
           "mortality", "ego", "friendship", "adversity", "duty"}
 CITATION = {
     "Marcus Aurelius": re.compile(r"^Meditations \d{1,2}\.\d{1,3}, trans\. George Long$"),
-    "Seneca": re.compile(r"^Moral Letters \d{1,3}, trans\. Richard M\. Gummere$"),
+    "Seneca": re.compile(r"^(?:Moral Letters \d{1,3}, trans\. Richard M\. Gummere"
+                         r"|Of Anger [123]\.\d{1,2}, trans\. Aubrey Stewart"
+                         r"|Of the Shortness of Life \d{1,2}, trans\. Aubrey Stewart)$"),
     "Epictetus": re.compile(r"^(?:Discourses [IV]{1,3}\.\d{1,2}|Enchiridion \d{1,2}), "
                             r"trans\. George Long$"),
 }
@@ -341,6 +343,8 @@ def problems(q: dict, bank: list[dict], rows: list[dict], batch_ids: set | None 
     if not CITATION[q["author"]].match(q["citation"] or ""):
         out.append("citation format, e.g. 'Meditations 4.24, trans. George Long', "
                    "'Moral Letters 28, trans. Richard M. Gummere', "
+                   "'Of Anger 3.36, trans. Aubrey Stewart', "
+                   "'Of the Shortness of Life 3, trans. Aubrey Stewart', "
                    "'Discourses II.1, trans. George Long' or 'Enchiridion 5, trans. George Long'")
     if vq.check(q["quote"], q["author"]) != "ok":
         out.append("quote is not word for word in the source text")

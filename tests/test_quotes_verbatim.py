@@ -49,7 +49,8 @@ def test_the_checker_catches_a_real_misquote():
 
 
 def test_sources_are_present():
-    for f in ("marcus_long.txt", "seneca_gummere.txt", "epictetus_long.txt"):
+    for f in ("marcus_long.txt", "seneca_gummere.txt", "epictetus_long.txt",
+              "seneca_stewart_dialogues.txt"):
         assert (ROOT / "data" / "sources" / f).stat().st_size > 200_000, f
 
 
@@ -92,3 +93,52 @@ def test_citations_survive_footnote_markers_and_a_missing_chapter_heading():
     # neighbours unchanged
     assert v.source_location("Every habit and faculty is maintained and increased by the "
                              "corresponding actions", "Epictetus") == "Discourses II.18"
+
+
+# Seneca's Dialogues, Aubrey Stewart 1889 (Project Gutenberg #64576, stripped).
+SHORT = ("We do not receive a short life, but we make it a short one, and we are "
+         "not poor in days, but wasteful of them.")
+ANGER = ("Anger will cease, and become more gentle, if it knows that every day it "
+         "will have to appear before the judgment seat.")
+
+
+def test_dialogues_source_is_stripped_of_the_gutenberg_wrapper():
+    t = (ROOT / "data" / "sources" / "seneca_stewart_dialogues.txt").read_text(encoding="utf-8")
+    assert "Project Gutenberg" not in t and "START OF" not in t and "END OF" not in t
+    assert t.lstrip().startswith("THE FIRST BOOK OF THE DIALOGUES")
+
+
+def test_the_validator_accepts_a_dialogues_line_with_its_citation():
+    assert v.check(SHORT, "Seneca") == "ok"
+    assert v.check(ANGER, "Seneca") == "ok"
+    assert v.source_location(SHORT, "Seneca") == "Of the Shortness of Life 1"
+    assert v.source_location(ANGER, "Seneca") == "Of Anger 3.36"
+    # a line that straddles a page number "{289}" is still found and located
+    assert v.source_location("life is long enough to carry out the most important "
+                             "projects: we have an ample portion", "Seneca") == "Of the Shortness of Life 1"
+    assert v.check_citation(SHORT, "Seneca", "Of the Shortness of Life 1, trans. Aubrey Stewart") == "ok"
+    assert v.check_citation(ANGER, "Seneca", "Of Anger 3.36, trans. Aubrey Stewart") == "ok"
+    # Book I and II chapter 1 carry no numeral in the source, later ones count on from it
+    assert v.source_location("The greatest remedy for anger is delay.", "Seneca") == "Of Anger 2.29"
+    assert v.source_location("Life is long enough, if you know how to use it.", "Seneca") == "Of the Shortness of Life 2"
+
+
+def test_the_validator_rejects_an_altered_word_or_a_wrong_chapter():
+    assert v.check(SHORT.replace("wasteful", "careless"), "Seneca") == "MISSING"
+    assert v.check(ANGER.replace("gentle", "gentler"), "Seneca") == "MISSING"
+    assert v.check_citation(SHORT, "Seneca", "Of the Shortness of Life 2, trans. Aubrey Stewart") == "WRONG (source: Of the Shortness of Life 1)"
+    assert v.check_citation(ANGER, "Seneca", "Of Anger 3.35, trans. Aubrey Stewart") == "WRONG (source: Of Anger 3.36)"
+    assert v.check_citation(ANGER, "Seneca", "Of Anger 2.36, trans. Aubrey Stewart") == "WRONG (source: Of Anger 3.36)"
+    # a Letters quote cited as a dialogue is wrong too; the Letters still check as before
+    burdens = "lay aside the burdens of the mind"
+    assert v.check_citation(burdens, "Seneca", "Of Anger 3.1, trans. Aubrey Stewart") == "WRONG (source: 28)"
+
+
+def test_shelf_accepts_the_dialogue_citation_formats_only_as_written():
+    import shelf
+    ok = ["Of Anger 3.36, trans. Aubrey Stewart", "Of the Shortness of Life 3, trans. Aubrey Stewart",
+          "Moral Letters 12, trans. Richard M. Gummere"]
+    bad = ["Of Anger 36, trans. Aubrey Stewart", "Of Anger 3.36", "Of Anger 4.1, trans. Aubrey Stewart",
+           "Seneca, Of Anger 3.36, trans. Aubrey Stewart", "Of Anger 3.36, trans. Richard M. Gummere"]
+    assert all(shelf.CITATION["Seneca"].match(c) for c in ok)
+    assert not any(shelf.CITATION["Seneca"].match(c) for c in bad)
