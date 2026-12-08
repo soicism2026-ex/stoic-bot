@@ -1,54 +1,39 @@
 {
  "audience": {
-  "pulled_on": "2026-12-07",
+  "pulled_on": "2026-12-08",
   "window": [
-   "2026-11-09",
-   "2026-12-07"
+   "2026-11-10",
+   "2026-12-08"
   ],
   "countries": [
    {
     "key": "US",
-    "views": 5712,
-    "share": 0.689
+    "views": 5471,
+    "share": 0.701
    },
    {
     "key": "IN",
-    "views": 1259,
-    "share": 0.152
+    "views": 1341,
+    "share": 0.172
    },
    {
     "key": "CA",
-    "views": 448,
-    "share": 0.054
+    "views": 387,
+    "share": 0.05
    },
    {
     "key": "GB",
-    "views": 313,
-    "share": 0.038
+    "views": 247,
+    "share": 0.032
    },
    {
     "key": "DE",
-    "views": 134,
-    "share": 0.016
-   },
-   {
-    "key": "ZA",
-    "views": 89,
-    "share": 0.011
-   },
-   {
-    "key": "PH",
-    "views": 85,
-    "share": 0.01
+    "views": 91,
+    "share": 0.012
    },
    {
     "key": "AU",
-    "views": 81,
-    "share": 0.01
-   },
-   {
-    "key": "PL",
-    "views": 59,
+    "views": 51,
     "share": 0.007
    },
    {
@@ -57,9 +42,24 @@
     "share": 0.006
    },
    {
+    "key": "PH",
+    "views": 40,
+    "share": 0.005
+   },
+   {
+    "key": "ZA",
+    "views": 40,
+    "share": 0.005
+   },
+   {
     "key": "IT",
     "views": 38,
     "share": 0.005
+   },
+   {
+    "key": "PL",
+    "views": 29,
+    "share": 0.004
    },
    {
     "key": "FI",
@@ -70,37 +70,37 @@
   "sources": [
    {
     "key": "SHORTS",
-    "views": 12284,
-    "share": 0.914
+    "views": 12014,
+    "share": 0.915
    },
    {
     "key": "YT_SEARCH",
-    "views": 608,
-    "share": 0.045
+    "views": 615,
+    "share": 0.047
    },
    {
     "key": "YT_CHANNEL",
-    "views": 234,
-    "share": 0.017
+    "views": 233,
+    "share": 0.018
    },
    {
     "key": "YT_OTHER_PAGE",
-    "views": 221,
-    "share": 0.016
+    "views": 180,
+    "share": 0.014
    },
    {
     "key": "EXT_URL",
-    "views": 40,
+    "views": 36,
     "share": 0.003
    },
    {
     "key": "SUBSCRIBER",
-    "views": 31,
+    "views": 28,
     "share": 0.002
    },
    {
     "key": "PLAYLIST",
-    "views": 12,
+    "views": 13,
     "share": 0.001
    },
    {
@@ -117,22 +117,17 @@
     "key": "NO_LINK_OTHER",
     "views": 1,
     "share": 0.0
-   },
-   {
-    "key": "SOUND_PAGE",
-    "views": 1,
-    "share": 0.0
    }
   ],
   "subscribed": [
    {
     "key": "UNSUBSCRIBED",
-    "views": 13005,
+    "views": 12705,
     "share": 0.968
    },
    {
     "key": "SUBSCRIBED",
-    "views": 435,
+    "views": 423,
     "share": 0.032
    }
   ],
@@ -140,134 +135,134 @@
    {
     "key": "stoic patience exercises",
     "views": 5,
-    "share": 0.088
+    "share": 0.082
    },
    {
     "key": "beautiful quotes",
     "views": 4,
-    "share": 0.07
+    "share": 0.066
+   },
+   {
+    "key": "backrooms music",
+    "views": 3,
+    "share": 0.049
    },
    {
     "key": "epictetus quotes",
     "views": 3,
-    "share": 0.053
+    "share": 0.049
    },
    {
     "key": "shinchan edit",
     "views": 3,
-    "share": 0.053
+    "share": 0.049
    },
    {
     "key": "shorts",
     "views": 3,
-    "share": 0.053
+    "share": 0.049
+   },
+   {
+    "key": "stoic discipline shorts",
+    "views": 3,
+    "share": 0.049
+   },
+   {
+    "key": "stoic journal",
+    "views": 3,
+    "share": 0.049
    },
    {
     "key": "ai terbaik",
     "views": 2,
-    "share": 0.035
+    "share": 0.033
    },
    {
     "key": "burberry london",
     "views": 2,
-    "share": 0.035
+    "share": 0.033
    },
    {
     "key": "duang with you",
     "views": 2,
-    "share": 0.035
-   },
-   {
-    "key": "everything you're scared to lose was never yours",
-    "views": 2,
-    "share": 0.035
+    "share": 0.033
    },
    {
     "key": "forget stoicism try rocky",
     "views": 2,
-    "share": 0.035
+    "share": 0.033
    },
    {
     "key": "hard times motivation",
     "views": 2,
-    "share": 0.035
+    "share": 0.033
    },
    {
     "key": "hindi animals",
     "views": 2,
-    "share": 0.035
+    "share": 0.033
    },
    {
     "key": "marcus aurelius",
     "views": 2,
-    "share": 0.035
+    "share": 0.033
    },
    {
     "key": "mumbai marine drive",
     "views": 2,
-    "share": 0.035
+    "share": 0.033
    },
    {
     "key": "princess diana death reaction",
     "views": 2,
-    "share": 0.035
+    "share": 0.033
    },
    {
     "key": "stoic ben",
     "views": 2,
-    "share": 0.035
+    "share": 0.033
    },
    {
     "key": "stoic dre",
     "views": 2,
-    "share": 0.035
+    "share": 0.033
    },
    {
     "key": "stoic emotional control",
     "views": 2,
-    "share": 0.035
-   },
-   {
-    "key": "stoic journal",
-    "views": 2,
-    "share": 0.035
+    "share": 0.033
    },
    {
     "key": "stoic motivation",
     "views": 2,
-    "share": 0.035
+    "share": 0.033
    },
    {
     "key": "stoic poems",
     "views": 2,
-    "share": 0.035
+    "share": 0.033
    },
    {
     "key": "stoicism for self-control",
     "views": 2,
-    "share": 0.035
+    "share": 0.033
    },
    {
     "key": "the wire",
     "views": 2,
-    "share": 0.035
+    "share": 0.033
    },
    {
     "key": "warhammer 40k dark angels",
     "views": 2,
-    "share": 0.035
-   },
-   {
-    "key": "abo desire",
-    "views": 1,
-    "share": 0.018
+    "share": 0.033
    }
   ],
   "searchTermsAllTime": [
    {
     "key": "stoicism",
     "views": 61,
-    "share": 0.237
+    "share": 0.236
    },
    {
     "key": "marcus aurelius",
@@ -355,6 +350,11 @@
     "share": 0.019
    },
    {
+    "key": "stoic journal",
+    "views": 5,
+    "share": 0.019
+   },
+   {
     "key": "stoic man",
     "views": 5,
     "share": 0.019
@@ -383,26 +383,21 @@
     "key": "i'm good feeling alright",
     "views": 4,
     "share": 0.016
-   },
-   {
-    "key": "shorts",
-    "views": 4,
-    "share": 0.016
    }
   ]
  },
- "updated": "2026-12-07",
+ "updated": "2026-12-08",
  "source": "scripts/marketer.py (Cicero, free)",
  "funnel": {
-  "asOf": "2026-12-07",
-  "subscribers": 315,
-  "viewsPerDay": 513,
-  "viewsPerDayBefore": 197,
-  "subsPerDay": 3.0,
-  "subsPerDayBefore": 0.6,
-  "subsPer1kViews": 5.9,
-  "likesPer100Views": 5.3,
-  "viewsChange": 1.6
+  "asOf": "2026-12-08",
+  "subscribers": 318,
+  "viewsPerDay": 595,
+  "viewsPerDayBefore": 193,
+  "subsPerDay": 3.4,
+  "subsPerDayBefore": 0.4,
+  "subsPer1kViews": 5.8,
+  "likesPer100Views": 5.0,
+  "viewsChange": 2.08
  },
  "hours": [
   {
@@ -413,8 +408,8 @@
   },
   {
    "band": "04-07",
-   "posts": 29,
-   "lift": 1.01,
+   "posts": 30,
+   "lift": 1.03,
    "stalled": 5
   },
   {
@@ -425,9 +420,9 @@
   },
   {
    "band": "12-15",
-   "posts": 34,
+   "posts": 35,
    "lift": 0.66,
-   "stalled": 7
+   "stalled": 8
   },
   {
    "band": "16-19",
@@ -437,8 +432,8 @@
   },
   {
    "band": "20-23",
-   "posts": 54,
-   "lift": 0.83,
+   "posts": 55,
+   "lift": 0.81,
    "stalled": 10
   }
  ],
@@ -700,11 +695,11 @@
     "median": 237
    },
    "during": {
-    "shorts": 31,
-    "median": 57,
+    "shorts": 34,
+    "median": 67,
     "ends": "2026-12-23"
    },
-   "ratio": 0.24
+   "ratio": 0.28
   },
   {
    "id": "keep-old-hooks",
@@ -719,8 +714,8 @@
    "proposed": "2026-11-23",
    "result": "Withdrawn 2026-11-30: the paused-tie-in run did no better than the news-hook run, so a week more of it would not change the answer.",
    "before": {
-    "shorts": 37,
-    "median": 76
+    "shorts": 39,
+    "median": 95
    }
   },
   {
@@ -785,14 +780,14 @@
     ],
     "day1": {
      "set": {
-      "shorts": 0,
-      "median": null
+      "shorts": 1,
+      "median": 271
      },
      "others": {
-      "shorts": 0,
-      "median": null
+      "shorts": 2,
+      "median": 203
      },
-     "ratio": null
+     "ratio": 1.33
     },
     "day3": {
      "set": {
@@ -829,12 +824,13 @@
     "per1k": 4.39
    },
    "during": {
-    "days": 1,
-    "subs": null,
-    "views": null,
-    "per1k": null,
+    "days": 2,
+    "subs": 3,
+    "views": 687,
+    "per1k": 4.37,
     "ends": "2026-12-21"
-   }
+   },
+   "ratio": 1.0
   }
  ],
  "next": [],
@@ -847,14 +843,14 @@
    "start": "2027-01-01",
    "deadline": "2027-12-31",
    "started": false,
-   "daysLeft": 389,
+   "daysLeft": 388,
    "targets": [
     {
      "metric": "views",
      "target": 1000000,
      "have": 0,
      "pct": 0.0,
-     "pace": 542.2,
+     "pace": 542.8,
      "needed": 2739.7,
      "status": "starts",
      "onPace": false,
@@ -863,8 +859,8 @@
     {
      "metric": "subscribers",
      "target": 1000,
-     "have": 315,
-     "pct": 31.5,
+     "have": 318,
+     "pct": 31.8,
      "pace": 1.6,
      "needed": 1.8,
      "status": "behind",
@@ -880,7 +876,7 @@
        "target": 100000,
        "have": 0,
        "pct": 0.0,
-       "pace": 542.2,
+       "pace": 542.8,
        "needed": 1111.1,
        "status": "starts",
        "onPace": false,
@@ -889,8 +885,8 @@
       {
        "metric": "subscribers",
        "target": 450,
-       "have": 315,
-       "pct": 70.0,
+       "have": 318,
+       "pct": 70.67,
        "pace": 1.6,
        "needed": 1.2,
        "status": "on track",
@@ -908,7 +904,7 @@
        "target": 300000,
        "have": 0,
        "pct": 0.0,
-       "pace": 542.2,
+       "pace": 542.8,
        "needed": 1657.5,
        "status": "starts",
        "onPace": false,
@@ -917,8 +913,8 @@
       {
        "metric": "subscribers",
        "target": 600,
-       "have": 315,
-       "pct": 52.5,
+       "have": 318,
+       "pct": 53.0,
        "pace": 1.6,
        "needed": 1.4,
        "status": "on track",
@@ -936,7 +932,7 @@
        "target": 600000,
        "have": 0,
        "pct": 0.0,
-       "pace": 542.2,
+       "pace": 542.8,
        "needed": 2197.8,
        "status": "starts",
        "onPace": false,
@@ -945,8 +941,8 @@
       {
        "metric": "subscribers",
        "target": 800,
-       "have": 315,
-       "pct": 39.38,
+       "have": 318,
+       "pct": 39.75,
        "pace": 1.6,
        "needed": 1.6,
        "status": "behind",
@@ -964,7 +960,7 @@
        "target": 1000000,
        "have": 0,
        "pct": 0.0,
-       "pace": 542.2,
+       "pace": 542.8,
        "needed": 2739.7,
        "status": "starts",
        "onPace": false,
@@ -973,8 +969,8 @@
       {
        "metric": "subscribers",
        "target": 1000,
-       "have": 315,
-       "pct": 31.5,
+       "have": 318,
+       "pct": 31.8,
        "pace": 1.6,
        "needed": 1.8,
        "status": "behind",
@@ -993,7 +989,7 @@
       "target": 100000,
       "have": 0,
       "pct": 0.0,
-      "pace": 542.2,
+      "pace": 542.8,
       "needed": 1111.1,
       "status": "starts",
       "onPace": false,
@@ -1002,8 +998,8 @@
      {
       "metric": "subscribers",
       "target": 450,
-      "have": 315,
-      "pct": 70.0,
+      "have": 318,
+      "pct": 70.67,
       "pace": 1.6,
       "needed": 1.2,
       "status": "on track",
@@ -1016,5 +1012,5 @@
    "onTrack": false
   }
  },
- "note": "513 views a day (+160% on last week) · 3.0 new subscribers a day · goal: behind · testing: Do animated backgrounds bring more views than painted stills? (+2 more)"
+ "note": "595 views a day (+208% on last week) · 3.4 new subscribers a day · goal: behind · testing: Do animated backgrounds bring more views than painted stills? (+2 more)"
 }
