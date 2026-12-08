@@ -1,27 +1,27 @@
 {
- "forPost": 134,
- "airDay": "2026-12-08",
- "decidedAt": "2026-12-08T10:56:43Z",
+ "forPost": 135,
+ "airDay": "2026-12-09",
+ "decidedAt": "2026-12-08T19:19:43Z",
  "trend": {
-  "topic": "gta 6 update",
-  "score": 200.0,
+  "topic": "champions league schedule",
+  "score": 5000.0,
   "source": "google-trends",
   "headlines": [
-   "Did Rockstar Downgrade GTA 6's Visuals? We Put the Game to the Test",
-   "GTA VI Next Patch December 7: Why the Monday Date Is Unconfirmed",
-   "There Is No GTA 6 Graphics Downgrade, Tech Experts Say — It's Just Cloudy"
+   "Champions League predicted line-ups: Matchday 6 team news, injuries, suspensions",
+   "Rate My UCL Fantasy Team: Matchday 6",
+   "UCL Fantasy: Matchday 6 best captains"
   ]
  },
- "edit": "looks_do_not_last",
- "theme": "desire",
- "hook": "Chasing better graphics?",
- "punch": "graphics",
- "lead": "GTA 6's visuals spark debate",
- "question": "Do looks or gameplay matter?",
+ "edit": "see_your_strength",
+ "theme": "resilience",
+ "hook": "Feeling weak today?",
+ "punch": "weak",
+ "lead": "Champions League players",
+ "question": "Strength or skill?",
  "tags": [
-  "gta 6",
-  "graphics",
-  "gameplay"
+  "champions league",
+  "football",
+  "sports"
  ],
  "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
 }
