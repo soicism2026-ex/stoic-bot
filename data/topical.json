@@ -1,27 +1,27 @@
 {
- "forPost": 132,
+ "forPost": 133,
  "airDay": "2026-12-08",
- "decidedAt": "2026-12-07T20:33:17Z",
+ "decidedAt": "2026-12-08T04:08:56Z",
  "trend": {
-  "topic": "man overboard",
+  "topic": "dak prescott",
   "score": 5000.0,
   "source": "google-trends",
   "headlines": [
-   "Cruise Ship Circled for Over 18 Hours After Georgia Firefighter Leo Conlon Went Overboard, Passengers Claim",
-   "‘They waited like eight hours’: Wife questions cruise line after Georgia firefighter goes overboard",
-   "Wife of firefighter who went overboard on Caribbean cruise says she wants details about his final hours"
+   "Cowboys great Troy Aikman delivers a brutal reality check on Dak Prescott’s situation",
+   "As Cowboys squander another elite season from Dak Prescott, he's still their only postseason hope",
+   "Is Dak Prescott's Career Being Wasted in Dallas?"
   ]
  },
- "edit": "take_away_the_story",
- "theme": "anger",
- "hook": "Still fuming about the delay?",
- "punch": "fuming",
- "lead": "Man overboard incident sparks",
- "question": "Anger or calm?",
+ "edit": "who_can_compel_desire",
+ "theme": "desire",
+ "hook": "Forced to want him play?",
+ "punch": "Forced",
+ "lead": "Dak Prescott faces criticism",
+ "question": "Can others make you want?",
  "tags": [
-  "man overboard",
-  "cruise ship",
-  "delay"
+  "dak prescott",
+  "cowboys",
+  "nfl"
  ],
  "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
 }
