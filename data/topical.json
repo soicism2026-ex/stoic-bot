@@ -1,27 +1,27 @@
 {
- "forPost": 133,
+ "forPost": 134,
  "airDay": "2026-12-08",
- "decidedAt": "2026-12-08T04:08:56Z",
+ "decidedAt": "2026-12-08T10:56:43Z",
  "trend": {
-  "topic": "dak prescott",
-  "score": 5000.0,
+  "topic": "gta 6 update",
+  "score": 200.0,
   "source": "google-trends",
   "headlines": [
-   "Cowboys great Troy Aikman delivers a brutal reality check on Dak Prescott’s situation",
-   "As Cowboys squander another elite season from Dak Prescott, he's still their only postseason hope",
-   "Is Dak Prescott's Career Being Wasted in Dallas?"
+   "Did Rockstar Downgrade GTA 6's Visuals? We Put the Game to the Test",
+   "GTA VI Next Patch December 7: Why the Monday Date Is Unconfirmed",
+   "There Is No GTA 6 Graphics Downgrade, Tech Experts Say — It's Just Cloudy"
   ]
  },
- "edit": "who_can_compel_desire",
+ "edit": "looks_do_not_last",
  "theme": "desire",
- "hook": "Forced to want him play?",
- "punch": "Forced",
- "lead": "Dak Prescott faces criticism",
- "question": "Can others make you want?",
+ "hook": "Chasing better graphics?",
+ "punch": "graphics",
+ "lead": "GTA 6's visuals spark debate",
+ "question": "Do looks or gameplay matter?",
  "tags": [
-  "dak prescott",
-  "cowboys",
-  "nfl"
+  "gta 6",
+  "graphics",
+  "gameplay"
  ],
  "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
 }
