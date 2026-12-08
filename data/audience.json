@@ -1,53 +1,38 @@
 {
- "pulled_on": "2026-12-07",
+ "pulled_on": "2026-12-08",
  "window": [
-  "2026-11-09",
-  "2026-12-07"
+  "2026-11-10",
+  "2026-12-08"
  ],
  "countries": [
   {
    "key": "US",
-   "views": 5712,
-   "share": 0.689
+   "views": 5471,
+   "share": 0.701
   },
   {
    "key": "IN",
-   "views": 1259,
-   "share": 0.152
+   "views": 1341,
+   "share": 0.172
   },
   {
    "key": "CA",
-   "views": 448,
-   "share": 0.054
+   "views": 387,
+   "share": 0.05
   },
   {
    "key": "GB",
-   "views": 313,
-   "share": 0.038
+   "views": 247,
+   "share": 0.032
   },
   {
    "key": "DE",
-   "views": 134,
-   "share": 0.016
-  },
-  {
-   "key": "ZA",
-   "views": 89,
-   "share": 0.011
-  },
-  {
-   "key": "PH",
-   "views": 85,
-   "share": 0.01
+   "views": 91,
+   "share": 0.012
   },
   {
    "key": "AU",
-   "views": 81,
-   "share": 0.01
-  },
-  {
-   "key": "PL",
-   "views": 59,
+   "views": 51,
    "share": 0.007
   },
   {
@@ -56,9 +41,24 @@
    "share": 0.006
   },
   {
+   "key": "PH",
+   "views": 40,
+   "share": 0.005
+  },
+  {
+   "key": "ZA",
+   "views": 40,
+   "share": 0.005
+  },
+  {
    "key": "IT",
    "views": 38,
    "share": 0.005
+  },
+  {
+   "key": "PL",
+   "views": 29,
+   "share": 0.004
   },
   {
    "key": "FI",
@@ -69,37 +69,37 @@
  "sources": [
   {
    "key": "SHORTS",
-   "views": 12284,
-   "share": 0.914
+   "views": 12014,
+   "share": 0.915
   },
   {
    "key": "YT_SEARCH",
-   "views": 608,
-   "share": 0.045
+   "views": 615,
+   "share": 0.047
   },
   {
    "key": "YT_CHANNEL",
-   "views": 234,
-   "share": 0.017
+   "views": 233,
+   "share": 0.018
   },
   {
    "key": "YT_OTHER_PAGE",
-   "views": 221,
-   "share": 0.016
+   "views": 180,
+   "share": 0.014
   },
   {
    "key": "EXT_URL",
-   "views": 40,
+   "views": 36,
    "share": 0.003
   },
   {
    "key": "SUBSCRIBER",
-   "views": 31,
+   "views": 28,
    "share": 0.002
   },
   {
    "key": "PLAYLIST",
-   "views": 12,
+   "views": 13,
    "share": 0.001
   },
   {
@@ -116,22 +116,17 @@
    "key": "NO_LINK_OTHER",
    "views": 1,
    "share": 0.0
-  },
-  {
-   "key": "SOUND_PAGE",
-   "views": 1,
-   "share": 0.0
   }
  ],
  "subscribed": [
   {
    "key": "UNSUBSCRIBED",
-   "views": 13005,
+   "views": 12705,
    "share": 0.968
   },
   {
    "key": "SUBSCRIBED",
-   "views": 435,
+   "views": 423,
    "share": 0.032
   }
  ],
@@ -139,134 +134,134 @@
   {
    "key": "stoic patience exercises",
    "views": 5,
-   "share": 0.088
+   "share": 0.082
   },
   {
    "key": "beautiful quotes",
    "views": 4,
-   "share": 0.07
+   "share": 0.066
+  },
+  {
+   "key": "backrooms music",
+   "views": 3,
+   "share": 0.049
   },
   {
    "key": "epictetus quotes",
    "views": 3,
-   "share": 0.053
+   "share": 0.049
   },
   {
    "key": "shinchan edit",
    "views": 3,
-   "share": 0.053
+   "share": 0.049
   },
   {
    "key": "shorts",
    "views": 3,
-   "share": 0.053
+   "share": 0.049
+  },
+  {
+   "key": "stoic discipline shorts",
+   "views": 3,
+   "share": 0.049
+  },
+  {
+   "key": "stoic journal",
+   "views": 3,
+   "share": 0.049
   },
   {
    "key": "ai terbaik",
    "views": 2,
-   "share": 0.035
+   "share": 0.033
   },
   {
    "key": "burberry london",
    "views": 2,
-   "share": 0.035
+   "share": 0.033
   },
   {
    "key": "duang with you",
    "views": 2,
-   "share": 0.035
-  },
-  {
-   "key": "everything you're scared to lose was never yours",
-   "views": 2,
-   "share": 0.035
+   "share": 0.033
   },
   {
    "key": "forget stoicism try rocky",
    "views": 2,
-   "share": 0.035
+   "share": 0.033
   },
   {
    "key": "hard times motivation",
    "views": 2,
-   "share": 0.035
+   "share": 0.033
   },
   {
    "key": "hindi animals",
    "views": 2,
-   "share": 0.035
+   "share": 0.033
   },
   {
    "key": "marcus aurelius",
    "views": 2,
-   "share": 0.035
+   "share": 0.033
   },
   {
    "key": "mumbai marine drive",
    "views": 2,
-   "share": 0.035
+   "share": 0.033
   },
   {
    "key": "princess diana death reaction",
    "views": 2,
-   "share": 0.035
+   "share": 0.033
   },
   {
    "key": "stoic ben",
    "views": 2,
-   "share": 0.035
+   "share": 0.033
   },
   {
    "key": "stoic dre",
    "views": 2,
-   "share": 0.035
+   "share": 0.033
   },
   {
    "key": "stoic emotional control",
    "views": 2,
-   "share": 0.035
-  },
-  {
-   "key": "stoic journal",
-   "views": 2,
-   "share": 0.035
+   "share": 0.033
   },
   {
    "key": "stoic motivation",
    "views": 2,
-   "share": 0.035
+   "share": 0.033
   },
   {
    "key": "stoic poems",
    "views": 2,
-   "share": 0.035
+   "share": 0.033
   },
   {
    "key": "stoicism for self-control",
    "views": 2,
-   "share": 0.035
+   "share": 0.033
   },
   {
    "key": "the wire",
    "views": 2,
-   "share": 0.035
+   "share": 0.033
   },
   {
    "key": "warhammer 40k dark angels",
    "views": 2,
-   "share": 0.035
-  },
-  {
-   "key": "abo desire",
-   "views": 1,
-   "share": 0.018
+   "share": 0.033
   }
  ],
  "searchTermsAllTime": [
   {
    "key": "stoicism",
    "views": 61,
-   "share": 0.237
+   "share": 0.236
   },
   {
    "key": "marcus aurelius",
@@ -354,6 +349,11 @@
    "share": 0.019
   },
   {
+   "key": "stoic journal",
+   "views": 5,
+   "share": 0.019
+  },
+  {
    "key": "stoic man",
    "views": 5,
    "share": 0.019
@@ -380,11 +380,6 @@
   },
   {
    "key": "i'm good feeling alright",
-   "views": 4,
-   "share": 0.016
-  },
-  {
-   "key": "shorts",
    "views": 4,
    "share": 0.016
   }
