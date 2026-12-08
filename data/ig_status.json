@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-08T10:56:32Z",
+ "checked": "2026-12-08T19:19:19Z",
  "ok": true,
  "problem": null,
  "ownerAction": false,
@@ -19,17 +19,17 @@
  },
  "numbersProblem": "Echo posts through Buffer, so Instagram's own numbers (followers, views) aren't pulled. Each Reel's link is kept.",
  "lastPost": {
-  "at": "2026-12-08T10:56:32Z",
-  "youtube": "SCg0L8ydlFE",
-  "title": "\"Forced to want him play\" | How to be happy with less — Epictetus",
-  "status": "published",
-  "permalink": "https://www.instagram.com/reel/Dgr1zu5Ps4N/",
+  "at": "2026-12-08T19:19:19Z",
+  "youtube": "5iCaKsoRLsU",
+  "title": "\"Chasing better graphics\" | How to be happy with less — Seneca",
+  "status": "queued",
+  "permalink": null,
   "reason": null
  },
  "tiktok": {
   "connected": true,
-  "posted": 42,
+  "posted": 43,
   "username": "forged.in.stoicis",
-  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7716885787186334994"
+  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7717015568431320338"
  }
 }
