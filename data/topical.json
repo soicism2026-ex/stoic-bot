@@ -1,27 +1,27 @@
 {
- "forPost": 137,
- "airDay": "2026-12-09",
- "decidedAt": "2026-12-09T07:33:53Z",
+ "forPost": 138,
+ "airDay": "2026-12-10",
+ "decidedAt": "2026-12-09T22:01:15Z",
  "trend": {
-  "topic": "fallout shelter the experiment",
-  "score": 100.0,
+  "topic": "playstation wrapped",
+  "score": 500.0,
   "source": "google-trends",
   "headlines": [
-   "Fallout Shelter: The Experiment Debut Trailer",
-   "‘Fallout Shelter’ Reality Show Has Contestants Trying to Survive the Apocalypse",
-   "‘Fallout Shelter: The Experiment’ Trailer: 30 Contestants Test Their Post-Apocalyptic Skills in Prime Video Reality Series"
+   "Relive your year of gaming with PlayStation Wrap-Up 2026, available starting this week",
+   "PlayStation’s Answer to Spotify Wrapped Officially Drops This Week",
+   "PlayStation 2026 Wrap-Up Adds a Hall of Fame Dating Back to 2019"
   ]
  },
- "edit": "bear_a_fever_well",
+ "edit": "recover_thy_life",
  "theme": "resilience",
- "hook": "Surviving the apocalypse?",
- "punch": "apocalypse",
- "lead": "Fallout Shelter contestants face challenges",
- "question": "Can you bear hardship well?",
+ "hook": "Gaming all year, but lost yourself?",
+ "punch": "yourself",
+ "lead": "PlayStation Wrapped 2026 reminds you",
+ "question": "What's one thing to recover?",
  "tags": [
-  "Fallout Shelter",
-  "apocalypse",
-  "survival"
+  "PlayStation",
+  "gaming",
+  "reflection"
  ],
  "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
 }
