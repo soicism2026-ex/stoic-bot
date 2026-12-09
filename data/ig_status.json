@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-08T19:31:54Z",
+ "checked": "2026-12-09T01:18:02Z",
  "ok": true,
  "problem": null,
  "ownerAction": false,
@@ -7,7 +7,7 @@
  "buffer": {
   "channelId": "6aefac98e29c69a1719afcdf",
   "organizationId": "6aefac80736a55e56b4fd310",
-  "checked": "2026-12-08",
+  "checked": "2026-12-09",
   "name": "forged.in.stoicism",
   "link": "https://instagram.com/forged.in.stoicism"
  },
@@ -19,17 +19,17 @@
  },
  "numbersProblem": "Echo posts through Buffer, so Instagram's own numbers (followers, views) aren't pulled. Each Reel's link is kept.",
  "lastPost": {
-  "at": "2026-12-08T19:19:19Z",
-  "youtube": "5iCaKsoRLsU",
-  "title": "\"Chasing better graphics\" | How to be happy with less — Seneca",
+  "at": "2026-12-09T01:18:02Z",
+  "youtube": "xXZ3QcSEYpk",
+  "title": "\"Feeling weak today\" | How to stay calm under pressure — Epictetus",
   "status": "published",
-  "permalink": "https://www.instagram.com/reel/DgsvWd8IbEA/",
+  "permalink": "https://www.instagram.com/reel/DgtYZnahWak/",
   "reason": null
  },
  "tiktok": {
   "connected": true,
-  "posted": 43,
+  "posted": 44,
   "username": "forged.in.stoicis",
-  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7717015568431320338"
+  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7717107783501483282"
  }
 }
