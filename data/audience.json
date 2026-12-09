@@ -1,114 +1,114 @@
 {
- "pulled_on": "2026-12-08",
+ "pulled_on": "2026-12-09",
  "window": [
-  "2026-11-10",
-  "2026-12-08"
+  "2026-11-11",
+  "2026-12-09"
  ],
  "countries": [
   {
    "key": "US",
-   "views": 5471,
-   "share": 0.701
+   "views": 5068,
+   "share": 0.728
   },
   {
    "key": "IN",
-   "views": 1341,
-   "share": 0.172
+   "views": 1326,
+   "share": 0.19
   },
   {
    "key": "CA",
-   "views": 387,
+   "views": 348,
    "share": 0.05
   },
   {
    "key": "GB",
-   "views": 247,
-   "share": 0.032
-  },
-  {
-   "key": "DE",
-   "views": 91,
-   "share": 0.012
-  },
-  {
-   "key": "AU",
-   "views": 51,
-   "share": 0.007
-  },
-  {
-   "key": "NL",
-   "views": 50,
-   "share": 0.006
+   "views": 134,
+   "share": 0.019
   },
   {
    "key": "PH",
-   "views": 40,
-   "share": 0.005
+   "views": 49,
+   "share": 0.007
   },
   {
-   "key": "ZA",
-   "views": 40,
-   "share": 0.005
+   "key": "DE",
+   "views": 20,
+   "share": 0.003
+  },
+  {
+   "key": "RU",
+   "views": 18,
+   "share": 0.003
+  },
+  {
+   "key": "BE",
+   "views": 0,
+   "share": 0.0
+  },
+  {
+   "key": "ID",
+   "views": 0,
+   "share": 0.0
   },
   {
    "key": "IT",
-   "views": 38,
-   "share": 0.005
+   "views": 0,
+   "share": 0.0
+  },
+  {
+   "key": "LK",
+   "views": 0,
+   "share": 0.0
   },
   {
    "key": "PL",
-   "views": 29,
-   "share": 0.004
-  },
-  {
-   "key": "FI",
-   "views": 25,
-   "share": 0.003
+   "views": 0,
+   "share": 0.0
   }
  ],
  "sources": [
   {
    "key": "SHORTS",
-   "views": 12014,
-   "share": 0.915
+   "views": 11164,
+   "share": 0.91
   },
   {
    "key": "YT_SEARCH",
-   "views": 615,
-   "share": 0.047
+   "views": 625,
+   "share": 0.051
   },
   {
    "key": "YT_CHANNEL",
-   "views": 233,
-   "share": 0.018
+   "views": 254,
+   "share": 0.021
   },
   {
    "key": "YT_OTHER_PAGE",
-   "views": 180,
-   "share": 0.014
+   "views": 136,
+   "share": 0.011
   },
   {
    "key": "EXT_URL",
-   "views": 36,
+   "views": 37,
    "share": 0.003
   },
   {
    "key": "SUBSCRIBER",
-   "views": 28,
+   "views": 30,
    "share": 0.002
   },
   {
    "key": "PLAYLIST",
-   "views": 13,
+   "views": 14,
    "share": 0.001
   },
   {
-   "key": "NOTIFICATION",
-   "views": 5,
+   "key": "RELATED_VIDEO",
+   "views": 4,
    "share": 0.0
   },
   {
-   "key": "RELATED_VIDEO",
+   "key": "NOTIFICATION",
    "views": 3,
    "share": 0.0
   },
@@ -121,182 +121,182 @@
  "subscribed": [
   {
    "key": "UNSUBSCRIBED",
-   "views": 12705,
-   "share": 0.968
+   "views": 11834,
+   "share": 0.965
   },
   {
    "key": "SUBSCRIBED",
-   "views": 423,
-   "share": 0.032
+   "views": 434,
+   "share": 0.035
   }
  ],
  "searchTerms": [
   {
+   "key": "stoic emotional control",
+   "views": 6,
+   "share": 0.088
+  },
+  {
    "key": "stoic patience exercises",
    "views": 5,
-   "share": 0.082
+   "share": 0.074
   },
   {
    "key": "beautiful quotes",
    "views": 4,
-   "share": 0.066
+   "share": 0.059
+  },
+  {
+   "key": "get tough",
+   "views": 4,
+   "share": 0.059
   },
   {
    "key": "backrooms music",
    "views": 3,
-   "share": 0.049
+   "share": 0.044
   },
   {
    "key": "epictetus quotes",
    "views": 3,
-   "share": 0.049
+   "share": 0.044
   },
   {
    "key": "shinchan edit",
    "views": 3,
-   "share": 0.049
+   "share": 0.044
   },
   {
    "key": "shorts",
    "views": 3,
-   "share": 0.049
+   "share": 0.044
   },
   {
    "key": "stoic discipline shorts",
    "views": 3,
-   "share": 0.049
+   "share": 0.044
   },
   {
    "key": "stoic journal",
    "views": 3,
-   "share": 0.049
+   "share": 0.044
+  },
+  {
+   "key": "stoic motivation",
+   "views": 3,
+   "share": 0.044
   },
   {
    "key": "ai terbaik",
    "views": 2,
-   "share": 0.033
+   "share": 0.029
   },
   {
    "key": "burberry london",
    "views": 2,
-   "share": 0.033
+   "share": 0.029
   },
   {
    "key": "duang with you",
    "views": 2,
-   "share": 0.033
+   "share": 0.029
   },
   {
    "key": "forget stoicism try rocky",
    "views": 2,
-   "share": 0.033
+   "share": 0.029
   },
   {
    "key": "hard times motivation",
    "views": 2,
-   "share": 0.033
+   "share": 0.029
   },
   {
    "key": "hindi animals",
    "views": 2,
-   "share": 0.033
+   "share": 0.029
   },
   {
    "key": "marcus aurelius",
    "views": 2,
-   "share": 0.033
+   "share": 0.029
   },
   {
    "key": "mumbai marine drive",
    "views": 2,
-   "share": 0.033
+   "share": 0.029
   },
   {
    "key": "princess diana death reaction",
    "views": 2,
-   "share": 0.033
+   "share": 0.029
   },
   {
    "key": "stoic ben",
    "views": 2,
-   "share": 0.033
+   "share": 0.029
   },
   {
    "key": "stoic dre",
    "views": 2,
-   "share": 0.033
-  },
-  {
-   "key": "stoic emotional control",
-   "views": 2,
-   "share": 0.033
-  },
-  {
-   "key": "stoic motivation",
-   "views": 2,
-   "share": 0.033
+   "share": 0.029
   },
   {
    "key": "stoic poems",
    "views": 2,
-   "share": 0.033
+   "share": 0.029
   },
   {
    "key": "stoicism for self-control",
    "views": 2,
-   "share": 0.033
+   "share": 0.029
   },
   {
    "key": "the wire",
    "views": 2,
-   "share": 0.033
-  },
-  {
-   "key": "warhammer 40k dark angels",
-   "views": 2,
-   "share": 0.033
+   "share": 0.029
   }
  ],
  "searchTermsAllTime": [
   {
    "key": "stoicism",
    "views": 61,
-   "share": 0.236
+   "share": 0.234
   },
   {
    "key": "marcus aurelius",
    "views": 18,
-   "share": 0.07
+   "share": 0.069
   },
   {
    "key": "stoic",
    "views": 18,
-   "share": 0.07
+   "share": 0.069
   },
   {
    "key": "stoicism marcus aurelius",
    "views": 18,
-   "share": 0.07
+   "share": 0.069
   },
   {
    "key": "stoicism motivation",
    "views": 17,
-   "share": 0.066
+   "share": 0.065
   },
   {
    "key": "epictetus",
    "views": 11,
-   "share": 0.043
+   "share": 0.042
   },
   {
    "key": "stoicism philosophy",
    "views": 11,
-   "share": 0.043
+   "share": 0.042
   },
   {
    "key": "marcus aurelius meditations",
    "views": 10,
-   "share": 0.039
+   "share": 0.038
   },
   {
    "key": "stoic mindset",
@@ -307,6 +307,11 @@
    "key": "stoic wisdom",
    "views": 8,
    "share": 0.031
+  },
+  {
+   "key": "stoic motivation",
+   "views": 7,
+   "share": 0.027
   },
   {
    "key": "stoic reset",
@@ -334,7 +339,7 @@
    "share": 0.023
   },
   {
-   "key": "stoic motivation",
+   "key": "stoic emotional control",
    "views": 6,
    "share": 0.023
   },
@@ -366,22 +371,17 @@
   {
    "key": "beautiful quotes",
    "views": 4,
-   "share": 0.016
+   "share": 0.015
   },
   {
    "key": "carl jung shadow",
    "views": 4,
-   "share": 0.016
+   "share": 0.015
   },
   {
    "key": "eminem dax",
    "views": 4,
-   "share": 0.016
-  },
-  {
-   "key": "i'm good feeling alright",
-   "views": 4,
-   "share": 0.016
+   "share": 0.015
   }
  ]
 }
