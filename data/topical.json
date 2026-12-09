@@ -1,27 +1,27 @@
 {
- "forPost": 136,
+ "forPost": 137,
  "airDay": "2026-12-09",
- "decidedAt": "2026-12-09T01:18:17Z",
+ "decidedAt": "2026-12-09T07:33:53Z",
  "trend": {
-  "topic": "app store down",
-  "score": 500.0,
+  "topic": "fallout shelter the experiment",
+  "score": 100.0,
   "source": "google-trends",
   "headlines": [
-   "Apple Confirms Service Outages as Users Report Problems to Downdetector",
-   "Is App Store Down? Users Report Problems, According to Downdetector",
-   "Apple goes down: iPhone users struggle to send text messages as problems hit several services"
+   "Fallout Shelter: The Experiment Debut Trailer",
+   "‘Fallout Shelter’ Reality Show Has Contestants Trying to Survive the Apocalypse",
+   "‘Fallout Shelter: The Experiment’ Trailer: 30 Contestants Test Their Post-Apocalyptic Skills in Prime Video Reality Series"
   ]
  },
- "edit": "annoyed_is_not_injured",
- "theme": "anger",
- "hook": "Frustrated with downtime?",
- "punch": "Frustrated",
- "lead": "App Store issues remind us",
- "question": "Is annoyance harm?",
+ "edit": "bear_a_fever_well",
+ "theme": "resilience",
+ "hook": "Surviving the apocalypse?",
+ "punch": "apocalypse",
+ "lead": "Fallout Shelter contestants face challenges",
+ "question": "Can you bear hardship well?",
  "tags": [
-  "app store",
-  "downtime",
-  "frustration"
+  "Fallout Shelter",
+  "apocalypse",
+  "survival"
  ],
  "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
 }
