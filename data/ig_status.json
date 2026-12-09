@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-09T15:45:13Z",
+ "checked": "2026-12-09T22:01:01Z",
  "ok": true,
  "problem": null,
  "ownerAction": false,
@@ -19,16 +19,17 @@
  },
  "numbersProblem": "Echo posts through Buffer, so Instagram's own numbers (followers, views) aren't pulled. Each Reel's link is kept.",
  "lastPost": {
-  "at": "2026-12-09T07:33:41Z",
-  "youtube": "7JiZLgOGoEE",
-  "title": "\"Frustrated with downtime\" | How to control your emotions — Seneca",
+  "at": "2026-12-09T22:01:01Z",
+  "youtube": "ukAtgxgcJ2o",
+  "title": "\"Surviving the apocalypse\" | How to stay calm under pressure — Epictetus",
   "status": "published",
-  "permalink": "https://www.instagram.com/reel/DguDYyhRXMk/",
+  "permalink": "https://www.instagram.com/reel/DgvmtO-hZBF/",
   "reason": null
  },
  "tiktok": {
-  "connected": false,
-  "posted": 45,
-  "problem": "TikTok: Buffer said: Authentication service is unavailable"
+  "connected": true,
+  "posted": 46,
+  "username": "forged.in.stoicis",
+  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7717428364289559829"
  }
 }
