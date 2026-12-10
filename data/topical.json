@@ -1,27 +1,5 @@
 {
- "forPost": 138,
- "airDay": "2026-12-10",
- "decidedAt": "2026-12-09T22:01:15Z",
- "trend": {
-  "topic": "playstation wrapped",
-  "score": 500.0,
-  "source": "google-trends",
-  "headlines": [
-   "Relive your year of gaming with PlayStation Wrap-Up 2026, available starting this week",
-   "PlayStation’s Answer to Spotify Wrapped Officially Drops This Week",
-   "PlayStation 2026 Wrap-Up Adds a Hall of Fame Dating Back to 2019"
-  ]
- },
- "edit": "recover_thy_life",
- "theme": "resilience",
- "hook": "Gaming all year, but lost yourself?",
- "punch": "yourself",
- "lead": "PlayStation Wrapped 2026 reminds you",
- "question": "What's one thing to recover?",
- "tags": [
-  "PlayStation",
-  "gaming",
-  "reflection"
- ],
- "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+ "forPost": 139,
+ "decidedAt": "2026-12-10T05:39:02Z",
+ "none": "invented name: Marcus Aurelius"
 }
