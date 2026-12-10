@@ -1,5 +1,27 @@
 {
- "forPost": 139,
- "decidedAt": "2026-12-10T05:39:02Z",
- "none": "invented name: Marcus Aurelius"
+ "forPost": 140,
+ "airDay": "2026-12-10",
+ "decidedAt": "2026-12-10T11:07:13Z",
+ "trend": {
+  "topic": "ciara",
+  "score": 100.0,
+  "source": "google-trends",
+  "headlines": [
+   "At Ciara and Russell Wilson’s Over-the-Top Family Home, Every Night Is Game Night",
+   "Inside Ciara and Russell Wilson’s Connecticut home tour",
+   "Ciara and Russell Wilson Show Off Their 19-Acre Home With Its Very Own Bowling Alley"
+  ]
+ },
+ "edit": "friends_to_share_it",
+ "theme": "friendship",
+ "hook": "Win and nobody to share it with?",
+ "punch": "nobody",
+ "lead": "Ciara's home tour",
+ "question": "Wealth or friends?",
+ "tags": [
+  "Ciara",
+  "Russell Wilson",
+  "home tour"
+ ],
+ "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
 }
