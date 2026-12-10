@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-10T01:11:41Z",
+ "checked": "2026-12-10T05:38:55Z",
  "ok": true,
  "problem": null,
  "ownerAction": false,
@@ -19,17 +19,17 @@
  },
  "numbersProblem": "Echo posts through Buffer, so Instagram's own numbers (followers, views) aren't pulled. Each Reel's link is kept.",
  "lastPost": {
-  "at": "2026-12-09T22:01:01Z",
-  "youtube": "ukAtgxgcJ2o",
-  "title": "\"Surviving the apocalypse\" | How to stay calm under pressure — Epictetus",
+  "at": "2026-12-10T05:38:55Z",
+  "youtube": "H8z-F_rW5-g",
+  "title": "\"Gaming all year, but lost yourself\" | How to stay calm under pressure — Marcus Aurelius",
   "status": "published",
-  "permalink": "https://www.instagram.com/reel/DgvmtO-hZBF/",
+  "permalink": "https://www.instagram.com/reel/DgwbF9qhNYC/",
   "reason": null
  },
  "tiktok": {
   "connected": true,
-  "posted": 46,
+  "posted": 47,
   "username": "forged.in.stoicis",
-  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7717428364289559829"
+  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7717546105222794517"
  }
 }
