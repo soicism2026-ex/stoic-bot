@@ -489,3 +489,14 @@ def test_week_three_shorts_and_walking_away():
     assert p("{man} walking away down the lane") == "{man} walking away with his back to the viewer, seen from behind down the lane"
     once = p("{man} walking away down a road in shorts")
     assert p(once) == once
+
+
+def test_face_closeups_are_framed_on_the_head_and_neck():
+    f = painter.face_framing
+    s = "Extreme close-up of {man}'s face tight with anger, a vein at his temple, hard noon sun"
+    assert f(s).endswith("framed tight on the head and neck, cropped at the collarbone")
+    assert f(f(s)) == f(s)                                                   # idempotent
+    assert f("Close-up of {man}'s hands clenched around a rough stone, noon sun") == "Close-up of {man}'s hands clenched around a rough stone, noon sun"
+    assert f("Close-up of {man}'s face as he grips the rail, noon sun").count("collarbone") == 0   # names a hand action
+    assert f("{man} walking down a road at dawn") == "{man} walking down a road at dawn"
+    assert "cropped at the collarbone" in painter.build_prompt(s)

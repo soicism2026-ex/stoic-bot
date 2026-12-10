@@ -490,13 +490,30 @@ def period_objects(text: str) -> str:
     return text
 
 
+# 12-03..12-10 (inspector.csv, data/longinus.csv): a face close-up painted
+# "bunched hands holding a dark stick" below the chin four times (Longinus
+# re-cropped each by eye), and hands came out holding extra cups and objects.
+# A close-up of a face is framed on the head and neck, so no hands are drawn.
+FACE_CLOSE = re.compile(r"\b(?:extreme |tight )?close-up of [^,.]{0,40}\b(?:face|eyes|jaw|brow|smile|expression)\b", re.I)
+HAND_WORDS = re.compile(r"\b(?:hands?|fists?|fingers?|knuckles?|palms?|arms?|hold\w*|grip\w*|grasp\w*|clutch\w*|clasp\w*)\b", re.I)
+FACE_FRAME = "framed tight on the head and neck, cropped at the collarbone"
+
+
+def face_framing(scene: str) -> str:
+    """The scene, with a face close-up framed on the head and neck. A scene
+    that names hands, or is already framed, is left alone."""
+    if FACE_CLOSE.search(scene or "") and not HAND_WORDS.search(scene) and "collarbone" not in scene:
+        return f"{scene}, {FACE_FRAME}"
+    return scene
+
+
 def build_prompt(scene: str) -> str:
     """The final prompt: the scene with its cast written out, its objects in
     their period form, the look, the period, and the anatomy/no-lettering
     guard (positive phrasing only)."""
     import prompt_lint as lint
     expanded, _ = expand_cast(scene)
-    expanded = _clean(period_objects(expanded))
+    expanded = _clean(face_framing(period_objects(expanded)))
     if has_person(scene) or has_person(expanded):
         return f"{expanded}. {style_for(expanded)}. {ERA}. {lint.SAFE_POSITIVE}."
     return f"{expanded}. {style_for(expanded)}. {ERA_EMPTY}. {SAFE_EMPTY}."
