@@ -435,9 +435,12 @@ def paint_unfinished(today: dt.date | None = None) -> tuple[bool, str]:
     """Is the next due long video unfinished? Wallpapers yield to it (a long video needs
     ~37 scenes, ~7,700 neurons: more than one night's spare, and its paint run goes on to
     render and upload the moment the last scene is cached). True while a script is written
-    and not yet uploaded, or, Monday to Saturday of a long-video week, while its script is
-    still to be written (it is written tonight, then painted). It never reads the still
-    cache: the wallpapers run restores its own cache, not the long video's."""
+    and not yet uploaded, or, on the Monday and Tuesday of a long-video week, while its
+    script is still to be written (it is written on the first nights, then painted). A
+    script still missing on Wednesday is not coming (2026-12-11: no AI credit to write it,
+    and the wallpapers had waited a whole week for it), so the wallpapers go ahead. It
+    never reads the still cache: the wallpapers run restores its own cache, not the long
+    video's."""
     today = today or dt.datetime.now(dt.timezone.utc).date()
     path = current_script_path()
     if path:
@@ -446,7 +449,9 @@ def paint_unfinished(today: dt.date | None = None) -> tuple[bool, str]:
     if prev:
         return True, f"the long video {prev.stem} is an unapproved preview still short of paintings"
     if is_long_week(today) and today.weekday() != 6:
-        return True, "a long video is due this week and its script is not written yet"
+        if today.weekday() <= 1:                       # Monday, Tuesday
+            return True, "a long video is due this week and its script is not written yet"
+        return False, "the long video's script was not written by Wednesday: the wallpapers go ahead"
     return False, "no long video is waiting for paintings"
 
 

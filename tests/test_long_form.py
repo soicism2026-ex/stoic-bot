@@ -387,10 +387,13 @@ def test_wallpapers_yield_while_the_long_video_is_unfinished_then_run(waiting, m
     assert not lf.paint_unfinished(_dt.date(2026, 12, 2))[0]      # uploaded, off week: wallpapers run
 
 
-def test_a_week_without_a_script_yields_monday_to_saturday_only(tmp_path, monkeypatch):
+def test_a_week_without_a_script_yields_monday_and_tuesday_only(tmp_path, monkeypatch):
     monkeypatch.setattr(lf, "DIR", tmp_path)
     monkeypatch.setattr(lf, "STATE", tmp_path / "state.json")
-    assert lf.paint_unfinished(_dt.date(2026, 11, 25))[0]          # long week, script still to be written
+    assert lf.paint_unfinished(_dt.date(2026, 11, 23))[0]          # Monday of a long week: the script is due
+    assert lf.paint_unfinished(_dt.date(2026, 11, 24))[0]          # Tuesday: still waiting for it
+    busy, why = lf.paint_unfinished(_dt.date(2026, 11, 25))         # Wednesday and still no script (2026-12-11:
+    assert not busy and "Wednesday" in why                          # no AI credit): the wallpapers stop waiting
     assert not lf.paint_unfinished(_dt.date(2026, 11, 29))[0]      # the Sunday itself
     assert not lf.paint_unfinished(_dt.date(2026, 12, 2))[0]       # the off week
 
