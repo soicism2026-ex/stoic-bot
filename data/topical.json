@@ -1,7 +1,7 @@
 {
- "forPost": 141,
+ "forPost": 142,
  "airDay": "2026-12-11",
- "decidedAt": "2026-12-10T23:44:27Z",
+ "decidedAt": "2026-12-11T07:34:43Z",
  "trend": {
   "topic": "2026–2027 El Niño event",
   "score": 0.0,
@@ -10,16 +10,16 @@
    "The World Meteorological Organization declares the current El Niño as the strongest El Niño since modern records began in 1950."
   ]
  },
- "edit": "give_myself_pain",
+ "edit": "trouble_attacks_retreaters",
  "theme": "resilience",
- "hook": "Feeling overwhelmed by climate news?",
- "punch": "overwhelmed",
- "lead": "El Niño brings extreme weather",
- "question": "Do you punish yourself for mistakes?",
+ "hook": "El Niño got you down?",
+ "punch": "down",
+ "lead": "El Niño brings trouble",
+ "question": "Run or face it?",
  "tags": [
   "El Niño",
-  "climate change",
-  "weather extremes"
+  "weather",
+  "resilience"
  ],
  "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
 }
