@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-11T00:01:10Z",
+ "checked": "2026-12-11T07:34:32Z",
  "ok": true,
  "problem": null,
  "ownerAction": false,
@@ -19,17 +19,17 @@
  },
  "numbersProblem": "Echo posts through Buffer, so Instagram's own numbers (followers, views) aren't pulled. Each Reel's link is kept.",
  "lastPost": {
-  "at": "2026-12-10T23:44:25Z",
-  "youtube": "UXi4Mrtzijc",
-  "title": "\"Win and nobody to share it with\" | How to deal with toxic people — Seneca",
+  "at": "2026-12-11T07:34:32Z",
+  "youtube": "QFOqwfI0DEo",
+  "title": "\"Feeling overwhelmed by climate news\" | How to stay calm under pressure — Marcus Aurelius",
   "status": "published",
-  "permalink": "https://www.instagram.com/reel/DgyXWVuhsTb/",
+  "permalink": "https://www.instagram.com/reel/DgzNEMYoR91/",
   "reason": null
  },
  "tiktok": {
   "connected": true,
-  "posted": 49,
+  "posted": 50,
   "username": "forged.in.stoicis",
-  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7717826085244685620"
+  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7717946957603392775"
  }
 }
