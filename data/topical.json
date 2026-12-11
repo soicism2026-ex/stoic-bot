@@ -1,25 +1,25 @@
 {
- "forPost": 142,
+ "forPost": 143,
  "airDay": "2026-12-11",
- "decidedAt": "2026-12-11T07:34:43Z",
+ "decidedAt": "2026-12-11T15:00:58Z",
  "trend": {
-  "topic": "2026–2027 El Niño event",
+  "topic": "World Chess Championship 2026",
   "score": 0.0,
   "source": "wikipedia-news",
   "headlines": [
-   "The World Meteorological Organization declares the current El Niño as the strongest El Niño since modern records began in 1950."
+   "Javokhir Sindarov  defeats Gukesh Dommaraju to win the World Chess Championship."
   ]
  },
- "edit": "trouble_attacks_retreaters",
+ "edit": "not_crushed_by_the_present",
  "theme": "resilience",
- "hook": "El Niño got you down?",
- "punch": "down",
- "lead": "El Niño brings trouble",
- "question": "Run or face it?",
+ "hook": "Lost a big game?",
+ "punch": "Lost",
+ "lead": "Javokhir Sindarov wins",
+ "question": "Fear loss or play free?",
  "tags": [
-  "El Niño",
-  "weather",
-  "resilience"
+  "World Chess Championship",
+  "Javokhir Sindarov",
+  "Gukesh Dommaraju"
  ],
  "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
 }
