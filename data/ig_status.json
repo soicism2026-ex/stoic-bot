@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-10T23:44:25Z",
+ "checked": "2026-12-11T00:01:10Z",
  "ok": true,
  "problem": null,
  "ownerAction": false,
@@ -7,7 +7,7 @@
  "buffer": {
   "channelId": "6aefac98e29c69a1719afcdf",
   "organizationId": "6aefac80736a55e56b4fd310",
-  "checked": "2026-12-10",
+  "checked": "2026-12-11",
   "name": "forged.in.stoicism",
   "link": "https://instagram.com/forged.in.stoicism"
  },
@@ -22,8 +22,8 @@
   "at": "2026-12-10T23:44:25Z",
   "youtube": "UXi4Mrtzijc",
   "title": "\"Win and nobody to share it with\" | How to deal with toxic people — Seneca",
-  "status": "queued",
-  "permalink": null,
+  "status": "published",
+  "permalink": "https://www.instagram.com/reel/DgyXWVuhsTb/",
   "reason": null
  },
  "tiktok": {
