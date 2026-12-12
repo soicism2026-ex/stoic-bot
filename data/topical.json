@@ -1,25 +1,5 @@
 {
- "forPost": 144,
- "airDay": "2026-12-12",
- "decidedAt": "2026-12-12T00:07:22Z",
- "trend": {
-  "topic": "World Chess Championship 2026",
-  "score": 0.0,
-  "source": "wikipedia-news",
-  "headlines": [
-   "Javokhir Sindarov  defeats Gukesh Dommaraju to win the World Chess Championship."
-  ]
- },
- "edit": "poverty_cannot_bend_him",
- "theme": "resilience",
- "hook": "Can failure bend you?",
- "punch": "bend",
- "lead": "World Chess Championship 2026 winner Javokhir Sindarov",
- "question": "Fame or resilience?",
- "tags": [
-  "World Chess Championship",
-  "Javokhir Sindarov",
-  "Gukesh Dommaraju"
- ],
- "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+ "forPost": 145,
+ "decidedAt": "2026-12-12T07:31:59Z",
+ "none": "error: Cloudflare: AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflar"
 }
