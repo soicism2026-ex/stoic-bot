@@ -1,5 +1,25 @@
 {
- "forPost": 145,
- "decidedAt": "2026-12-12T07:31:59Z",
- "none": "error: Cloudflare: AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflar"
+ "forPost": 146,
+ "airDay": "2026-12-13",
+ "decidedAt": "2026-12-12T22:57:15Z",
+ "trend": {
+  "topic": "World Chess Championship 2026",
+  "score": 0.0,
+  "source": "wikipedia-news",
+  "headlines": [
+   "Javokhir Sindarov  defeats Gukesh Dommaraju to win the World Chess Championship."
+  ]
+ },
+ "edit": "afraid_of_the_wrong_things",
+ "theme": "fear",
+ "hook": "Fear losing to a better player?",
+ "punch": "Fear",
+ "lead": "Gukesh Dommaraju faces defeat",
+ "question": "Afraid of what's not yours?",
+ "tags": [
+  "World Chess Championship",
+  "Gukesh Dommaraju",
+  "Javokhir Sindarov"
+ ],
+ "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
 }
