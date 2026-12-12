@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-12T07:31:51Z",
+ "checked": "2026-12-12T22:57:02Z",
  "ok": true,
  "problem": null,
  "ownerAction": false,
@@ -19,17 +19,17 @@
  },
  "numbersProblem": "Echo posts through Buffer, so Instagram's own numbers (followers, views) aren't pulled. Each Reel's link is kept.",
  "lastPost": {
-  "at": "2026-12-12T07:31:51Z",
-  "youtube": "qtDe7uvjhHo",
-  "title": "\"Can failure bend you\" | How to stay calm under pressure — Seneca",
+  "at": "2026-12-12T22:57:02Z",
+  "youtube": "xp7At6u6DUg",
+  "title": "\"Overthinking everything? Listen\" | How to stop overthinking — Epictetus",
   "status": "published",
-  "permalink": "https://www.instagram.com/reel/Dg1xjmqpOLU/",
+  "permalink": "https://www.instagram.com/reel/Dg3bcgVIcZn/",
   "reason": null
  },
  "tiktok": {
   "connected": true,
-  "posted": 53,
+  "posted": 54,
   "username": "forged.in.stoicis",
-  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7718317364072238356"
+  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7718555821038128404"
  }
 }
