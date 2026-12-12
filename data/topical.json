@@ -1,7 +1,7 @@
 {
- "forPost": 143,
- "airDay": "2026-12-11",
- "decidedAt": "2026-12-11T15:00:58Z",
+ "forPost": 144,
+ "airDay": "2026-12-12",
+ "decidedAt": "2026-12-12T00:07:22Z",
  "trend": {
   "topic": "World Chess Championship 2026",
   "score": 0.0,
@@ -10,12 +10,12 @@
    "Javokhir Sindarov  defeats Gukesh Dommaraju to win the World Chess Championship."
   ]
  },
- "edit": "not_crushed_by_the_present",
+ "edit": "poverty_cannot_bend_him",
  "theme": "resilience",
- "hook": "Lost a big game?",
- "punch": "Lost",
- "lead": "Javokhir Sindarov wins",
- "question": "Fear loss or play free?",
+ "hook": "Can failure bend you?",
+ "punch": "bend",
+ "lead": "World Chess Championship 2026 winner Javokhir Sindarov",
+ "question": "Fame or resilience?",
  "tags": [
   "World Chess Championship",
   "Javokhir Sindarov",
