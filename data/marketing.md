@@ -1,13 +1,13 @@
 # Marketing: how the channel reaches people
 
-_Updated 2026-12-11 by Cicero (scripts/marketer.py, free, no paid API)._
+_Updated 2026-12-12 by Cicero (scripts/marketer.py, free, no paid API)._
 
 ## The funnel
 
-- Views a day, last 7 days: **547** (the 7 before: 269, +103%)
-- New subscribers a day: **3.7** (the 7 before: 0.9); 325 in all
-- Subscribers per 1,000 views: 6.8
-- Likes per 100 views (Shorts of the last 14 days): 5.0
+- Views a day, last 7 days: **514** (the 7 before: 323, +59%)
+- New subscribers a day: **3.1** (the 7 before: 1.7); 327 in all
+- Subscribers per 1,000 views: 6.1
+- Likes per 100 views (Shorts of the last 14 days): 5.3
 
 ## Reach by upload hour (UTC)
 
@@ -16,24 +16,24 @@ Each Short's day-1 views against the Shorts aired within a week of it.
 | Hour (UTC) | Shorts | Reach vs its week | Stalled (<0.4x) |
 |---|---|---|---|
 | 00-03 | 110 | 1.23x | 16 |
-| 04-07 | 33 | 1.01x | 6 |
+| 04-07 | 34 | 0.99x | 7 |
 | 08-11 | 93 | 1.14x | 14 |
-| 12-15 | 35 | 0.66x | 8 |
+| 12-15 | 36 | 0.66x | 9 |
 | 16-19 | 64 | 0.68x | 12 |
-| 20-23 | 57 | 0.81x | 12 |
+| 20-23 | 57 | 0.81x | 11 |
 
-## Who watches (last 28 days, pulled 2026-12-10)
+## Who watches (last 28 days, pulled 2026-12-11)
 
 - Countries: US 73%, IN 20%, CA 4%, GB 1%, PH 1%, DE 0%
-- How they find the Shorts: SHORTS 91%, YT_SEARCH 5%, YT_CHANNEL 2%, YT_OTHER_PAGE 1%, EXT_URL 0%
+- How they find the Shorts: SHORTS 91%, YT_SEARCH 5%, YT_CHANNEL 2%, YT_OTHER_PAGE 1%, SUBSCRIBER 0%
 - Subscribed or not: UNSUBSCRIBED 96%, SUBSCRIBED 4%
-- What they typed into YouTube before watching (since June): "stoicism" (61), "marcus aurelius" (18), "stoic" (18), "stoicism marcus aurelius" (18), "stoicism motivation" (17), "epictetus" (11), "stoicism philosophy" (11), "marcus aurelius meditations" (10), "stoic mindset" (8), "stoic wisdom" (8)
+- What they typed into YouTube before watching (since June): "stoicism" (61), "marcus aurelius" (18), "stoic" (18), "stoicism marcus aurelius" (18), "stoicism motivation" (17), "epictetus" (11), "stoicism philosophy" (11), "marcus aurelius meditations" (10), "stoic mindset" (8), "stoic motivation" (8)
 
 ## The goal
 
 - **A million views and 1,000 subscribers in 2027** (by 2027-12-31)
-- Views in 2027: 0 of 1,000,000 (starts; 438 a day now, 2,740 needed)
-- Subscribers: 325 of 1,000 (behind; 1.7 a day now, 1.8 needed)
+- Views in 2027: 0 of 1,000,000 (starts; 430 a day now, 2,740 needed)
+- Subscribers: 327 of 1,000 (behind; 1.8 a day now, 1.8 needed)
 - Next checkpoint 2027-03-31: behind
 - Every test below is judged by whether it moves these numbers.
 
@@ -141,13 +141,11 @@ Each Short's day-1 views against the Shorts aired within a week of it.
 
 ### Do animated backgrounds bring more views than painted stills?
 
-- Status: **running** since 2026-11-23
+- Status: **queued** since 2026-11-23
 - Change: From 2026-11-23 to 2026-12-22: the first Short of each day animates 3 of its paintings (the hook's shot and two more) with Seedance 2.0 Mini on Higgsfield, 5 seconds each; every other shot stays painted. At most 3 clips a day. It starts as soon as Higgsfield has credits.
 - Why: owner's choice in the HQ, 2026-11-22
 - Judged by: day-3 views of the video Short against the same day's painted Shorts, over the month
 - Before: median 237 views at 3 days over 35 Shorts
-- During: median 94 views at 3 days over 43 Shorts (ends 2026-12-23)
-- Ratio: **0.4x** (during over before; 1.2x or more is a win, 0.85x or less a loss)
 
 ### Do Shorts with their own hooks and the comment ask beat news-tied hooks over a full week?
 
@@ -155,7 +153,7 @@ Each Short's day-1 views against the Shorts aired within a week of it.
 - Change: If the owner says Go: keep Fama's news tie-ins paused (the topical test ends) and keep ' Share your thoughts in the comments.' on the question line, for 7 days.
 - Why: The 3-day undo test: 163 day-1 views on 6 Shorts vs 109 on the 12 from Nov 16-19 (1.5x); the news-tied test sits at 147 views at 3 days vs 336 before.
 - Judged by: Median day-1 views of the Shorts of the 7 days against Nov 16-19 and against the 14 days before Nov 16.
-- Before: median 116 views at 1 days over 39 Shorts
+- Before: median 120 views at 1 days over 38 Shorts
 - Result: Withdrawn 2026-11-30: the paused-tie-in run did no better than the news-hook run, so a week more of it would not change the answer.
 
 ### Does a closing pitch for the journal sell without costing views?
@@ -186,6 +184,6 @@ Each Short's day-1 views against the Shorts aired within a week of it.
 - Why: Owner, in chat, 2026-12-06: "add to the end of each reel if you liked this content and want to learn more about stoicism consider subscribing"
 - Judged by: New subscribers per 1,000 views, the 14 days from Dec 7 against the 14 before (channel_stats.csv); day-3 views per Short watched alongside, a loss goes to the owner.
 - Before: 4.39 subscribers per 1,000 views (18 on 4,104 views over 14 days)
-- During: 7.35 subscribers per 1,000 views (10 on 1,361 views over 5 days, ends 2026-12-21)
-- Ratio: **1.67x** (during over before; 1.2x or more is a win, 0.85x or less a loss)
+- During: 6.9 subscribers per 1,000 views (12 on 1,740 views over 6 days, ends 2026-12-21)
+- Ratio: **1.57x** (during over before; 1.2x or more is a win, 0.85x or less a loss)
 
