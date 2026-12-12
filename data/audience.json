@@ -1,29 +1,29 @@
 {
- "pulled_on": "2026-12-11",
+ "pulled_on": "2026-12-12",
  "window": [
-  "2026-11-13",
-  "2026-12-11"
+  "2026-11-14",
+  "2026-12-12"
  ],
  "countries": [
   {
    "key": "US",
-   "views": 4960,
-   "share": 0.732
+   "views": 4775,
+   "share": 0.723
   },
   {
    "key": "IN",
-   "views": 1352,
-   "share": 0.2
+   "views": 1363,
+   "share": 0.206
   },
   {
    "key": "CA",
    "views": 285,
-   "share": 0.042
+   "share": 0.043
   },
   {
    "key": "GB",
    "views": 91,
-   "share": 0.013
+   "share": 0.014
   },
   {
    "key": "PH",
@@ -69,22 +69,22 @@
  "sources": [
   {
    "key": "SHORTS",
-   "views": 10996,
-   "share": 0.914
+   "views": 10687,
+   "share": 0.912
   },
   {
    "key": "YT_SEARCH",
-   "views": 607,
-   "share": 0.05
+   "views": 612,
+   "share": 0.052
   },
   {
    "key": "YT_CHANNEL",
    "views": 217,
-   "share": 0.018
+   "share": 0.019
   },
   {
    "key": "YT_OTHER_PAGE",
-   "views": 126,
+   "views": 120,
    "share": 0.01
   },
   {
@@ -99,7 +99,7 @@
   },
   {
    "key": "PLAYLIST",
-   "views": 15,
+   "views": 14,
    "share": 0.001
   },
   {
@@ -108,25 +108,25 @@
    "share": 0.0
   },
   {
-   "key": "NOTIFICATION",
+   "key": "NO_LINK_OTHER",
    "views": 3,
    "share": 0.0
   },
   {
-   "key": "NO_LINK_OTHER",
-   "views": 2,
+   "key": "NOTIFICATION",
+   "views": 3,
    "share": 0.0
   }
  ],
  "subscribed": [
   {
    "key": "UNSUBSCRIBED",
-   "views": 11601,
+   "views": 11303,
    "share": 0.965
   },
   {
    "key": "SUBSCRIBED",
-   "views": 426,
+   "views": 414,
    "share": 0.035
   }
  ],
@@ -247,12 +247,12 @@
    "share": 0.027
   },
   {
-   "key": "stoic ben",
+   "key": "stay calm under pressure motivation",
    "views": 2,
    "share": 0.027
   },
   {
-   "key": "stoic dre",
+   "key": "stoic ben",
    "views": 2,
    "share": 0.027
   }
