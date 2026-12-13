@@ -23,7 +23,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 MARKETING_TESTS = ROOT / "data" / "marketing_tests.json"
 TEST_ID = "journal-cta"
-SLOT_INDEX = 2                      # the day's third post (POST_SLOT_HOURS 0,7,19)
+SLOT_INDEX = 2                      # the day's third post (POST_SLOT_HOURS 0,4,8 since 2026-12-13)
 MAX_CLOSING_WORDS = 14              # the ElevenLabs budget: about 70 characters
 
 # What Brian reads after the quote (14 words).

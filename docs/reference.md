@@ -108,7 +108,7 @@ Cloudflare Workers AI's free allowance is 10,000 neurons a day and resets at 00:
 
 | Workflow | Trigger | Purpose |
 |----------|---------|---------|
-| `daily-short.yml` | cron 13×/day (six through the day + seven just after the 00/07/19 UTC slots open, 2026-12-07) | Main pipeline: post → analytics → prune → reply |
+| `daily-short.yml` | cron 16×/day (six through the day + ten just after the 00/04/08 UTC morning slots open or for a slipped post, 2026-12-13) | Main pipeline: post → analytics → prune → reply |
 | `pull-analytics.yml` | cron daily 19:00 UTC, manual | Analytics-only pull, plus Glaux's audience pull (`scripts/audience.py`, since 2026-11-06; the YouTube searches that found us since 2026-11-07) and the scout (`scripts/scout.py`, since 2026-11-07: what's winning on other Stoicism channels) and Gumroad sales (`scripts/gumroad_sales.py` → `data/sales.json`, since 2026-12-07; no-op until `GUMROAD_ACCESS_TOKEN` exists) |
 | `strategy-update.yml` | cron daily 10:00 UTC | Frontinus (`scripts/strategist.py --write`): no secrets, no paid API; commits `data/strategy.md` + `data/strategy.json` |
 | `refresh-assets.yml` | manual | Pre-download background clips to `data/hook_preset` |

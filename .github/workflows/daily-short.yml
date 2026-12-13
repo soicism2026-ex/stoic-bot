@@ -13,19 +13,22 @@ on:
     - cron: "0 15 * * *"
     - cron: "0 19 * * *"
     - cron: "0 23 * * *"
-    # 2026-12-07: GitHub starts these runs anything from 5 minutes to 4 hours late
-    # (the 19:00 Short went out at 22:17 on Dec 6, which pushed the next day's first
-    # one past 03:00 through MIN_GAP_HOURS). More chances just after each post slot
-    # opens (00/07/19 UTC), off the top of the hour, where GitHub delays least. A run
+    # GitHub starts these runs anything from 5 minutes to 5 hours late, or drops them.
+    # More chances just after each post slot opens (00/04/08 UTC since 2026-12-13,
+    # the morning slots), off the top of the hour, where GitHub delays least. A run
     # with nothing to post ends at the slot check; the "Latest post log" step below
     # keeps two runs close together from posting the same slot twice.
     - cron: "13 0 * * *"
     - cron: "41 0 * * *"
-    - cron: "13 7 * * *"
-    - cron: "41 7 * * *"
-    - cron: "13 19 * * *"
-    - cron: "41 19 * * *"
-    - cron: "17 20 * * *"
+    - cron: "13 4 * * *"
+    - cron: "41 4 * * *"
+    - cron: "13 8 * * *"
+    - cron: "41 8 * * *"
+    - cron: "17 9 * * *"
+    # and when the first post slips (MIN_GAP_HOURS after it), the next one still lands before noon
+    - cron: "47 5 * * *"
+    - cron: "47 6 * * *"
+    - cron: "47 9 * * *"
   workflow_dispatch:
     inputs:
       max_posts:
@@ -191,12 +194,18 @@ jobs:
           # first post still goes out around 01:00-02:30 (the 23:00 cron, late);
           # the second comes from the 07:00 cron, 6+ hours later
           # (daily_post.POST_SLOT_HOURS).
-          POST_SLOT_HOURS: "0,7,19"
+          # 2026-12-13 (owner, in chat: "just move it to the morning from here"):
+          # all three go out between midnight and noon UTC. Our own reach by upload
+          # hour: 00-03 UTC 1.23x, 04-07 1.01x, 08-11 1.14x against 16-19 0.68x and
+          # 20-23 0.81x; and GitHub starts evening runs hours late or drops them
+          # (Dec 11 lost its evening Short), while morning runs come close to on time.
+          POST_SLOT_HOURS: "0,4,8"
           # ...and never within 5 hours of the previous video (6 until
           # 2026-11-03: a first post at 02:30 then blocked the 07:00 run, which
           # GitHub often starts by 08:00, pushing the second post into the
-          # weak afternoon window the slot change avoids).
-          MIN_GAP_HOURS: "5"
+          # weak afternoon window the slot change avoids). 4 since 2026-12-13, so
+          # three morning slots four hours apart fit before noon.
+          MIN_GAP_HOURS: "4"
           # In-process Chatterbox is the primary voice. Defaults to on; set the
           # repo variable CHATTERBOX_LOCAL=0 to fall back to Replicate/edge-tts.
           CHATTERBOX_LOCAL: ${{ vars.CHATTERBOX_LOCAL || '0' }}

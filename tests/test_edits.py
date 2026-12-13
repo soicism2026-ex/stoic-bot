@@ -173,7 +173,7 @@ def test_second_daily_post_waits_for_its_slot():
     assert daily_post.slot_open(1, 3, [])             # no slots = no gating
     wf = (ROOT / ".github" / "workflows" / "daily-short.yml").read_text()
     assert "MAX_POSTS_PER_DAY: ${{ inputs.max_posts || '3' }}" in wf
-    assert 'POST_SLOT_HOURS: "0,7,19"' in wf
+    assert 'POST_SLOT_HOURS: "0,4,8"' in wf
 
 
 def test_edits_rotate_authors():
@@ -252,7 +252,7 @@ def test_posts_keep_a_minimum_gap(tmp_path, monkeypatch):
                         lambda: "2026-10-19T22:45:00Z")
     assert abs(daily_post.hours_since_last_post(now) - 0.25) < 1e-6
     wf = (ROOT / ".github" / "workflows" / "daily-short.yml").read_text()
-    assert 'MIN_GAP_HOURS: "5"' in wf      # 6 until 2026-11-03 (the 07:00 slot needs 5)
+    assert 'MIN_GAP_HOURS: "4"' in wf      # 6 until 2026-11-03, 5 until 2026-12-13 (the morning slots need 4)
 
 
 def test_edits_never_reair_a_quote_from_any_older_post():

@@ -158,7 +158,7 @@ def rehearsed(monkeypatch, air="2026-11-15", painted=True):
     monkeypatch.setattr(w, "fetch_up_next", lambda: {"airDay": air, "shots": [{"painted": painted}] * 6})
 
 
-def test_guard_refuses_before_20_utc_without_force(monkeypatch, tmp_path, capsys):
+def test_guard_refuses_before_12_utc_without_force(monkeypatch, tmp_path, capsys):
     monkeypatch.setenv("CLOUDFLARE_ACCOUNT_ID", "x")
     monkeypatch.setenv("CLOUDFLARE_API_TOKEN", "y")
     monkeypatch.setattr(w, "utcnow", lambda: dt.datetime(2026, 11, 14, 9, 30, tzinfo=dt.timezone.utc))
@@ -166,7 +166,7 @@ def test_guard_refuses_before_20_utc_without_force(monkeypatch, tmp_path, capsys
     monkeypatch.setattr(w, "paint_one", lambda p, s: painted.append(s))
     rc = w.main(["render", "--pack", "seneca", "--size", "phone", "--out", str(tmp_path)])
     assert rc == w.EXIT_GUARD and not painted
-    assert "20:00" in capsys.readouterr().err
+    assert "12:00" in capsys.readouterr().err   # 20:00 until 2026-12-13 (the Shorts post 00-12 UTC now)
 
 
 def test_guard_refuses_in_the_evening_until_tomorrows_short_is_rehearsed(monkeypatch, tmp_path, capsys):
@@ -297,7 +297,7 @@ def test_the_small_hours_are_refused_even_with_a_rehearsal(monkeypatch, tmp_path
     monkeypatch.setenv("CLOUDFLARE_ACCOUNT_ID", "x")
     monkeypatch.setenv("CLOUDFLARE_API_TOKEN", "y")
     rehearsed(monkeypatch)
-    for hour in (0, 1, 2, 3, 19):
+    for hour in (0, 1, 2, 3, 11):                    # the morning, while the day's Shorts post
         monkeypatch.setattr(w, "utcnow", lambda h=hour: dt.datetime(2026, 11, 14, h, 4, tzinfo=dt.timezone.utc))
         assert w.main(["render", "--pack", "seneca", "--size", "phone", "--out", str(tmp_path)]) == w.EXIT_GUARD
 

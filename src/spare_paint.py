@@ -9,7 +9,7 @@ at 03:02 used the day up, and the 19:00 Short aired unpainted. So wallpapers,
 the long video's stills and the design lab paint only on what is LEFT after the
 day's last rehearsal:
 
-  1. the UTC hour is 20-23 (never 00-19);
+  1. the UTC hour is 12-23 (never 00-11, while the day's Shorts post; 20-23 until 2026-12-13);
   2. the next Short's rehearsal (the `up-next` release) is for a day after
      today's UTC date, i.e. the 19:00 post has aired and tomorrow's first Short
      is rehearsed (that rehearsal is the day's last big spend);
@@ -28,7 +28,7 @@ import urllib.request
 
 REPO = os.environ.get("GITHUB_REPOSITORY") or "soicism2026-ex/stoic-bot"
 UP_NEXT_URL = f"https://github.com/{REPO}/releases/download/up-next/up-next.json"
-FIRST_HOUR_UTC = 20
+FIRST_HOUR_UTC = 12                  # 20 until 2026-12-13: the Shorts post 00-12 UTC now
 LAST_HOUR_UTC = 23
 # A paint run takes a few minutes and must end before Cloudflare's reset at
 # 00:00 UTC, or its last stills spend the NEXT day's allowance: none starts after 23:40.
@@ -87,7 +87,7 @@ def spare_ok(now_utc: dt.datetime, up_next: dict | None, today: dt.date | None =
 
 def check(now_utc: dt.datetime | None = None, force: bool = False, fetch=None) -> tuple[bool, str]:
     """The rule with the real clock and the real release. `force` always allows.
-    The release is not even fetched outside hours 20-23."""
+    The release is not even fetched outside hours 12-23."""
     now = now_utc or dt.datetime.now(dt.timezone.utc)
     if force:
         return True, "forced: painting now eats into the Shorts' free allowance"

@@ -27,14 +27,14 @@ def painted_look(monkeypatch):
     monkeypatch.setenv("REEL_EDIT_LOOK", "painted")
 
 
-@pytest.mark.parametrize("h", [0, 2, 3, 7, 12, 19])
-def test_hours_outside_20_to_23_are_refused(h):
+@pytest.mark.parametrize("h", [0, 2, 3, 7, 11])
+def test_hours_outside_12_to_23_are_refused(h):
     ok, why = sp.spare_ok(at(h), rehearsal())
     assert not ok and "UTC" in why
 
 
-@pytest.mark.parametrize("h", [20, 21, 23])
-def test_evening_with_tomorrows_painted_rehearsal_is_allowed(h):
+@pytest.mark.parametrize("h", [12, 15, 20, 21, 23])
+def test_afternoon_or_evening_with_tomorrows_painted_rehearsal_is_allowed(h):
     ok, why = sp.spare_ok(at(h, 39 if h == 23 else 0), rehearsal())
     assert ok and "spare" in why
 
