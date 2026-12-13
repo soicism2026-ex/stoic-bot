@@ -141,12 +141,18 @@ def topical_for(post_rows: list[dict], now=None) -> dict | None:
 def pick(post_rows: list[dict]) -> dict | None:
     """The quote to air: Fama's topical one when she has a fresh plan for this
     post (returned as a copy carrying `_topical`), else the rotation's. The
-    owner's own thoughts (`personal`, below) air before either."""
-    plan = None if personal_fresh(post_rows) else topical_for(post_rows)
+    owner's own thoughts (`personal`, below) air before either, and so does a
+    quote whose hook is under test (`hookSet`: the owner's hard hooks) when the
+    rotation reaches it: Fama's picks jumped the queue on almost every post, so
+    only 2 of the 14 hard hooks aired in the week after the owner's Go (2026-12-13)."""
+    nxt = rotation_pick(post_rows)
+    if personal_fresh(post_rows) or (nxt and nxt.get("hookSet")):
+        return nxt
+    plan = topical_for(post_rows)
     if plan:
         q = next(x for x in load() if x["id"] == plan["edit"])
         return {**q, "_topical": plan}
-    return rotation_pick(post_rows)
+    return nxt
 
 
 def personal_fresh(post_rows: list[dict]) -> list[dict]:

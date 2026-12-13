@@ -176,9 +176,13 @@ def test_off_without_the_ledger_test_the_key_or_the_switch(env, monkeypatch):
 
 def test_the_ledger_test_is_in_the_file_as_the_owner_approved_it():
     t = {x["id"]: x for x in json.loads((ROOT / "data/marketing_tests.json").read_text())["tests"]}["video-bg"]
-    assert t["kind"] == "views_before_after" and t["status"] == "running" and t["ask"] == "video-storyboard"
+    assert t["kind"] == "views_before_after" and t["ask"] == "video-storyboard"
     assert (t["started"], t["end"]) == ("2026-11-23", "2026-12-22") and "test cheapest for 1 month" in t["approved"]
     assert animator.WINDOW == (dt.date(2026, 11, 23), dt.date(2026, 12, 22))
+    # 2026-12-11: it never ran (the model address answered 404 and Higgsfield held 4 credits), so it
+    # waits as queued for the owner's call and the animator stays off meanwhile
+    assert t["status"] == "queued" and "Never ran" in t["note"]
+    assert not animator._test_running()
 
 
 def test_plan_is_the_hook_then_two_spread(env):

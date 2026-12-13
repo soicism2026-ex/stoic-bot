@@ -160,6 +160,16 @@ def test_a_plan_for_a_hook_under_test_is_ignored_at_post_time(world):
     assert edits.topical_for([], now) is None               # the shelf hook airs, not the trend's
 
 
+def test_a_hook_under_test_due_in_the_rotation_airs_before_famas_plan(world, monkeypatch):
+    plan = {"edit": "e2", "hook": "Black Friday regret?", "lead": "x"}
+    monkeypatch.setattr(edits, "topical_for", lambda rows, now=None: plan)
+    q = edits.pick([])
+    assert q["id"] == "e2" and q["_topical"] is plan          # no hook under test: Fama's pick airs
+    edits.load()[0]["hookSet"] = "hard-1"                     # the rotation's next (e1) carries the owner's hook
+    q = edits.pick([])
+    assert q["id"] == "e1" and "_topical" not in q            # it airs as written; Fama waits
+
+
 def test_plan_writes_the_file_and_keeps_it(world, monkeypatch, capsys):
     p = fama.plan(NOW)
     assert p["edit"] == "e1" and p["forPost"] == 0 and p["trend"]["topic"] == "Black Friday deals"
