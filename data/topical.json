@@ -1,25 +1,28 @@
 {
- "forPost": 146,
+ "forPost": 147,
  "airDay": "2026-12-13",
- "decidedAt": "2026-12-12T22:57:15Z",
+ "decidedAt": "2026-12-13T05:56:24Z",
  "trend": {
-  "topic": "World Chess Championship 2026",
-  "score": 0.0,
-  "source": "wikipedia-news",
+  "topic": "bears game tomorrow",
+  "score": 2000.0,
+  "source": "google-trends",
   "headlines": [
-   "Javokhir Sindarov  defeats Gukesh Dommaraju to win the World Chess Championship."
+   "Game Preview: Bears at Dolphins | 2026 Week 14",
+   "Bears-Dolphins Game Faces Weather Threat: Latest Forecast, What to Expect",
+   "Made in Miami: How getting hired, then fired, by the Dolphins changed everything for Bears coach Ben Johnson"
   ]
  },
- "edit": "afraid_of_the_wrong_things",
+ "edit": "lament_about_the_morrow",
  "theme": "fear",
- "hook": "Fear losing to a better player?",
- "punch": "Fear",
- "lead": "Gukesh Dommaraju faces defeat",
- "question": "Afraid of what's not yours?",
+ "hook": "Fed today, scared of tomorrow?",
+ "punch": "today",
+ "lead": "Bears game faces uncertainty",
+ "question": "Worry about tomorrow or enjoy today?",
  "tags": [
-  "World Chess Championship",
-  "Gukesh Dommaraju",
-  "Javokhir Sindarov"
+  "bears",
+  "dolphins",
+  "game",
+  "forecast"
  ],
  "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
 }
