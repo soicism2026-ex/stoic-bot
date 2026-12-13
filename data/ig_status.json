@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-13T05:56:16Z",
+ "checked": "2026-12-13T13:20:56Z",
  "ok": true,
  "problem": null,
  "ownerAction": false,
@@ -19,17 +19,17 @@
  },
  "numbersProblem": "Echo posts through Buffer, so Instagram's own numbers (followers, views) aren't pulled. Each Reel's link is kept.",
  "lastPost": {
-  "at": "2026-12-13T05:56:16Z",
-  "youtube": "PIQ7JGc6BCQ",
-  "title": "\"Fear losing to a better player\" | How to stop overthinking — Epictetus",
-  "status": "published",
-  "permalink": "https://www.instagram.com/reel/Dg4LaxqNsdF/",
+  "at": "2026-12-13T13:20:56Z",
+  "youtube": "yrfo34LGZjY",
+  "title": "\"Fed today, scared of tomorrow\" | How to stop overthinking — Epictetus",
+  "status": "queued",
+  "permalink": null,
   "reason": null
  },
  "tiktok": {
   "connected": true,
-  "posted": 55,
+  "posted": 56,
   "username": "forged.in.stoicis",
-  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7718663830284274945"
+  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7718778647963913493"
  }
 }
