@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-14T08:34:59Z",
+ "checked": "2026-12-14T10:32:56Z",
  "ok": true,
  "problem": null,
  "ownerAction": false,
@@ -19,17 +19,17 @@
  },
  "numbersProblem": "Echo posts through Buffer, so Instagram's own numbers (followers, views) aren't pulled. Each Reel's link is kept.",
  "lastPost": {
-  "at": "2026-12-14T08:34:59Z",
-  "youtube": "uSsju7G-TeE",
-  "title": "\"Still worried what people think\" | How to not care what others think — Epictetus",
+  "at": "2026-12-14T10:32:56Z",
+  "youtube": "g42OVaXGAjs",
+  "title": "\"Bad day? Think about your people\" | How to deal with toxic people — Marcus Aurelius",
   "status": "published",
-  "permalink": "https://www.instagram.com/reel/Dg7CZcfuka7/",
+  "permalink": "https://www.instagram.com/reel/Dg7P6aczqJ0/",
   "reason": null
  },
  "tiktok": {
   "connected": true,
-  "posted": 59,
+  "posted": 60,
   "username": "forged.in.stoicis",
-  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7719029220810263816"
+  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7719106156102176008"
  }
 }
