@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-14T00:13:09Z",
+ "checked": "2026-12-14T05:35:04Z",
  "ok": true,
  "problem": null,
  "ownerAction": false,
@@ -19,17 +19,17 @@
  },
  "numbersProblem": "Echo posts through Buffer, so Instagram's own numbers (followers, views) aren't pulled. Each Reel's link is kept.",
  "lastPost": {
-  "at": "2026-12-14T00:13:09Z",
-  "youtube": "1nV1Ef_sGgk",
-  "title": "\"Worrying about your whole life\" | How to stop overthinking — Seneca",
-  "status": "published",
-  "permalink": "https://www.instagram.com/reel/Dg6I8KHv9Pm/",
-  "reason": null
+  "at": "2026-12-14T05:35:04Z",
+  "youtube": "uSsju7G-TeE",
+  "title": "\"Still worried what people think\" | How to not care what others think — Epictetus",
+  "status": "failed",
+  "permalink": null,
+  "reason": "This post failed due to a recent Meta outage affecting Facebook, Instagram, and Threads. The outage has since been resolved. Please retry your post."
  },
  "tiktok": {
   "connected": true,
-  "posted": 58,
+  "posted": 59,
   "username": "forged.in.stoicis",
-  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7718946446380240146"
+  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7719029220810263816"
  }
 }
