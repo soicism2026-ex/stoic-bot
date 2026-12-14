@@ -1,49 +1,34 @@
 {
- "pulled_on": "2026-12-13",
+ "pulled_on": "2026-12-14",
  "window": [
-  "2026-11-15",
-  "2026-12-13"
+  "2026-11-16",
+  "2026-12-14"
  ],
  "countries": [
   {
    "key": "US",
-   "views": 4376,
-   "share": 0.729
+   "views": 4069,
+   "share": 0.738
   },
   {
    "key": "IN",
-   "views": 1233,
-   "share": 0.205
+   "views": 1119,
+   "share": 0.203
   },
   {
    "key": "CA",
    "views": 219,
-   "share": 0.036
+   "share": 0.04
   },
   {
    "key": "GB",
-   "views": 91,
-   "share": 0.015
+   "views": 59,
+   "share": 0.011
   },
   {
    "key": "PH",
    "views": 49,
-   "share": 0.008
-  },
-  {
-   "key": "DE",
-   "views": 20,
-   "share": 0.003
-  },
-  {
-   "key": "RU",
-   "views": 18,
-   "share": 0.003
-  },
-  {
-   "key": "BE",
-   "views": 0,
-   "share": 0.0
+   "share": 0.009
   },
   {
    "key": "ID",
@@ -64,32 +49,47 @@
    "key": "PL",
    "views": 0,
    "share": 0.0
+  },
+  {
+   "key": "RO",
+   "views": 0,
+   "share": 0.0
+  },
+  {
+   "key": "RS",
+   "views": 0,
+   "share": 0.0
+  },
+  {
+   "key": "RU",
+   "views": 0,
+   "share": 0.0
   }
  ],
  "sources": [
   {
    "key": "SHORTS",
-   "views": 10039,
-   "share": 0.911
+   "views": 9302,
+   "share": 0.908
   },
   {
    "key": "YT_SEARCH",
-   "views": 597,
-   "share": 0.054
+   "views": 593,
+   "share": 0.058
   },
   {
    "key": "YT_CHANNEL",
-   "views": 226,
-   "share": 0.021
+   "views": 199,
+   "share": 0.019
   },
   {
    "key": "YT_OTHER_PAGE",
-   "views": 98,
+   "views": 89,
    "share": 0.009
   },
   {
    "key": "SUBSCRIBER",
-   "views": 21,
+   "views": 23,
    "share": 0.002
   },
   {
@@ -99,7 +99,7 @@
   },
   {
    "key": "PLAYLIST",
-   "views": 13,
+   "views": 6,
    "share": 0.001
   },
   {
@@ -108,83 +108,78 @@
    "share": 0.0
   },
   {
-   "key": "NOTIFICATION",
+   "key": "NO_LINK_OTHER",
    "views": 3,
    "share": 0.0
   },
   {
-   "key": "NO_LINK_OTHER",
-   "views": 2,
+   "key": "NOTIFICATION",
+   "views": 3,
    "share": 0.0
   }
  ],
  "subscribed": [
   {
    "key": "UNSUBSCRIBED",
-   "views": 10630,
-   "share": 0.964
+   "views": 9853,
+   "share": 0.962
   },
   {
    "key": "SUBSCRIBED",
-   "views": 393,
-   "share": 0.036
+   "views": 389,
+   "share": 0.038
   }
  ],
  "searchTerms": [
   {
    "key": "stoic lessons on hardship",
    "views": 9,
-   "share": 0.111
+   "share": 0.114
   },
   {
    "key": "stoic discipline shorts",
    "views": 7,
-   "share": 0.086
+   "share": 0.089
   },
   {
    "key": "stoic emotional control",
    "views": 7,
-   "share": 0.086
+   "share": 0.089
   },
   {
    "key": "stay calm under pressure",
    "views": 5,
-   "share": 0.062
+   "share": 0.063
   },
   {
    "key": "stoic patience exercises",
    "views": 5,
-   "share": 0.062
-  },
-  {
-   "key": "beautiful quotes",
-   "views": 4,
-   "share": 0.049
+   "share": 0.063
   },
   {
    "key": "get tough",
    "views": 4,
-   "share": 0.049
+   "share": 0.051
   },
   {
    "key": "backrooms music",
    "views": 3,
-   "share": 0.037
+   "share": 0.038
   },
   {
    "key": "shinchan edit",
    "views": 3,
-   "share": 0.037
+   "share": 0.038
   },
   {
    "key": "stoic journal",
    "views": 3,
-   "share": 0.037
+   "share": 0.038
   },
   {
    "key": "stoic motivation",
    "views": 3,
-   "share": 0.037
+   "share": 0.038
   },
   {
    "key": "1117 angel number",
@@ -232,6 +227,11 @@
    "share": 0.025
   },
   {
+   "key": "hindi cartoon hindi cartoon",
+   "views": 2,
+   "share": 0.025
+  },
+  {
    "key": "marcus aurelius",
    "views": 2,
    "share": 0.025
@@ -247,12 +247,12 @@
    "share": 0.025
   },
   {
-   "key": "stoic ben",
+   "key": "staying calm under pressure",
    "views": 2,
    "share": 0.025
   },
   {
-   "key": "stoic poems",
+   "key": "stoic ben",
    "views": 2,
    "share": 0.025
   }
