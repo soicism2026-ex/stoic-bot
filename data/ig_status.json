@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-14T05:35:04Z",
+ "checked": "2026-12-14T08:34:59Z",
  "ok": true,
  "problem": null,
  "ownerAction": false,
@@ -19,12 +19,12 @@
  },
  "numbersProblem": "Echo posts through Buffer, so Instagram's own numbers (followers, views) aren't pulled. Each Reel's link is kept.",
  "lastPost": {
-  "at": "2026-12-14T05:35:04Z",
+  "at": "2026-12-14T08:34:59Z",
   "youtube": "uSsju7G-TeE",
   "title": "\"Still worried what people think\" | How to not care what others think — Epictetus",
-  "status": "failed",
-  "permalink": null,
-  "reason": "This post failed due to a recent Meta outage affecting Facebook, Instagram, and Threads. The outage has since been resolved. Please retry your post."
+  "status": "published",
+  "permalink": "https://www.instagram.com/reel/Dg7CZcfuka7/",
+  "reason": null
  },
  "tiktok": {
   "connected": true,
