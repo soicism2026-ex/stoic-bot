@@ -1,25 +1,5 @@
 {
- "forPost": 150,
- "airDay": "2026-12-14",
- "decidedAt": "2026-12-14T00:13:23Z",
- "trend": {
-  "topic": "World Chess Championship 2026",
-  "score": 0.0,
-  "source": "wikipedia-news",
-  "headlines": [
-   "Javokhir Sindarov  defeats Gukesh Dommaraju to win the World Chess Championship."
-  ]
- },
- "edit": "friend_or_money",
- "theme": "friendship",
- "hook": "Winning worth more than wealth?",
- "punch": "worth",
- "lead": "Javokhir Sindarov wins World Chess Championship",
- "question": "Friend or money?",
- "tags": [
-  "World Chess Championship",
-  "Javokhir Sindarov",
-  "Gukesh Dommaraju"
- ],
- "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+ "forPost": 151,
+ "decidedAt": "2026-12-14T05:35:14Z",
+ "none": "error: Cloudflare: AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflar"
 }
