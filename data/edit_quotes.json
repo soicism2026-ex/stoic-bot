@@ -3002,6 +3002,22 @@
    "torch fire",
    "bonfire night"
   ],
+  "scenes": [
+   "{man} sitting alone beside a dying brazier of black coals in a cold stone room, dim window light",
+   "Close-up of a single glowing coal laid beside a dead black one in the brazier, firelight",
+   "The glow creeping slowly across the dark coal, orange spreading, firelight",
+   "{epictetus} warming his hands at the brazier, smiling, firelight",
+   "{man} leaning toward the warm brazier, his face lit gold, firelight",
+   "{man} and {epictetus} sitting close at the bright brazier in a warm room, hearth glow"
+  ],
+  "scenes_emotional": [
+   "Extreme close-up of {man}'s face, sorrow in his eyes as the last coals die, dim window light",
+   "Close-up of one glowing coal beside a dead black one, firelight",
+   "Close-up of the glow creeping across the dark coal, firelight",
+   "Close-up of {epictetus}'s warm smiling eyes above the brazier, firelight",
+   "Close-up of {man}'s face lit gold, peace easing his eyes, firelight",
+   "Tiny {man} and {epictetus} close together at a huge glowing hearth, hearth glow"
+  ],
   "explain": "The people you sit close to rub off on you. A calm friend can cool you, and a heated one can light you up. Think about who you spend your evenings with.",
   "pitch": "Pick who you sit close to, then keep at it for thirty days. That's the Stoic Reset. Start tonight."
  },
@@ -3610,6 +3626,22 @@
    "waves crashing rocks",
    "mountain peak",
    "sunrise"
+  ],
+  "scenes": [
+   "{man} standing at the edge of a sand arena at sunset, a rival beckoning him in, low sunset light",
+   "Close-up of {man}'s sandals at the line of the arena, sunset",
+   "{man} turning away from the beckoning rival, calm, sunset",
+   "{epictetus} waiting under an olive tree, nodding, sunset",
+   "{man} stepping onto a quiet running track of his own, sunset on his shoulders",
+   "{man} running easily alone along the track, golden hour"
+  ],
+  "scenes_emotional": [
+   "Extreme close-up of {man}'s face, defiant eyes fixed on a rival beckoning, low sunset light",
+   "Close-up of {man}'s sandals at the line of the arena, sunset",
+   "Close-up of {man}'s face turning away, resolve settling, sunset",
+   "Close-up of {epictetus}'s approving eyes under the olive tree, sunset",
+   "Close-up of {man}'s steady feet on a quiet track, sunset",
+   "Tiny {man} running along a huge empty track, golden hour"
   ],
   "explain": "You're hard to beat when you only enter fights you can actually win. That means choosing your battles, not dodging them. Pick one thing to let go of today.",
   "pitch": "Choose your fights for thirty days and become hard to beat. That's the Stoic Reset. Start tonight."
@@ -7081,5 +7113,423 @@
   ],
   "pitch": "Thirty days of making room to live. That's the Stoic Reset. Day one is tonight.",
   "hookSet": "hard-2"
+ },
+ {
+  "id": "compel_opinion",
+  "author": "Epictetus",
+  "citation": "Discourses II.6, trans. George Long",
+  "quote": "For who can compel you to have any opinion which you do not choose?",
+  "hook": "Who can force you to think that?",
+  "theme": "control",
+  "description": "Someone says something cruel and it plays in your head all evening. It feels like they put it there.\n\nEpictetus asks who can compel you to hold an opinion you do not choose. They can speak. Only you can agree.\n\nNext time a remark stings, ask whether you actually believe it before you carry it home.",
+  "question": "What remark are you still carrying that you never agreed with?",
+  "visuals": [
+   "man walking alone",
+   "crowd street",
+   "still:ancient greek man standing calm in a crowded marketplace while people shout around him",
+   "man thinking",
+   "wind trees",
+   "candle flame",
+   "mountain peak",
+   "sunrise"
+  ],
+  "scenes": [
+   "{man} standing at the edge of a busy market at noon, a stranger shouting at him, his hands open and still, hard noon sun",
+   "Close-up of the shouting stranger's mouth and pointing hand, noon sun",
+   "{man} turning a smooth pebble over in his palm, noon sun",
+   "{epictetus} seated on a stone bench beside him, one finger raised, soft sun through plane leaves",
+   "{man} letting the pebble roll from his palm onto the dust, shoulders dropping, late afternoon sun",
+   "{man} walking home through a quiet lane, head level, golden hour"
+  ],
+  "scenes_emotional": [
+   "Extreme close-up of {man}'s face, sorrow in his eyes as the shouting reaches him, hard noon sun",
+   "Close-up of the stranger's furious face, noon sun",
+   "Close-up of {man}'s hand closing around a pebble, noon sun",
+   "Close-up of {epictetus}'s calm eyes, soft sun through leaves",
+   "Close-up of {man}'s hand opening and the pebble falling, relief easing his face, late afternoon sun",
+   "Tiny {man} walking a quiet lane under a huge sky, golden hour"
+  ],
+  "explain": "A hurtful remark only sticks if you take it on as your own belief. People can say what they like. Before you carry one home tonight, ask whether you agree with it.",
+  "pitch": "Thirty days of asking whether you agree before a remark sticks. That's the Stoic Reset. Day one is tonight."
+ },
+ {
+  "id": "great_is_the_combat",
+  "author": "Epictetus",
+  "citation": "Discourses II.18, trans. George Long",
+  "quote": "Great is the combat, divine is the work; it is for kingship, for freedom, for happiness, for freedom from perturbation.",
+  "hook": "This fight is worth it.",
+  "theme": "discipline",
+  "description": "Some days the effort feels pointless: the same early start, the same small refusal, nobody watching.\n\nEpictetus called it a great combat and divine work, because what you win is freedom from being pushed around by your own moods.\n\nTreat today's one hard thing as ground you are taking, not a chore.",
+  "question": "What one small refusal are you proud of this week?",
+  "visuals": [
+   "man training",
+   "man running",
+   "still:ancient greek athlete training alone at dawn in an empty stadium",
+   "man weightlifting",
+   "sunrise",
+   "mountain climbing",
+   "sweat face",
+   "waves crashing"
+  ],
+  "scenes": [
+   "{man} running laps alone in an empty stone stadium at dawn, breath steaming, low sunrise",
+   "Close-up of {man}'s sandals scuffing the sand track, sunrise",
+   "{man} stopping at the finish line, hands on knees, sunrise on his back",
+   "{epictetus} watching from the stone seats, nodding once, sunrise",
+   "{man} straightening and lifting his chin as the sun clears the wall, sunrise",
+   "{man} walking out of the gate into the town, steady, golden hour"
+  ],
+  "scenes_emotional": [
+   "Extreme close-up of {man}'s face, strain and resolve as he runs, low sunrise",
+   "Close-up of {man}'s feet driving into the sand, sunrise",
+   "Close-up of {man}'s heaving chest and clenched jaw, sunrise",
+   "Close-up of {epictetus}'s proud eyes watching from the stone seats, sunrise",
+   "Close-up of {man}'s face lifting into the sun, peace spreading, sunrise",
+   "Tiny {man} walking through a huge gate into the town, golden hour"
+  ],
+  "explain": "Quiet effort nobody sees can still be the biggest fight you have. What you win is the freedom to stay steady. Count today's one hard thing as ground you took.",
+  "pitch": "Thirty days of one hard thing done well. That's the Stoic Reset. Day one is tonight."
+ },
+ {
+  "id": "taught_by_anger",
+  "author": "Epictetus",
+  "citation": "Discourses I.26, trans. George Long",
+  "quote": "Who was ever taught by anger the art of a pilot or music?",
+  "hook": "Anger never taught anyone anything.",
+  "theme": "anger",
+  "description": "Think of the last time you shouted at someone to make them learn. Did it work, or did they just get quieter?\n\nEpictetus asks who ever learned the pilot's craft or music from anger. Skill comes from patience and practice.\n\nNext time you want to snap, show the thing once, calmly, and wait.",
+  "question": "When did patience teach you more than anger ever did?",
+  "visuals": [
+   "man angry",
+   "sailing ship storm",
+   "still:ancient greek helmsman steering a small ship calmly through rough sea at sunset",
+   "man playing lyre",
+   "waves crashing",
+   "hands rope",
+   "storm clouds",
+   "sunrise sea"
+  ],
+  "scenes": [
+   "{man} gripping a ship's steering oar on a rolling deck, spray flying, overcast light",
+   "{epictetus} standing beside him, speaking calmly and pointing at the sail, overcast light",
+   "Close-up of {man}'s hands easing their grip on the steering oar, soft sun breaking through cloud",
+   "{man} steering the bow gently across a wave, sun on the water",
+   "The ship entering a quiet harbour, sunlight on the stone quay",
+   "{man} and {epictetus} tying up at the harbour wall, relaxed, golden hour"
+  ],
+  "scenes_emotional": [
+   "Extreme close-up of {man}'s face, fury in his eyes as the sea hurls spray, overcast light",
+   "Close-up of {epictetus}'s steady eyes watching beside the steering oar, overcast light",
+   "Close-up of {man}'s knuckles whitening then loosening on the oar, sun breaking through cloud",
+   "Close-up of {man}'s face, calm settling, sun on the water",
+   "Close-up of rope settling in {man}'s hands, sunlight on the quay",
+   "Tiny ship in a vast bright harbour, golden hour"
+  ],
+  "explain": "Shouting never made anyone better at anything. Skill comes from patience and practice. Next time you want to snap, show it once, calmly, and wait.",
+  "pitch": "Thirty days of patience over shouting. That's the Stoic Reset. Day one is tonight."
+ },
+ {
+  "id": "labour_is_endurance",
+  "author": "Epictetus",
+  "citation": "Enchiridion 10, trans. George Long",
+  "quote": "If labour (pain) be presented to you, you will find that it is endurance.",
+  "hook": "Hard day? You already have what it takes.",
+  "theme": "resilience",
+  "description": "A hard task lands on you and the first thought is that you can't do this.\n\nEpictetus says that when labour is put in front of you, you will find it is endurance. Every hard thing arrives with a strength built to meet it.\n\nPick the one heavy thing on today's list and start before you feel ready.",
+  "question": "What heavy thing did you finish that you thought you couldn't?",
+  "visuals": [
+   "man carrying",
+   "man climbing stairs",
+   "still:ancient roman laborer carrying a heavy stone up a hillside at sunrise",
+   "mountain climbing",
+   "sweat hands",
+   "sunrise",
+   "waves rocks",
+   "man walking"
+  ],
+  "scenes": [
+   "{man} lifting a heavy stone block at a quarry wall, jaw set, hard morning sun",
+   "Close-up of {man}'s hands gripping rough stone, morning sun",
+   "{man} stepping up a steep stone path with the block on his shoulder, morning sun",
+   "{epictetus} sitting at the path's edge, handing up a cup of water, morning sun",
+   "{man} setting the block into the wall and straightening, morning sun on his back",
+   "{man} resting against the finished wall, golden hour"
+  ],
+  "scenes_emotional": [
+   "Extreme close-up of {man}'s face, defiant strain in his eyes under the stone, hard morning sun",
+   "Close-up of {man}'s whitening knuckles on the block, morning sun",
+   "Close-up of {man}'s feet climbing worn steps, morning sun",
+   "Close-up of {epictetus}'s warm eyes offering water, morning sun",
+   "Close-up of {man}'s face as the block settles, resolve turning to relief, morning sun",
+   "Tiny {man} resting beside a long finished wall, golden hour"
+  ],
+  "explain": "Every heavy task arrives with the strength to carry it, and that strength is called endurance. Pick the one heavy thing on today's list and start before you feel ready.",
+  "pitch": "Thirty days of starting the heavy thing first. That's the Stoic Reset. Day one is tonight."
+ },
+ {
+  "id": "wasted_your_time_till_now",
+  "author": "Epictetus",
+  "citation": "Discourses III.26, trans. George Long",
+  "quote": "Unhappy man, have you thus wasted your time till now?",
+  "hook": "Wasted years? Stop here.",
+  "theme": "time",
+  "description": "That sting when you add up the years you let slide is real. It is also a signal.\n\nEpictetus puts the question to you directly, and the point is not to shame you. It is that today is still yours, which is more than the dead have.\n\nName the one thing you kept postponing and give it twenty minutes before you sleep.",
+  "question": "What would you start tonight if you knew this was a real chance?",
+  "visuals": [
+   "clock ticking",
+   "hourglass sand",
+   "still:ancient greek man holding an hourglass in a dim stone room at dusk",
+   "man thinking",
+   "sunset",
+   "candle burning",
+   "man walking",
+   "sunrise"
+  ],
+  "scenes": [
+   "{man} sitting at a dim stone table at dusk, an hourglass with the last sand falling, window light fading",
+   "Close-up of the hourglass sand running thin, lamp light",
+   "{epictetus} entering the room and setting a lit lamp beside the hourglass, lamp light",
+   "{man} turning the hourglass over, lamp light on his hands",
+   "{man} stepping through the doorway into a lamplit courtyard, steady",
+   "{man} working at a long bench under the first morning sun, sunrise"
+  ],
+  "scenes_emotional": [
+   "Extreme close-up of {man}'s face, sorrow in his tired eyes as the sand runs low, window light fading",
+   "Close-up of the last grains of sand falling, lamp light",
+   "Close-up of {epictetus}'s steady eyes in lamp light",
+   "Close-up of {man}'s hand turning the hourglass, resolve in his face, lamp light",
+   "Close-up of {man}'s face lifting toward a doorway of light, calm opening in his eyes, sunrise",
+   "Tiny {man} at a long bench in a huge bright room, sunrise"
+  ],
+  "explain": "Looking back at wasted time stings, and that sting is useful. Today is still yours. Pick the one thing you kept postponing and give it twenty minutes before you sleep.",
+  "pitch": "Thirty days of starting what you kept postponing. That's the Stoic Reset. Day one is tonight."
+ },
+ {
+  "id": "exercise_daily",
+  "author": "Epictetus",
+  "citation": "Discourses III.3, trans. George Long",
+  "quote": "If we practised this and exercised ourselves in it daily from morning to night, something indeed would be done.",
+  "hook": "One daily habit changes everything.",
+  "theme": "discipline",
+  "description": "You read the idea, nod, and then forget it by lunch. That is how most good advice dies.\n\nEpictetus said that if we practised it daily, from morning to night, something would actually get done. The idea was never the problem.\n\nPick one idea to repeat to yourself today, at breakfast, at noon and at dusk.",
+  "question": "Which good idea did you read and never practise?",
+  "visuals": [
+   "man writing",
+   "sunrise",
+   "still:ancient greek philosopher repeating a lesson to a student in a sunlit courtyard",
+   "man walking",
+   "candle flame",
+   "hands working",
+   "sunset",
+   "mountain"
+  ],
+  "scenes": [
+   "{man} reciting a lesson aloud in a courtyard at dawn, hand on his chest, low sunrise",
+   "{man} repeating it at noon while carrying water from a well, noon sun",
+   "{epictetus} sitting in the shade, smiling, listening, soft overcast light",
+   "{man} saying it a third time at dusk, kneeling at a doorway, sunset",
+   "Close-up of {man}'s steady hands pouring water into a clay cup, sunset",
+   "{man} and {epictetus} walking out through an arched gate side by side, golden hour"
+  ],
+  "scenes_emotional": [
+   "Extreme close-up of {man}'s face, longing in his earnest eyes as he recites, low sunrise",
+   "Close-up of {man}'s lips moving in murmured repetition, noon sun",
+   "Close-up of {epictetus}'s proud eyes in the shade, soft overcast light",
+   "Close-up of {man}'s face at dusk, calm settling in, sunset",
+   "Close-up of {man}'s hands steady on the cup, sunset",
+   "Tiny {man} and {epictetus} walking through a huge arch, golden hour"
+  ],
+  "explain": "An idea you read once is gone by lunch. It only works when you repeat it all day. Pick one idea to say to yourself at breakfast, at noon and at dusk.",
+  "pitch": "Thirty days of repeating one idea until it holds. That's the Stoic Reset. Day one is tonight."
+ },
+ {
+  "id": "praised_by_a_cursing_man",
+  "author": "Marcus Aurelius",
+  "citation": "Meditations 8.53, trans. George Long",
+  "quote": "Dost thou wish to be praised by a man who curses himself thrice every hour?",
+  "hook": "Whose praise are you chasing?",
+  "theme": "ego",
+  "description": "You replay a compliment for a day and a criticism for a week. You give some people's opinions a lot of weight.\n\nMarcus asks whether you would want praise from a man who curses himself three times an hour. Ask first whether you respect the person handing it out.\n\nBefore you chase the next approval, check whether you would trade places with the person giving it.",
+  "question": "Whose approval do you chase that you wouldn't want to be?",
+  "visuals": [
+   "man applauding",
+   "crowd cheering",
+   "still:ancient roman man standing alone in a crowd as people clap at a distance",
+   "man walking alone",
+   "theatre ancient",
+   "wind trees",
+   "sunset",
+   "mountain"
+  ],
+  "scenes": [
+   "{man} standing before a clapping crowd on theatre steps, noon sun, uneasy",
+   "Close-up of a front-row man muttering and scratching his own arm, noon sun",
+   "{marcus} watching from the top row, quietly amused, noon sun",
+   "{man} walking up the steps toward {marcus}, leaving the noise behind, noon sun",
+   "{man} sitting beside {marcus} in the quiet top row, golden hour",
+   "{man} and {marcus} looking over the empty theatre, golden hour"
+  ],
+  "scenes_emotional": [
+   "Extreme close-up of {man}'s face, longing for applause in his eyes as the crowd claps, noon sun",
+   "Close-up of the muttering man's restless face, noon sun",
+   "Close-up of {marcus}'s knowing eyes watching from the top row, noon sun",
+   "Close-up of {man}'s face turning away, doubt giving way to calm, noon sun",
+   "Close-up of {man}'s relaxed hands beside {marcus}, golden hour",
+   "Tiny {man} and {marcus} in a vast empty theatre, golden hour"
+  ],
+  "explain": "We replay praise from people we don't even respect. Marcus asks you to check who is clapping first. Before you chase the next approval, ask whether you'd trade places with the person giving it.",
+  "pitch": "Thirty days of asking whose praise is worth chasing. That's the Stoic Reset. Day one is tonight."
+ },
+ {
+  "id": "content_short_time",
+  "author": "Marcus Aurelius",
+  "citation": "Meditations 10.31, trans. George Long",
+  "quote": "And why art thou not content to pass through this short time in an orderly way?",
+  "hook": "Why not just live it well?",
+  "theme": "time",
+  "description": "You keep waiting for things to settle down before you live properly. They never do.\n\nMarcus asks why you are not content to pass through this short time in an orderly way. Not perfect, just ordered: the right things first.\n\nTonight, put tomorrow's three things in order and let the rest wait.",
+  "question": "What would an orderly day look like for you tomorrow?",
+  "visuals": [
+   "man organizing",
+   "desk clean",
+   "still:ancient roman man arranging scrolls neatly on a shelf by a window at dawn",
+   "sunrise",
+   "man walking",
+   "clock ticking",
+   "water river",
+   "mountain"
+  ],
+  "scenes": [
+   "{man} standing in a cluttered room at dawn, scrolls and jars heaped on every table, window light",
+   "{man} lifting one scroll and setting it on a shelf, window light",
+   "{marcus} in the doorway, nodding, soft morning light",
+   "Close-up of {man}'s hands lining jars along a clean shelf, window light",
+   "{man} sitting at a clear table with a single open scroll, morning sun",
+   "{man} and {marcus} walking out of the tidy room into the garden, golden hour"
+  ],
+  "scenes_emotional": [
+   "Extreme close-up of {man}'s face, anguish in his eyes among the clutter, window light",
+   "Close-up of {man}'s hand lifting one scroll from the pile, window light",
+   "Close-up of {marcus}'s gentle eyes in the doorway, morning light",
+   "Close-up of {man}'s hands lining up jars, calm easing his face, window light",
+   "Close-up of {man}'s peaceful face at a clear table, morning sun",
+   "Tiny {man} and {marcus} walking into a huge bright garden, golden hour"
+  ],
+  "explain": "Your time is short and the days will never feel calm enough to wait for. You only need the right things first. Tonight, put tomorrow's three things in order and let the rest wait.",
+  "pitch": "Thirty days of putting the right things first. That's the Stoic Reset. Day one is tonight."
+ },
+ {
+  "id": "everything_is_opinion",
+  "author": "Marcus Aurelius",
+  "citation": "Meditations 12.22, trans. George Long",
+  "quote": "Consider that everything is opinion, and opinion is in thy power.",
+  "hook": "What you think is up to you.",
+  "theme": "control",
+  "description": "The same Monday feels like a disaster to one person and a fresh start to another. The events are the same.\n\nMarcus reminds himself that everything is opinion, and opinion is in his power. You can't pick every event, but you can pick the story you tell about it.\n\nChoose a kinder story for one thing that went wrong this week.",
+  "question": "What's one thing you could tell differently today?",
+  "visuals": [
+   "storm clouds",
+   "sunrise",
+   "still:ancient roman man standing at a window at dawn as grey clouds part",
+   "man thinking",
+   "waves rocks",
+   "rain window",
+   "mountain",
+   "water river"
+  ],
+  "scenes": [
+   "{man} standing at a window at dawn, a grey storm cloud over the hills, window light",
+   "Close-up of rain streaking down a stone window frame, overcast light",
+   "{marcus} beside him, pointing out through the window at the clouds, overcast light",
+   "The storm cloud thinning and breaking over the hills, sunlight spilling through",
+   "{man} opening the shutters and breathing in, sun on his face",
+   "{man} and {marcus} walking through a wet olive grove sparkling in the sun, golden hour"
+  ],
+  "scenes_emotional": [
+   "Extreme close-up of {man}'s face, dread in his eyes at the grey sky, window light",
+   "Close-up of rain on the window, overcast light",
+   "Close-up of {marcus}'s calm eyes beside him, overcast light",
+   "Close-up of {man}'s face as light touches it, wonder dawning, sunlight through cloud",
+   "Close-up of {man}'s hands opening the shutters, sun on his face",
+   "Tiny {man} and {marcus} in a vast glittering olive grove, golden hour"
+  ],
+  "explain": "Two people can live the same Monday and call it opposite things. You can't choose every event, but you can choose your story. Pick a kinder one for something that went wrong.",
+  "pitch": "Thirty days of choosing the story you tell. That's the Stoic Reset. Day one is tonight."
+ },
+ {
+  "id": "correcting_thy_opinion",
+  "author": "Marcus Aurelius",
+  "citation": "Meditations 8.47, trans. George Long",
+  "quote": "But if anything in thy own disposition gives thee pain, who hinders thee from correcting thy opinion?",
+  "hook": "Hurting inside? Change the story.",
+  "theme": "resilience",
+  "description": "Some pain comes from outside. A lot of it comes from what you tell yourself about it.\n\nMarcus asks who stops you from correcting your opinion when your own disposition gives you pain. Nobody. The fix is in your hands.\n\nWrite the harsh thought you keep repeating, then rewrite it as a fair friend would say it.",
+  "question": "What harsh thing do you keep telling yourself that a friend would never say?",
+  "visuals": [
+   "man thinking",
+   "man writing",
+   "still:ancient roman man in a lamplit study crossing out a line on a wax tablet",
+   "candle flame",
+   "rain window",
+   "sunrise",
+   "water river",
+   "man walking"
+  ],
+  "scenes": [
+   "{man} hunched at a low stone table in lamplight, a wax tablet gripped in both hands, lamp light",
+   "Close-up of a bronze stylus scratching out a line in wax, lamp light",
+   "{marcus} sitting opposite him, listening, hands folded on the table, lamp light",
+   "{man} smoothing the wax flat with his thumb, lamp light",
+   "{man} carving a gentler line, shoulders loosening, first light through the window",
+   "{man} stepping out into the sunlit courtyard, easy, golden hour"
+  ],
+  "scenes_emotional": [
+   "Extreme close-up of {man}'s face, shame in his eyes as he stares at the tablet, lamp light",
+   "Close-up of the stylus scratching a line out, lamp light",
+   "Close-up of {marcus}'s kind eyes watching across the table, lamp light",
+   "Close-up of {man}'s thumb smoothing the wax, calm entering his face, lamp light",
+   "Close-up of {man}'s face as dawn touches it, peace settling, first light",
+   "Tiny {man} stepping into a huge sunlit courtyard, golden hour"
+  ],
+  "explain": "Some pain comes from outside, and a lot comes from what you say to yourself about it. Nobody stops you from fixing that. Rewrite your harshest thought the way a fair friend would say it.",
+  "pitch": "Thirty days of rewriting the harsh thought. That's the Stoic Reset. Day one is tonight."
+ },
+ {
+  "id": "no_reason_for_trouble",
+  "author": "Marcus Aurelius",
+  "citation": "Meditations 9.27, trans. George Long",
+  "quote": "Thou wilt discover that there is no reason to take any trouble that these men may have this or that opinion about thee.",
+  "hook": "Stop caring what they think.",
+  "theme": "ego",
+  "description": "You rehearse conversations in your head about what people think of you, and most of them never think of you at all.\n\nMarcus says there is no reason to trouble yourself over the opinions these men hold of you. Their view is theirs to look after.\n\nTonight, drop one worry about someone's opinion and spend the energy on one action.",
+  "question": "What would you do this week if nobody was keeping score?",
+  "visuals": [
+   "man walking alone",
+   "crowd street",
+   "still:ancient roman man walking steadily through a forum as others whisper behind him",
+   "man thinking",
+   "wind trees",
+   "sunset",
+   "mountain peak",
+   "sunrise"
+  ],
+  "scenes": [
+   "{man} walking through a busy forum at noon, whispers at his back, hard noon sun",
+   "Close-up of two onlookers murmuring behind marble columns, noon sun",
+   "{man} slowing, then lifting his head, noon sun",
+   "{marcus} waiting by a fountain, offering a cup of water, noon sun",
+   "{man} drinking and laughing quietly with {marcus}, sun on the fountain",
+   "{man} walking out through the forum gate alone, easy, golden hour"
+  ],
+  "scenes_emotional": [
+   "Extreme close-up of {man}'s face, shame in his eyes as the whispers follow him, hard noon sun",
+   "Close-up of the whispering onlookers' mouths, noon sun",
+   "Close-up of {man}'s chin lifting, defiant resolve, noon sun",
+   "Close-up of {marcus}'s warm eyes beside the fountain, noon sun",
+   "Close-up of {man}'s face breaking into a relieved smile, sun on the fountain",
+   "Tiny {man} walking out of a vast forum, golden hour"
+  ],
+  "explain": "People rarely think about you as much as you imagine. Their opinions are theirs to look after, not yours. Tonight, drop one worry about what someone thinks and put that energy into one action.",
+  "pitch": "Thirty days of dropping what others think. That's the Stoic Reset. Day one is tonight."
  }
 ]

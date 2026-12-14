@@ -176,6 +176,17 @@
   "pardon_the_whole_mass": {"hook": "nerves", "quote": "pardon the whole mass"},
   "great_mind_does_not_feel_it": {"hook": "what they said", "quote": "does not feel it"},
   "anger_and_the_judgment_seat": {"hook": "fuse", "quote": "more gentle"},
-  "no_man_knows_less_of_living": {"hook": "living", "quote": "knows less about living"}
+  "no_man_knows_less_of_living": {"hook": "living", "quote": "knows less about living"},
+  "compel_opinion": {"hook": "Who", "quote": "compel you|any opinion|do not choose"},
+  "great_is_the_combat": {"hook": "worth it", "quote": "Great is the combat|divine is the work|freedom from perturbation"},
+  "taught_by_anger": {"hook": "anger", "quote": "taught by anger|art of a pilot"},
+  "labour_is_endurance": {"hook": "takes", "quote": "labour|it is endurance"},
+  "wasted_your_time_till_now": {"hook": "Wasted years", "quote": "wasted your time"},
+  "exercise_daily": {"hook": "daily", "quote": "exercised ourselves|daily|something indeed would be done"},
+  "praised_by_a_cursing_man": {"hook": "praise", "quote": "praised|curses himself"},
+  "content_short_time": {"hook": "live it well", "quote": "short time|orderly way"},
+  "everything_is_opinion": {"hook": "up to you", "quote": "everything is opinion|in thy power"},
+  "correcting_thy_opinion": {"hook": "Change the story", "quote": "correcting thy opinion|who hinders thee"},
+  "no_reason_for_trouble": {"hook": "Stop caring", "quote": "no reason to take any trouble|opinion about thee"}
  }
 }
