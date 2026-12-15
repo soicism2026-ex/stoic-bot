@@ -1,25 +1,25 @@
 {
- "forPost": 152,
+ "forPost": 153,
  "airDay": "2026-12-15",
- "decidedAt": "2026-12-14T10:33:07Z",
+ "decidedAt": "2026-12-15T02:58:22Z",
  "trend": {
-  "topic": "World Chess Championship 2026",
-  "score": 0.0,
-  "source": "wikipedia-news",
+  "topic": "World leaders warn of AI-driven catastrophe within months, possibly weeks",
+  "score": 96.0,
+  "source": "google-news",
   "headlines": [
-   "Javokhir Sindarov  defeats Gukesh Dommaraju to win the World Chess Championship."
+   "World leaders warn of AI-driven catastrophe within months, possibly weeks"
   ]
  },
- "edit": "gladly_change",
+ "edit": "what_an_idea",
  "theme": "ego",
- "hook": "Can you admit defeat?",
- "punch": "defeat",
- "lead": "Javokhir Sindarov wins World Chess Championship 2026",
- "question": "Losing or learning?",
+ "hook": "Worry about AI judgment?",
+ "punch": "judgment",
+ "lead": "World leaders warn of AI catastrophe",
+ "question": "Whose opinion matters most?",
  "tags": [
-  "World Chess Championship",
-  "Javokhir Sindarov",
-  "Gukesh Dommaraju"
+  "AI",
+  "catastrophe",
+  "world leaders"
  ],
  "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
 }
