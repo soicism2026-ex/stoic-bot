@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-14T10:32:56Z",
+ "checked": "2026-12-15T02:57:58Z",
  "ok": true,
  "problem": null,
  "ownerAction": false,
@@ -7,7 +7,7 @@
  "buffer": {
   "channelId": "6aefac98e29c69a1719afcdf",
   "organizationId": "6aefac80736a55e56b4fd310",
-  "checked": "2026-12-14",
+  "checked": "2026-12-15",
   "name": "forged.in.stoicism",
   "link": "https://instagram.com/forged.in.stoicism"
  },
@@ -19,17 +19,17 @@
  },
  "numbersProblem": "Echo posts through Buffer, so Instagram's own numbers (followers, views) aren't pulled. Each Reel's link is kept.",
  "lastPost": {
-  "at": "2026-12-14T10:32:56Z",
-  "youtube": "g42OVaXGAjs",
-  "title": "\"Bad day? Think about your people\" | How to deal with toxic people — Marcus Aurelius",
+  "at": "2026-12-15T02:57:58Z",
+  "youtube": "l_sFj0Smi1s",
+  "title": "\"Can you admit defeat\" | How to not care what others think — Marcus Aurelius",
   "status": "published",
-  "permalink": "https://www.instagram.com/reel/Dg7P6aczqJ0/",
+  "permalink": "https://www.instagram.com/reel/Dg9Amj4hBW1/",
   "reason": null
  },
  "tiktok": {
   "connected": true,
-  "posted": 60,
+  "posted": 61,
   "username": "forged.in.stoicis",
-  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7719106156102176008"
+  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7719360038699093266"
  }
 }
