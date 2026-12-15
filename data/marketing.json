@@ -1,50 +1,35 @@
 {
  "audience": {
-  "pulled_on": "2026-12-13",
+  "pulled_on": "2026-12-14",
   "window": [
-   "2026-11-15",
-   "2026-12-13"
+   "2026-11-16",
+   "2026-12-14"
   ],
   "countries": [
    {
     "key": "US",
-    "views": 4376,
-    "share": 0.729
+    "views": 4069,
+    "share": 0.738
    },
    {
     "key": "IN",
-    "views": 1233,
-    "share": 0.205
+    "views": 1119,
+    "share": 0.203
    },
    {
     "key": "CA",
     "views": 219,
-    "share": 0.036
+    "share": 0.04
    },
    {
     "key": "GB",
-    "views": 91,
-    "share": 0.015
+    "views": 59,
+    "share": 0.011
    },
    {
     "key": "PH",
     "views": 49,
-    "share": 0.008
-   },
-   {
-    "key": "DE",
-    "views": 20,
-    "share": 0.003
-   },
-   {
-    "key": "RU",
-    "views": 18,
-    "share": 0.003
-   },
-   {
-    "key": "BE",
-    "views": 0,
-    "share": 0.0
+    "share": 0.009
    },
    {
     "key": "ID",
@@ -65,32 +50,47 @@
     "key": "PL",
     "views": 0,
     "share": 0.0
+   },
+   {
+    "key": "RO",
+    "views": 0,
+    "share": 0.0
+   },
+   {
+    "key": "RS",
+    "views": 0,
+    "share": 0.0
+   },
+   {
+    "key": "RU",
+    "views": 0,
+    "share": 0.0
    }
   ],
   "sources": [
    {
     "key": "SHORTS",
-    "views": 10039,
-    "share": 0.911
+    "views": 9302,
+    "share": 0.908
    },
    {
     "key": "YT_SEARCH",
-    "views": 597,
-    "share": 0.054
+    "views": 593,
+    "share": 0.058
    },
    {
     "key": "YT_CHANNEL",
-    "views": 226,
-    "share": 0.021
+    "views": 199,
+    "share": 0.019
    },
    {
     "key": "YT_OTHER_PAGE",
-    "views": 98,
+    "views": 89,
     "share": 0.009
    },
    {
     "key": "SUBSCRIBER",
-    "views": 21,
+    "views": 23,
     "share": 0.002
    },
    {
@@ -100,7 +100,7 @@
    },
    {
     "key": "PLAYLIST",
-    "views": 13,
+    "views": 6,
     "share": 0.001
    },
    {
@@ -109,83 +109,78 @@
     "share": 0.0
    },
    {
-    "key": "NOTIFICATION",
+    "key": "NO_LINK_OTHER",
     "views": 3,
     "share": 0.0
    },
    {
-    "key": "NO_LINK_OTHER",
-    "views": 2,
+    "key": "NOTIFICATION",
+    "views": 3,
     "share": 0.0
    }
   ],
   "subscribed": [
    {
     "key": "UNSUBSCRIBED",
-    "views": 10630,
-    "share": 0.964
+    "views": 9853,
+    "share": 0.962
    },
    {
     "key": "SUBSCRIBED",
-    "views": 393,
-    "share": 0.036
+    "views": 389,
+    "share": 0.038
    }
   ],
   "searchTerms": [
    {
     "key": "stoic lessons on hardship",
     "views": 9,
-    "share": 0.111
+    "share": 0.114
    },
    {
     "key": "stoic discipline shorts",
     "views": 7,
-    "share": 0.086
+    "share": 0.089
    },
    {
     "key": "stoic emotional control",
     "views": 7,
-    "share": 0.086
+    "share": 0.089
    },
    {
     "key": "stay calm under pressure",
     "views": 5,
-    "share": 0.062
+    "share": 0.063
    },
    {
     "key": "stoic patience exercises",
     "views": 5,
-    "share": 0.062
-   },
-   {
-    "key": "beautiful quotes",
-    "views": 4,
-    "share": 0.049
+    "share": 0.063
    },
    {
     "key": "get tough",
     "views": 4,
-    "share": 0.049
+    "share": 0.051
    },
    {
     "key": "backrooms music",
     "views": 3,
-    "share": 0.037
+    "share": 0.038
    },
    {
     "key": "shinchan edit",
     "views": 3,
-    "share": 0.037
+    "share": 0.038
    },
    {
     "key": "stoic journal",
     "views": 3,
-    "share": 0.037
+    "share": 0.038
    },
    {
     "key": "stoic motivation",
     "views": 3,
-    "share": 0.037
+    "share": 0.038
    },
    {
     "key": "1117 angel number",
@@ -233,6 +228,11 @@
     "share": 0.025
    },
    {
+    "key": "hindi cartoon hindi cartoon",
+    "views": 2,
+    "share": 0.025
+   },
+   {
     "key": "marcus aurelius",
     "views": 2,
     "share": 0.025
@@ -248,12 +248,12 @@
     "share": 0.025
    },
    {
-    "key": "stoic ben",
+    "key": "staying calm under pressure",
     "views": 2,
     "share": 0.025
    },
    {
-    "key": "stoic poems",
+    "key": "stoic ben",
     "views": 2,
     "share": 0.025
    }
@@ -386,43 +386,43 @@
    }
   ]
  },
- "updated": "2026-12-14",
+ "updated": "2026-12-15",
  "source": "scripts/marketer.py (Cicero, free)",
  "funnel": {
-  "asOf": "2026-12-14",
-  "subscribers": 331,
-  "viewsPerDay": 294,
-  "viewsPerDayBefore": 513,
-  "subsPerDay": 2.3,
-  "subsPerDayBefore": 3.0,
-  "subsPer1kViews": 7.8,
-  "likesPer100Views": 5.1,
-  "viewsChange": -0.43
+  "asOf": "2026-12-15",
+  "subscribers": 332,
+  "viewsPerDay": 275,
+  "viewsPerDayBefore": 595,
+  "subsPerDay": 2.0,
+  "subsPerDayBefore": 3.4,
+  "subsPer1kViews": 7.3,
+  "likesPer100Views": 5.0,
+  "viewsChange": -0.54
  },
  "hours": [
   {
    "band": "00-03",
-   "posts": 111,
+   "posts": 112,
    "lift": 1.23,
    "stalled": 17
   },
   {
    "band": "04-07",
-   "posts": 36,
+   "posts": 37,
    "lift": 1.01,
    "stalled": 7
   },
   {
    "band": "08-11",
-   "posts": 93,
-   "lift": 1.16,
+   "posts": 94,
+   "lift": 1.15,
    "stalled": 14
   },
   {
    "band": "12-15",
    "posts": 37,
    "lift": 0.66,
-   "stalled": 10
+   "stalled": 9
   },
   {
    "band": "16-19",
@@ -709,8 +709,8 @@
    "proposed": "2026-11-23",
    "result": "Withdrawn 2026-11-30: the paused-tie-in run did no better than the news-hook run, so a week more of it would not change the answer.",
    "before": {
-    "shorts": 38,
-    "median": 115
+    "shorts": 39,
+    "median": 132
    }
   },
   {
@@ -764,7 +764,7 @@
     }
    ],
    "during": {
-    "days": 2,
+    "days": 3,
     "replaced": [
      {
       "date": "2026-12-06",
@@ -775,30 +775,30 @@
     ],
     "day1": {
      "set": {
-      "shorts": 2,
-      "median": 212
+      "shorts": 3,
+      "median": 148
      },
      "others": {
-      "shorts": 4,
-      "median": 100
+      "shorts": 6,
+      "median": 133
      },
-     "ratio": 2.12
+     "ratio": 1.11
     },
     "day3": {
      "set": {
-      "shorts": 1,
-      "median": 287
+      "shorts": 2,
+      "median": 224
      },
      "others": {
-      "shorts": 2,
-      "median": 216
+      "shorts": 4,
+      "median": 108
      },
-     "ratio": 1.33
+     "ratio": 2.07
     },
     "age": 3,
     "ends": "2027-01-03"
    },
-   "ratio": 1.33
+   "ratio": 2.07
   },
   {
    "id": "subscribe-line",
@@ -819,13 +819,13 @@
     "per1k": 4.39
    },
    "during": {
-    "days": 8,
-    "subs": 16,
-    "views": 2061,
-    "per1k": 7.76,
+    "days": 9,
+    "subs": 17,
+    "views": 2613,
+    "per1k": 6.51,
     "ends": "2026-12-21"
    },
-   "ratio": 1.77
+   "ratio": 1.48
   }
  ],
  "next": [],
@@ -838,14 +838,14 @@
    "start": "2027-01-01",
    "deadline": "2027-12-31",
    "started": false,
-   "daysLeft": 382,
+   "daysLeft": 381,
    "targets": [
     {
      "metric": "views",
      "target": 1000000,
      "have": 0,
      "pct": 0.0,
-     "pace": 369.1,
+     "pace": 367.5,
      "needed": 2739.7,
      "status": "starts",
      "onPace": false,
@@ -854,9 +854,9 @@
     {
      "metric": "subscribers",
      "target": 1000,
-     "have": 331,
-     "pct": 33.1,
-     "pace": 1.8,
+     "have": 332,
+     "pct": 33.2,
+     "pace": 1.7,
      "needed": 1.8,
      "status": "behind",
      "label": "Subscribers"
@@ -871,7 +871,7 @@
        "target": 100000,
        "have": 0,
        "pct": 0.0,
-       "pace": 369.1,
+       "pace": 367.5,
        "needed": 1111.1,
        "status": "starts",
        "onPace": false,
@@ -880,9 +880,9 @@
       {
        "metric": "subscribers",
        "target": 450,
-       "have": 331,
-       "pct": 73.56,
-       "pace": 1.8,
+       "have": 332,
+       "pct": 73.78,
+       "pace": 1.7,
        "needed": 1.1,
        "status": "on track",
        "label": "Subscribers"
@@ -899,7 +899,7 @@
        "target": 300000,
        "have": 0,
        "pct": 0.0,
-       "pace": 369.1,
+       "pace": 367.5,
        "needed": 1657.5,
        "status": "starts",
        "onPace": false,
@@ -908,9 +908,9 @@
       {
        "metric": "subscribers",
        "target": 600,
-       "have": 331,
-       "pct": 55.17,
-       "pace": 1.8,
+       "have": 332,
+       "pct": 55.33,
+       "pace": 1.7,
        "needed": 1.4,
        "status": "on track",
        "label": "Subscribers"
@@ -927,7 +927,7 @@
        "target": 600000,
        "have": 0,
        "pct": 0.0,
-       "pace": 369.1,
+       "pace": 367.5,
        "needed": 2197.8,
        "status": "starts",
        "onPace": false,
@@ -936,9 +936,9 @@
       {
        "metric": "subscribers",
        "target": 800,
-       "have": 331,
-       "pct": 41.38,
-       "pace": 1.8,
+       "have": 332,
+       "pct": 41.5,
+       "pace": 1.7,
        "needed": 1.6,
        "status": "on track",
        "label": "Subscribers"
@@ -955,7 +955,7 @@
        "target": 1000000,
        "have": 0,
        "pct": 0.0,
-       "pace": 369.1,
+       "pace": 367.5,
        "needed": 2739.7,
        "status": "starts",
        "onPace": false,
@@ -964,9 +964,9 @@
       {
        "metric": "subscribers",
        "target": 1000,
-       "have": 331,
-       "pct": 33.1,
-       "pace": 1.8,
+       "have": 332,
+       "pct": 33.2,
+       "pace": 1.7,
        "needed": 1.8,
        "status": "behind",
        "label": "Subscribers"
@@ -984,7 +984,7 @@
       "target": 100000,
       "have": 0,
       "pct": 0.0,
-      "pace": 369.1,
+      "pace": 367.5,
       "needed": 1111.1,
       "status": "starts",
       "onPace": false,
@@ -993,9 +993,9 @@
      {
       "metric": "subscribers",
       "target": 450,
-      "have": 331,
-      "pct": 73.56,
-      "pace": 1.8,
+      "have": 332,
+      "pct": 73.78,
+      "pace": 1.7,
       "needed": 1.1,
       "status": "on track",
       "label": "Subscribers"
@@ -1007,5 +1007,5 @@
    "onTrack": false
   }
  },
- "note": "294 views a day (-43% on last week) · 2.3 new subscribers a day · goal: behind · testing: Do pain-first hooks get more views than the current hooks? (+1 more)"
+ "note": "275 views a day (-54% on last week) · 2.0 new subscribers a day · goal: behind · testing: Do pain-first hooks get more views than the current hooks? (+1 more)"
 }
