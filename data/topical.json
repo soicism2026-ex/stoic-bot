@@ -1,25 +1,27 @@
 {
- "forPost": 153,
+ "forPost": 154,
  "airDay": "2026-12-15",
- "decidedAt": "2026-12-15T02:58:22Z",
+ "decidedAt": "2026-12-15T07:11:47Z",
  "trend": {
-  "topic": "World leaders warn of AI-driven catastrophe within months, possibly weeks",
-  "score": 96.0,
-  "source": "google-news",
+  "topic": "gta 6 march 2027",
+  "score": 1000.0,
+  "source": "google-trends",
   "headlines": [
-   "World leaders warn of AI-driven catastrophe within months, possibly weeks"
+   "‘GTA 6’ Officially Sets a Brand-New Release for March 2027",
+   "Rockstar Confirms New GTA 6 Album for March 2027",
+   "‘GTA 6’ Officially Sets a Brand-New Release for March 2027"
   ]
  },
- "edit": "what_an_idea",
+ "edit": "look_foolish_to_improve",
  "theme": "ego",
- "hook": "Worry about AI judgment?",
- "punch": "judgment",
- "lead": "World leaders warn of AI catastrophe",
- "question": "Whose opinion matters most?",
+ "hook": "Willing to wait for GTA 6?",
+ "punch": "wait",
+ "lead": "GTA 6 delayed until March 2027",
+ "question": "Wait or play now?",
  "tags": [
-  "AI",
-  "catastrophe",
-  "world leaders"
+  "GTA 6",
+  "March 2027",
+  "Gaming"
  ],
  "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
 }
