@@ -1,34 +1,34 @@
 {
- "pulled_on": "2026-12-14",
+ "pulled_on": "2026-12-15",
  "window": [
-  "2026-11-16",
-  "2026-12-14"
+  "2026-11-17",
+  "2026-12-15"
  ],
  "countries": [
   {
    "key": "US",
-   "views": 4069,
-   "share": 0.738
+   "views": 3884,
+   "share": 0.748
   },
   {
    "key": "IN",
-   "views": 1119,
-   "share": 0.203
+   "views": 1038,
+   "share": 0.2
   },
   {
    "key": "CA",
-   "views": 219,
-   "share": 0.04
-  },
-  {
-   "key": "GB",
-   "views": 59,
-   "share": 0.011
+   "views": 186,
+   "share": 0.036
   },
   {
    "key": "PH",
    "views": 49,
    "share": 0.009
+  },
+  {
+   "key": "GB",
+   "views": 35,
+   "share": 0.007
   },
   {
    "key": "ID",
@@ -69,22 +69,22 @@
  "sources": [
   {
    "key": "SHORTS",
-   "views": 9302,
-   "share": 0.908
+   "views": 8839,
+   "share": 0.906
   },
   {
    "key": "YT_SEARCH",
-   "views": 593,
-   "share": 0.058
+   "views": 578,
+   "share": 0.059
   },
   {
    "key": "YT_CHANNEL",
    "views": 199,
-   "share": 0.019
+   "share": 0.02
   },
   {
    "key": "YT_OTHER_PAGE",
-   "views": 89,
+   "views": 86,
    "share": 0.009
   },
   {
@@ -99,7 +99,7 @@
   },
   {
    "key": "PLAYLIST",
-   "views": 6,
+   "views": 5,
    "share": 0.001
   },
   {
@@ -121,65 +121,70 @@
  "subscribed": [
   {
    "key": "UNSUBSCRIBED",
-   "views": 9853,
-   "share": 0.962
+   "views": 9395,
+   "share": 0.963
   },
   {
    "key": "SUBSCRIBED",
-   "views": 389,
-   "share": 0.038
+   "views": 365,
+   "share": 0.037
   }
  ],
  "searchTerms": [
   {
    "key": "stoic lessons on hardship",
    "views": 9,
-   "share": 0.114
+   "share": 0.113
   },
   {
    "key": "stoic discipline shorts",
    "views": 7,
-   "share": 0.089
+   "share": 0.087
   },
   {
    "key": "stoic emotional control",
    "views": 7,
-   "share": 0.089
+   "share": 0.087
   },
   {
    "key": "stay calm under pressure",
    "views": 5,
-   "share": 0.063
+   "share": 0.062
   },
   {
    "key": "stoic patience exercises",
    "views": 5,
-   "share": 0.063
+   "share": 0.062
   },
   {
    "key": "get tough",
    "views": 4,
-   "share": 0.051
+   "share": 0.05
   },
   {
    "key": "backrooms music",
    "views": 3,
-   "share": 0.038
+   "share": 0.037
+  },
+  {
+   "key": "how to stay calm under pressure",
+   "views": 3,
+   "share": 0.037
   },
   {
    "key": "shinchan edit",
    "views": 3,
-   "share": 0.038
+   "share": 0.037
   },
   {
    "key": "stoic journal",
    "views": 3,
-   "share": 0.038
+   "share": 0.037
   },
   {
    "key": "stoic motivation",
    "views": 3,
-   "share": 0.038
+   "share": 0.037
   },
   {
    "key": "1117 angel number",
@@ -193,6 +198,11 @@
   },
   {
    "key": "burberry london",
+   "views": 2,
+   "share": 0.025
+  },
+  {
+   "key": "calm under pressure",
    "views": 2,
    "share": 0.025
   },
@@ -232,11 +242,6 @@
    "share": 0.025
   },
   {
-   "key": "marcus aurelius",
-   "views": 2,
-   "share": 0.025
-  },
-  {
    "key": "princess diana death reaction",
    "views": 2,
    "share": 0.025
@@ -248,11 +253,6 @@
   },
   {
    "key": "staying calm under pressure",
-   "views": 2,
-   "share": 0.025
-  },
-  {
-   "key": "stoic ben",
    "views": 2,
    "share": 0.025
   }
