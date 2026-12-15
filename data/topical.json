@@ -1,27 +1,25 @@
 {
- "forPost": 154,
- "airDay": "2026-12-15",
- "decidedAt": "2026-12-15T07:11:47Z",
+ "forPost": 155,
+ "airDay": "2026-12-16",
+ "decidedAt": "2026-12-15T11:58:52Z",
  "trend": {
-  "topic": "gta 6 march 2027",
-  "score": 1000.0,
-  "source": "google-trends",
+  "topic": "World Chess Championship 2026",
+  "score": 0.0,
+  "source": "wikipedia-news",
   "headlines": [
-   "‘GTA 6’ Officially Sets a Brand-New Release for March 2027",
-   "Rockstar Confirms New GTA 6 Album for March 2027",
-   "‘GTA 6’ Officially Sets a Brand-New Release for March 2027"
+   "Javokhir Sindarov defeats Gukesh Dommaraju to win the World Chess Championship."
   ]
  },
- "edit": "look_foolish_to_improve",
- "theme": "ego",
- "hook": "Willing to wait for GTA 6?",
- "punch": "wait",
- "lead": "GTA 6 delayed until March 2027",
- "question": "Wait or play now?",
+ "edit": "one_thing_at_a_time",
+ "theme": "discipline",
+ "hook": "Too much on your mind?",
+ "punch": "mind",
+ "lead": "Javokhir Sindarov focuses on one move",
+ "question": "Focus on one thing or many?",
  "tags": [
-  "GTA 6",
-  "March 2027",
-  "Gaming"
+  "World Chess Championship",
+  "Javokhir Sindarov",
+  "Gukesh Dommaraju"
  ],
  "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
 }
