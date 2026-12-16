@@ -1120,6 +1120,11 @@ def third_format_wanted(day=None) -> bool:
         start_day = datetime.date.fromisoformat(start)
     except ValueError:
         return False
+    if isinstance(day, str):  # callers (up_next, third_slot.next_id) pass the ISO air day
+        try:
+            day = datetime.date.fromisoformat(day[:10])
+        except ValueError:
+            day = None
     return (day or airday.today()) >= start_day
 
 
