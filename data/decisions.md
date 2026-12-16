@@ -1958,3 +1958,15 @@ The last words of every Short, after the journal pitch, are the owner's own line
 ## 2026-12-13: All three Shorts in the morning (owner, in chat: "just move it to the morning from here")
 
 Answer to the HQ card "Move the evening Short into the morning?". `POST_SLOT_HOURS` "0,4,8" (was "0,7,19") and `MIN_GAP_HOURS` 4 (was 5) in daily-short.yml: the three Shorts go out between midnight and noon UTC. Why: our reach by upload hour (Cicero, Dec 11): 00-03 UTC 1.23x their week's views, 04-07 1.01x, 08-11 1.14x, 12-15 0.66x, 16-19 0.68x, 20-23 0.81x. GitHub also starts the evening posting runs hours late or drops them (Dec 11 lost its evening Short, and a late one pushed the next day's Shorts into the weak afternoon); morning runs come close to on time. The off-the-hour crons moved with the slots (13/41 past 00, 04 and 08 UTC, plus 05:47, 06:47, 09:17 and 09:47 for a slipped post). Spare painting (`src/spare_paint.py`) may now start from 12:00 UTC (was 20:00), still only once today's Shorts have aired and tomorrow's first is rehearsed and painted. This supersedes the 2026-11-13 "in the evening" part of the third-Short decision (newest wins).
+
+## 2026-12-16: Three changes from the growth plan (proposed in the owner's Claude Duet chat on 2026-12-14; owner in the chief chat: "Okay, do it")
+
+The owner also said: "Nothing else changes with this yes: no change to look, voice, music, cadence or prices."
+
+1. **The third daily Short (the 08 UTC slot) airs the formats that win on other Stoic channels** (data/scout.md): short lists ("3 things a Stoic never tolerates") and one-minute true stories (Diogenes and Alexander), still with verbatim, cited quotes. The first two Shorts of the day stay as they are. Live from the air day named when it ships.
+2. **Shorter ending on every Short: the spoken journal pitch line is dropped** (its journal-cta test lost, 0.42x), and so is the journal end card that went with it. Kept: the plain-English explanation, the "Follow for tomorrow's" line and the spoken subscribe line. The journal stays in the description and the pinned comment.
+3. **News-tied hooks are switched off** (Fama's topical plan; its test lost, 0.33x). Hooks come from the shelf as before, with the pain-first set (hookSet hard-1/hard-2) still running.
+
+## 2026-12-16: Claude Duet can make changes too (owner, in the chief chat: "make sure Claude Duet can also make changes")
+
+The owner's Claude Duet chat ("Stoic Shorts hub and growth plan") works on the channel alongside the chief. A change it sends to the chief chat with the owner's Allow counts as the owner's own decision: the chief acts on it without asking again, under the usual rules (a decisions.md entry naming Duet as the source, rehearsal and live workflows in step, tests, a note in the HQ), and still never on anything the decisions log or doctrine forbids. When the repository is attached to the Duet chat with push access, it may also change the repo itself under the same rules (read CLAUDE.md first; push to main; never force-push).

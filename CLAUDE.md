@@ -48,6 +48,8 @@ Scheduled tasks (ids in the HQ's `hq/config`: `syncTrigger` = the HQ sync, `libr
 
 The owner watches every agent here from a phone and gives feedback here. Source `hq/forged-hq.html` (republish with the Artifact tool, `file_path` + `url`). **On session start, read `notes` (status new) and `asks` (answered, no `outcome`) before anything else** (`hq-inbox`). Everything about the documents is in the `hq-protocol` skill.
 
+**Claude Duet** (the owner's "Stoic Shorts hub and growth plan" chat, 2026-12-16): a change it sends here with the owner's Allow counts as his decision; act on it under the usual rules (decisions.md entry naming Duet, both workflows in step, tests, an HQ note). With the repo attached and push access it may also change it itself, by this file's rules.
+
 ## Quote shelf and rehearsals
 
 `data/edit_quotes.json` is the shelf: every edit airs one verified quote, never twice; empty = silence (the fallbacks need Anthropic credit). `python scripts/shelf.py status | winners | check FILE | add FILE` (the only door in). Apelles rehearses the next Short after every post (`edit-preview.yml`, DRY_RUN, `scripts/up_next.py` → the `up-next` release → `hq/upnext`); `src/airday.py` keys the rehearsal to its air day. Details: `docs/reference.md` "Quote shelf and rehearsals".
