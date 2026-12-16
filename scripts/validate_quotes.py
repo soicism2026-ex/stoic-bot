@@ -57,10 +57,29 @@ def corpus(author: str, work: bool = False) -> str | None:
     return None
 
 
+QUOTED_BY = re.compile(r"^quoted by ([A-Z][A-Za-z .]+?), (?=\S)")
+
+
+def quoted_by(citation: str) -> str | None:
+    """Whose book carries a speaker's line: "quoted by Plutarch, Life of Alexander
+    14, trans. Aubrey Stewart" -> "Plutarch" (the bot's convention for a speaker
+    quoted inside another author's work, e.g. "Agrippinus, quoted by Epictetus"),
+    else None."""
+    m = QUOTED_BY.match((citation or "").strip())
+    return m.group(1) if m else None
+
+
+def bare_citation(citation: str) -> str:
+    """The citation without its "quoted by <author>, " lead."""
+    c = (citation or "").strip()
+    return QUOTED_BY.sub("", c, count=1)
+
+
 def work_author(citation: str) -> str | None:
     """The source author whose book a citation names ("Life of Alexander 14,
-    trans. Aubrey Stewart" -> "Plutarch"), else None."""
-    c = (citation or "").strip()
+    trans. Aubrey Stewart" or "quoted by Plutarch, Life of Alexander 14, ..."
+    -> "Plutarch"), else None."""
+    c = bare_citation(citation)
     return next((a for w, a in WORKS.items() if c.startswith(w + " ")), None)
 
 
@@ -237,7 +256,7 @@ def _dl_location(quote: str) -> str | None:
     if i < 0:
         return None
     books = [(m.start(), _roman(m.group(1))) for m in re.finditer(r"BOOK ([IVX]+)\.", t) if m.start() < i]
-    lives = [(m.start(), m.end(), m.group(1)) for m in re.finditer(r"LIFE OF ([A-Z]+)\.", t) if m.start() < i]
+    lives = [(m.start(), m.end(), m.group(1)) for m in re.finditer(r"LIFE OF ([A-Z]+)\.?", t) if m.start() < i]
     if not books or not lives:
         return None
     start, end, name = lives[-1]
@@ -256,8 +275,9 @@ def check_citation(quote: str, author: str, citation: str) -> str:
     """'ok' | 'WRONG (source: X)' | 'unchecked' (an author or work not covered)."""
     wa = work_author(citation)
     if wa:
-        m = (re.search(r"^Life of Alexander (\d+)(?=,)", citation) if wa == "Plutarch"
-             else re.search(r"^Lives of the Philosophers (\d\.\d+ \([A-Za-z]+\))(?=,)", citation))
+        bare = bare_citation(citation)
+        m = (re.search(r"^Life of Alexander (\d+)(?=,)", bare) if wa == "Plutarch"
+             else re.search(r"^Lives of the Philosophers (\d\.\d+ \([A-Za-z]+\))(?=,)", bare))
         got = source_location(quote, wa)
         if not m or got is None:
             return "unchecked"

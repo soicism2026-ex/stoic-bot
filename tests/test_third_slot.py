@@ -121,7 +121,7 @@ def test_the_two_samples_pass_every_rule():
     assert shelf.third_problems(LIST, [b for b in BANK if b is not LIST], []) == []
     assert shelf.third_problems(STORY, [b for b in BANK if b is not STORY], []) == []
     good, bad = shelf.check_third(copy.deepcopy(BANK), bank=[], rows=[])
-    assert len(good) == 2 and not bad
+    assert len(good) == len(BANK) and not bad
 
 
 def test_a_list_has_exactly_three_cited_verbatim_items_with_short_lines():
@@ -149,7 +149,7 @@ def test_a_story_is_90_to_130_words_with_one_marker_and_a_verbatim_quote():
     assert any("not word for word" in w for w in _why(STORY, quote=SUN.replace("sun", "moon")))
     assert any("WRONG" in w for w in _why(STORY, citation="Life of Alexander 13, trans. Aubrey Stewart"))
     assert any("lesson is 21 words" in w for w in _why(STORY, lesson=" ".join(["word"] * 21)))
-    assert any("quotation marks" in w for w in _why(STORY, story=STORY["story"].replace("Alexander greeted", '"Hello," Alexander greeted')))
+    assert any("quotation marks" in w for w in _why(STORY, story=STORY["story"].replace("Alexander went", '"Hello," Alexander went')))
 
 
 def test_the_common_fields_follow_the_edits_rules():
@@ -375,7 +375,7 @@ def test_a_story_is_spoken_hook_retelling_around_its_quote_then_the_lesson():
     # the retelling reads as one piece with the quote where its marker sat
     assert STORY["quote"] in third_slot.story_text(STORY) and "{quote}" not in n["spoken"]
     assert [p["t"] for p in n["plan"]] == ["c", "q", "c", "c"]
-    assert n["plan"][1]["source"] == "Life of Alexander 14" and n["plan"][1]["author"] == "Diogenes of Sinope"
+    assert n["plan"][1]["source"] == "quoted by Plutarch, Life of Alexander 14" and n["plan"][1]["author"] == "Diogenes"
     assert n["plan"][1]["gold"] == STORY["quote_gold"] and n["plan"][3]["red"] == STORY["lesson_red"]
 
 
@@ -474,7 +474,7 @@ def test_as_content_is_an_edit_the_whole_pipeline_already_airs():
         assert c["_scenes"] == e["scenes"] and c["_scenes_emotional"] == e["scenes_emotional"]
         assert c["hook"] == e["hook"] and c["theme"] == e["theme"] and c["_explain"] == ""
         assert c["voiceover_story"] == "" and c["voiceover_lesson"] == ""
-    assert third_slot.as_content(STORY)["author"] == "Diogenes of Sinope"
+    assert third_slot.as_content(STORY)["author"] == "Diogenes"
 
 
 def test_a_post_is_logged_with_its_format_and_entry_id_and_every_quote():
@@ -497,7 +497,7 @@ def test_the_description_carries_every_quote_word_for_word_with_its_source():
         assert f"{n}. “{it['quote']}”" in d and f"— {it['author']}, {it['citation']}" in d
     assert LIST["question"] in d and "#stoicism" in d
     s = third_slot.description(third_slot.as_content(STORY))
-    assert f"“{STORY['quote']}”\n— Diogenes of Sinope, {STORY['citation']}" in s
+    assert f"“{STORY['quote']}”\n— Diogenes, {STORY['citation']}" in s
 
 
 # ---- what the render makes of it -----------------------------------------------------------
@@ -567,7 +567,7 @@ def test_the_events_draw_numerals_quote_blocks_and_captions(monkeypatch, entry):
 
 
 def test_a_list_items_quote_block_sits_under_its_numeral_inside_the_safe_area():
-    for it in LIST["items"] + [{"quote": STORY["quote"], "author": "Diogenes of Sinope",
+    for it in LIST["items"] + [{"quote": STORY["quote"], "author": "Diogenes",
                                 "citation": STORY["citation"]}]:
         b = edit_type.layout_third_quote(it["quote"], it["author"], "", edit_type.source_line(it["citation"]), True)
         assert b.top >= edit_type.NUMERAL_BASE + edit_type.NUMERAL_GAP - 1
@@ -618,3 +618,153 @@ def test_with_the_switch_off_an_edit_content_has_no_third_plan(monkeypatch):
     daily_post._type_edit(pack, content, "edit")
     assert "REEL_THIRD_PLAN" not in pack
     assert render.THIRD_PLAN == "" or render.THIRD_PLAN.startswith("[")             # the environment's, never ours
+
+
+# ---- a speaker quoted inside another author's book: "quoted by <author>, <work> <ref>" ------
+QUOTED_PL = "quoted by Plutarch, " + PL_CITE
+QUOTED_DL = "quoted by Diogenes Laertius, " + DL_CITE
+NARRATION = "Alexander took the cup from him, and gave him the letter to read, while he firmly and cheerfully drank it off."
+
+
+def test_a_quoted_speaker_line_is_accepted_with_quoted_by():
+    assert vq.quoted_by(QUOTED_PL) == "Plutarch" and vq.quoted_by(QUOTED_DL) == "Diogenes Laertius"
+    assert vq.quoted_by(PL_CITE) is None and vq.quoted_by("Meditations 4.1, trans. George Long") is None
+    assert vq.work_author(QUOTED_PL) == "Plutarch" and vq.work_author(QUOTED_DL) == "Diogenes Laertius"
+    assert vq.check_cited(SUN, "Diogenes", QUOTED_PL) == "ok" and vq.check_citation(SUN, "Diogenes", QUOTED_PL) == "ok"
+    assert vq.check_cited(DIOGENES, "Diogenes", QUOTED_DL) == "ok" and vq.check_citation(DIOGENES, "Diogenes", QUOTED_DL) == "ok"
+    # the lead never loosens the chapter, book or Life check
+    assert vq.check_citation(SUN, "Diogenes", "quoted by Plutarch, Life of Alexander 15, trans. Aubrey Stewart").startswith("WRONG")
+    assert vq.check_citation(DIOGENES, "Diogenes", "quoted by Diogenes Laertius, Lives of the Philosophers 6.3 (Diogenes), "
+                             "trans. C. D. Yonge").startswith("WRONG")
+    assert shelf.CITATION["Plutarch"].match(QUOTED_PL) and shelf.CITATION["Diogenes Laertius"].match(QUOTED_DL)
+    assert not shelf.CITATION["Plutarch"].match("quoted by Epictetus, " + PL_CITE)
+    assert not shelf.CITATION["Diogenes Laertius"].match("quoted by Plutarch, " + DL_CITE)
+    assert shelf.third_problems(STORY, [b for b in BANK if b is not STORY], []) == []
+    # the Life heading of Cleanthes carries no full stop in Yonge: its lines are located under their own Life
+    cleanthes = next(e for e in BANK if e["id"] == "cleanthes_the_water_carrier")
+    assert "(Cleanthes)" in cleanthes["citation"] and vq.check_citation(cleanthes["quote"], "Cleanthes", cleanthes["citation"]) == "ok"
+
+
+def test_a_speaker_is_never_credited_with_a_book_he_did_not_write():
+    # no lead: the bare citation names Plutarch's book, so Diogenes would read as its author
+    assert any("must start 'quoted by Plutarch, '" in w for w in _why(STORY, citation=PL_CITE))
+    # the wrong book's author in the lead
+    assert any("must start 'quoted by Plutarch, '" in w for w in _why(
+        STORY, citation="quoted by Diogenes Laertius, " + PL_CITE))
+    # the book's author named as the speaker of another author's book
+    assert any("did not write this text" in w for w in _why(STORY, author="Diogenes Laertius"))
+    assert any("quoted as himself" in w for w in _why(STORY, author="Plutarch"))     # Plutarch needs no lead
+    # a book's own author is quoted as himself, with no lead (Plutarch's narration of the cup)
+    cup = next(e for e in BANK if e["id"] == "alexander_and_the_cup")
+    assert cup["author"] == "Plutarch" and cup["quote"] == NARRATION and vq.quoted_by(cup["citation"]) is None
+    assert any("quoted as himself" in w for w in _why(cup, citation="quoted by Plutarch, " + cup["citation"]))
+    assert _why(cup) == []
+    # a speaker outside the three edit authors still needs the quoted-by form
+    assert any("must start 'quoted by Diogenes Laertius, '" in w for w in _why(
+        STORY, author="Diogenes", citation="Lives of the Philosophers 6.2 (Diogenes), trans. C. D. Yonge"))
+
+
+def test_the_credit_never_pairs_a_speaker_with_a_work_he_did_not_write():
+    n = third_slot.narration(STORY)
+    q = n["plan"][1]
+    assert (q["author"], q["source"]) == ("Diogenes", "quoted by Plutarch, Life of Alexander 14")
+    assert all("Diogenes of Sinope" not in (x["author"] + x["citation"]) for e in BANK for x in third_slot.entry_quotes(e))
+    for e in BANK:
+        for x in third_slot.entry_quotes(e):
+            wa, lead = vq.work_author(x["citation"]), vq.quoted_by(x["citation"])
+            source = edit_type.source_line(x["citation"])
+            if wa is None:
+                assert not lead and x["author"] in shelf.AUTHORS, e["id"]
+            elif x["author"] == wa:
+                assert lead is None and source.startswith(("Life of Alexander", "Lives of the Philosophers")), e["id"]
+            else:
+                # the lead names the book's author, and the credit line says so under the speaker
+                assert lead == wa and source.startswith(f"quoted by {wa}, "), (e["id"], source)
+                assert x["author"] not in shelf.BOOK_AUTHORS, e["id"]
+    # what the screen and the description carry for the sample
+    s = third_slot.description(third_slot.as_content(STORY))
+    assert f"— Diogenes, quoted by Plutarch, Life of Alexander 14, trans. Aubrey Stewart" in s
+
+
+# ---- the two weeks' queue: 7 lists and 7 stories, every one checked ------------------------
+def test_the_queue_holds_two_weeks_of_lists_and_stories_that_alternate():
+    assert len(BANK) == 14 and [e["kind"] for e in BANK] == ["list", "story"] * 7
+    assert len({e["id"] for e in BANK}) == 14
+    rows, aired_ids = [], []
+    for day in range(14):
+        want = third_slot.wanted_kind(rows)
+        e = next(x for x in third_slot.candidates(rows, BANK) if x["kind"] == want)
+        aired_ids.append(e["id"])
+        rows.append({"date": f"2027-01-{day + 1:02d}", "experiment": third_slot.experiment(e),
+                     "quote": third_slot.log_fields(e)["quote"]})
+    assert aired_ids == [e["id"] for e in BANK]
+
+
+def test_every_story_is_at_most_120_spoken_words_and_every_hook_is_kind():
+    for e in BANK:
+        if e["kind"] != "story":
+            continue
+        spoken = " ".join([e["hook"], third_slot.story_text(e), e["lesson"]])
+        assert len(spoken.split()) <= 120, (e["id"], len(spoken.split()))
+    packaging = {"3 things a Stoic never tolerates", "3 signs you're stronger than you think", "3 habits Marcus Aurelius kept"}
+    assert packaging <= {e["hook"] for e in BANK}
+    for e in BANK:
+        assert 2 <= len(e["hook"].split()) <= 9
+        assert not any(w in e["hook"].lower() for w in shelf.SHAME)
+
+
+# ---- the preview door: edit-preview's third_id input --------------------------------------
+def _preview():
+    import yaml
+    t = (ROOT / ".github" / "workflows" / "edit-preview.yml").read_text(encoding="utf-8")
+    return t, yaml.safe_load(t)
+
+
+def test_edit_preview_has_a_third_id_dispatch_input_that_forces_that_entry():
+    t, y = _preview()
+    on = y.get("on") or y.get(True)
+    ins = on["workflow_dispatch"]["inputs"]
+    assert "third_id" in ins and ins["third_id"]["default"] == "" and not ins["third_id"].get("required")
+    env = next(st["env"] for st in y["jobs"]["preview"]["steps"] if "python scripts/daily_post.py" in (st.get("run") or ""))
+    # the explicit switch and the forced id come from the input; the date switch stays empty (OFF)
+    assert env["REEL_THIRD_FORMAT"] == "${{ inputs.third_id != '' && '1' || '' }}"
+    assert env["REEL_THIRD_ID"] == "${{ inputs.third_id }}"
+    assert env["REEL_THIRD_FORMAT_FROM"] == ""
+    # a mistyped id fails the run at once instead of rendering the day's normal edit
+    guard = next(st for st in y["jobs"]["check"]["steps"] if st.get("name") == "The third_id must name a queued entry")
+    assert guard["if"] == "inputs.third_id != ''" and guard["env"]["THIRD_ID"] == "${{ inputs.third_id }}"
+    assert "inputs.third_id }}" not in guard["run"]            # never pasted into the shell
+
+
+def test_a_third_id_rehearsal_never_reaches_the_hq_unless_up_next_is_true():
+    t, y = _preview()
+    up = y["jobs"]["preview"]["env"]["UP_NEXT"]
+    assert "inputs.up_next" in up and "third_id" not in up     # the same gate as every other dispatch
+    step = next(st for st in y["jobs"]["preview"]["steps"] if st.get("name") == "Put it in the HQ as the next Short")
+    assert step["if"] == "env.UP_NEXT == '1'"
+
+    def evaluates(event, up_next, music="", third=""):
+        # the expression above, evaluated for a trigger
+        return bool((event in ("schedule", "workflow_run") or up_next) and music == "")
+    assert evaluates("workflow_dispatch", False, third="zeno_shipwreck_philosophy") is False
+    assert evaluates("workflow_dispatch", True, third="zeno_shipwreck_philosophy") is True
+    assert evaluates("schedule", False) is True               # the scheduled rehearsals are unchanged
+    # and the render itself never uploads or logs: a forced entry only runs under DRY_RUN
+    assert "DRY_RUN" in (ROOT / ".github" / "workflows" / "edit-preview.yml").read_text(encoding="utf-8")
+
+
+@pytest.mark.parametrize("entry", BANK, ids=[e["id"] for e in BANK])
+def test_every_queued_entry_can_be_rehearsed_by_its_id_whatever_the_slot(monkeypatch, entry):
+    _off(monkeypatch)
+    monkeypatch.setenv("REEL_THIRD_FORMAT", "1")
+    monkeypatch.setattr(daily_post, "DRY_RUN", True)
+    monkeypatch.setenv("REEL_THIRD_ID", entry["id"])
+    for posts_today in (0, 1, 2, 3):
+        assert daily_post._pick_third([], posts_today)["id"] == entry["id"]
+    # an id not in the queue renders nothing special (the workflow's guard stops it earlier)
+    monkeypatch.setenv("REEL_THIRD_ID", "no_such_entry")
+    assert daily_post._pick_third([], 0) is None
+    # no input: the date switch decides, and it is off
+    monkeypatch.delenv("REEL_THIRD_ID")
+    monkeypatch.setenv("REEL_THIRD_FORMAT", "")
+    assert daily_post._pick_third([], 2) is None

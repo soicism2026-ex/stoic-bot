@@ -45,6 +45,10 @@ on:
         description: Also put this render in the HQ as the next Short (scheduled runs always do)
         type: boolean
         default: false
+      third_id:
+        description: 'Rehearse this third-slot entry (an id in data/third_slot.json, a list or a one-minute story), whatever the slot or the date switch. A real DRY_RUN: nothing is uploaded or logged, and the up-next release and the HQ are untouched unless up_next is also true.'
+        required: false
+        default: ''
 permissions:
   contents: write
   actions: read
@@ -61,6 +65,12 @@ jobs:
       go: ${{ steps.need.outputs.go }}
     steps:
     - uses: actions/checkout@v4
+    - name: The third_id must name a queued entry
+      if: inputs.third_id != ''
+      env:
+        THIRD_ID: ${{ inputs.third_id }}
+      run: |
+        python3 -c "import json,os,sys; ids=[e['id'] for e in json.load(open('data/third_slot.json'))]; i=os.environ['THIRD_ID'].strip(); sys.exit(0 if i in ids else 'third_id %r is not in data/third_slot.json; the ids are: %s' % (i, ', '.join(ids)))"
     # Fama (scripts/fama.py): what the US is talking about today, tied to one
     # of the next quotes when a SAFE trend fits. Planned once per post; the
     # plan is committed so the live run and the rehearsal air the same hook.
@@ -109,7 +119,8 @@ jobs:
     env:
       VOICE: ${{ inputs.voice || 'brian' }}
       # A rehearsal is a faithful copy of the live post: the same voice and
-      # sounds; an audition (music input) is not, so it never goes to the HQ.
+      # sounds; an audition (music input) is not, so it never goes to the HQ. A third_id
+      # rehearsal reaches the HQ only when up_next is also true (the same input as any run).
       UP_NEXT: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_run' || inputs.up_next) && inputs.music == '' && '1' || '' }}
     steps:
     - uses: actions/checkout@v4
@@ -242,6 +253,11 @@ jobs:
         # change 1; src/third_slot.py). "" = off; the chief sets the air day once a real rehearsal
         # is checked. Same value in daily-short.yml and in the "already rehearsed?" step above.
         REEL_THIRD_FORMAT_FROM: ""
+        # The `third_id` dispatch input: that entry is rehearsed whatever the slot (REEL_THIRD_FORMAT=1 is
+        # the explicit switch, src/edit_type.third_format_wanted; REEL_THIRD_ID forces the entry, DRY_RUN only).
+        # Empty on every other trigger, so scheduled rehearsals follow the date switch as before.
+        REEL_THIRD_FORMAT: ${{ inputs.third_id != '' && '1' || '' }}
+        REEL_THIRD_ID: ${{ inputs.third_id }}
         REEL_STILL_CACHE: data/still_cache
         HF_KEY: ${{ secrets.HF_KEY }}
         REEL_EDIT_MUSIC: ${{ inputs.music }}

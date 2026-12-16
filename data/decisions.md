@@ -1970,3 +1970,11 @@ The owner also said: "Nothing else changes with this yes: no change to look, voi
 ## 2026-12-16: Claude Duet can make changes too (owner, in the chief chat: "make sure Claude Duet can also make changes")
 
 The owner's Claude Duet chat ("Stoic Shorts hub and growth plan") works on the channel alongside the chief. A change it sends to the chief chat with the owner's Allow counts as the owner's own decision: the chief acts on it without asking again, under the usual rules (a decisions.md entry naming Duet as the source, rehearsal and live workflows in step, tests, a note in the HQ), and still never on anything the decisions log or doctrine forbids. When the repository is attached to the Duet chat with push access, it may also change the repo itself under the same rules (read CLAUDE.md first; push to main; never force-push).
+
+## 2026-12-16: Third-slot credits, a preview door and two weeks of entries (owner, in the chief chat: "Okay, do it, but make sure Claude Duet can also make changes"; chief, same day)
+
+Follow-through on change 1 above, still OFF (`REEL_THIRD_FORMAT_FROM` empty in both workflows).
+- **Never misattribute:** a speaker quoted inside another author's book is credited as the bot always has ("Agrippinus, quoted by Epictetus"): `author` "Diogenes", `citation` "quoted by Plutarch, Life of Alexander 14, trans. Aubrey Stewart" (or "quoted by Diogenes Laertius, Lives of the Philosophers 6.N (Diogenes), trans. C. D. Yonge"); the screen reads DIOGENES with "quoted by Plutarch, Life of Alexander 14" under it. The shelf refuses a speaker credited with a book he did not write.
+- **A real preview door:** `edit-preview.yml` takes `third_id`; that run rehearses the named entry whatever the slot (DRY_RUN, Brian), and touches the up-next release and the HQ only with `up_next` also true. Claude Duet may use it under the Duet rule above.
+- **Two weeks of entries:** `data/third_slot.json` holds 14 (7 lists, 7 stories), every quote verbatim and cited; stories are 120 spoken words or fewer.
+

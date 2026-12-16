@@ -74,9 +74,13 @@ CITATION = {
     # Life (Roman numerals restart under each "LIFE OF NAME."), then the Life:
     # "Lives of the Philosophers 6.2 (Diogenes), trans. C. D. Yonge". Plutarch's
     # Life of Alexander, trans. Aubrey Stewart: its chapter, "Life of Alexander 14".
-    "Diogenes Laertius": re.compile(r"^Lives of the Philosophers [67]\.\d{1,3} \([A-Z][a-z]+\), "
-                                    r"trans\. C\. D\. Yonge$"),
-    "Plutarch": re.compile(r"^Life of Alexander \d{1,2}, trans\. Aubrey Stewart$"),
+    # A speaker's line carries "quoted by <author of the book>, " in front, as the bot
+    # always credits a speaker quoted inside another author's work ("Agrippinus, quoted
+    # by Epictetus, Discourses I.1"): the lead is required whenever the speaker is not
+    # the book's own author (_quote_source_problems), never allowed to name the wrong book.
+    "Diogenes Laertius": re.compile(r"^(?:quoted by Diogenes Laertius, )?Lives of the Philosophers [67]\.\d{1,3} "
+                                    r"\([A-Z][a-z]+\), trans\. C\. D\. Yonge$"),
+    "Plutarch": re.compile(r"^(?:quoted by Plutarch, )?Life of Alexander \d{1,2}, trans\. Aubrey Stewart$"),
 }
 KEYS = ["id", "author", "citation", "quote", "hook", "theme", "description", "question", "visuals"]
 # Plutarch's scene-writer fields (docs/scene_writing.md): optional, in this order
@@ -482,6 +486,7 @@ LIST_QUOTES_TOTAL = 70
 SPOKEN_WORDS_MAX = 150           # everything Brian says (before the subscribe line): about a minute
 TITLE_CHARS = 90
 THIRD_ID = re.compile(r"[a-z][a-z0-9_]{2,40}")
+BOOK_AUTHORS = ("Plutarch", "Diogenes Laertius")
 
 
 def _shame_problems(texts: dict) -> list[str]:
@@ -501,16 +506,27 @@ def _quote_source_problems(tag: str, quote: str, author: str, citation: str, wor
         return [f"{tag}: quote, author and citation are non-empty strings"]
     wa = vq.work_author(citation)
     pattern = CITATION.get(wa or author)
+    lead = vq.quoted_by(citation)
     if wa is None and author not in AUTHORS:
-        out.append(f"{tag}: author must be one of {sorted(AUTHORS)}, or the speaker of a line cited from "
-                   f"'Life of Alexander N, trans. Aubrey Stewart' or "
-                   f"'Lives of the Philosophers 6.2 (Diogenes), trans. C. D. Yonge'")
+        out.append(f"{tag}: author must be one of {sorted(AUTHORS)}, or the speaker of a line cited "
+                   f"'quoted by Plutarch, Life of Alexander N, trans. Aubrey Stewart' or "
+                   f"'quoted by Diogenes Laertius, Lives of the Philosophers 6.2 (Diogenes), trans. C. D. Yonge'")
     elif not pattern or not pattern.match(citation):
         out.append(f"{tag}: citation format, e.g. 'Meditations 4.24, trans. George Long', "
-                   f"'Enchiridion 5, trans. George Long', 'Life of Alexander 14, trans. Aubrey Stewart' "
-                   f"or 'Lives of the Philosophers 6.2 (Diogenes), trans. C. D. Yonge'")
+                   f"'Enchiridion 5, trans. George Long', 'quoted by Plutarch, Life of Alexander 14, trans. Aubrey Stewart' "
+                   f"or 'quoted by Diogenes Laertius, Lives of the Philosophers 6.2 (Diogenes), trans. C. D. Yonge'")
     elif wa is None and not CITATION[author].match(citation):
         out.append(f"{tag}: citation does not fit its author")
+    if wa:
+        if author == wa:
+            if lead:
+                out.append(f"{tag}: {wa} is quoted as himself: no 'quoted by' lead")
+        elif author in BOOK_AUTHORS:
+            out.append(f"{tag}: {author} did not write this text; the book is {wa}'s")
+        elif lead != wa:
+            # a speaker who did not write the book is credited as quoted in it, never as its author
+            out.append(f"{tag}: {author} did not write the {wa} text; the citation must start "
+                       f"'quoted by {wa}, ' (never credit a speaker with another author's book)")
     if vq.check_cited(quote, author, citation) != "ok":
         out.append(f"{tag}: quote is not word for word in the source text")
     else:

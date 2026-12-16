@@ -55,10 +55,10 @@
   "theme": "control",
   "description": "Someone with more power than you walks in, and you shrink, even if only a little.\n\nDiogenes was lying in the sun when Alexander, newly chosen to lead the Greeks against Persia, came looking for him. The only thing he asked for was his sunlight back.\n\nTonight, notice who you make yourself smaller for, and ask what they could really take from you.",
   "question": "Who is the one person you still shrink around?",
-  "story": "The Greeks gathered at Corinth and chose Alexander to lead them against Persia. Statesmen and philosophers came to congratulate him. One man stayed away. Diogenes of Sinope paid him no attention. So Alexander went to find him, and found him lying in the sun. Alexander greeted him and asked whether he could do anything for him. {quote} Alexander was surprised, and full of admiration for a man who could treat him so boldly. As he left, the people around them jeered and scoffed. Alexander said that if he were not Alexander, he would be Diogenes.",
+  "story": "The Greeks gathered at Corinth and chose Alexander to lead them against Persia. Statesmen and philosophers came to congratulate him. One man stayed away: Diogenes of Sinope. So Alexander went to find him, lying in the sun. He asked whether he could do anything for him. {quote} Alexander was surprised, and full of admiration for a man who could treat him so boldly. As he left, people jeered. Alexander said that if he were not Alexander, he would be Diogenes.",
   "quote": "You can stand a little on one side, and not keep the sun off me.",
-  "author": "Diogenes of Sinope",
-  "citation": "Life of Alexander 14, trans. Aubrey Stewart",
+  "author": "Diogenes",
+  "citation": "quoted by Plutarch, Life of Alexander 14, trans. Aubrey Stewart",
   "lesson": "Real freedom is needing nothing from the powerful. Even a king could see it.",
   "scenes": [
    "A barefoot old philosopher in a worn cloak lying at full length on warm stone, eyes closed, basking in hard noon sun",
@@ -82,6 +82,472 @@
   "quote_gold": "keep the sun off me",
   "lesson_red": [
    "freedom"
+  ]
+ },
+ {
+  "id": "three_things_stoic_never_tolerates",
+  "kind": "list",
+  "hook": "3 things a Stoic never tolerates",
+  "title": "3 Things a Stoic Never Tolerates — Marcus Aurelius & Seneca | Stoicism",
+  "theme": "anger",
+  "description": "Someone is rude to you at noon, and at midnight you are still arguing with them in your head.\n\nThree lines from Marcus Aurelius and Seneca about what a calm mind will not allow: being ruled by anger, believing the first thing it hears, and carrying another person's wrong around all day.\n\nPick one of the three and practise it until tonight.",
+  "question": "Which of the three do you let slip most often?",
+  "items": [
+   {
+    "quote": "For he who yields to pain and he who yields to anger, both are wounded and both submit.",
+    "author": "Marcus Aurelius",
+    "citation": "Meditations 11.18, trans. George Long",
+    "line": "He will not let anger run him. To give in to it is a kind of weakness."
+   },
+   {
+    "quote": "Now, we ought to be slow to believe what is told us.",
+    "author": "Seneca",
+    "citation": "Of Anger 2.29, trans. Aubrey Stewart",
+    "line": "He will not act on the first thing he hears. He checks it, then decides."
+   },
+   {
+    "quote": "Let the wrong which is done by a man stay there where the wrong was done",
+    "author": "Marcus Aurelius",
+    "citation": "Meditations 7.29, trans. George Long",
+    "line": "He will not carry someone else's wrong around all day. It stays where it happened."
+   }
+  ],
+  "scenes": [
+   "{man} walking away from a heated quarrel in a crowded forum, hard noon sun on the marble, jaw set",
+   "Close-up of {man}'s clenched hand slowly opening at his side, warm lamplight in a small room",
+   "{seneca} seated in a quiet courtyard listening to a hurried messenger with a level gaze, golden hour light",
+   "{man} sitting by an oil lamp turning over a rumour in his mind, a clay cup untouched beside him, lamplight on his face",
+   "{marcus} standing at a stone window at dawn, calm eyes on the horizon, pale dawn light on his face",
+   "{man} setting a heavy bundle down on a stone step and straightening his back, golden hour light",
+   "{man} walking out through a stone archway into sunrise, shoulders level, warm sunrise light ahead"
+  ],
+  "scenes_emotional": [
+   "Extreme close-up of {man}'s face, anger in his eyes as a crowd jeers, hard noon sun",
+   "Close-up of {man}'s fist opening finger by finger, soft lamplight",
+   "Close-up of {seneca}'s calm eyes weighing a hurried messenger's news, golden hour light",
+   "Close-up of {man}'s hands lowering a heavy bundle to the ground, golden hour light",
+   "Close-up of {marcus}'s face at a stone window, resolve softening into peace, pale dawn light",
+   "Tiny {man} walking out of a vast stone forum, shoulders level, warm sunrise light"
+  ]
+ },
+ {
+  "id": "zeno_shipwreck_philosophy",
+  "kind": "story",
+  "hook": "A shipwreck made him a philosopher",
+  "title": "A Shipwreck Made Zeno a Philosopher | Stoicism",
+  "theme": "adversity",
+  "description": "Something you built falls apart, and you cannot see what is left.\n\nZeno of Citium lost his ship near Athens and ended up beside a bookseller's stall. That is where Stoicism began.\n\nTonight, think about one loss that quietly sent you somewhere new.",
+  "question": "What did a hard time end up giving you?",
+  "story": "Zeno of Citium bought a cargo of purple in Phoenicia. His ship was wrecked close to the Piraeus. He made his way to Athens and sat down by a bookseller's stall. He was about thirty. He picked up Xenophon's Memorabilia, read it, and asked where such men lived. Crates happened to pass, and the bookseller told him to follow that man. Zeno did. It is related that he later said: {quote} The school he began came to be called the Stoics.",
+  "quote": "I now find that I made a prosperous voyage when I was wrecked.",
+  "author": "Zeno",
+  "citation": "quoted by Diogenes Laertius, Lives of the Philosophers 7.5 (Zeno), trans. C. D. Yonge",
+  "lesson": "What looks like ruin can be the road you needed.",
+  "scenes": [
+   "A young merchant in a purple-dyed cloak clinging to a splintered ship timber in grey surf, storm clouds breaking, hard overcast noon light",
+   "A wet and weary young man in a torn cloak climbing a stone road toward Athens, golden hour light on his face",
+   "A bookseller's stall in a busy Athenian street, rolled scrolls stacked in the shade, the young man sitting beside it, warm afternoon sun",
+   "Close-up of the young man's hands opening a papyrus scroll, delighted wonder on his face, golden hour light",
+   "A shabby Cynic philosopher with a staff walking past in the street, the bookseller pointing toward him, hard noon sun",
+   "{man} watching from a doorway as the young merchant hurries after the Cynic through the crowd, bright noon sun",
+   "The young man sitting among students under a painted stone colonnade, listening with shining eyes, golden hour light",
+   "The grown teacher walking the colonnade at dusk, his pupils following him, soft dusk light"
+  ],
+  "scenes_emotional": [
+   "Extreme close-up of {man}'s face as a young merchant, terror in his eyes as grey surf crashes around him, overcast noon light",
+   "Close-up of his weary face lifting toward Athens' white walls, longing in his eyes, golden hour light",
+   "Close-up of his eyes reading a scroll, wonder spreading across his face, warm afternoon sun",
+   "Close-up of the Cynic's weathered face looking back over his shoulder, a knowing smile, hard noon sun",
+   "Tight close-up of the teacher's face under a colonnade, calm resolve in his eyes, dusk light",
+   "Tiny teacher walking a vast painted colonnade at dusk, pupils behind him, soft dusk light"
+  ]
+ },
+ {
+  "id": "three_signs_stronger_than_you_think",
+  "kind": "list",
+  "hook": "3 signs you're stronger than you think",
+  "title": "3 Signs You're Stronger Than You Think — Marcus Aurelius & Seneca | Stoicism",
+  "theme": "resilience",
+  "description": "You are tired, the day is heavy, and still you are reading this instead of giving up.\n\nThree lines from Marcus Aurelius and Seneca, each a quiet sign of strength you may already have: you keep your colour when others press on you, you see your fears for the shadows they are, and you find calm of your own.\n\nTake one of the three with you into tonight.",
+  "question": "Which sign did you recognise in yourself?",
+  "items": [
+   {
+    "quote": "Whatever any one does or says, I must be emerald and keep my color.",
+    "author": "Marcus Aurelius",
+    "citation": "Meditations 7.15, trans. George Long",
+    "line": "People's words land on you, and you still choose how you act."
+   },
+   {
+    "quote": "Boys fear trifles, children fear shadows, we fear both.",
+    "author": "Seneca",
+    "citation": "Moral Letters 4, trans. Richard M. Gummere",
+    "line": "You can see which of your fears are only shadows."
+   },
+   {
+    "quote": "Be cheerful also, and seek not external help nor the tranquillity which others give.",
+    "author": "Marcus Aurelius",
+    "citation": "Meditations 3.5, trans. George Long",
+    "line": "You can find calm of your own, without waiting for someone to hand it to you."
+   }
+  ],
+  "scenes": [
+   "{man} standing quietly in a crowded forum as jeering voices swirl around him, hard noon sun, chin level",
+   "A green emerald glowing in the open palm of {marcus}, golden hour light",
+   "A small child hiding behind a stone pillar from a long shadow on the wall, a calm {man} kneeling beside the child, lamplight",
+   "{seneca} seated at a small table beneath a hanging oil lamp, shadows of worry thinning on the wall behind him, lamplight on his face",
+   "{man} sitting alone on a hilltop at dusk, a faint smile on his face, soft dusk light",
+   "{man} lifting his chin and standing tall on a stone rampart, wind lifting his cloak, golden hour light",
+   "{man} walking into the first rays of morning toward a long white road, sunrise glow on his shoulders"
+  ],
+  "scenes_emotional": [
+   "Extreme close-up of {man}'s face, hurt and resolve in his eyes as a crowd mutters behind him, hard noon sun",
+   "Close-up of {marcus}'s hand closing around a green emerald, golden hour light",
+   "Close-up of a child's wide frightened eyes easing into a smile beside {man}, lamplight",
+   "Close-up of {seneca}'s face, fear easing into calm, warm lamplight",
+   "Close-up of {man}'s real smile at dusk, soft dusk light",
+   "Tiny {man} on a vast hilltop at dusk, shoulders level, soft dusk light"
+  ]
+ },
+ {
+  "id": "cleanthes_the_water_carrier",
+  "kind": "story",
+  "hook": "He hauled water to pay for philosophy",
+  "title": "Cleanthes Carried Water by Night and Studied by Day | Stoicism",
+  "theme": "duty",
+  "description": "You work a job you do not love so you can afford the life you want.\n\nCleanthes was a poor man who became the head of the Stoic school. He drew water in the gardens at night, so he could study by day.\n\nTonight, think about the unglamorous work that is paying for your dream.",
+  "question": "What hard work is quietly funding your future?",
+  "story": "Cleanthes was a poor man, once a boxer. By night he drew water in the gardens. By day he studied philosophy. Brought before a court and asked how he kept himself so well, he called as witnesses the gardener he worked for and the mealseller he worked for. He was acquitted. Antigonus asked why he drew water. Cleanthes answered: {quote} He went on to succeed Zeno as head of the Stoic school.",
+  "quote": "Do I do nothing beyond drawing water? Do I not also dig, and do I not water the land, and do all sorts of things for the sake of philosophy?",
+  "author": "Cleanthes",
+  "citation": "quoted by Diogenes Laertius, Lives of the Philosophers 7.2 (Cleanthes), trans. C. D. Yonge",
+  "lesson": "Honest work is no detour. It is part of the road.",
+  "scenes": [
+   "A broad-shouldered man drawing water from a deep stone well in a moonlit garden, rope in his hands, moonlight on his shoulders",
+   "The same man kneeling to pour water along a row of vegetables, glow of dawn behind him, pale dawn light",
+   "A stone-floored teaching colonnade at midday with students seated around a calm teacher, hard noon sun",
+   "The tired man sitting among the students, eyes bright with attention, bright noon light",
+   "A judge's bench of robed men in an open courtyard, the water-carrier standing before them, overcast noon light",
+   "A gardener and an old woman at a grinding stone speaking up for the water-carrier, golden hour light",
+   "The water-carrier walking home at dusk with a dripping bucket, a quiet smile, soft dusk light"
+  ],
+  "scenes_emotional": [
+   "Extreme close-up of {man}'s face as a tired water-carrier, weariness and resolve in his eyes, moonlight",
+   "Close-up of his hands gripping a wet rope at a stone well, moonlight",
+   "Close-up of the man's eyes shining as he listens to his teacher, bright noon light",
+   "Close-up of the gardener's weathered face speaking up for him, golden hour light",
+   "Close-up of the water-carrier's grin of pride in the courtyard, overcast noon light",
+   "Tiny man walking a vast moonlit garden with a bucket at his side, silver moonlight"
+  ]
+ },
+ {
+  "id": "three_habits_marcus_aurelius_kept",
+  "kind": "list",
+  "hook": "3 habits Marcus Aurelius kept",
+  "title": "3 Habits Marcus Aurelius Kept — From His Own Private Notes | Stoicism",
+  "theme": "discipline",
+  "description": "You meet a hard person today and you are already bracing for a fight.\n\nMarcus Aurelius wrote the Meditations as private notes to himself. Three of its lines tell him what to do: ask what the other person believes, act with a purpose, and make peace with death.\n\nTry the first one the next time someone tests you.",
+  "question": "Which habit would change your day most?",
+  "items": [
+   {
+    "quote": "Whatever man thou meetest with, immediately say to thyself: What opinions has this man about good and bad?",
+    "author": "Marcus Aurelius",
+    "citation": "Meditations 8.14, trans. George Long",
+    "line": "When someone upsets him, he asks what that person believes, and the surprise fades."
+   },
+   {
+    "quote": "Let no act be done without a purpose",
+    "author": "Marcus Aurelius",
+    "citation": "Meditations 4.2, trans. George Long",
+    "line": "He gives every act a purpose before he does it."
+   },
+   {
+    "quote": "Do not despise death, but be well content with it, since this too is one of those things which nature wills.",
+    "author": "Marcus Aurelius",
+    "citation": "Meditations 9.3, trans. George Long",
+    "line": "He makes peace with the end, so it cannot spoil the days he has."
+   }
+  ],
+  "scenes": [
+   "{marcus} meeting a rough stranger at a market stall, listening with level eyes, warm morning sun",
+   "{marcus} walking through a crowded palace corridor, courtiers whispering behind him, shafts of torchlight on the stone",
+   "{man} standing at a stone doorway at sunrise, steeling himself before stepping into a busy street, warm sunrise light",
+   "{marcus} laying down a heavy tool beside a half-built wall, studying the work with calm focus, bright morning sun",
+   "{marcus} alone on a stone terrace at dusk, one hand resting on his chest, eyes closed, soft dusk light",
+   "{man} kneeling at a deep spring in a rocky hollow, cupping clear water in both hands, overcast noon light",
+   "{marcus} walking out through a stone archway into the sun, steady and unhurried, warm sunrise light"
+  ],
+  "scenes_emotional": [
+   "Extreme close-up of {marcus}'s face, wary eyes softening into calm understanding, overcast noon light",
+   "Close-up of {marcus}'s hands steadying a heavy stone beside a young mason, bright morning sun",
+   "Close-up of {man}'s eyes opening, calm replacing dread, warm sunrise light",
+   "Tight close-up of {marcus}'s face in torchlight as whispers pass him, resolve in his jaw",
+   "Close-up of {marcus}'s peaceful face at dusk, soft dusk light",
+   "Tiny {marcus} on a vast stone terrace at dusk, eyes on the sky, soft dusk light"
+  ]
+ },
+ {
+  "id": "diogenes_head_under_the_stick",
+  "kind": "story",
+  "hook": "He wouldn't be turned away",
+  "title": "Diogenes Put His Head Under the Stick | Stoicism",
+  "theme": "resilience",
+  "description": "You keep knocking on a door that keeps staying closed.\n\nDiogenes wanted Antisthenes as his teacher, and Antisthenes wanted no pupils. One story tells how that ended.\n\nTonight, think about the door you have not stopped knocking on.",
+  "question": "What are you refusing to give up on?",
+  "story": "Antisthenes admitted no pupils. Diogenes came to Athens and went to him anyway, and was turned away. He persisted until he forced his way in by sheer pertinacity. One day Antisthenes raised his stick at him. Diogenes put his head under it and said: {quote} From that time on he was one of Antisthenes's pupils. He had been driven from his own country, and he took to a simple life.",
+  "quote": "Strike, for you will not find any stick hard enough to drive me away as long as you continue to speak.",
+  "author": "Diogenes",
+  "citation": "quoted by Diogenes Laertius, Lives of the Philosophers 6.2 (Diogenes), trans. C. D. Yonge",
+  "lesson": "Some doors open only for the one who keeps coming back.",
+  "scenes": [
+   "A ragged young exile in a worn cloak knocking at a heavy wooden door in a stone alley, hard noon sun",
+   "An old teacher in a grey cloak waving the young exile away from his doorway, stern face, overcast noon light",
+   "The young man waiting at the doorway in the rain, water running down his cloak, grey overcast light",
+   "The old teacher raising a gnarled wooden stick in the doorway, the young man looking up at him, hard noon sun",
+   "Close-up of the young man's head lowering beneath the raised stick, eyes steady, hard noon sun",
+   "The old teacher slowly lowering his stick, a hint of respect in his face, golden hour light",
+   "The two men walking side by side down a quiet street, the old man talking, golden hour light",
+   "The young man sitting content in a barrel-shaped clay jar at dusk, a simple meal on his knee, soft dusk light"
+  ],
+  "scenes_emotional": [
+   "Extreme close-up of {man}'s face as a ragged young exile, defiance in his eyes under a raised stick, hard noon sun",
+   "Close-up of the old teacher's stern face, anger softening into surprise, hard noon sun",
+   "Close-up of the young man's soaked face waiting in the rain, resolve in his eyes, grey overcast light",
+   "Close-up of the old man's hand lowering a wooden stick, golden hour light",
+   "Close-up of the young man's grin of relief as he follows the teacher, golden hour light",
+   "Tiny man resting by a clay jar in a vast empty square at dusk, soft dusk light"
+  ]
+ },
+ {
+  "id": "three_lines_before_you_lose_your_temper",
+  "kind": "list",
+  "hook": "Read these before you lose your temper",
+  "title": "3 Lines From Seneca for When You Are Angry | Stoicism",
+  "theme": "anger",
+  "description": "Someone has pushed you to the edge, and the words are already waiting in your mouth.\n\nSeneca wrote a whole book on anger. Three of its lines give you a way out: see it for the short madness it is, remember what we are made for, and do not fight its first rush.\n\nSave these for the next time you feel it rising.",
+  "question": "What is the thing that always makes you snap?",
+  "items": [
+   {
+    "quote": "The wisest of men have in consequence of this called anger a short madness",
+    "author": "Seneca",
+    "citation": "Of Anger 1.1, trans. Aubrey Stewart",
+    "line": "Anger feels like strength, but the wise saw it as a brief madness."
+   },
+   {
+    "quote": "Mankind is born for mutual assistance, anger for mutual ruin: the former loves society, the latter estrangement.",
+    "author": "Seneca",
+    "citation": "Of Anger 1.5, trans. Aubrey Stewart",
+    "line": "We are made to help one another. Anger pulls people apart."
+   },
+   {
+    "quote": "Do not attempt to quell it all at once, for its first impulses are fierce",
+    "author": "Seneca",
+    "citation": "Of Anger 2.29, trans. Aubrey Stewart",
+    "line": "Do not fight the first rush of anger. Let it pass, then deal with it."
+   }
+  ],
+  "scenes": [
+   "{man} gripping the edge of a stone table in a lamp-lit room, jaw tight, torchlight flickering on the wall",
+   "{seneca} seated in a quiet courtyard watching a hot argument from a distance, golden hour light",
+   "Close-up of {man}'s hand lifting from a stone table and slowly opening, warm lamplight",
+   "Two neighbours clasping forearms in greeting on a sunlit stone street, {man} watching them with a faint smile, golden hour light",
+   "{man} standing alone on a hilltop at dusk, taking a long slow breath, wind lifting his cloak, soft dusk light",
+   "{man} pouring cool water from a clay jar over his hands at a stone fountain, overcast noon light",
+   "{man} turning back toward a doorway with a level gaze, morning light spilling across the threshold"
+  ],
+  "scenes_emotional": [
+   "Extreme close-up of {man}'s face, rage in his eyes, torchlight flickering on his cheek",
+   "Close-up of {seneca}'s calm eyes watching a quarrel, golden hour light",
+   "Close-up of {man}'s trembling fist slowly unclenching, warm lamplight",
+   "Close-up of {man}'s face as a slow breath leaves him, anger easing into peace, soft dusk light",
+   "Tight close-up of cool water running over {man}'s hands, overcast noon light",
+   "Tiny {man} on a vast dusk hilltop, shoulders dropping, soft dusk light"
+  ]
+ },
+ {
+  "id": "alexander_and_the_cup",
+  "kind": "story",
+  "hook": "He drank what he was warned about",
+  "title": "Alexander Drank the Cup He Was Warned About | Stoicism",
+  "theme": "fear",
+  "description": "You have to choose between trust and fear, and the fear sounds so reasonable.\n\nAlexander was gravely ill when a letter warned him his physician was a poisoner. What he did next is hard to forget.\n\nTonight, think about who you trust, and why.",
+  "question": "Who do you trust, even when fear says not to?",
+  "story": "In Cilicia, Alexander fell dangerously ill. No physician dared to treat him, for fear of the Macedonians. His friend Philip took the risk and mixed him a draught. Then Parmenio sent a warning: Philip had been bribed by Darius to poison him. Alexander read it, showed it to no one, and put it under his pillow. At the appointed hour Philip brought the cup. {quote} Philip, outraged, protested his innocence, and knelt at the bedside.",
+  "quote": "Alexander took the cup from him, and gave him the letter to read, while he firmly and cheerfully drank it off.",
+  "author": "Plutarch",
+  "citation": "Life of Alexander 19, trans. Aubrey Stewart",
+  "lesson": "He chose trust over fear, and trust held.",
+  "scenes": [
+   "A feverish young king in a bronze breastplate lying propped on a camp bed in a canvas tent, oil lamp glowing, lamplight on his pale face",
+   "Anxious physicians in long robes backing away from the bed, shadows trembling on the tent wall, lamplight",
+   "A loyal friend with a clay cup of herbs kneeling by the bed, concerned eyes, lamplight",
+   "A messenger handing a folded parchment to the king, the king sliding it beneath his pillow, torchlight at the tent door",
+   "The friend entering the tent at the appointed hour with a steaming cup, torchlight on his anxious face",
+   "The king taking the cup in one hand and holding out a parchment with the other, his eyes calm and steady, lamplight",
+   "The friend dropping to his knees at the bedside, hands raised to the roof of the tent, lamplight",
+   "The king standing in the camp at dawn before his cheering soldiers, pale and upright, pale dawn light"
+  ],
+  "scenes_emotional": [
+   "Extreme close-up of {man}'s face as a feverish young king, dread and resolve in his eyes, flickering lamplight",
+   "Close-up of the friend's anxious face, fear in his eyes as he holds the cup, lamplight",
+   "Tight close-up of the king's hand folding a parchment beneath a pillow, lamplight",
+   "Close-up of the king's calm smiling eyes over the rim of a clay cup, lamplight",
+   "Close-up of the friend's face, outrage turning to tears, lamplight",
+   "Tiny king standing upright before a vast camp of soldiers at dawn, pale dawn light"
+  ]
+ },
+ {
+  "id": "three_stoic_rules_for_a_hard_day",
+  "kind": "list",
+  "hook": "3 Stoic rules for a hard day",
+  "title": "3 Stoic Rules for a Hard Day — Epictetus & Marcus Aurelius | Stoicism",
+  "theme": "adversity",
+  "description": "Nothing is going your way today, and the people around you are making it harder.\n\nThree lines from Epictetus and Marcus Aurelius for the days that push back: find the handle you can carry, stop demanding what cannot be, and treat even those who wrong you as people worth loving.\n\nChoose one and use it before the day is over.",
+  "question": "What is the hardest part of your day right now?",
+  "items": [
+   {
+    "quote": "Every thing has two handles, the one by which it may be borne, the other by which it may not.",
+    "author": "Epictetus",
+    "citation": "Enchiridion 43, trans. George Long",
+    "line": "Every problem has a handle you can carry. Look for it, and leave the other alone."
+   },
+   {
+    "quote": "Do not, then, require what is impossible.",
+    "author": "Marcus Aurelius",
+    "citation": "Meditations 9.42, trans. George Long",
+    "line": "Do not expect people to be other than they are. That demand is what hurts."
+   },
+   {
+    "quote": "It is peculiar to man to love even those who do wrong.",
+    "author": "Marcus Aurelius",
+    "citation": "Meditations 7.22, trans. George Long",
+    "line": "Even toward people who wrong you, a kind answer is what makes you fully human."
+   }
+  ],
+  "scenes": [
+   "{man} struggling to carry a heavy clay jar through a crowded market street, sweat on his brow, overcast noon light",
+   "Close-up of {man}'s hands finding the smooth handle of a heavy clay jar, golden hour light",
+   "{man} lifting the jar by its strong handle while a friend watches, golden hour light",
+   "{marcus} waiting calmly in a crowded hall as a noisy official shouts, torchlight on the stone",
+   "{man} turning with a patient look toward a younger man struggling with a heavy cloak, warm lamplight",
+   "{man} sitting by an oil lamp as the storm outside calms, a faint smile on his face, lamplight on his cheek",
+   "{man} walking up a stone path at sunrise, the jar carried easily on his shoulder, warm sunrise light"
+  ],
+  "scenes_emotional": [
+   "Extreme close-up of {man}'s face, anger and fatigue in his eyes, overcast noon light",
+   "Tight close-up of {man}'s hand closing around a jar's handle, golden hour light",
+   "Close-up of {marcus}'s steady eyes as a loud voice rises beside him, torchlight",
+   "Close-up of {man}'s patient face turning toward a struggling younger man, warm lamplight",
+   "Close-up of {man}'s eyes easing from strain to calm in lamplight",
+   "Tiny {man} walking a long stone path at sunrise, jar on his shoulder, warm sunrise light"
+  ]
+ },
+ {
+  "id": "diogenes_trampled_platos_carpets",
+  "kind": "story",
+  "hook": "He trampled Plato's carpets",
+  "title": "Diogenes Trampled Plato's Carpets — Plato's Reply | Stoicism",
+  "theme": "ego",
+  "description": "You are proud of how humble you are, and you may not have noticed.\n\nDiogenes once walked onto Plato's carpets to mock his pride. Plato's answer is a lesson for anyone who judges others.\n\nTonight, ask yourself where your own pride is hiding.",
+  "question": "Where does your own pride hide?",
+  "story": "Diogenes of Sinope lived in a tub. Plato once invited some friends to a banquet, and Diogenes came in and trampled on his carpets. He said that he was trampling on the empty pride of Plato. Plato answered him: {quote} Others tell the story in other words. In one version Plato says only that Diogenes has quite as much pride himself. Either way, the man who mocked pride had shown plenty of his own.",
+  "quote": "How much arrogance are you displaying, O Diogenes! when you think that you are not arrogant at all.",
+  "author": "Plato",
+  "citation": "quoted by Diogenes Laertius, Lives of the Philosophers 6.4 (Diogenes), trans. C. D. Yonge",
+  "lesson": "Pride can hide inside humility. Look at your own before you judge another's.",
+  "scenes": [
+   "A grand Athenian banquet hall with rich woven carpets and guests reclining, a smiling host in a white robe, warm torchlight",
+   "A ragged barefoot philosopher stepping through the doorway of the banquet hall, guests turning to stare, golden hour light",
+   "Close-up of the ragged man's dusty bare feet pressing into a rich woven carpet, torchlight",
+   "The ragged man striding across the carpets with a defiant grin as guests gasp, flickering torchlight",
+   "The white-robed host rising and turning to face him with calm steady eyes, warm torchlight",
+   "The two men facing one another across the hall in a hush, guests frozen around them, torchlight on their faces",
+   "The ragged man standing still, his grin fading into thought, warm torchlight",
+   "{man} watching from a corner of the hall, thoughtful, torchlight on his face"
+  ],
+  "scenes_emotional": [
+   "Extreme close-up of {man}'s face as a ragged philosopher, defiant pride in his eyes, flickering torchlight",
+   "Close-up of the host's calm face, a quiet knowing look, warm torchlight",
+   "Close-up of dusty bare feet on a rich carpet, torchlight",
+   "Close-up of the ragged man's face, the grin falling into surprise, torchlight",
+   "Close-up of {man}'s eyes in the crowd, wonder dawning, torchlight",
+   "Tiny ragged man standing in a vast banquet hall full of silent guests, warm torchlight"
+  ]
+ },
+ {
+  "id": "three_reminders_days_are_not_endless",
+  "kind": "list",
+  "hook": "3 reminders your days are not endless",
+  "title": "3 Reminders That Your Days Are Not Endless — Seneca & Marcus Aurelius | Stoicism",
+  "theme": "time",
+  "description": "You keep telling yourself you will start soon, and soon keeps moving.\n\nThree lines from Seneca and Marcus Aurelius about the one thing you cannot buy back. They are not about fear. They are about starting the thing that matters.\n\nName the thing you keep postponing, and take one small step.",
+  "question": "What is the one thing you will start this week?",
+  "items": [
+   {
+    "quote": "And yet time is the one loan which even a grateful recipient cannot repay.",
+    "author": "Seneca",
+    "citation": "Moral Letters 1, trans. Richard M. Gummere",
+    "line": "Time is the one thing you can never pay back, so spend it on what matters."
+   },
+   {
+    "quote": "Everything is only for a day, both that which remembers and that which is remembered.",
+    "author": "Marcus Aurelius",
+    "citation": "Meditations 4.35, trans. George Long",
+    "line": "Everything passes, including the one who remembers. Use today."
+   },
+   {
+    "quote": "Remember how long thou hast been putting off these things",
+    "author": "Marcus Aurelius",
+    "citation": "Meditations 2.4, trans. George Long",
+    "line": "Pick the thing you keep postponing. Today is a good day to begin it."
+   }
+  ],
+  "scenes": [
+   "{seneca} watching fine sand run from a cupped hand onto a stone table, golden hour light",
+   "{man} standing at a harbour wall as the last ship sails into a red sunset, sunset glow on his face",
+   "{marcus} at a stone table with a lit oil lamp, looking up with sudden clarity, lamplight on his face",
+   "{man} at a crossroads at dawn, one road long and empty, the other leading toward his village, pale dawn light",
+   "Close-up of {man}'s hands lifting a plain wooden tool that has sat unused on a shelf, warm lamplight",
+   "{man} working with fierce focus in a sunlit workshop, shavings curling to the floor, bright morning light",
+   "{man} walking out of a doorway into a bright new morning, long shadow stretching ahead, warm sunrise light"
+  ],
+  "scenes_emotional": [
+   "Extreme close-up of {seneca}'s face, quiet longing in his eyes as sand runs through his fingers, golden hour light",
+   "Close-up of {marcus}'s eyes catching the lamp flame, sudden resolve, warm lamplight",
+   "Tight close-up of {man}'s hand closing on a dusty tool, warm lamplight",
+   "Close-up of {man}'s face at a crossroads at dawn, fear giving way to resolve, pale dawn light",
+   "Close-up of {man}'s smiling eyes as he works in bright morning sun",
+   "Tiny {man} walking toward a vast glowing horizon, warm sunrise light"
+  ]
+ },
+ {
+  "id": "antigonus_on_zeno",
+  "kind": "story",
+  "hook": "Why Antigonus mourned a philosopher",
+  "title": "Why Antigonus Mourned Zeno, Founder of Stoicism | Stoicism",
+  "theme": "fear",
+  "description": "Money, praise or a good turn of luck can change who you are before you notice.\n\nAntigonus gave Zeno many important presents, and Zeno never changed. When Zeno died, Antigonus explained what he admired.\n\nTonight, think about what success or loss would do to you.",
+  "question": "Does good luck change you more than bad luck?",
+  "story": "The Athenians gave Zeno a golden crown and a bronze statue, and Antigonus gave him a great many important presents. When a man named Demochares offered to tell Antigonus whatever Zeno wanted, Zeno avoided his company from then on. After Zeno died, Antigonus said: What a spectacle have I lost. Asked why he admired the man so much, he replied: {quote} In the end, Antigonus missed the one man who had wanted nothing from him.",
+  "quote": "Because, though I gave him a great many important presents, he was never elated, and never humbled.",
+  "author": "Antigonus",
+  "citation": "quoted by Diogenes Laertius, Lives of the Philosophers 7.16 (Zeno), trans. C. D. Yonge",
+  "lesson": "Steady in gain and steady in loss: that is a quiet kind of freedom.",
+  "scenes": [
+   "An elderly teacher in a plain wool cloak refusing a heavy purse at a stone doorway, a richly dressed ruler offering it, golden hour light",
+   "The teacher walking calmly through a crowded colonnade as officials bow, overcast noon light",
+   "A smooth courtier embracing the teacher in a courtyard while the teacher stays composed, bright noon sun",
+   "The teacher turning to walk away from the courtier, shoulders level, warm afternoon sun",
+   "{man} watching the scene from beneath a colonnade, thoughtful, shaded noon light",
+   "The ruler standing alone in a hall at dusk, head bowed, an empty chair before him, torchlight",
+   "The ruler looking up toward a window with a quiet smile, soft dusk light"
+  ],
+  "scenes_emotional": [
+   "Extreme close-up of {man}'s face as an old teacher, calm eyes as a purse is offered, golden hour light",
+   "Close-up of the ruler's face, awe in his eyes, golden hour light",
+   "Close-up of the courtier's smile fading as the teacher turns away, bright noon sun",
+   "Close-up of the ruler's face in torchlight, grief and respect in his eyes",
+   "Close-up of {man}'s eyes, wonder dawning, shaded noon light",
+   "Tiny ruler in a vast torchlit hall beside an empty chair, torchlight"
   ]
  }
 ]
