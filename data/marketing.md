@@ -4,7 +4,7 @@ _Updated 2026-12-16 by Cicero (scripts/marketer.py, free, no paid API)._
 
 ## The funnel
 
-- Views a day, last 7 days: **284** (the 7 before: 647, -56%)
+- Views a day, last 7 days: **287** (the 7 before: 647, -56%)
 - New subscribers a day: **1.4** (the 7 before: 4.0); 332 in all
 - Subscribers per 1,000 views: 5.0
 - Likes per 100 views (Shorts of the last 14 days): 4.9
@@ -22,9 +22,9 @@ Each Short's day-1 views against the Shorts aired within a week of it.
 | 16-19 | 65 | 0.69x | 12 |
 | 20-23 | 58 | 0.83x | 11 |
 
-## Who watches (last 28 days, pulled 2026-12-15)
+## Who watches (last 28 days, pulled 2026-12-16)
 
-- Countries: US 75%, IN 20%, CA 4%, PH 1%, GB 1%, ID 0%
+- Countries: US 75%, IN 20%, CA 3%, PH 1%, GB 1%, ID 0%
 - How they find the Shorts: SHORTS 91%, YT_SEARCH 6%, YT_CHANNEL 2%, YT_OTHER_PAGE 1%, SUBSCRIBER 0%
 - Subscribed or not: UNSUBSCRIBED 96%, SUBSCRIBED 4%
 - What they typed into YouTube before watching (since June): "stoicism" (61), "marcus aurelius" (18), "stoic" (18), "stoicism marcus aurelius" (18), "stoicism motivation" (17), "epictetus" (11), "stoicism philosophy" (11), "marcus aurelius meditations" (10), "stoic lessons on hardship" (9), "stoic mindset" (8)
@@ -32,7 +32,7 @@ Each Short's day-1 views against the Shorts aired within a week of it.
 ## The goal
 
 - **A million views and 1,000 subscribers in 2027** (by 2027-12-31)
-- Views in 2027: 0 of 1,000,000 (starts; 376 a day now, 2,740 needed)
+- Views in 2027: 0 of 1,000,000 (starts; 377 a day now, 2,740 needed)
 - Subscribers: 332 of 1,000 (behind; 1.7 a day now, 1.8 needed)
 - Next checkpoint 2027-03-31: behind
 - Every test below is judged by whether it moves these numbers.
@@ -184,7 +184,7 @@ Each Short's day-1 views against the Shorts aired within a week of it.
 - Why: Owner, in chat, 2026-12-06: "add to the end of each reel if you liked this content and want to learn more about stoicism consider subscribing"
 - Judged by: New subscribers per 1,000 views, the 14 days from Dec 7 against the 14 before (channel_stats.csv); day-3 views per Short watched alongside, a loss goes to the owner.
 - Before: 4.39 subscribers per 1,000 views (18 on 4,104 views over 14 days)
-- During: 5.55 subscribers per 1,000 views (17 on 3,063 views over 10 days, ends 2026-12-21)
+- During: 5.51 subscribers per 1,000 views (17 on 3,086 views over 10 days, ends 2026-12-21)
 - Ratio: **1.26x** (during over before; 1.2x or more is a win, 0.85x or less a loss)
 
 ### Do lists and one-minute true stories in the third slot beat the edits that slot aired before?
