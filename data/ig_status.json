@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-16T00:21:20Z",
+ "checked": "2026-12-16T04:37:27Z",
  "ok": true,
  "problem": null,
  "ownerAction": false,
@@ -19,17 +19,17 @@
  },
  "numbersProblem": "Echo posts through Buffer, so Instagram's own numbers (followers, views) aren't pulled. Each Reel's link is kept.",
  "lastPost": {
-  "at": "2026-12-16T00:21:20Z",
-  "youtube": "2PK0inp366o",
-  "title": "\"Too much on your mind\" | How to stay disciplined — Marcus Aurelius",
+  "at": "2026-12-16T04:37:27Z",
+  "youtube": "GSTvRJOIbVk",
+  "title": "\"Want to know a person? Watch this\" | How to not care what others think — Seneca",
   "status": "published",
-  "permalink": "https://www.instagram.com/reel/Dg_TeYFKxw7/",
+  "permalink": "https://www.instagram.com/reel/Dg_wyeBTk0d/",
   "reason": null
  },
  "tiktok": {
   "connected": true,
-  "posted": 64,
+  "posted": 65,
   "username": "forged.in.stoicis",
-  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7719690677675724050"
+  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7719756790749089045"
  }
 }
