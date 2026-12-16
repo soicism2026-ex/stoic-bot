@@ -986,13 +986,13 @@ def synthesize_explained(story: str, quote: str, explain: str, pitch: str, out_p
     a failed post). `use_cache` False is for a bad read being voiced again."""
     story, quote = (story or "").strip(), (quote or "").strip()
     explain, pitch = (explain or "").strip(), (pitch or "").strip()
-    if not (story and quote and explain and pitch):
-        raise ValueError("an explained narration needs a hook, a quote, an explanation and a pitch")
+    if not (story and quote and explain):
+        raise ValueError("an explained narration needs a hook, a quote and an explanation")
     lead = max(0.0, float(lead_silence))
     beat = READ_BEAT if read_beat is None else max(0.0, float(read_beat))
     ebeat = EXPLAIN_BEAT if explain_beat is None else max(0.0, float(explain_beat))
     ask = (ask or "").strip()
-    tail = f"{explain} {ask} {pitch}" if ask else f"{explain} {pitch}"
+    tail = " ".join(x for x in (explain, ask, pitch) if x)      # pitch "" = the shorter ending (2026-12-17)
     parts, gaps = [story, quote, tail], [beat, ebeat]
     key = voice_cache_key(voice_id, parts, gaps, lead)
     if use_cache:
@@ -1021,19 +1021,23 @@ def synthesize_explained(story: str, quote: str, explain: str, pitch: str, out_p
         if len(tail_t) < 2:
             raise RuntimeError("the explanation came back without word timings")
         n_a = len(ask.split())
-        n_e = min(n_e, len(tail_t) - 1 - n_a)
+        n_e = min(n_e, len(tail_t) - (1 if pitch else 0) - n_a)
+        if n_e < 1:
+            raise RuntimeError("the explanation came back without word timings")
         q_t = [(w, a + s_quote, b + s_quote) for w, a, b in t1]
         segments = {
             "quote_start": q_t[0][1] if q_t else s_quote, "quote_end": q_t[-1][2] if q_t else s_quote + d1,
             "explain_start": tail_t[0][1], "explain_end": tail_t[n_e - 1][2],
-            "pitch_start": tail_t[n_e + n_a][1], "pitch_end": tail_t[-1][2],
         }
+        if pitch:
+            segments["pitch_start"], segments["pitch_end"] = tail_t[n_e + n_a][1], tail_t[-1][2]
         if n_a:
             segments["ask_start"], segments["ask_end"] = tail_t[n_e][1], tail_t[n_e + n_a - 1][2]
         print(f"  tts: explained narration — hook {quote_appear:.1f}s, quote {segments['quote_start']:.1f}-"
               f"{segments['quote_end']:.1f}s, explanation {segments['explain_start']:.1f}-"
-              f"{segments['explain_end']:.1f}s, pitch {segments['pitch_start']:.1f}-"
-              f"{segments['pitch_end']:.1f}s, total {total:.1f}s")
+              f"{segments['explain_end']:.1f}s, "
+              + (f"pitch {segments['pitch_start']:.1f}-{segments['pitch_end']:.1f}s, " if pitch else "no pitch, ")
+              + f"total {total:.1f}s")
         voice_cache_save(key, out_path, timings, quote_appear, segments)
         return out_path, timings, quote_appear, segments
     finally:
@@ -1051,7 +1055,7 @@ def synthesize_explained(story: str, quote: str, explain: str, pitch: str, out_p
 # is a normal Short: nothing here ever raises into the post.
 # ---------------------------------------------------------------------------
 SUBSCRIBE_TEXT = "If you liked this content and want to learn more about Stoicism, consider subscribing."
-SUBSCRIBE_BEAT = float(os.environ.get("REEL_SUBSCRIBE_BEAT", "0.35"))   # silence after the journal pitch
+SUBSCRIBE_BEAT = float(os.environ.get("REEL_SUBSCRIBE_BEAT", "0.35"))   # silence after the last spoken part
 
 
 def _subscribe_clip(voice_id: str | None, out_path: Path):
@@ -1093,14 +1097,16 @@ def _subscribe_clip(voice_id: str | None, out_path: Path):
 
 def append_subscribe_outro(audio_path: Path, timings: list, segments: dict,
                            voice_id: str | None = None):
-    """Add the subscribe line after the journal pitch of an explained
-    narration: a short beat, then the one cached clip. Returns (word timings,
+    """Add the subscribe line after the last spoken part of an explained
+    narration (the pitch, else the feedback ask, else the explanation): a
+    short beat, then the one cached clip. Returns (word timings,
     segments with outro_start / outro_end) and rewrites `audio_path` to the
     longer track; None, with the audio untouched, when anything fails."""
     audio_path = Path(audio_path)
     clip, joined = audio_path.with_suffix(".outro.mp3"), audio_path.with_suffix(".outro.joined.mp3")
     try:
-        pitch_end = float((segments or {})["pitch_end"])
+        seg0 = segments or {}
+        pitch_end = float(next(seg0[k] for k in ("pitch_end", "ask_end", "explain_end") if k in seg0))
         got = _subscribe_clip(voice_id, clip)
         if got is None:
             return None
@@ -1116,7 +1122,7 @@ def append_subscribe_outro(audio_path: Path, timings: list, segments: dict,
         seg = dict(segments)
         seg["outro_start"], seg["outro_end"] = out_t[0][1], out_t[-1][2]
         print(f"  tts: subscribe outro {seg['outro_start']:.1f}-{seg['outro_end']:.1f}s "
-              f"({seg['outro_start'] - pitch_end:.2f}s after the pitch)")
+              f"({seg['outro_start'] - pitch_end:.2f}s after the last spoken part)")
         return list(timings) + out_t, seg
     except Exception as e:  # noqa: BLE001  the Short airs without it
         print(f"  tts: subscribe outro unavailable ({type(e).__name__}: {str(e)[:120]}): none this time")

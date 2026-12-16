@@ -106,6 +106,8 @@ Cloudflare Workers AI's free allowance is 10,000 neurons a day and resets at 00:
 
 ## GitHub Actions workflows
 
+_Switches kept the same in `daily-short.yml` and `edit-preview.yml` (tests/test_shorter_ending.py): `REEL_PITCH_OFF_FROM: "2026-12-17"` (no spoken journal pitch or card) and `REEL_TOPICAL: "0"` (news-tied hooks off: `edits.topical_for` is None and the Fama step in edit-preview.yml is skipped); unset REEL_TOPICAL keeps the old behaviour._
+
 | Workflow | Trigger | Purpose |
 |----------|---------|---------|
 | `daily-short.yml` | cron 16×/day (six through the day + ten just after the 00/04/08 UTC morning slots open or for a slipped post, 2026-12-13) | Main pipeline: post → analytics → prune → reply |
@@ -186,6 +188,7 @@ _Since 2026-11-11 the edits air the painted look (see "Look" at the top: `src/pa
 [full     ] Background music at 7% volume under voiceover
 ```
 
+_Shorter ending (owner 2026-12-16, live from air day 2026-12-17; `REEL_PITCH` 1/0 explicit, else `REEL_PITCH_OFF_FROM` air day, `edit_type.pitch_wanted`): no spoken journal pitch and no journal end card (`tts.synthesize_explained` takes an empty pitch, no `pitch_*` segments; the subscribe beat counts from the last spoken part; the follow line sits under the outro, or alone in the last 1.5 s); the journal stays in the description (tracking link) and the pinned comment (`journal_cta.pinned_for`)._
 _Subscribe outro (owner 2026-12-06; `REEL_SUBSCRIBE` 1/0 or `REEL_SUBSCRIBE_FROM` air day, empty = off): after the journal pitch and a 0.35 s beat Brian says "If you liked this content and want to learn more about Stoicism, consider subscribing.", one fixed clip per voice voiced once and kept in the voice cache (`tts.append_subscribe_outro`; the Short airs without it if it cannot be made, explained format only); the words are captioned like the explanation with "subscribing" red (`edit_type.outro_events`), the journal card fades as it begins, "Follow for tomorrow's" moves under it, and the video ends 0.4 s after the last word (`REEL_TAIL`). Cicero's test `subscribe-line`._
 
 Background grade: unsharp sharpen → bloom → film grain → vignette → eq darken → per-clip colour LUT. CINEMATIC mode (`REEL_CINEMATIC`, default on): teal-orange colour balance (cool shadows, warm highlights) + filmic S-curve + warm HALATION on the bloom + deeper vignette; a generative `cinematic_score` bed (deep sub-bass Zimmer-register drone) replaces the ambient bed and every classic post opens with the `cinematic` BRAAAM hook sound.

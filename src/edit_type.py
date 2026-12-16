@@ -1036,6 +1036,28 @@ def subscribe_wanted(day=None) -> bool:
     return (day or airday.today()) >= start_day
 
 
+# The spoken journal pitch and its end card (Cicero's journal-cta test lost,
+# 0.42x; owner 2026-12-16: "Shorter ending on every Short"). REEL_PITCH=1/0 is
+# explicit (the design lab), else REEL_PITCH_OFF_FROM=<YYYY-MM-DD> turns the
+# pitch OFF from that AIR day on. Unset = the pitch stays on: nothing changes.
+def pitch_wanted(day=None) -> bool:
+    import datetime
+    import airday
+    flag = os.environ.get("REEL_PITCH", "").strip().lower()
+    if flag in ("1", "true", "yes", "on"):
+        return True
+    if flag in ("0", "false", "no", "off"):
+        return False
+    start = os.environ.get("REEL_PITCH_OFF_FROM", "").strip()
+    if not start:
+        return True
+    try:
+        start_day = datetime.date.fromisoformat(start)
+    except ValueError:
+        return True
+    return (day or airday.today()) < start_day
+
+
 def outro_start(times: list) -> float:
     """When the outro's first chunk appears."""
     return max(0.0, times[0][0] - EXPLAIN_LEAD_S)
@@ -1058,6 +1080,18 @@ def outro_events(words: list, times: list, video_end: float, follow: bool = True
     if follow and video_end - FOLLOW_SECONDS > start:
         out += _follow_line(follow_base, video_end - FOLLOW_SECONDS, video_end)
     return out
+
+
+def explain_follow_events(words: list, video_end: float) -> list:
+    """The follow line for an explained Short that ends on its explanation (no
+    pitch card, no outro): in the last FOLLOW_SECONDS, where the outro's
+    follow line would sit, on a small band of its own."""
+    start = video_end - FOLLOW_SECONDS
+    if start <= 0 or not words:
+        return []
+    base = min(CENTER_Y + explain_size(words) * 0.32 + OUTRO_FOLLOW_GAP, FOLLOW_MAX_BASE)
+    out = band_events(base - 70, base + 34, start, video_end, "\\fad(260,200)")
+    return out + _follow_line(base, start, video_end)
 
 
 def follow_events(block: Block, start: float, end: float) -> list:

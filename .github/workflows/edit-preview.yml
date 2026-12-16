@@ -55,6 +55,8 @@ jobs:
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    env:
+      REEL_TOPICAL: "0"
     outputs:
       go: ${{ steps.need.outputs.go }}
     steps:
@@ -66,6 +68,8 @@ jobs:
       with:
         python-version: '3.12'
     - name: Fama plans today's topical Short
+      # Off while REEL_TOPICAL is "0" (owner 2026-12-16): no Cloudflare neurons spent on it.
+      if: env.REEL_TOPICAL != '0'
       continue-on-error: true
       env:
         CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -226,6 +230,11 @@ jobs:
         REEL_END_FOLLOW_FROM: "2026-12-01"
         # The owner's spoken subscribe line after the journal pitch (2026-12-06); empty = off until its frames are approved.
         REEL_SUBSCRIBE_FROM: "2026-12-07"
+        # From the air day 2026-12-17 (owner 2026-12-16, "Okay, do it"): a shorter ending, so no spoken
+        # journal pitch and no journal card (the journal stays in the description and the pinned comment);
+        # and the news-tied hooks are off (REEL_TOPICAL "0": Fama is skipped). Same values in both workflows.
+        REEL_PITCH_OFF_FROM: "2026-12-17"
+        REEL_TOPICAL: "0"
         REEL_STILL_CACHE: data/still_cache
         HF_KEY: ${{ secrets.HF_KEY }}
         REEL_EDIT_MUSIC: ${{ inputs.music }}

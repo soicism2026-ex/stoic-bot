@@ -342,7 +342,8 @@ def _type_edit(pack: dict, content: dict, fmt: str) -> None:
     look = os.environ.get("REEL_EDIT_LOOK", "").strip().lower()
     if look == "painted" or edit_type.enabled(os.environ.get("REEL_EDIT_TYPE")):
         pack.update(edit_type.style_env(content))
-        if content.get("_journalCta"):
+        if content.get("_journalCta") and (content.get("_pitch_spoken") or not content.get("_explained")):
+            # no spoken pitch (the shorter ending, 2026-12-17) = no journal card either
             pack["REEL_END_CARD"] = journal_cta.card_text(explained=bool(content.get("_explained")))
             pack["REEL_END_CARD_ACCENT"] = journal_cta.CARD_ACCENT
             pack["REEL_END_CARD_SECONDS"] = str(journal_cta.CARD_SECONDS)
@@ -351,7 +352,8 @@ def _type_edit(pack: dict, content: dict, fmt: str) -> None:
             # The feedback round's spoken ask follows the explanation and is captioned like it.
             pack["REEL_EXPLAIN_TEXT"] = f"{content['_explain']} {content.get('_ask_spoken') or ''}".strip()
             pack["REEL_EXPLAIN_RED"] = ",".join(content.get("_explain_red") or [])
-            pack["REEL_PITCH_TEXT"] = content["_pitch_spoken"]
+            if content.get("_pitch_spoken"):
+                pack["REEL_PITCH_TEXT"] = content["_pitch_spoken"]
             if content.get("_subscribe"):
                 # The spoken subscribe line after the pitch (src/tts.py): its words are
                 # captioned, and the video ends just after it (the explained tail is 2 s).
@@ -365,6 +367,12 @@ def _type_edit(pack: dict, content: dict, fmt: str) -> None:
 
 INSPECTOR_LOG = ROOT / "data" / "inspector.csv"
 TOPICAL_LOG = ROOT / "data" / "topical_log.csv"
+
+
+def spoken_script(act1: str, act3: str, explain: str, ask: str = "", pitch: str = "") -> str:
+    """What the explained narration says, for the listen-check. `pitch` is ""
+    from the air day REEL_PITCH_OFF_FROM: it is no longer spoken."""
+    return " ".join(x for x in (act1, act3, explain, ask, pitch) if x).replace("  ", " ")
 
 
 def listen_target(audio_path, spoken: str, outro: bool, narration_only=None) -> tuple:
@@ -528,16 +536,20 @@ def explained_plan(content: dict, spoken_quote: bool, lesson_text: str) -> tuple
     return explain, pitch or journal_cta.CLOSING_LINE
 
 
-def apply_explained_journal(content: dict, pitch_text: str, ask_text: str = "") -> None:
-    """The journal rides on EVERY explained Short (owner 2026-11-29): its end
-    card (via _journalCta, see _type_edit), the description's tracking link,
-    and the pitch line as the pinned comment. During the feedback round
+def apply_explained_journal(content: dict, pitch_text: str, ask_text: str = "",
+                            spoken: bool = True) -> None:
+    """The journal rides on EVERY explained Short (owner 2026-11-29): the
+    description's tracking link and the pitch line as the pinned comment; and,
+    while `spoken` (edit_type.pitch_wanted), the spoken pitch with its end card
+    (via _journalCta, see _type_edit). From 2026-12-17 (the shorter ending)
+    `spoken` is False: no spoken line, no card; the description and the pinned
+    comment still carry the journal. During the feedback round
     (src/feedback_ask.py) Brian also says `ask_text` after the explanation and
     the pinned comment is the feedback question instead of the pitch."""
     content["_explained"] = True
     content["_ask_spoken"] = ask_text
     content["_journalCta"] = True
-    content["_pitch_spoken"] = pitch_text
+    content["_pitch_spoken"] = pitch_text if spoken else ""
     content["pinned_comment"] = feedback_ask.pinned() or journal_cta.pinned_for(pitch_text)
 
 
@@ -948,9 +960,11 @@ def main():
         if content.get("format") == "edit" and feedback_ask.pinned():
             content["pinned_comment"] = feedback_ask.pinned()
 
+    pitch_spoken = edit_type.pitch_wanted()      # False from the air day REEL_PITCH_OFF_FROM
     if explain_text:
-        apply_explained_journal(content, pitch_text, ask_text)
-        print(f"  [explain] explained format: {len(explain_text.split())}-word explanation, pitch {pitch_text!r}")
+        apply_explained_journal(content, pitch_text, ask_text, spoken=pitch_spoken)
+        print(f"  [explain] explained format: {len(explain_text.split())}-word explanation, "
+              + (f"pitch {pitch_text!r}" if pitch_spoken else "no spoken pitch (the journal stays in the pinned comment)"))
     else:
         _plain_journal()
     explained = {"on": bool(explain_text), "outro": False}
@@ -965,7 +979,7 @@ def main():
         if explained["on"]:
             try:
                 p, t, qa, _seg = tts_mod.synthesize_explained(
-                    act1, content["quote"].strip(), explain_text, pitch_text, audio_path,
+                    act1, content["quote"].strip(), explain_text, pitch_text if pitch_spoken else "", audio_path,
                     voice_id=voice["id"], lead_silence=lead, read_beat=QUOTE_BREATH,
                     use_cache=not fresh, ask=ask_text)
                 if edit_type.subscribe_wanted():
@@ -1013,7 +1027,7 @@ def main():
     # name), not the voice's, so it airs. Any failure to listen fails open.
     def _script():
         if explained["on"]:
-            spoken = f"{act1} {act3} {explain_text} {ask_text} {pitch_text}".replace("  ", " ")
+            spoken = spoken_script(act1, act3, explain_text, ask_text, pitch_text if pitch_spoken else "")
             return listen_target(audio_path, spoken, explained["outro"], explained.get("narration_only"))
         return audio_path, f"{act1} {act3}"
     heard_path, script = _script()

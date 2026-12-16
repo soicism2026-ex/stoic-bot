@@ -758,21 +758,26 @@ def _explain_plan(word_timings: list, quote_end: float) -> dict | None:
     {"words", "times", "red", "card_start"}, or None (today's format) when
     REEL_EXPLAIN_TEXT / REEL_PITCH_TEXT are unset or their words are not
     found where they should be: a plain Short beats a broken one."""
-    if not (EXPLAIN_TEXT and PITCH_TEXT):
+    if not EXPLAIN_TEXT:
         return None
     words = EXPLAIN_TEXT.split()
     times = _phrase_times(EXPLAIN_TEXT, word_timings, quote_end + 0.05)
     if not times or len(times) != len(words):
         print("  explanation: words not found in narration — today's format")
         return None
-    pitch = _phrase_times(PITCH_TEXT, word_timings, times[-1][1] + 0.02)
-    if not pitch:
-        print("  pitch: words not found in narration — today's format")
-        return None
-    print(f"  explanation {times[0][0]:.1f}s -> {times[-1][1]:.1f}s, pitch from {pitch[0][0]:.1f}s")
-    plan = {"words": words, "times": times, "red": EXPLAIN_RED, "card_start": max(0.0, pitch[0][0] - 0.1)}
+    pitch = []
+    if PITCH_TEXT:
+        pitch = _phrase_times(PITCH_TEXT, word_timings, times[-1][1] + 0.02)
+        if not pitch:
+            print("  pitch: words not found in narration — today's format")
+            return None
+        print(f"  explanation {times[0][0]:.1f}s -> {times[-1][1]:.1f}s, pitch from {pitch[0][0]:.1f}s")
+    else:
+        print(f"  explanation {times[0][0]:.1f}s -> {times[-1][1]:.1f}s, no pitch (the shorter ending)")
+    plan = {"words": words, "times": times, "red": EXPLAIN_RED,
+            "card_start": max(0.0, pitch[0][0] - 0.1) if pitch else None}
     if SUBSCRIBE_TEXT:
-        out = _phrase_times(SUBSCRIBE_TEXT, word_timings, pitch[-1][1] + 0.02)
+        out = _phrase_times(SUBSCRIBE_TEXT, word_timings, (pitch[-1][1] if pitch else times[-1][1]) + 0.02)
         if out and len(out) == len(SUBSCRIBE_TEXT.split()):
             plan["outro"] = {"words": SUBSCRIBE_TEXT.split(), "times": out}
             print(f"  subscribe outro {out[0][0]:.1f}s -> {out[-1][1]:.1f}s")
@@ -1086,7 +1091,15 @@ def _type_v2_events(hook: str, hook_starts: list, hook_hold: float, quote: str,
         quote_span = (q_start, q_end)
     band_quote_span = quote_span
     card_start = None
-    if explain and quote_block is not None and quote_span:
+    if explain and quote_block is not None and quote_span and explain.get("card_start") is None:
+        # The shorter ending (no pitch, no card): the explanation runs until the
+        # outro's first chunk (a beat before it), else to the last frame.
+        o = explain.get("outro")
+        clear = (edit_type.outro_start(o["times"]) - 0.05) if o else video_end
+        events += edit_type.explain_events(explain["words"], explain["times"], explain["red"], clear)
+        ex_end = min(clear, explain["times"][-1][1] + edit_type.EXPLAIN_TAIL_S)
+        band_quote_span = (quote_span[0], max(quote_span[1], ex_end))
+    elif explain and quote_block is not None and quote_span:
         # The journal card: from the pitch line's first word, and for at least
         # END_CARD_SECONDS even when the pitch is short. The explanation is
         # cleared off the frame a beat before.
@@ -1113,8 +1126,11 @@ def _type_v2_events(hook: str, hook_starts: list, hook_hold: float, quote: str,
                                             video_end - END_CARD_SECONDS, video_end,
                                             follow=card_follow)
     if (quote_block is not None and not END_CARD and video_end >= 3.0
-            and edit_type.end_follow_wanted()):
+            and edit_type.end_follow_wanted() and not explain):
         events += edit_type.follow_events(quote_block, video_end - edit_type.FOLLOW_SECONDS, video_end)
+    if (explain and not END_CARD and not outro and explain.get("card_start") is None
+            and video_end >= 3.0 and edit_type.end_follow_wanted()):
+        events += edit_type.explain_follow_events(explain["words"], video_end)
     if outro:
         events += edit_type.outro_events(outro["words"], outro["times"], video_end,
                                          follow=edit_type.end_follow_wanted() and video_end >= 3.0)

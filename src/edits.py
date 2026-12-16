@@ -23,6 +23,7 @@ YouTube's reused-content policy — the opposite of the goal.
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -105,6 +106,13 @@ def edit_post_count(post_rows: list[dict]) -> int:
     return sum(1 for r in post_rows if (r.get("experiment") or "").startswith("edit:"))
 
 
+def topical_off() -> bool:
+    """REEL_TOPICAL=0: news-tied hooks are off (owner 2026-12-16, Fama's test
+    lost 0.33x). Unset keeps today's behaviour, so tests and the design lab
+    stay explicit."""
+    return os.environ.get("REEL_TOPICAL", "").strip().lower() in ("0", "false", "no", "off")
+
+
 def topical_for(post_rows: list[dict], now=None) -> dict | None:
     """Fama's plan for THIS post when it is fresh (same forPost, decided under
     20 hours ago), its edit is still unaired and not jammed, and it is whole;
@@ -112,7 +120,7 @@ def topical_for(post_rows: list[dict], now=None) -> dict | None:
     "undo-nov16" test runs (news tie-ins paused), and None for a quote whose
     hook is under test (`hookSet`: the owner's own hooks win over a trend)."""
     import datetime as dt
-    if undo_nov16_active():
+    if undo_nov16_active() or topical_off():
         return None
     try:
         plan = json.loads(TOPICAL.read_text(encoding="utf-8"))

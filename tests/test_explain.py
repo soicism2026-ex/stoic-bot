@@ -280,7 +280,7 @@ def test_the_narration_is_hook_quote_explanation_pitch(monkeypatch, tmp_path):
 
 
 def test_an_explained_narration_needs_all_its_parts(tmp_path):
-    for args in (("", QUOTE, EXPLAIN, PITCH), ("h", QUOTE, "", PITCH), ("h", QUOTE, EXPLAIN, "")):
+    for args in (("", QUOTE, EXPLAIN, PITCH), ("h", QUOTE, "", PITCH)):      # an empty pitch is the shorter ending (2026-12-17)
         with pytest.raises(ValueError):
             tts.synthesize_explained(*args, tmp_path / "v.mp3")
 
@@ -581,7 +581,7 @@ def test_the_plan_finds_the_explanation_and_the_pitch_in_the_narration(monkeypat
     assert plan["red"] == ["shame"]
     # words that are not there, or no pitch text: today's format
     assert r._explain_plan(timings[:n_before + 5], q_end) is None
-    assert _render(monkeypatch, **_env(REEL_PITCH_TEXT=""))._explain_plan(timings, q_end) is None
+    assert _render(monkeypatch, **_env(REEL_PITCH_TEXT=""))._explain_plan(timings, q_end)["card_start"] is None
     assert _render(monkeypatch, **_env(REEL_EXPLAIN_TEXT=""))._explain_plan(timings, q_end) is None
 
 

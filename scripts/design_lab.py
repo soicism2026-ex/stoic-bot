@@ -43,11 +43,12 @@ LOOKS: dict[str, dict[str, str]] = {
     # The live channel airs the painted look since 2026-11-11 (owner's pick), in
     # its emotional version from 2026-11-26 (owner 2026-11-25: "Switch every Short").
     # explained, with the follow line, from 2026-12-01 (owner: "Switch on, with the follow line").
-    # The owner's subscribe line ends every Short from 2026-12-07 (owner 2026-12-06, in chat).
+    # The owner's subscribe line ends every Short from 2026-12-07 (owner 2026-12-06, in chat);
+    # no spoken journal pitch or card from 2026-12-17 (owner 2026-12-16): REEL_PITCH "0".
     "current": {"REEL_EDIT_LOOK": "painted", "REEL_EMOTION": "1", "REEL_EXPLAIN": "1", "REEL_END_FOLLOW": "1",
-                "REEL_SUBSCRIBE": "1"},
+                "REEL_SUBSCRIBE": "1", "REEL_PITCH": "0"},
     "before": {"REEL_EDIT_LOOK": "painted", "REEL_EMOTION": "1", "REEL_EXPLAIN": "0", "REEL_END_FOLLOW": "0",
-               "REEL_SUBSCRIBE": "0"},  # until Nov 30
+               "REEL_SUBSCRIBE": "0", "REEL_PITCH": "1"},  # until Nov 30, journal pitch and card included
     "plain": {"REEL_EDIT_LOOK": "painted", "REEL_EMOTION": "0"},  # painted, before the emotional look
     "old": {"REEL_EDIT_LOOK": ""},                     # black-and-white stock, before 2026-11-11
     "painted": {"REEL_EDIT_LOOK": "painted"},          # the crew's whole new look

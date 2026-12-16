@@ -86,7 +86,7 @@ def test_on_from_dec_7_in_both_shorts_workflows_and_the_lab_looks():
         assert text.index("REEL_END_FOLLOW_FROM") < text.index("REEL_SUBSCRIBE_FROM")
     assert lab.LOOKS["subscribe"]["REEL_SUBSCRIBE"] == "1"
     assert lab.LOOKS["current"] == {"REEL_EDIT_LOOK": "painted", "REEL_EMOTION": "1", "REEL_EXPLAIN": "1",
-                                    "REEL_END_FOLLOW": "1", "REEL_SUBSCRIBE": "1"}       # live from Dec 7
+                                    "REEL_END_FOLLOW": "1", "REEL_SUBSCRIBE": "1", "REEL_PITCH": "0"}   # Dec 7, no pitch from Dec 17
     assert lab.LOOKS["before"]["REEL_SUBSCRIBE"] == "0"
     assert "REEL_SUBSCRIBE=1" in lab.env_lines("subscribe")
 
