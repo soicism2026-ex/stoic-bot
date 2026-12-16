@@ -273,6 +273,18 @@
    "approved": "2026-12-06: owner, in chat: add to the end of each reel ... consider subscribing",
    "started": "2026-12-07",
    "end": "2026-12-20"
+  },
+  {
+   "id": "third-slot-formats",
+   "kind": "third_slot_formats",
+   "question": "Do lists and one-minute true stories in the third slot beat the edits that slot aired before?",
+   "change": "From 2026-12-17 the third Short of each day (08 UTC) alternates a short list and a one-minute true story (data/third_slot.json), every quote verbatim and cited.",
+   "why": "Growth plan from the owner's Claude Duet chat; owner in the chief chat on 2026-12-16: \"Okay, do it\". The scout's winners include lists (780k) and true stories (234k).",
+   "measure": "median day-1 and day-3 views of the third-slot lists and stories against the third posts of the 14 days before",
+   "status": "running",
+   "started": "2026-12-17",
+   "end": "2026-12-31",
+   "approved": "2026-12-16: owner, in the chief chat: Okay, do it"
   }
  ],
  "next": []

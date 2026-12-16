@@ -463,3 +463,95 @@ def test_no_judge_branch_writes_the_ledgers_words():
     src = inspect.getsource(mk.judge)
     for word in ("question", "change", "why", "measure", "result"):
         assert f'out["{word}"]' not in src and f"out['{word}']" not in src, word
+
+
+# ---- test "third-slot-formats": the third-slot lists and stories against the third posts before ----
+
+def _third_world(n_before=14, n_new=14, before_v=(100, 100), new=None):
+    """Before: three posts a day (Nov 29 - Dec 12 by default), the third is the one measured, the
+    first two are huge decoys. New: from Dec 17, a list or a story on each day's third row."""
+    rows, posts = [], []
+    for i in range(n_before):
+        day = dt.date(2026, 12, 3) + dt.timedelta(days=i)
+        for j in range(3):
+            vid, v = f"p{i}{j}", (9999, 9999) if j < 2 else before_v
+            rows.append((vid, f"{day}T0{j * 4}:00", [(1, v[0], 0), (3, v[1], 0)]))
+            posts.append({"date": day.isoformat(), "video_id": vid, "experiment": "edit:x"})
+    for i in range(n_new):
+        day = dt.date(2026, 12, 17) + dt.timedelta(days=i)
+        kind, pre, v = (("list", "list:", (300, 400)) if i % 2 == 0 else ("story", "story3:", (200, 800)))
+        for j in range(3):
+            vid = f"n{i}{j}"
+            if j == 2:
+                rows.append((vid, f"{day}T08:00", [(1, v[0], 0), (3, v[1], 0)]))
+                posts.append({"date": day.isoformat(), "video_id": vid, "experiment": f"{pre}t{i}"})
+            else:
+                rows.append((vid, f"{day}T0{j * 4}:00", [(1, 9999, 0), (3, 9999, 0)]))
+                posts.append({"date": day.isoformat(), "video_id": vid, "experiment": "edit:y"})
+    return posts, mk.Views(_analytics(rows))
+
+
+def test_third_slot_posts_are_classified_by_experiment_prefix():
+    assert mk.third_slot_kind("list:ten-things") == "lists"
+    assert mk.third_slot_kind("story3:regulus") == "stories"
+    for other in ("edit:q1", "story:y", "stories:z", "", None, "xlist:a"):
+        assert mk.third_slot_kind(other) is None
+
+
+def test_the_before_set_is_the_third_post_of_each_air_day_only():
+    posts, views = _third_world()
+    got = mk.third_slot_formats(posts, views, dt.date(2026, 12, 17), dt.date(2026, 12, 31))
+    assert got["day3"]["before"] == {"shorts": 14, "median": 100}            # not the 9999 decoys
+    assert got["day1"]["before"]["shorts"] == 14
+    # the window is the 14 days before `started`: a third post 15 days back, and one on a 2-post day, are out
+    extra = [("old3", "2026-12-02T08:00", [(1, 5, 0), (3, 5, 0)]), ("two2", "2026-12-04T08:00", [(1, 5, 0), (3, 5, 0)])]
+    posts = posts + [{"date": "2026-12-02", "video_id": f"o{j}", "experiment": "edit:x"} for j in range(2)] + \
+        [{"date": "2026-12-02", "video_id": "old3", "experiment": "edit:x"}]
+    views = mk.Views(_analytics(extra))
+    only_old = mk.third_slot_formats(posts, views, dt.date(2026, 12, 17), dt.date(2026, 12, 31))
+    assert only_old["day3"]["before"] == {"shorts": 0, "median": None}
+
+
+def test_the_new_side_splits_lists_from_stories_directional_only():
+    posts, views = _third_world()
+    got = mk.third_slot_formats(posts, views, dt.date(2026, 12, 17), dt.date(2026, 12, 31))
+    d3 = got["day3"]
+    assert d3["lists"] == {"shorts": 7, "median": 400} and d3["stories"] == {"shorts": 7, "median": 800}
+    assert d3["third"]["shorts"] == 14 and d3["third"]["median"] == 600     # median of 7x400 and 7x800
+    assert d3["ratio"] == 6.0 and got["day1"]["ratio"] == 2.5               # day 1: 300/200 -> median 250 over 100
+    assert "change" not in d3
+
+
+def test_the_third_slot_verdict_waits_for_the_end_and_needs_enough_shorts():
+    posts, views = _third_world()
+    test = {"id": "third-slot-formats", "kind": "third_slot_formats", "status": "running",
+            "started": "2026-12-17", "end": "2026-12-31"}
+    early = mk.judge(test, posts, views, dt.date(2026, 12, 23))
+    assert "verdict" not in early and early["ratio"] == 4.0 and early["during"]["day3"]["third"]["shorts"] == 7
+    done = mk.judge(test, posts, views, dt.date(2027, 1, 1))
+    assert done["verdict"] == "win" and done["ratio"] == 6.0 and "change" not in done
+    few_posts, few_views = _third_world(n_new=3)
+    assert mk.judge(test, few_posts, few_views, dt.date(2027, 1, 1))["verdict"] == "inconclusive"
+    thin_posts, thin_views = _third_world(n_before=3)
+    assert mk.judge(test, thin_posts, thin_views, dt.date(2027, 1, 1))["verdict"] == "inconclusive"
+    lose_posts, lose_views = _third_world(before_v=(5000, 5000))
+    assert mk.judge(test, lose_posts, lose_views, dt.date(2027, 1, 1))["verdict"] == "loss"
+
+
+def test_the_real_third_slot_entry_loads_validates_and_prints():
+    ledger = json.loads((ROOT / "data" / "marketing_tests.json").read_text(encoding="utf-8"))
+    t = next(t for t in ledger["tests"] if t["id"] == "third-slot-formats")
+    assert t["kind"] == "third_slot_formats" and t["status"] == "running"
+    assert t["started"] == "2026-12-17" and t["end"] == "2026-12-31" and "Okay, do it" in t["approved"]
+    for k in ("question", "change", "why", "measure"):
+        assert t[k]
+    got = mk.judge(t, [], mk.Views([]), dt.date(2026, 12, 17))
+    assert got["ratio"] is None and "verdict" not in got
+    text = mk.markdown(mk.read(dt.date(2026, 12, 17)))
+    assert "Do lists and one-minute true stories" in text and "No third-slot list or story" in text
+    posts, views = _third_world()
+    shown = {**t, **mk.judge(t, posts, views, dt.date(2026, 12, 23))}
+    r = mk.read(dt.date(2026, 12, 23))
+    r["tests"] = [shown]
+    out = mk.markdown(r)
+    assert "Split, directional only: lists 400 over 4, stories 800 over 3" in out and "4.0x" in out

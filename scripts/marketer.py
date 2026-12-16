@@ -301,6 +301,58 @@ def hookset_same_day(posts: list[dict], views: Views, quotes: list[dict], hook_s
     return out
 
 
+THIRD_PREFIX = {"list:": "lists", "story3:": "stories"}   # posts.csv `experiment`, as src/third_slot.py writes it
+
+
+def third_slot_kind(experiment: str | None) -> str | None:
+    """"lists" / "stories" for a third-slot experiment tag, else None."""
+    e = experiment or ""
+    return next((k for pre, k in THIRD_PREFIX.items() if e.startswith(pre)), None)
+
+
+def third_slot_formats(posts: list[dict], views: Views, since: dt.date, until: dt.date,
+                       ages: tuple = (1, 3), before_days: int = TEST_DAYS) -> dict:
+    """The third-slot lists and one-minute stories aired in [since, until)
+    against the THIRD post of each air day in the `before_days` before `since`
+    (the third posts.csv row of a date, whatever it was: the edit that slot
+    aired before the formats). Median views at 1 and 3 days on each side, the
+    ratio and N; `lists` and `stories` split the new side, directional only."""
+    by_date: dict[str, list[dict]] = defaultdict(list)
+    for r in posts:
+        if r.get("date"):
+            by_date[r["date"]].append(r)
+    new: dict[str, list[str]] = {"lists": [], "stories": []}
+    base: list[str] = []
+    for date, rows in by_date.items():
+        try:
+            d = _day(date)
+        except ValueError:
+            continue
+        if since <= d < until:
+            for r in rows:
+                k = third_slot_kind(r.get("experiment"))
+                if k and r.get("video_id") in views.published:
+                    new[k].append(r["video_id"])
+        elif since - dt.timedelta(days=before_days) <= d < since and len(rows) >= 3:
+            v = rows[2].get("video_id")
+            if v and v in views.published and not third_slot_kind(rows[2].get("experiment")):
+                base.append(v)
+
+    def side(vids: list[str], age: int) -> dict:
+        n = [x for x in (views.at_age(v, age) for v in vids) if x is not None]
+        return {"shorts": len(n), "median": int(st.median(n)) if n else None}
+
+    out: dict = {}
+    for age in ages:
+        third = side(new["lists"] + new["stories"], age)
+        before = side(base, age)
+        out[f"day{age}"] = {
+            "third": third, "before": before,
+            "lists": side(new["lists"], age), "stories": side(new["stories"], age),
+            "ratio": round(third["median"] / before["median"], 2) if third["median"] and before["median"] else None}
+    return out
+
+
 # ---------------------------------------------------------------- the tests
 
 def load_tests() -> dict:
@@ -378,7 +430,9 @@ def judge(test: dict, posts: list[dict], views: Views, today: dt.date,
     the 14 days before against the 14 after) and `subs_per_1k` (subscribers
     gained per 1,000 views, the 14 days before against the 14 after) and
     `hookset_same_day` (the Shorts that aired with a shelf hook of a `hookSet`,
-    against the other Shorts of the same days, median views at 1 and 3 days).
+    against the other Shorts of the same days, median views at 1 and 3 days)
+    and `third_slot_formats` (the third-slot lists and stories against the
+    third posts of the 14 days before, median views at 1 and 3 days).
 
     The judged number is `ratio` in every kind (during over before, or the
     hookSet over the same days' others; the verdict reads it against WIN and
@@ -451,6 +505,25 @@ def judge(test: dict, posts: list[dict], views: Views, today: dt.date,
                 if today >= end and during["shorts"] >= need:
                     out["verdict"] = ("win" if out["ratio"] >= WIN else "loss" if out["ratio"] <= LOSE
                                       else "no clear change")
+        return out
+    if test.get("kind") == "third_slot_formats":
+        # The third Short of each air day (08 UTC) from `started` is a list or a
+        # one-minute story (data/third_slot.json); the third posts of the 14
+        # days before are the control, each judged at the same age.
+        age = int(test.get("age", 3))
+        got = third_slot_formats(posts, views, start, min(end, today + dt.timedelta(days=1)) if running else end)
+        out["during"] = {**got, "age": age, "ends": (end - dt.timedelta(days=1)).isoformat()}
+        arm = got.get(f"day{age}") or {}
+        out["before"] = arm.get("before")
+        out["ratio"] = arm.get("ratio")
+        need = min(MIN_TEST_DAYS, max(1, (end - start).days // 2))
+        enough = (arm.get("third") or {}).get("shorts", 0) >= need and (arm.get("before") or {}).get("shorts", 0) >= need
+        if running and today >= end:
+            if not enough or out["ratio"] is None:
+                out["verdict"] = "inconclusive"
+            else:
+                out["verdict"] = ("win" if out["ratio"] >= WIN else "loss" if out["ratio"] <= LOSE
+                                  else "no clear change")
         return out
     if test.get("kind") == "hookset_same_day":
         # Test "hard-hooks": a Short counts only with its shelf hook aired; the
@@ -600,6 +673,9 @@ def _ratio_of(t: dict) -> str:
     if t.get("kind") == "hookset_same_day":
         age = (t.get("during") or {}).get("age", t.get("age", 3))
         return f"the {t.get('hookSet')} Shorts over the same days' others, at {age} days"
+    if t.get("kind") == "third_slot_formats":
+        age = (t.get("during") or {}).get("age", t.get("age", 3))
+        return f"the third-slot lists and stories over the third posts of the 14 days before, at {age} days"
     return "during over before"
 
 
@@ -667,7 +743,23 @@ def markdown(r: dict) -> str:
             lines.append(f"- Before: {b['comments']} viewer comments on {b['shorts']} Shorts "
                          f"({b['per1k']} per 1,000 views)")
         d = t.get("during") or {}
-        if t.get("kind") == "hookset_same_day":
+        if t.get("kind") == "third_slot_formats":
+            for n in (1, 3):
+                x = d.get(f"day{n}") or {}
+                th, bf = x.get("third") or {}, x.get("before") or {}
+                if th.get("median") is None:
+                    continue
+                lines.append(f"- Day {n}: third-slot lists and stories median {th['median']:,} views over "
+                             f"{th['shorts']} Shorts, the third posts before "
+                             + (f"{bf['median']:,} over {bf['shorts']}" if bf.get("median") is not None else "none yet")
+                             + (f" ({x['ratio']}x)" if x.get("ratio") is not None else ""))
+                split = [f"{k} {x[k]['median']:,} over {x[k]['shorts']}" for k in ("lists", "stories")
+                         if (x.get(k) or {}).get("median") is not None]
+                if split:
+                    lines.append(f"  - Split, directional only: " + ", ".join(split))
+            if not any(((d.get(f"day{n}") or {}).get("third") or {}).get("median") is not None for n in (1, 3)):
+                lines.append(f"- No third-slot list or story has a view count yet (ends {d.get('ends')}).")
+        elif t.get("kind") == "hookset_same_day":
             for n in (1, 3):
                 x = d.get(f"day{n}") or {}
                 if (x.get("set") or {}).get("median") is None:
