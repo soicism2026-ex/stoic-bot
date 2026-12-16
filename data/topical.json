@@ -1,25 +1,5 @@
 {
- "forPost": 155,
- "airDay": "2026-12-16",
- "decidedAt": "2026-12-15T11:58:52Z",
- "trend": {
-  "topic": "World Chess Championship 2026",
-  "score": 0.0,
-  "source": "wikipedia-news",
-  "headlines": [
-   "Javokhir Sindarov defeats Gukesh Dommaraju to win the World Chess Championship."
-  ]
- },
- "edit": "one_thing_at_a_time",
- "theme": "discipline",
- "hook": "Too much on your mind?",
- "punch": "mind",
- "lead": "Javokhir Sindarov focuses on one move",
- "question": "Focus on one thing or many?",
- "tags": [
-  "World Chess Championship",
-  "Javokhir Sindarov",
-  "Gukesh Dommaraju"
- ],
- "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
+ "forPost": 156,
+ "decidedAt": "2026-12-16T00:21:28Z",
+ "none": "error: Cloudflare: AiError: AiError: you have used up your daily free allocation of 10,000 neurons, please upgrade to Cloudflar"
 }
