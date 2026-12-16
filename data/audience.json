@@ -1,24 +1,24 @@
 {
- "pulled_on": "2026-12-15",
+ "pulled_on": "2026-12-16",
  "window": [
-  "2026-11-17",
-  "2026-12-15"
+  "2026-11-18",
+  "2026-12-16"
  ],
  "countries": [
   {
    "key": "US",
-   "views": 3884,
-   "share": 0.748
+   "views": 3964,
+   "share": 0.753
   },
   {
    "key": "IN",
-   "views": 1038,
+   "views": 1050,
    "share": 0.2
   },
   {
    "key": "CA",
-   "views": 186,
-   "share": 0.036
+   "views": 164,
+   "share": 0.031
   },
   {
    "key": "PH",
@@ -69,32 +69,32 @@
  "sources": [
   {
    "key": "SHORTS",
-   "views": 8839,
-   "share": 0.906
+   "views": 9026,
+   "share": 0.91
   },
   {
    "key": "YT_SEARCH",
-   "views": 578,
-   "share": 0.059
+   "views": 558,
+   "share": 0.056
   },
   {
    "key": "YT_CHANNEL",
-   "views": 199,
-   "share": 0.02
+   "views": 193,
+   "share": 0.019
   },
   {
    "key": "YT_OTHER_PAGE",
-   "views": 86,
+   "views": 88,
    "share": 0.009
   },
   {
    "key": "SUBSCRIBER",
-   "views": 23,
+   "views": 24,
    "share": 0.002
   },
   {
    "key": "EXT_URL",
-   "views": 20,
+   "views": 18,
    "share": 0.002
   },
   {
@@ -103,13 +103,13 @@
    "share": 0.001
   },
   {
-   "key": "RELATED_VIDEO",
+   "key": "NO_LINK_OTHER",
    "views": 4,
    "share": 0.0
   },
   {
-   "key": "NO_LINK_OTHER",
-   "views": 3,
+   "key": "RELATED_VIDEO",
+   "views": 4,
    "share": 0.0
   },
   {
@@ -121,13 +121,13 @@
  "subscribed": [
   {
    "key": "UNSUBSCRIBED",
-   "views": 9395,
-   "share": 0.963
+   "views": 9564,
+   "share": 0.964
   },
   {
    "key": "SUBSCRIBED",
-   "views": 365,
-   "share": 0.037
+   "views": 359,
+   "share": 0.036
   }
  ],
  "searchTerms": [
@@ -197,11 +197,6 @@
    "share": 0.025
   },
   {
-   "key": "burberry london",
-   "views": 2,
-   "share": 0.025
-  },
-  {
    "key": "calm under pressure",
    "views": 2,
    "share": 0.025
@@ -253,6 +248,11 @@
   },
   {
    "key": "staying calm under pressure",
+   "views": 2,
+   "share": 0.025
+  },
+  {
+   "key": "stoic ben",
    "views": 2,
    "share": 0.025
   }
