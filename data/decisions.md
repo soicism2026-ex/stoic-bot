@@ -1978,3 +1978,7 @@ Follow-through on change 1 above, still OFF (`REEL_THIRD_FORMAT_FROM` empty in b
 - **A real preview door:** `edit-preview.yml` takes `third_id`; that run rehearses the named entry whatever the slot (DRY_RUN, Brian), and touches the up-next release and the HQ only with `up_next` also true. Claude Duet may use it under the Duet rule above.
 - **Two weeks of entries:** `data/third_slot.json` holds 14 (7 lists, 7 stories), every quote verbatim and cited; stories are 120 spoken words or fewer.
 
+
+## 2026-12-16: The third-slot formats go live from air day 2026-12-17 (chief, under the owner's "Okay, do it")
+
+`REEL_THIRD_FORMAT_FROM` "2026-12-17" in daily-short.yml and in both places in edit-preview.yml. The third Short of each air day (the 08 UTC slot) alternates a list and a one-minute true story from data/third_slot.json (14 entries, 7 of each), first "3 things a Stoic never does". A real rehearsal of that list passed first (Brian's voice, the listen-check, the paintings with one repaint by the inspector, 41.5 s, the shorter ending). Any failure falls back to the day's normal edit.

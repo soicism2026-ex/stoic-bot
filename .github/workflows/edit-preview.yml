@@ -104,7 +104,7 @@ jobs:
         GH_TOKEN: ${{ github.token }}
         # The third Short's formats decide which entry is "next" (src/third_slot.py next_id):
         # the same value as the render step below and daily-short.yml.
-        REEL_THIRD_FORMAT_FROM: ""
+        REEL_THIRD_FORMAT_FROM: "2026-12-17"
       run: |
         if [ "${{ github.event_name }}" = workflow_dispatch ]; then
           echo "go=1" >> "$GITHUB_OUTPUT"; echo "go: asked by hand"
@@ -252,7 +252,7 @@ jobs:
         # The day's THIRD Short airs a short list or a one-minute true story (decisions 2026-12-16,
         # change 1; src/third_slot.py). "" = off; the chief sets the air day once a real rehearsal
         # is checked. Same value in daily-short.yml and in the "already rehearsed?" step above.
-        REEL_THIRD_FORMAT_FROM: ""
+        REEL_THIRD_FORMAT_FROM: "2026-12-17"
         # The `third_id` dispatch input: that entry is rehearsed whatever the slot (REEL_THIRD_FORMAT=1 is
         # the explicit switch, src/edit_type.third_format_wanted; REEL_THIRD_ID forces the entry, DRY_RUN only).
         # Empty on every other trigger, so scheduled rehearsals follow the date switch as before.

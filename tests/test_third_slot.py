@@ -342,12 +342,14 @@ def test_up_next_keeps_a_rehearsal_of_the_same_entry_and_re_rehearses_a_rewrite(
     assert up_next.need(LIST["id"], "2026-12-17", current, 0, {})[0] is True
 
 
-def test_the_workflows_carry_the_switch_off():
+def test_the_workflows_carry_the_same_switch_date():
+    # ON from air day 2026-12-17 (chief, 2026-12-16, after a real rehearsal of the first list passed)
     for name in ("daily-short.yml", "edit-preview.yml"):
         t = (ROOT / ".github" / "workflows" / name).read_text(encoding="utf-8")
-        assert 'REEL_THIRD_FORMAT_FROM: ""' in t, name
+        assert 'REEL_THIRD_FORMAT_FROM: "2026-12-17"' in t, name
+        assert 'REEL_THIRD_FORMAT_FROM: ""' not in t, name
     prev = (ROOT / ".github" / "workflows" / "edit-preview.yml").read_text(encoding="utf-8")
-    assert prev.count('REEL_THIRD_FORMAT_FROM: ""') == 2        # the render step and the "already rehearsed?" step
+    assert prev.count('REEL_THIRD_FORMAT_FROM: "2026-12-17"') == 2   # the render step and the "already rehearsed?" step
 
 
 # ---- the narration -------------------------------------------------------------------------
@@ -726,10 +728,10 @@ def test_edit_preview_has_a_third_id_dispatch_input_that_forces_that_entry():
     ins = on["workflow_dispatch"]["inputs"]
     assert "third_id" in ins and ins["third_id"]["default"] == "" and not ins["third_id"].get("required")
     env = next(st["env"] for st in y["jobs"]["preview"]["steps"] if "python scripts/daily_post.py" in (st.get("run") or ""))
-    # the explicit switch and the forced id come from the input; the date switch stays empty (OFF)
+    # the explicit switch and the forced id come from the input; the date switch is the live one
     assert env["REEL_THIRD_FORMAT"] == "${{ inputs.third_id != '' && '1' || '' }}"
     assert env["REEL_THIRD_ID"] == "${{ inputs.third_id }}"
-    assert env["REEL_THIRD_FORMAT_FROM"] == ""
+    assert env["REEL_THIRD_FORMAT_FROM"] == "2026-12-17"
     # a mistyped id fails the run at once instead of rendering the day's normal edit
     guard = next(st for st in y["jobs"]["check"]["steps"] if st.get("name") == "The third_id must name a queued entry")
     assert guard["if"] == "inputs.third_id != ''" and guard["env"]["THIRD_ID"] == "${{ inputs.third_id }}"
