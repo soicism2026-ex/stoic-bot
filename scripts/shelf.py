@@ -6,6 +6,8 @@ new quotes come in through.
     python scripts/shelf.py winners           # aired edits by views: write more like the top
     python scripts/shelf.py check new.json    # every rule a new quote must pass; writes nothing
     python scripts/shelf.py add new.json      # check, then append the ones that pass
+                                              # (entries with a "kind" key, the third slot's short lists and
+                                              # one-minute true stories, go to data/third_slot.json instead)
 
 Why it exists (2026-10-23): the edit bank had 36 unused quotes, 18 days at 2
 posts a day; the story bank had 1; and the last fallback, generated content,
@@ -49,6 +51,7 @@ sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "scripts"))
 import airday  # noqa: E402
 import edits  # noqa: E402
+import third_slot  # noqa: E402
 import prompt_lint  # noqa: E402
 import validate_quotes as vq  # noqa: E402
 
@@ -65,6 +68,15 @@ CITATION = {
                          r"|Of the Shortness of Life \d{1,2}, trans\. Aubrey Stewart)$"),
     "Epictetus": re.compile(r"^(?:Discourses [IV]{1,3}\.\d{1,2}|Enchiridion \d{1,2}), "
                             r"trans\. George Long$"),
+    # The third daily Short's two extra sources (decisions 2026-12-16; sources in
+    # data/sources, checked by validate_quotes): numbers exactly as the source marks
+    # them. Diogenes Laertius, trans. C. D. Yonge: book, then the chapter inside the
+    # Life (Roman numerals restart under each "LIFE OF NAME."), then the Life:
+    # "Lives of the Philosophers 6.2 (Diogenes), trans. C. D. Yonge". Plutarch's
+    # Life of Alexander, trans. Aubrey Stewart: its chapter, "Life of Alexander 14".
+    "Diogenes Laertius": re.compile(r"^Lives of the Philosophers [67]\.\d{1,3} \([A-Z][a-z]+\), "
+                                    r"trans\. C\. D\. Yonge$"),
+    "Plutarch": re.compile(r"^Life of Alexander \d{1,2}, trans\. Aubrey Stewart$"),
 }
 KEYS = ["id", "author", "citation", "quote", "hook", "theme", "description", "question", "visuals"]
 # Plutarch's scene-writer fields (docs/scene_writing.md): optional, in this order
@@ -129,6 +141,9 @@ def status(today: dt.date | None = None, rows: list[dict] | None = None,
 
 def _norm(t: str) -> str:
     return edits._norm(t)
+
+
+NUMBER_WORD = third_slot.NUMBERS
 
 
 def description_problems(q: dict) -> list[str]:
@@ -363,6 +378,11 @@ def problems(q: dict, bank: list[dict], rows: list[dict], batch_ids: set | None 
         if key[:50] in other or other[:50] in key:
             out.append(f"overlaps the shelved quote '{b['id']}'")
             break
+    for tb in third_slot.load():           # a quote airs once, in any format (the third slot's too)
+        if any(key[:50] in _norm(tq["quote"]) or _norm(tq["quote"])[:50] in key
+               for tq in third_slot.entry_quotes(tb)):
+            out.append(f"overlaps the third-slot entry '{tb['id']}'")
+            break
     hw = len(q["hook"].split())
     if not 2 <= hw <= 9:
         out.append(f"hook is {hw} words; 2-9")
@@ -440,6 +460,226 @@ def winners(rows: list[dict] | None = None, stats: list[dict] | None = None,
     return sorted(out, key=lambda x: -x["views"])
 
 
+# ---------------------------------------------------------------------------
+# THE THIRD SLOT (data/third_slot.json, src/third_slot.py; decisions 2026-12-16,
+# change 1): short lists and one-minute true stories for the day's third Short.
+# `python scripts/shelf.py check FILE` / `add FILE` take these entries too (any
+# entry with a "kind" key); the checks below are the only door in.
+# ---------------------------------------------------------------------------
+THIRD_KEYS = {
+    "list": ["id", "kind", "hook", "title", "theme", "description", "question", "items",
+             "scenes", "scenes_emotional"],
+    "story": ["id", "kind", "hook", "title", "theme", "description", "question", "story",
+              "quote", "author", "citation", "lesson", "scenes", "scenes_emotional"],
+}
+THIRD_OPTIONAL = ["hook_gold", "quote_gold", "lesson_red"]
+ITEM_KEYS = ["quote", "author", "citation", "line"]
+LINE_WORDS = (4, 20)             # a list item's plain-English line
+LESSON_WORDS = (4, 20)           # a story's closing lesson
+STORY_WORDS = (90, 130)          # the retelling, the quote counted in
+LIST_QUOTE_WORDS = (3, 28)       # each of a list's three quotes
+LIST_QUOTES_TOTAL = 70
+SPOKEN_WORDS_MAX = 150           # everything Brian says (before the subscribe line): about a minute
+TITLE_CHARS = 90
+THIRD_ID = re.compile(r"[a-z][a-z0-9_]{2,40}")
+
+
+def _shame_problems(texts: dict) -> list[str]:
+    out = []
+    for name, t in texts.items():
+        low = str(t).lower()
+        if any(x in low for x in SHAME):
+            out.append(f"{name} shames the viewer (doctrine §5)")
+    return out
+
+
+def _quote_source_problems(tag: str, quote: str, author: str, citation: str, words: tuple, rows: list[dict]) -> list[str]:
+    """One verbatim, cited quote of a third-slot entry (a list item or a story's)."""
+    out = []
+    if not (isinstance(quote, str) and isinstance(author, str) and isinstance(citation, str)
+            and quote.strip() and author.strip() and citation.strip()):
+        return [f"{tag}: quote, author and citation are non-empty strings"]
+    wa = vq.work_author(citation)
+    pattern = CITATION.get(wa or author)
+    if wa is None and author not in AUTHORS:
+        out.append(f"{tag}: author must be one of {sorted(AUTHORS)}, or the speaker of a line cited from "
+                   f"'Life of Alexander N, trans. Aubrey Stewart' or "
+                   f"'Lives of the Philosophers 6.2 (Diogenes), trans. C. D. Yonge'")
+    elif not pattern or not pattern.match(citation):
+        out.append(f"{tag}: citation format, e.g. 'Meditations 4.24, trans. George Long', "
+                   f"'Enchiridion 5, trans. George Long', 'Life of Alexander 14, trans. Aubrey Stewart' "
+                   f"or 'Lives of the Philosophers 6.2 (Diogenes), trans. C. D. Yonge'")
+    elif wa is None and not CITATION[author].match(citation):
+        out.append(f"{tag}: citation does not fit its author")
+    if vq.check_cited(quote, author, citation) != "ok":
+        out.append(f"{tag}: quote is not word for word in the source text")
+    else:
+        c = vq.check_citation(quote, wa or author, citation)
+        if c != "ok":
+            out.append(f"{tag}: citation: {c if c.startswith('WRONG') else 'cannot be located in the source'}")
+    n = len(quote.split())
+    if not words[0] <= n <= words[1]:
+        out.append(f"{tag}: quote is {n} words; {words[0]}-{words[1]}")
+    if edits._already_aired({"quote": quote}, edits._aired_quotes(rows)):
+        out.append(f"{tag}: this quote already aired")
+    return out
+
+
+def _plain_line_problems(tag: str, text, words: tuple, opener: bool = True) -> list[str]:
+    out = []
+    if not isinstance(text, str) or not text.strip():
+        return [f"{tag}: a non-empty string"]
+    n = len(text.split())
+    if not words[0] <= n <= words[1]:
+        out.append(f"{tag} is {n} words; {words[0]}-{words[1]}")
+    if QUOTE_MARKS.search(text):
+        out.append(f"{tag}: no quotation marks (the quote is its own block on screen)")
+    if ARCHAIC.search(text):
+        out.append(f"{tag}: plain modern English, no thee/thou/thy/thine/doth/hath")
+    if TAGS.search(text):
+        out.append(f"{tag}: no links, hashtags, @names, < or >")
+    if opener and text.strip().lower().startswith(EXPLAIN_OPENERS):
+        out.append(f"{tag}: do not open with 'This quote', 'He means' or 'In other words'")
+    return out
+
+
+def third_problems(e: dict, bank: list[dict], rows: list[dict], batch_ids: set | None = None) -> list[str]:
+    """Every rule a data/third_slot.json entry breaks; empty = it may go in the queue."""
+    out = []
+    kind = e.get("kind")
+    if kind not in THIRD_KEYS:
+        return [f"kind must be one of {sorted(THIRD_KEYS)}"]
+    need, allowed = THIRD_KEYS[kind], THIRD_KEYS[kind] + THIRD_OPTIONAL
+    missing = [k for k in need if k not in e]
+    extra = [k for k in e if k not in allowed]
+    if missing:
+        return [f"missing keys {missing}"]
+    if extra:
+        out.append(f"unknown keys {extra}; a {kind} has {need} (+ optional {THIRD_OPTIONAL})")
+    if [k for k in e if k in need] != need:
+        out.append(f"keys must be in this order: {need}")
+    eid = e["id"]
+    if not isinstance(eid, str) or not THIRD_ID.fullmatch(eid):
+        out.append("id: lowercase words joined by underscores")
+    elif (eid in {b["id"] for b in bank} or (batch_ids and eid in batch_ids)
+          or eid in {q["id"] for q in edits.load()}):
+        out.append("id already taken (third-slot ids never reuse an edit's id)")
+    hw = len(str(e["hook"]).split())
+    if not 2 <= hw <= 9:
+        out.append(f"hook is {hw} words; 2-9")
+    title = e["title"]
+    if not isinstance(title, str) or not title.strip() or len(title) > TITLE_CHARS:
+        out.append(f"title: 1-{TITLE_CHARS} characters")
+    elif TAGS.search(title):
+        out.append("title: no links, hashtags, @names, < or >")
+    if e["theme"] not in THEMES:
+        out.append(f"theme must be one of {sorted(THEMES)}")
+    out += description_problems(e)
+    for key in ("scenes", "scenes_emotional"):
+        if not isinstance(e.get(key), list):
+            out.append(f"{key}: 6-8 shots, written per docs/scene_writing.md")
+    if all(isinstance(e.get(k), list) for k in ("scenes", "scenes_emotional")):
+        out += scene_problems(e)
+    texts = {"hook": e["hook"], "title": title, "description": e["description"], "question": e["question"]}
+    qs, spoken = [], [str(e["hook"])]
+    if kind == "list":
+        items = e["items"]
+        if not isinstance(items, list) or len(items) != 3:
+            return out + ["items: exactly 3 {quote, author, citation, line}"]
+        total = 0
+        for n, it in enumerate(items, 1):
+            tag = f"item {n}"
+            if not isinstance(it, dict) or list(it) != ITEM_KEYS:
+                out.append(f"{tag}: keys exactly {ITEM_KEYS} in that order")
+                continue
+            out += _quote_source_problems(tag, it["quote"], it["author"], it["citation"], LIST_QUOTE_WORDS, rows)
+            out += _plain_line_problems(f"{tag} line", it["line"], LINE_WORDS)
+            total += len(str(it["quote"]).split())
+            qs.append(it["quote"])
+            texts[f"{tag} line"] = it["line"]
+            spoken += [NUMBER_WORD[n - 1], str(it["quote"]), str(it["line"])]
+        if total > LIST_QUOTES_TOTAL:
+            out.append(f"the three quotes hold {total} words; at most {LIST_QUOTES_TOTAL}")
+        if len({edits._norm(q)[:50] for q in qs}) != len(qs):
+            out.append("two items share a quote")
+    else:
+        st = e["story"]
+        if not isinstance(st, str) or st.count("{quote}") != 1:
+            return out + ["story: one {quote} marker where the verbatim quote is spoken"]
+        out += _quote_source_problems("quote", e["quote"], e["author"], e["citation"], QUOTE_WORDS, rows)
+        full = st.replace("{quote}", str(e["quote"]))
+        n = len(full.split())
+        if not STORY_WORDS[0] <= n <= STORY_WORDS[1]:
+            out.append(f"story is {n} words (the quote counted in); {STORY_WORDS[0]}-{STORY_WORDS[1]}")
+        if QUOTE_MARKS.search(st):
+            out.append("story: no quotation marks; the quote is its own block, anything else is told, not quoted")
+        if ARCHAIC.search(st):
+            out.append("story: plain modern English, no thee/thou/thy/thine/doth/hath")
+        if TAGS.search(st):
+            out.append("story: no links, hashtags, @names, < or >")
+        before, _, after = st.partition("{quote}")
+        if not before.strip() or not after.strip():
+            out.append("story: words before AND after the {quote} marker")
+        out += _plain_line_problems("lesson", e["lesson"], LESSON_WORDS)
+        texts["story"], texts["lesson"] = full, e["lesson"]
+        qs.append(e["quote"])
+        spoken += [full, str(e["lesson"])]
+    out += _shame_problems(texts)
+    words = sum(len(x.split()) for x in spoken)
+    if words > SPOKEN_WORDS_MAX:
+        out.append(f"{words} spoken words; at most {SPOKEN_WORDS_MAX} (about a minute with the subscribe line)")
+    # No overlap with the edit shelf or another queued entry (a quote airs once, in any format).
+    for q in qs:
+        key = _norm(q)
+        if len(key) < 12:
+            continue
+        for b in edits.load():
+            other = _norm(b["quote"])
+            if key[:50] in other or other[:50] in key:
+                out.append(f"quote '{q[:30]}...' overlaps the edit shelf's '{b['id']}'")
+                break
+        for b in list(bank):
+            for bq in third_slot.entry_quotes(b):
+                other = _norm(bq["quote"])
+                if key[:50] in other or other[:50] in key:
+                    out.append(f"quote '{q[:30]}...' overlaps the queued entry '{b['id']}'")
+    # gold words
+    if "hook_gold" in e:
+        hg = e["hook_gold"]
+        if not isinstance(hg, str) or not hg.strip() or _norm(hg) not in _norm(e["hook"]):
+            out.append("hook_gold: a word or short phrase of the hook")
+    if "quote_gold" in e:
+        if kind != "story" or not isinstance(e["quote_gold"], str) or not all(
+                p.strip() and _norm(p) in _norm(e["quote"]) for p in e["quote_gold"].split("|")):
+            out.append("quote_gold: story only; 1-3 phrases of the quote, pipe-separated")
+    if "lesson_red" in e:
+        lr = e["lesson_red"]
+        if kind != "story" or not isinstance(lr, list) or len(lr) > EXPLAIN_RED_MAX or not all(
+                isinstance(w, str) and len(w.split()) == 1
+                and _word_key(w) in {_word_key(x) for x in str(e["lesson"]).split()} for w in lr):
+            out.append(f"lesson_red: story only; at most {EXPLAIN_RED_MAX} single words of the lesson")
+    return out
+
+
+def check_third(cands: list[dict], bank: list[dict] | None = None,
+                rows: list[dict] | None = None) -> tuple[list[dict], list[tuple[str, list[str]]]]:
+    bank = third_slot.load() if bank is None else bank
+    rows = _rows() if rows is None else rows
+    good, bad, seen = [], [], set()
+    for e in cands:
+        why = third_problems(e, bank + good, rows, seen)
+        seen.add(e.get("id"))
+        if why:
+            bad.append((str(e.get("id", "?")), why))
+        else:
+            good.append(e)
+    return good, bad
+
+
+def save_third(bank: list[dict]) -> None:
+    third_slot.BANK.write_text(json.dumps(bank, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
 def save(bank: list[dict]) -> None:
     # The file's own format (indent 1, real UTF-8, trailing newline), so a
     # top-up diff shows only the new entries.
@@ -479,6 +719,16 @@ def main() -> int:
     cands = json.loads(a.file.read_text(encoding="utf-8"))
     if isinstance(cands, dict):
         cands = [cands]
+    if any(isinstance(c, dict) and "kind" in c for c in cands):
+        # data/third_slot.json entries (lists and stories), validated by third_problems
+        good, bad = check_third(cands)
+        for qid, why in bad:
+            print(f"REJECT {qid}: " + "; ".join(why))
+        print(f"{len(good)} of {len(cands)} pass")
+        if a.cmd == "add" and good:
+            save_third(third_slot.load() + good)
+            print(f"added {len(good)} to data/{third_slot.BANK.name}")
+        return 1 if bad else 0
     good, bad = check(cands)
     for qid, why in bad:
         print(f"REJECT {qid}: " + "; ".join(why))

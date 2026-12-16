@@ -480,7 +480,7 @@ def layout_hook(hook: str, emphasis: str = "", caps: bool = True,
 
 
 def layout_quote(quote: str, author: str, emphasis: str = "", source: str = "",
-                 center_y: float = CENTER_Y) -> Block:
+                 center_y: float = CENTER_Y, floor: float = TEXT_TOP) -> Block:
     """The quote, a gold rule, the author and the source as one block centred
     on center_y: the biggest size whose sense-broken lines fit (6 lines, 8
     for the longest quotes), never past TEXT_TOP..TEXT_BOTTOM."""
@@ -503,7 +503,7 @@ def layout_quote(quote: str, author: str, emphasis: str = "", source: str = "",
             n0 = _min_lines(widths, space, TEXT_W)
             if n0 > max_lines:
                 continue
-            if _quote_geometry(fs, n0, roman, auth, bool(source))["height"] > TEXT_BOTTOM - TEXT_TOP:
+            if _quote_geometry(fs, n0, roman, auth, bool(source))["height"] > TEXT_BOTTOM - floor:
                 continue
             for n in (n0, n0 + 1):
                 if n <= max_lines:
@@ -521,7 +521,7 @@ def layout_quote(quote: str, author: str, emphasis: str = "", source: str = "",
         chosen = (QUOTE_FS_FLOOR, [[i] for i in range(len(words))])
     fs, lines = chosen
     geo = _quote_geometry(fs, len(lines), roman, auth, bool(source))
-    top = max(TEXT_TOP, min(center_y - geo["height"] / 2, TEXT_BOTTOM - geo["height"]))
+    top = max(floor, min(center_y - geo["height"] / 2, TEXT_BOTTOM - geo["height"]))
     baselines = [top + geo["asc"] + k * geo["pitch"] for k in range(len(lines))]
     rule_y = baselines[-1] + geo["desc"] + geo["gap_rule"]
     author_base = rule_y + geo["gap_author"] + geo["author_cap"]
@@ -1092,6 +1092,109 @@ def explain_follow_events(words: list, video_end: float) -> list:
     base = min(CENTER_Y + explain_size(words) * 0.32 + OUTRO_FOLLOW_GAP, FOLLOW_MAX_BASE)
     out = band_events(base - 70, base + 34, start, video_end, "\\fad(260,200)")
     return out + _follow_line(base, start, video_end)
+
+
+# ---------------------------------------------------------------------------
+# THE THIRD SHORT'S FORMATS (decisions 2026-12-16, change 1): the day's third
+# Short airs a short LIST ("3 things a Stoic never does") or a one-minute TRUE
+# STORY, the formats that win on other Stoic channels (data/scout.md). Same
+# painted look, voice, music and type as every edit; what is new is only the
+# order of the words on screen: a big gold numeral over each list item's quote
+# block with the item's plain-English line as captions, or the retelling as
+# captions with the verbatim quote as the quote block. REEL_THIRD_FORMAT=1/0 is
+# explicit (the design lab), else REEL_THIRD_FORMAT_FROM=<YYYY-MM-DD> turns it
+# on once the AIR day reaches it. Unset = off: nothing on air changes.
+# ---------------------------------------------------------------------------
+def third_format_wanted(day=None) -> bool:
+    import datetime
+    import airday
+    flag = os.environ.get("REEL_THIRD_FORMAT", "").strip().lower()
+    if flag in ("1", "true", "yes", "on"):
+        return True
+    if flag in ("0", "false", "no", "off"):
+        return False
+    start = os.environ.get("REEL_THIRD_FORMAT_FROM", "").strip()
+    if not start:
+        return False
+    try:
+        start_day = datetime.date.fromisoformat(start)
+    except ValueError:
+        return False
+    return (day or airday.today()) >= start_day
+
+
+NUMERAL_FS = 250                   # Anton, gold: One, Two, Three as 1, 2, 3
+NUMERAL_BASE = 600                 # its baseline (the hook's top is 300; the quote block starts under it)
+NUMERAL_GAP = 64                   # numeral baseline to the quote block's first ink
+NUMERAL_FADE_MS = 200
+
+
+def numeral_top() -> float:
+    f = font(HOOK_FONT)
+    return NUMERAL_BASE - NUMERAL_FS * f.cap_height / f.cell
+
+
+def numeral_events(text: str, start: float, end: float) -> list:
+    """The list item's big gold numeral, above its quote block and its line."""
+    if end <= start:
+        return []
+    f = font(HOOK_FONT)
+    y = _baseline_pos(f, NUMERAL_FS, NUMERAL_BASE)
+    fade = f"\\fad({NUMERAL_FADE_MS},{NUMERAL_FADE_MS})"
+    t = _esc(str(text))
+    out = _shade_events(1, start, end, fade, HOOK_FONT, NUMERAL_FS, 540, y, t)
+    out.append(_dialogue(2, start, end, "TypeHook",
+                         f"{{\\an2\\pos(540,{y})\\q2\\fn{HOOK_FONT}\\fs{NUMERAL_FS}\\bord0\\shad0"
+                         f"\\1c{_c(GOLD)}\\2c{_c(GOLD)}{fade}}}{t}"))
+    return out
+
+
+def layout_third_quote(quote: str, author: str, emphasis: str = "", source: str = "",
+                       numbered: bool = False) -> Block:
+    """A third-slot quote block: centred like an edit's, or (a list item) hugging
+    the space under the numeral, at the biggest size that fits there."""
+    if not numbered:
+        return layout_quote(quote, author, emphasis, source)
+    floor = NUMERAL_BASE + NUMERAL_GAP
+    first = layout_quote(quote, author, emphasis, source, center_y=(floor + TEXT_BOTTOM) / 2, floor=floor)
+    return layout_quote(quote, author, emphasis, source,
+                        center_y=floor + (first.bottom - first.top) / 2, floor=floor)
+
+
+def _caption_block(numbered: bool) -> Block:
+    """Where a caption chunk sits (for its band): one line at the centre, or
+    from the numeral down to it."""
+    top = numeral_top() if numbered else CENTER_Y - 90
+    return Block([], [], 0, [], [], top, CENTER_Y + 90)
+
+
+def third_events(items: list, band_plan: list = None) -> list:
+    """The third Short's body, from timed items (src/render.py builds them from
+    the narration): {"kind": "numeral", "text", "start", "end"}, {"kind":
+    "quote", "quote", "author", "source", "emphasis", "times", "numbered",
+    "start", "end"} and {"kind": "caption", "words", "times", "red",
+    "numbered", "end"}. A band sits behind each quote or caption block."""
+    out = []
+    for it in items:
+        k = it["kind"]
+        if k == "numeral":
+            out += numeral_events(it["text"], it["start"], it["end"])
+        elif k == "quote":
+            block = layout_third_quote(it["quote"], it["author"], it.get("emphasis", ""),
+                                       it.get("source", ""), bool(it.get("numbered")))
+            start = max(0.0, it["times"][0][0] - 0.3) if it.get("times") else it["start"]
+            end = max(it["end"], start + 1.0)
+            out += quote_events(block, it.get("times") or [], start, end, 220, fade_out_ms=300)
+            out += bands(None, None, block, (start, end), band_plan)
+        elif k == "caption":
+            words, times = it["words"], it["times"]
+            if not words or len(times) != len(words):
+                continue
+            start = max(0.0, times[0][0] - EXPLAIN_LEAD_S)
+            end = min(it["end"], times[-1][1] + EXPLAIN_TAIL_S)
+            out += explain_events(words, times, it.get("red") or [], it["end"])
+            out += bands(None, None, _caption_block(bool(it.get("numbered"))), (start, end), band_plan)
+    return out
 
 
 def follow_events(block: Block, start: float, end: float) -> list:

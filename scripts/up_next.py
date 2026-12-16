@@ -92,11 +92,12 @@ def scenes_hash(edit_id: str | None) -> str:
     if not edit_id:
         return ""
     import hashlib
-    p = ROOT / "data" / "edit_quotes.json"
-    try:
-        bank = json.loads(p.read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        return ""
+    bank = []
+    for name in ("edit_quotes.json", "third_slot.json"):       # the day's third Short may be a list or a story
+        try:
+            bank += json.loads((ROOT / "data" / name).read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            pass
     q = next((x for x in bank if x.get("id") == edit_id), None)
     if not q:
         return ""
@@ -155,9 +156,15 @@ def _need_cli() -> int:
     sys.path.insert(0, str(ROOT / "src"))
     import airday  # noqa: PLC0415
     import edits  # noqa: PLC0415
+    import third_slot  # noqa: PLC0415
     rows = _rows()
     q = edits.pick(rows)
     day = airday.next_air_day(rows, airday.live_cap()).isoformat()
+    # The day's third Short may be a list or a story (decisions 2026-12-16): its entry id
+    # is what the rehearsal must hold, exactly as the live run will pick it.
+    third = third_slot.next_id(rows, day, airday.live_cap())
+    if third:
+        q = {"id": third}
     current = None
     try:
         with urllib.request.urlopen(urllib.request.Request(

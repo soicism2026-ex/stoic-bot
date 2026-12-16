@@ -20,6 +20,17 @@ SRC = ROOT / "data" / "sources"
 FILES = {"Marcus Aurelius": "marcus_long.txt",
          "Seneca": ("seneca_gummere.txt", "seneca_stewart_dialogues.txt"),
          "Epictetus": "epictetus_long.txt"}
+# The third daily Short's sources (decisions 2026-12-16): Diogenes Laertius, Lives of
+# the Philosophers, trans. C. D. Yonge (Gutenberg #57342, Books VI and VII: the
+# Cynics and the Stoics), and the Life of Alexander from Plutarch's Lives, vol. 3,
+# trans. Aubrey Stewart (#14140). Header, footer, licence, translators' notes and
+# index stripped. Kept apart from FILES: the old story bank quotes "Diogenes
+# Laertius" from other translations, and that audit must not change.
+WORK_FILES = {"Diogenes Laertius": "diogenes_laertius_yonge.txt",
+              "Plutarch": "plutarch_alexander_stewart.txt"}
+# A quote said by one person and found in another's book (Diogenes of Sinope in
+# Plutarch) is checked against the WORK its citation names, not its speaker.
+WORKS = {"Life of Alexander": "Plutarch", "Lives of the Philosophers": "Diogenes Laertius"}
 
 
 def norm(s: str) -> str:
@@ -34,8 +45,8 @@ def norm(s: str) -> str:
 _cache = {}
 
 
-def corpus(author: str) -> str | None:
-    for key, f in FILES.items():
+def corpus(author: str, work: bool = False) -> str | None:
+    for key, f in (WORK_FILES if work else FILES).items():
         if key.lower() in author.lower():
             names = (f,) if isinstance(f, str) else f
             if names not in _cache:
@@ -46,9 +57,23 @@ def corpus(author: str) -> str | None:
     return None
 
 
-def check(quote: str, author: str) -> str:
-    """'ok' | 'MISSING' | 'unverifiable (<why>)'"""
-    c = corpus(author)
+def work_author(citation: str) -> str | None:
+    """The source author whose book a citation names ("Life of Alexander 14,
+    trans. Aubrey Stewart" -> "Plutarch"), else None."""
+    c = (citation or "").strip()
+    return next((a for w, a in WORKS.items() if c.startswith(w + " ")), None)
+
+
+def check_cited(quote: str, author: str, citation: str) -> str:
+    """check(), but a citation to one of WORKS picks the text, whoever speaks."""
+    wa = work_author(citation)
+    return check(quote, wa, work=True) if wa else check(quote, author)
+
+
+def check(quote: str, author: str, work: bool = False) -> str:
+    """'ok' | 'MISSING' | 'unverifiable (<why>)'. `work`: `author` names one of
+    WORK_FILES' books (Plutarch, Diogenes Laertius) instead of an edit author."""
+    c = corpus(author, work)
     if c is None:
         return "unverifiable (no source text for this author)"
     if norm(quote) in c:
@@ -105,6 +130,10 @@ def _locate(text: str, quote: str) -> int:
 
 def source_location(quote: str, author: str) -> str | None:
     """'book.section' of the Meditations, or the Seneca letter number."""
+    if "Plutarch" in author:
+        return _plutarch_location(quote)
+    if "Diogenes Laertius" in author:
+        return _dl_location(quote)
     if "Marcus" in author:
         t = _flat("marcus_long.txt")
         i = _locate(t, quote)
@@ -179,6 +208,42 @@ def _dialogue_location(quote: str) -> str | None:
     return f"{work} {book}.{cur}" if book else f"{work} {cur}"
 
 
+def _count_chapters(t: str, start: int, i: int) -> int:
+    """The chapter a position sits in, counting Roman numeral headings
+    ("XIV. The Greeks...") from `start`, chapter 1: only the next numeral, or
+    the one after it (Stewart's Alexander prints no "V."), moves the count, so
+    "I. " the pronoun can never move it."""
+    cur = 1
+    for m in re.finditer(r"(?<![A-Za-z])([IVXLC]{1,7})\. (?=[A-Z\u201c\[])", t[start:i + 4]):
+        if _roman(m.group(1)) in (cur + 1, cur + 2):
+            cur = _roman(m.group(1))
+    return cur
+
+
+def _plutarch_location(quote: str) -> str | None:
+    """Chapter number of the Life of Alexander (Stewart), as the source marks it."""
+    t = _flat("plutarch_alexander_stewart.txt")
+    i = _locate(t, quote)
+    if i < 0:
+        return None
+    return str(_count_chapters(t, t.find("LIFE OF ALEXANDER."), i))
+
+
+def _dl_location(quote: str) -> str | None:
+    """'6.2 (Diogenes)': Yonge's book (VI or VII), chapter inside the Life
+    (Roman numerals restart under each "LIFE OF NAME." heading) and the Life."""
+    t = _flat("diogenes_laertius_yonge.txt")
+    i = _locate(t, quote)
+    if i < 0:
+        return None
+    books = [(m.start(), _roman(m.group(1))) for m in re.finditer(r"BOOK ([IVX]+)\.", t) if m.start() < i]
+    lives = [(m.start(), m.end(), m.group(1)) for m in re.finditer(r"LIFE OF ([A-Z]+)\.", t) if m.start() < i]
+    if not books or not lives:
+        return None
+    start, end, name = lives[-1]
+    return f"{books[-1][1]}.{_count_chapters(t, end, i)} ({name.title()})"
+
+
 def _roman(r: str) -> int:
     vals = {"I": 1, "V": 5, "X": 10, "L": 50, "C": 100}
     n = 0
@@ -189,6 +254,14 @@ def _roman(r: str) -> int:
 
 def check_citation(quote: str, author: str, citation: str) -> str:
     """'ok' | 'WRONG (source: X)' | 'unchecked' (an author or work not covered)."""
+    wa = work_author(citation)
+    if wa:
+        m = (re.search(r"^Life of Alexander (\d+)(?=,)", citation) if wa == "Plutarch"
+             else re.search(r"^Lives of the Philosophers (\d\.\d+ \([A-Za-z]+\))(?=,)", citation))
+        got = source_location(quote, wa)
+        if not m or got is None:
+            return "unchecked"
+        return "ok" if got == m.group(1) else f"WRONG (source: {got})"
     m = (re.search(r"Meditations (\d+\.\d+)", citation) if "Marcus" in author else
          re.search(r"(Of Anger \d\.\d+|Of the Shortness of Life \d+)(?=,)", citation)
          or re.search(r"Letters? (\d+)", citation) if "Seneca" in author else

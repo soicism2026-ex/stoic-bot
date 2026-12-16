@@ -181,6 +181,8 @@ Never commit secrets. They exist only in GitHub Actions secrets.
 
 _Since 2026-11-11 the edits air the painted look (see "Look" at the top: `src/painter.py`, `src/edit_type.py`, `src/master.py`). The structure below is the classic look's, kept for the other formats and the `old` look._
 
+- **The day's third Short (decisions 2026-12-16, change 1; OFF until the chief sets `REEL_THIRD_FORMAT_FROM` in daily-short.yml, edit-preview.yml twice):** a short LIST (hook, then "One."/"Two."/"Three.", each quote word for word with its line, a big gold numeral over its quote block) or a one-minute TRUE STORY (hook, the retelling as captions with its verbatim quote as the quote block, a lesson), then the subscribe outro and "Follow for tomorrow's" like every edit. Same painted look, Brian, music, v2 type. `src/third_slot.py` (pick/narration/content), `tts.synthesize_parts`, `render._third_plan`, `edit_type.third_events`; posts log format `list`/`story3`, experiment `list:<id>`/`story3:<id>`. Tests: `tests/test_third_slot.py`.
+
 ```
 [0:00–0:02] Hook text fades in (top of frame, large white caps)
 [0:02+    ] Quote text + author name centred (gold accent, serif)
@@ -214,6 +216,7 @@ Hook (unchanged) -> Brian reads the quote (unchanged) -> a ~0.4 s beat -> Brian 
 
 | File | Contents |
 |------|----------|
+| `data/third_slot.json` | The third-slot queue (2026-12-16): entries `kind` "list" (id, hook, title, theme, description, question, `items` [3 x {quote, author, citation, line}], scenes, scenes_emotional) or "story" (same, plus `story` of 90-130 words with one `{quote}` marker, `quote`, `author`, `citation`, `lesson`); optional `hook_gold`, `quote_gold`, `lesson_red`. Quotes verbatim from `data/sources/` (new: `diogenes_laertius_yonge.txt` Books VI-VII, cited "Lives of the Philosophers 6.2 (Diogenes), trans. C. D. Yonge"; `plutarch_alexander_stewart.txt`, cited "Life of Alexander 14, trans. Aubrey Stewart"). `python scripts/shelf.py check FILE` / `add FILE` validate any entry with a `kind`. Varro keeps 14+ entries. |
 | `data/decisions.md` | Owner decision log — the channel's cross-session memory. Every chat directive/veto recorded with dates. Claude reads it first and appends new decisions same-turn. |
 | `data/doctrine.md` | The owner's PERMANENT creative standing orders (ICP, hook psychology, format philosophy). Injected into every content generation call. Never overwritten by automation — unlike `data/strategy.md`, which Frontinus (`scripts/strategist.py`) rewrites daily at 10:00 UTC. |
 | `data/sales.json` | Gumroad sales, aggregates only (public repo): per product `lifetime` {count, gross_cents} and per-day `days` {date: {count, gross_cents}} (35-day window, refunds excluded), `shortCta.count` (sales whose referrer has "short-cta"), `totals` last7/last30/lifetime. Written daily by `scripts/gumroad_sales.py`; the HQ `sales` block reads it. Never buyer data. |

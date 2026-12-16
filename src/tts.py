@@ -1045,6 +1045,60 @@ def synthesize_explained(story: str, quote: str, explain: str, pitch: str, out_p
             t.unlink(missing_ok=True)
 
 
+def synthesize_parts(parts: list, gaps: list, out_path: Path, voice_id: str = None,
+                     lead_silence: float = 0.0, use_cache: bool = True) -> tuple:
+    """A narration made of several takes joined with real silences, for the
+    third Short's formats (a list: hook, then "One. <quote>", its line, and so
+    on; a story: hook, the retelling in pieces around its verbatim quote, the
+    lesson). Like synthesize_explained: every take keeps its natural pace, the
+    result is cached by the exact text, and any failure raises (the caller airs
+    the day's normal edit: a post must never be lost).
+
+    `gaps[i]` is the silence after take i (len(parts) - 1 of them). Returns
+    (out_path, word_timings, first_take_end, segments): timings for every word,
+    `first_take_end` = when the first take (the hook) stops, and segments =
+    {"parts": [[first word start, last word end] per take], "explain_end": the
+    last spoken second} (the key append_subscribe_outro reads)."""
+    parts = [(p or "").strip() for p in parts]
+    if len(parts) < 2 or not all(parts):
+        raise ValueError("a multi-part narration needs at least two non-empty takes")
+    gaps = [max(0.0, float(g)) for g in gaps]
+    if len(gaps) != len(parts) - 1:
+        raise ValueError("a gap after every take but the last")
+    lead = max(0.0, float(lead_silence))
+    key = voice_cache_key(voice_id, ["parts"] + parts, gaps, lead)
+    if use_cache:
+        hit = voice_cache_load(key, out_path)
+        if hit:
+            return hit
+    tmps = [out_path.with_suffix(f".part{i}.mp3") for i in range(len(parts))]
+    try:
+        results = []
+        for text, tmp in zip(parts, tmps):
+            _, tim = synthesize_voice(text, tmp, voice_id=voice_id)
+            results.append((_audio_duration(tmp), list(tim or [])))
+        _concat_with_gaps(tmps, gaps + [0.0], lead, out_path)
+        total = _audio_duration(out_path)
+        timings, spans, offset = [], [], lead
+        for (dur, tim), gap in zip(results, gaps + [0.0]):
+            if not tim:
+                raise RuntimeError("a take came back without word timings")
+            shifted = [(w, a + offset, b + offset) for w, a, b in tim]
+            timings += shifted
+            spans.append([shifted[0][1], shifted[-1][2]])
+            offset += dur + gap
+        if total < offset - 0.5:                     # concat silently produced junk
+            raise RuntimeError(f"joined audio {total:.1f}s shorter than its parts ({offset:.1f}s)")
+        first_end = lead + results[0][0]
+        segments = {"parts": spans, "explain_end": spans[-1][1]}
+        print(f"  tts: {len(parts)}-part narration, hook {first_end:.1f}s, total {total:.1f}s")
+        voice_cache_save(key, out_path, timings, first_end, segments)
+        return out_path, timings, first_end, segments
+    finally:
+        for t in tmps:
+            t.unlink(missing_ok=True)
+
+
 # ---------------------------------------------------------------------------
 # The subscribe outro (owner 2026-12-06: "add to the end of each reel if you
 # liked this content and want to learn more about stoicism consider

@@ -1,0 +1,87 @@
+[
+ {
+  "id": "three_things_stoic_never_does",
+  "kind": "list",
+  "hook": "3 things a Stoic never does",
+  "title": "3 Things a Stoic Never Does — Marcus Aurelius & Epictetus | Stoicism",
+  "theme": "discipline",
+  "description": "You add a story to every awkward silence, and the story is always worse than the facts.\n\nThree lines from Marcus and Epictetus, three habits of a calm mind: see only what happened, stand on your own legs, and stay the same man when nobody is watching.\n\nPick one of the three and live it until tonight.",
+  "question": "Which of the three is hardest for you right now?",
+  "items": [
+   {
+    "quote": "Say nothing more to thyself than what the first appearances report.",
+    "author": "Marcus Aurelius",
+    "citation": "Meditations 8.49, trans. George Long",
+    "line": "See what happened, and stop there. Do not write a worse story on top of it."
+   },
+   {
+    "quote": "A man then must stand erect, not be kept erect by others.",
+    "author": "Marcus Aurelius",
+    "citation": "Meditations 3.5, trans. George Long",
+    "line": "Stand on your own strength. Other people's approval makes a poor crutch."
+   },
+   {
+    "quote": "Immediately prescribe some character and some form to yourself, which you shall observe both when you are alone and when you meet with men.",
+    "author": "Epictetus",
+    "citation": "Enchiridion 33, trans. George Long",
+    "line": "Be the same man alone as in company. Decide who you are, then keep it up."
+   }
+  ],
+  "scenes": [
+   "{man} standing at the edge of a busy forum, a ring of onlookers whispering around him, hard noon sun on the marble",
+   "{man} kneeling beside a shattered clay jar in a courtyard, one steady hand lifting a single shard, soft window light",
+   "{marcus} at a stone window at dawn, calm eyes on the horizon, pale dawn light on his face",
+   "{man} standing tall on a rampart at golden hour, a crowd below pointing and murmuring, wind lifting his cloak",
+   "Close-up of {man}'s bare feet planted on warm stone, golden hour light along his ankles",
+   "{epictetus} sitting alone by an oil lamp in a small stone room, lamplight on his lined face",
+   "{man} sweeping an empty courtyard alone at dusk with slow careful strokes, soft dusk light",
+   "{man} walking out through a stone archway at sunrise, shoulders level, warm sunrise light ahead"
+  ],
+  "scenes_emotional": [
+   "Extreme close-up of {man}'s face, anger and doubt in his eyes as whispers swirl around him, hard noon sun",
+   "Close-up of {man}'s steady hand lifting a single shard of a broken clay jar, soft window light",
+   "Close-up of {marcus}'s calm eyes at a stone window, pale dawn light",
+   "Tight close-up of {man}'s chin lifting, resolve in his jaw, golden hour light",
+   "Close-up of {epictetus}'s lined face in oil lamplight, a quiet smile",
+   "Tiny {man} walking out of a vast stone forum, shoulders level, warm sunrise light"
+  ],
+  "hook_gold": "never"
+ },
+ {
+  "id": "diogenes_and_the_king",
+  "kind": "story",
+  "hook": "He told a king to step aside",
+  "title": "Diogenes Told Alexander the Great to Move | Stoicism",
+  "theme": "control",
+  "description": "Someone with more power than you walks in, and you shrink, even if only a little.\n\nDiogenes was lying in the sun when Alexander, newly chosen to lead the Greeks against Persia, came looking for him. The only thing he asked for was his sunlight back.\n\nTonight, notice who you make yourself smaller for, and ask what they could really take from you.",
+  "question": "Who is the one person you still shrink around?",
+  "story": "The Greeks gathered at Corinth and chose Alexander to lead them against Persia. Statesmen and philosophers came to congratulate him. One man stayed away. Diogenes of Sinope paid him no attention. So Alexander went to find him, and found him lying in the sun. Alexander greeted him and asked whether he could do anything for him. {quote} Alexander was surprised, and full of admiration for a man who could treat him so boldly. As he left, the people around them jeered and scoffed. Alexander said that if he were not Alexander, he would be Diogenes.",
+  "quote": "You can stand a little on one side, and not keep the sun off me.",
+  "author": "Diogenes of Sinope",
+  "citation": "Life of Alexander 14, trans. Aubrey Stewart",
+  "lesson": "Real freedom is needing nothing from the powerful. Even a king could see it.",
+  "scenes": [
+   "A barefoot old philosopher in a worn cloak lying at full length on warm stone, eyes closed, basking in hard noon sun",
+   "A young king in a bronze breastplate and crimson cloak striding through a crowded Greek courtyard, advisers hurrying behind him, hard noon sun",
+   "{man} watching from beneath a stone colonnade as the king crosses an open square toward a quiet suburb, hard noon sun on the paving",
+   "The old philosopher sitting up on the warm stone, calm eyes lifting to the king, sunlight on his weathered face",
+   "The king's shadow falling across the seated philosopher, both faces tense, low afternoon sun behind the king",
+   "Close-up of the old philosopher's open hand waving the king gently aside, a shaft of sunlight in his palm",
+   "The king standing very still, astonishment and admiration crossing his face, golden hour light on his bronze armour",
+   "The king walking away across the square at golden hour, soldiers jeering behind him, his gaze thoughtful, long shadows on the stone"
+  ],
+  "scenes_emotional": [
+   "Extreme close-up of {man}'s face, awe in his eyes as a king in bronze armour strides past him, hard noon sun",
+   "Close-up of the old philosopher's calm weathered face, eyes half closed in the sun, noon light",
+   "Close-up of the king's face, impatience turning to curiosity, hard noon sun on his bronze helmet",
+   "Close-up of the philosopher's hand raised gently toward the sky, sunlight pooling in his palm",
+   "Close-up of the king's eyes widening, admiration slowly replacing surprise, golden hour light",
+   "Tiny king walking away across a vast sunlit courtyard while soldiers jeer, long golden hour shadows"
+  ],
+  "hook_gold": "king",
+  "quote_gold": "keep the sun off me",
+  "lesson_red": [
+   "freedom"
+  ]
+ }
+]

@@ -34,6 +34,11 @@ once; everything below is the shift.
    entry passes; read each again for sense and tone; then `python3 -m pytest -q tests/test_edits.py
    tests/test_quotes_verbatim.py tests/test_shelf.py tests/test_descriptions.py tests/test_search_phrases.py
    tests/test_edit_type.py tests/test_painted_daily_post.py tests/test_painter.py`.
+5b. The third-slot queue (decisions 2026-12-16, `data/third_slot.json`; format in `docs/reference.md` "Data files"): keep it at 14+ entries,
+   lists and stories alternating (a list of 3 verbatim, cited quotes with a plain-English `line` each, or a one-minute true story of
+   90-130 words with its verbatim quote, a `lesson` and the scenes), quotes only from `data/sources/` (two new sources:
+   Diogenes Laertius Books VI-VII, Plutarch's Life of Alexander); `python3 scripts/shelf.py add <file>` validates and appends them,
+   `python3 -m pytest -q tests/test_third_slot.py` afterwards. Stories never invent events or dialogue the source does not give.
 6. Commit ("shelf: +N verified quotes (Librarian)" or "shelf: scenes for K quotes (Librarian)"), push to main (merge
    origin/main first, never force). When you restocked: `hq_outbox.py log --who Varro --kind done --text "Restocked the shelf: +N quotes, now D days
    (runs out <date>)"`, committed with the quotes. Something that needs the owner's call: `hq_outbox.py ask

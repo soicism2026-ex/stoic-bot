@@ -321,6 +321,10 @@ jobs:
           # and the news-tied hooks are off (REEL_TOPICAL "0": Fama is skipped). Same values in both workflows.
           REEL_PITCH_OFF_FROM: "2026-12-17"
           REEL_TOPICAL: "0"
+          # The day's THIRD Short airs a short list or a one-minute true story (decisions 2026-12-16,
+          # change 1; src/third_slot.py). "" = off; the chief sets the air day once a real rehearsal
+          # is checked. Same value in edit-preview.yml (twice).
+          REEL_THIRD_FORMAT_FROM: ""
           REEL_STILL_CACHE: data/still_cache
           # VIDEO BACKGROUNDS test (src/animator.py; owner 2026-11-22: "test
           # cheapest for 1 month"): same Higgsfield key as Kling (HIGGSFIELD_API_KEY is

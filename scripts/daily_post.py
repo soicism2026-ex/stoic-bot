@@ -43,6 +43,7 @@ import music as music_mod                 # noqa: E402
 import backgrounds                        # noqa: E402
 import stories                            # noqa: E402
 import edits                              # noqa: E402
+import third_slot                         # noqa: E402
 import epic_music                         # noqa: E402
 import edit_music                         # noqa: E402
 import listen_check                       # noqa: E402
@@ -284,6 +285,44 @@ EXPLAIN_MAX_SHOT_SECONDS = 5.0
 SUBSCRIBE_TAIL = "0.4"      # the subscribe line ends this long before the last frame
 
 
+def _pick_third(post_rows: list, posts_today: int) -> dict | None:
+    """The third-slot entry (a short list or a one-minute true story,
+    src/third_slot.py) this post airs, or None: the day's normal edit airs.
+    Only the day's third post and only while edit_type.third_format_wanted()
+    (REEL_THIRD_FORMAT / REEL_THIRD_FORMAT_FROM) is on for the air day; the
+    queue alternates list and story and never repeats an entry. An entry that
+    breaks the shelf's rules (scripts/shelf.py third_problems) or any error is
+    None too: a post must never be lost. A rehearsal's REEL_THIRD_ID (DRY_RUN
+    only) forces an entry, the design lab's way to look at one."""
+    if os.environ.get("REEL_FORMAT", "edit") != "edit":
+        return None
+    if DRY_RUN and os.environ.get("REEL_EDIT_ID", "").strip():
+        return None            # the design lab asked for one edit
+    try:
+        if not edit_type.third_format_wanted():
+            return None
+        forced = os.environ.get("REEL_THIRD_ID", "").strip()
+        if forced and DRY_RUN:
+            entry = next((e for e in third_slot.load() if e.get("id") == forced), None)
+            print(f"  [lab] REEL_THIRD_ID={forced}: " + ("rendering it" if entry else "not in the queue"))
+        else:
+            entry = third_slot.pick(post_rows, posts_today)
+            if entry is None and posts_today == third_slot.THIRD_POST_INDEX:
+                print("  [third] the queue holds nothing to air: today's normal edit")
+        if entry is None:
+            return None
+        import shelf
+        bad = shelf.third_problems(entry, [e for e in third_slot.load() if e.get("id") != entry["id"]],
+                                   post_rows)
+        if bad:
+            print(f"  [third] {entry['id']} breaks the queue's rules ({bad[0]}): today's normal edit")
+            return None
+        return entry
+    except Exception as e:  # noqa: BLE001  a post must never be lost
+        print(f"  [third] could not pick an entry ({type(e).__name__}: {str(e)[:160]}): today's normal edit")
+        return None
+
+
 def _paint_edit(pack: dict, content: dict, fmt: str, broll: list, n_flavors: int,
                 seconds: float = 0.0) -> None:
     """Turn an edit's style pack into the painted look when it is asked for.
@@ -311,7 +350,7 @@ def _paint_edit(pack: dict, content: dict, fmt: str, broll: list, n_flavors: int
         shots = shots[:MAX_SCENES]
         fallback = list(broll) or [pack.get("REEL_BG_FLAVOR", "")]
         n_slots = len(shots)
-        if content.get("_explained") and seconds > 0:
+        if (content.get("_explained") or content.get("_third")) and seconds > 0:
             n_slots = max(n_slots, math.ceil(seconds / EXPLAIN_MAX_SHOT_SECONDS))
         for i in range(max(n_flavors, n_slots)):
             for k in ("REEL_BG_FLAVOR", "REEL_PAINT_SCENE", "REEL_PAINT_REUSE"):
@@ -359,6 +398,14 @@ def _type_edit(pack: dict, content: dict, fmt: str) -> None:
                 # captioned, and the video ends just after it (the explained tail is 2 s).
                 pack["REEL_SUBSCRIBE_TEXT"] = tts_mod.SUBSCRIBE_TEXT
                 pack["REEL_TAIL"] = content.get("_subscribe_tail") or SUBSCRIBE_TAIL
+        if content.get("_third"):
+            # The third Short's formats (src/third_slot.py): what the renderer finds in the
+            # narration after the hook, then the same subscribe outro the edits end on.
+            pack["REEL_THIRD_PLAN"] = json.dumps(content["_third_plan"], ensure_ascii=False)
+            pack["REEL_HOOK_EMPHASIS"] = content["_third"].get("hook_gold", "")
+            if content.get("_subscribe"):
+                pack["REEL_SUBSCRIBE_TEXT"] = tts_mod.SUBSCRIBE_TEXT
+                pack["REEL_TAIL"] = content.get("_subscribe_tail") or SUBSCRIBE_TAIL
         top = content.get("_topical")
         if top and top.get("punch"):
             # Fama's hook has its own highlighted word; the quote's gold words stay.
@@ -373,6 +420,28 @@ def spoken_script(act1: str, act3: str, explain: str, ask: str = "", pitch: str 
     """What the explained narration says, for the listen-check. `pitch` is ""
     from the air day REEL_PITCH_OFF_FROM: it is no longer spoken."""
     return " ".join(x for x in (act1, act3, explain, ask, pitch) if x).replace("  ", " ")
+
+
+class _ThirdFailed(Exception):
+    """The third-slot narration could not be made: the day's normal edit airs."""
+
+
+def _with_outro(p, timings: list, segments: dict, voice_id: str) -> tuple:
+    """The owner's subscribe line after a third-slot narration, as the edits
+    end (src/tts.py append_subscribe_outro): (timings, segments, outro?, the
+    narration alone for the listen-check). The Short airs without the line if
+    it cannot be made."""
+    import shutil
+    import tempfile
+    alone = Path(tempfile.gettempdir()) / f"{Path(p).stem}.narration{Path(p).suffix}"
+    try:
+        shutil.copyfile(p, alone)
+    except OSError:
+        alone = None
+    more = tts_mod.append_subscribe_outro(p, timings, segments, voice_id=voice_id)
+    if not more:
+        return timings, segments, False, None
+    return more[0], more[1], True, alone
 
 
 def listen_target(audio_path, spoken: str, outro: bool, narration_only=None) -> tuple:
@@ -776,6 +845,8 @@ POSTED = ROOT / "data" / "posted"
 
 def _citation(content: dict) -> str:
     """Where an edit's quote comes from (data/edit_quotes.json)."""
+    if content.get("_third"):
+        return "; ".join(q["citation"] for q in third_slot.entry_quotes(content["_third"]))
     if content.get("_edit_id"):
         return next((q.get("citation", "") for q in edits.load() if q["id"] == content["_edit_id"]), "")
     return content.get("citation", "") or ""
@@ -845,7 +916,9 @@ def main():
     # grand music, cool visuals, no story to explain). REEL_FORMAT=story
     # switches back to the story bank. When the edit bank runs out, the story
     # bank is the fallback, then the generator.
-    edit = edits.pick(post_rows) if os.environ.get("REEL_FORMAT", "edit") == "edit" else None
+    # THE THIRD SHORT OF THE DAY (decisions 2026-12-16): a short list or a one-minute true story.
+    third = _pick_third(post_rows, posts_today)
+    edit = (edits.pick(post_rows) if os.environ.get("REEL_FORMAT", "edit") == "edit" else None) if third is None else None
     # The design lab (design-lab.yml; owner 2026-11-10: "Deploy agents to
     # design higher quality videos") renders one chosen quote in each look.
     # Honoured only in DRY_RUN: a live run always airs the shelf's own pick.
@@ -853,8 +926,14 @@ def main():
     if forced and DRY_RUN and os.environ.get("REEL_FORMAT", "edit") == "edit":
         edit = next((q for q in edits.load() if q["id"] == forced), None) or edit
         print(f"  [lab] REEL_EDIT_ID={forced}: rendering {edit['id'] if edit else 'nothing'}")
-    story = None if edit else stories.pick(post_rows)
-    if edit is not None:
+    story = None if (edit or third) else stories.pick(post_rows)
+    if third is not None:
+        content = third_slot.as_content(third)
+        third_nar = third_slot.narration(third)
+        content["_third_plan"] = third_nar["plan"]
+        print(f"  THIRD SLOT: {third['kind']} {third['id']}  "
+              f"({len(third_slot.candidates(post_rows)) - 1} more in the queue)")
+    elif edit is not None:
         content = edits.as_content(edit)
         print(f"  EDIT: {edit['id']}  ({edits.remaining(post_rows) - 1} left in the bank)")
     elif story is not None:
@@ -925,7 +1004,7 @@ def main():
     # spoken and highlights word by word (render.py, REEL_QUOTE_SPOKEN), and
     # then hands over to the lesson's captions. One text, and it is the one
     # being heard.
-    spoken_quote = (not is_question) and bool(content.get("quote", "").strip())
+    spoken_quote = (not is_question) and bool(content.get("quote", "").strip()) and third is None
     if spoken_quote:
         act3 = f"{content['quote'].strip()} {act3}"
     # THE EXPLAINED FORMAT (owner 2026-11-29, behind REEL_EXPLAIN / REEL_EXPLAIN_FROM,
@@ -961,7 +1040,10 @@ def main():
             content["pinned_comment"] = feedback_ask.pinned()
 
     pitch_spoken = edit_type.pitch_wanted()      # False from the air day REEL_PITCH_OFF_FROM
-    if explain_text:
+    if third is not None:
+        # The journal stays in the description and the pinned comment (the shorter ending).
+        content["pinned_comment"] = feedback_ask.pinned() or journal_cta.pinned_for(journal_cta.CLOSING_LINE)
+    elif explain_text:
         apply_explained_journal(content, pitch_text, ask_text, spoken=pitch_spoken)
         print(f"  [explain] explained format: {len(explain_text.split())}-word explanation, "
               + (f"pitch {pitch_text!r}" if pitch_spoken else "no spoken pitch (the journal stays in the pinned comment)"))
@@ -976,6 +1058,17 @@ def main():
         # the still cache); `fresh` voices it again (a bad listen-check read).
         explained["outro"] = False
         explained["narration_only"] = None
+        if third is not None:
+            try:
+                p, t, first_end, _seg = tts_mod.synthesize_parts(
+                    third_nar["parts"], third_nar["gaps"], audio_path, voice_id=voice["id"],
+                    lead_silence=lead, use_cache=not fresh)
+                if edit_type.subscribe_wanted():
+                    t, _seg, explained["outro"], explained["narration_only"] = _with_outro(p, t, _seg, voice["id"])
+                return p, t, first_end
+            except Exception as e:  # noqa: BLE001  the day's normal edit beats a failed post
+                print(f"  [third] narration failed ({type(e).__name__}: {str(e)[:160]}): today's normal edit")
+                raise _ThirdFailed() from e
         if explained["on"]:
             try:
                 p, t, qa, _seg = tts_mod.synthesize_explained(
@@ -1012,7 +1105,11 @@ def main():
             # the last frame lands SUBSCRIBE_TAIL s after the last word, whatever silence the clip ends with
             slack = max(0.0, tts_mod._audio_duration(audio_path) - float(word_timings[-1][2]))
             content["_subscribe_tail"] = f"{max(0.15, float(SUBSCRIBE_TAIL) - slack):.2f}"
-    audio_path, word_timings, quote_appear = _voice_it()
+    try:
+        audio_path, word_timings, quote_appear = _voice_it()
+    except _ThirdFailed:
+        os.environ["REEL_THIRD_FORMAT"] = "0"
+        return main()
     _note_subscribe()
     print(f"  voiceover -> {audio_path.name} ({len(word_timings)} word timings, "
           f"quote appears at {quote_appear:.1f}s)")
@@ -1026,6 +1123,8 @@ def main():
     # runs. The same words missed twice is the listener's blind spot (an odd
     # name), not the voice's, so it airs. Any failure to listen fails open.
     def _script():
+        if third is not None:
+            return listen_target(audio_path, third_nar["spoken"], explained["outro"], explained.get("narration_only"))
         if explained["on"]:
             spoken = spoken_script(act1, act3, explain_text, ask_text, pitch_text if pitch_spoken else "")
             return listen_target(audio_path, spoken, explained["outro"], explained.get("narration_only"))
@@ -1035,7 +1134,11 @@ def main():
     print(f"  [listen-check] {heard.summary()}")
     if heard.ok is False:
         print("  [listen-check] voicing it again")
-        audio_path, word_timings, quote_appear = _voice_it(fresh=True)
+        try:
+            audio_path, word_timings, quote_appear = _voice_it(fresh=True)
+        except _ThirdFailed:
+            os.environ["REEL_THIRD_FORMAT"] = "0"
+            return main()
         _note_subscribe()
         heard_path, script = _script()
         again = listen_check.check(heard_path, script)
@@ -1078,6 +1181,8 @@ def main():
         # (data/search_research.md, Cicero's test "search-phrases").
         phrase = content["_search"]["phrase"]
         title = f'"{hook_clean}" | {phrase[0].upper()}{phrase[1:]} — {content["author"]}'
+    if third is not None:
+        title = third["title"].strip()           # the entry's own (shelf-checked: at most 90 characters)
     if len(title) > 90:
         title = title[:90].rsplit(" ", 1)[0].rstrip(" —|")
 
@@ -1122,6 +1227,9 @@ def main():
         description = edits.description(content) + promo.description_block()
         if content.get("_journalCta"):
             description = journal_cta.with_tracking(description)
+        if third is not None:
+            # every quote word for word with its source; the journal stays in the description
+            description = journal_cta.with_tracking(third_slot.description(content) + promo.description_block())
     music_credit = ""   # a CC BY track's credit line, which Instagram needs too
 
     # Experiment agent: assign this post's intro-sound + colour-grade combo.
@@ -1138,6 +1246,9 @@ def main():
         exp_name = f"story:{content['_story_id']}"
     if content.get("_edit_id"):
         exp_name = f"edit:{content['_edit_id']}"
+    if third is not None:
+        exp_name = third_slot.experiment(third)      # "list:<id>" / "story3:<id>", for the analytics
+    posted = third_slot.log_fields(third) if third is not None else {}
     print(f"  experiment: {exp_name}")
 
     # ---- Style packs: each format gets its own full presentation ----------
@@ -1517,8 +1628,8 @@ def main():
                 "edit": content.get("_edit_id") or "",
                 "quote": content.get("quote", ""), "hook": hook,
                 "author": content.get("author", ""),
-                "citation": next((q.get("citation", "") for q in edits.load()
-                                  if q["id"] == content.get("_edit_id")), ""),
+                "citation": _citation(content),
+                "format": posted.get("content_format", "edit"),
                 "airDay": today, "voice": spoke, "title": title,
                 "music": music_track.get("name", "") if isinstance(music_track, dict) else "",
                 # Each painted shot and what the inspector did with it, for
@@ -1594,7 +1705,7 @@ def main():
             # from his own job, so Instagram can never slow or break this one.
             _hand_to_echo(video_path, upload_result, {
                 "date": today, "title": title, "hook": hook_clean,
-                "quote": content["quote"], "author": content["author"],
+                "quote": posted.get("quote", content["quote"]), "author": posted.get("author", content["author"]),
                 "citation": _citation(content), "hashtags": content["hashtags"],
                 "igCaption": publish_instagram.caption(
                     hook_clean, content["quote"], content["author"], _citation(content),
@@ -1606,8 +1717,8 @@ def main():
                 _append_qa_log(today, attempt, qa["issues"], qa["severity"], uploaded=True)
 
             log_post(
-                date=today, theme=content["theme"], quote=content["quote"],
-                author=content["author"], caption=description,
+                date=today, theme=content["theme"], quote=posted.get("quote", content["quote"]),
+                author=posted.get("author", content["author"]), caption=description,
                 publish_result=upload_result,
                 # the voice that actually spoke — ElevenLabs Brian and the edge
                 # pool alternate by budget, and analytics must not mix them up
@@ -1615,7 +1726,7 @@ def main():
                 music_track=music_track["name"],
                 hook=content.get("hook", ""),
                 experiment=exp_name,
-                content_format=content.get("format", ""),
+                content_format=posted.get("content_format", content.get("format", "")),
                 bg_source=backgrounds.LAST_BG_SOURCE or "",
                 reviewed=preflight_verdict,
             )

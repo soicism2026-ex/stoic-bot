@@ -786,6 +786,68 @@ def _explain_plan(word_timings: list, quote_end: float) -> dict | None:
     return plan
 
 
+def _third_plan(word_timings: list, hook: str, video_end: float) -> dict | None:
+    """The third Short's timing: every part of REEL_THIRD_PLAN found, in order,
+    in the narration after the hook, as {"items": [...for edit_type.third_events],
+    "outro": {...} or None}; None (a plain Short) when any part is not found
+    where it should be: a plain Short beats a broken one."""
+    try:
+        spec = json.loads(THIRD_PLAN)
+    except ValueError:
+        return None
+    if not isinstance(spec, list) or not spec or not word_timings:
+        return None
+    n_hook = len(hook.split())
+    if len(word_timings) <= n_hook:
+        return None
+    cursor = float(word_timings[n_hook - 1][2]) if n_hook else 0.0
+    found = []          # (spec item, word times, first on-screen moment, last word end)
+    for it in spec:
+        lead_t = []
+        if it.get("t") == "q" and it.get("lead"):
+            lead_t = _phrase_times(it["lead"], word_timings, cursor + 0.0)
+            if not lead_t:
+                print(f"  third: '{it['lead']}' not found in narration - plain Short")
+                return None
+            cursor = lead_t[-1][1] + 0.02
+        text = it["quote"] if it.get("t") == "q" else it.get("text", "")
+        times = _phrase_times(text, word_timings, cursor)
+        if not times or len(times) != len(text.split()):
+            print(f"  third: '{text[:40]}...' not found in narration - plain Short")
+            return None
+        cursor = times[-1][1] + 0.02
+        found.append((it, times, (lead_t[0][0] - 0.15) if lead_t else times[0][0], times[-1][1]))
+    outro = None
+    if SUBSCRIBE_TEXT:
+        out = _phrase_times(SUBSCRIBE_TEXT, word_timings, cursor)
+        if out and len(out) == len(SUBSCRIBE_TEXT.split()):
+            outro = {"words": SUBSCRIBE_TEXT.split(), "times": out}
+            print(f"  subscribe outro {out[0][0]:.1f}s -> {out[-1][1]:.1f}s")
+        else:
+            print("  subscribe outro: words not found in narration - none")
+    import edit_type
+    stop = (edit_type.outro_start(outro["times"]) - 0.05) if outro else video_end
+    items, shown = [], {}
+    for k, (it, times, first, last) in enumerate(found):
+        nxt = found[k + 1][2] - 0.05 if k + 1 < len(found) else stop
+        n = it.get("n") or ""
+        if it.get("t") == "q":
+            hide = min(max(last + 0.3, nxt - 0.05), stop)
+            items.append({"kind": "quote", "quote": it["quote"], "author": it.get("author", ""),
+                          "source": it.get("source", ""), "emphasis": it.get("gold", ""),
+                          "times": times, "numbered": bool(n), "start": first, "end": hide})
+        else:
+            items.append({"kind": "caption", "words": it["text"].split(), "times": times,
+                          "red": it.get("red") or [], "numbered": bool(n),
+                          "end": max(min(nxt, stop), last + 0.05)})
+        if n:            # a numeral shows from its item's first moment to its last item's end
+            shown.setdefault(n, [first, 0.0])[1] = items[-1]["end"]
+    for n, (a, b) in shown.items():
+        items.append({"kind": "numeral", "text": n, "start": max(0.0, a), "end": b})
+    print(f"  third: {len(found)} parts timed, {len(shown)} numerals")
+    return {"items": items, "outro": outro}
+
+
 def _quote_karaoke_event(quote: str, author: str, times: list, hide: float) -> str:
     """The spoken quote as one ASS line that fills word by word, with the
     author credit underneath at full strength from the start."""
@@ -881,6 +943,10 @@ EXPLAIN_RED = [w.strip() for w in os.environ.get("REEL_EXPLAIN_RED", "").split("
 PITCH_TEXT = os.environ.get("REEL_PITCH_TEXT", "").strip()
 # The subscribe outro's words (set by daily_post only when the voice has them).
 SUBSCRIBE_TEXT = os.environ.get("REEL_SUBSCRIBE_TEXT", "").strip()
+# The third Short's formats (src/third_slot.py, decisions 2026-12-16): the
+# order of what is on screen as JSON, e.g. a list's [{"t": "q", "lead": "One.",
+# "n": "1", "quote", "author", "source"}, {"t": "c", "text": <its line>, "n": "1"}].
+THIRD_PLAN = os.environ.get("REEL_THIRD_PLAN", "").strip()
 WATERMARK = os.environ.get("REEL_WATERMARK")
 # The thumbnail is made after the render, once daily_post has put the style
 # pack's env back; v2 matches the video's black-and-white look from here.
@@ -913,7 +979,7 @@ def _build_ass(word_timings: list, out_path: Path,
                quote: str = "", author: str = "", quote_times: list = None,
                quote_hide: float = 0.0, quote_from: float = None,
                video_end: float = 0.0, band_plan: list = None,
-               explain: dict = None) -> Path:
+               explain: dict = None, third: dict = None) -> Path:
     """Write a .ass subtitle file with impactful 2-word karaoke captions.
 
     2 words at a time gives a natural reading rhythm without the chaotic
@@ -1015,7 +1081,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             "\n\n[Events]", "\n" + "\n".join(edit_type.ass_styles()) + "\n\n[Events]", 1)
         events += _type_v2_events(hook, hook_starts or [], hook_hold, quote, author,
                                   quote_times or [], quote_hide, quote_from, video_end,
-                                  band_plan, explain)
+                                  band_plan, explain, third)
         out_path.write_text(header + "\n".join(events) + "\n", encoding="utf-8")
         return out_path
     if hook and hook_starts:
@@ -1057,7 +1123,7 @@ def _v2_band_plan(bg_clips: list, dur: float, n_bg: int) -> list:
 def _type_v2_events(hook: str, hook_starts: list, hook_hold: float, quote: str,
                     author: str, quote_times: list, quote_hide: float,
                     quote_from, video_end: float, band_plan: list = None,
-                    explain: dict = None) -> list:
+                    explain: dict = None, third: dict = None) -> list:
     """REEL_TYPE=v2: every on-screen letter of an edit as ASS events.
 
     The hook shows from frame 0 (REEL_HOOK_FROM_START) fully drawn, its words
@@ -1076,6 +1142,20 @@ def _type_v2_events(hook: str, hook_starts: list, hook_hold: float, quote: str,
         fade_in = 0 if start == 0.0 else 180
         events += edit_type.hook_events(hook_block, hook_starts, start, hook_hold, fade_in, 320, pop=True)
         hook_span = (start, hook_hold, fade_in)
+    if third:
+        # The third Short's formats (src/third_slot.py): the hook, then the
+        # list items or the story with its verbatim quote, then the subscribe
+        # outro and the follow line, exactly as on the edits.
+        events += edit_type.bands(hook_block, hook_span, None, None, band_plan)
+        events += edit_type.third_events(third["items"], band_plan)
+        outro = third.get("outro")
+        if outro:
+            events += edit_type.outro_events(outro["words"], outro["times"], video_end,
+                                             follow=edit_type.end_follow_wanted() and video_end >= 3.0)
+        elif video_end >= 3.0 and edit_type.end_follow_wanted():
+            events += edit_type.explain_follow_events(["x"], video_end)
+        events += edit_type.watermark_events(edit_type.watermark_text(WATERMARK), 0.0, video_end)
+        return events
     if quote and (quote_times or quote_from is not None):
         quote_block = edit_type.layout_quote(quote, author, QUOTE_EMPHASIS, QUOTE_SOURCE)
         q_start = max(0.0, quote_times[0][0] - 0.3) if quote_times else max(0.0, quote_from)
@@ -1595,7 +1675,8 @@ def render_reel(quote: str, author: str, audio_path: Path, out_path: Path,
     # audio, a TTS that mangled a word) falls back to the static card.
     quote_times, quote_hide = [], 0.0
     explain_plan = None
-    if QUOTE_SPOKEN and QUOTE_APPEAR > 0 and quote:
+    third_plan = _third_plan(word_timings, hook, dur) if (TYPE_V2 and THIRD_PLAN and hook) else None
+    if QUOTE_SPOKEN and QUOTE_APPEAR > 0 and quote and not third_plan:
         quote_times = _phrase_times(quote, word_timings, QUOTE_APPEAR)
         if quote_times:
             q_end = quote_times[-1][1]
@@ -1773,7 +1854,7 @@ def render_reel(quote: str, author: str, audio_path: Path, out_path: Path,
     # v2 draws every letter in the ASS pass, including a hook with no
     # narration match and the quote card when its words were not found.
     v2_hook = TYPE_V2 and bool(hook) and HOOK_TEXT_ON
-    v2_static_quote = TYPE_V2 and show_quote and bool(quote) and not quote_times
+    v2_static_quote = TYPE_V2 and show_quote and bool(quote) and not quote_times and not third_plan
     if caption_band or quote_times or v2_hook or v2_static_quote:
         # The hook is SPOKEN first, and its words are already on screen as the
         # big hook card — captioning them too made the intro read as doubled
@@ -1793,7 +1874,7 @@ def render_reel(quote: str, author: str, audio_path: Path, out_path: Path,
             # The static quote appears where the classic card faded in, and
             # never under the hook.
             hook_end = hook_hold if v2_hook else 0.0
-            v2_args = {"video_end": dur, "explain": explain_plan,
+            v2_args = {"video_end": dur, "explain": explain_plan, "third": third_plan,
                        "quote_from": (max(QUOTE_APPEAR, hook_end) if v2_static_quote else None),
                        "band_plan": _v2_band_plan(bg_clips, dur, n_bg)}
         # Pass the hook through so libass draws the word-by-word follower in
