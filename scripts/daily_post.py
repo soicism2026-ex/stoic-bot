@@ -324,6 +324,26 @@ def _pick_third(post_rows: list, posts_today: int) -> dict | None:
         return None
 
 
+def _lab_safe_edit(post_rows: list, posts_today: int, edit: dict | None, third: dict | None,
+                   forced: str = "") -> dict | None:
+    """A quote carrying one of the owner's hard hooks never airs in the style lab's slot:
+    the lab re-styles it, so the hard-hooks test would lose it. When the lab is due, such
+    a quote waits for a normal slot and the lab takes the next quote without one."""
+    if edit is None or third is not None or not edit.get("hookSet") or forced:
+        return edit
+    try:
+        due = (style_lab.explicit_style() if DRY_RUN else None) or style_lab.pick(post_rows, posts_today)
+        if not due:
+            return edit
+        alt = edits.pick_without_hookset(post_rows)
+        if alt:
+            print(f"  [style-lab] {edit['id']} carries a hard hook: it waits for a normal slot; the lab airs {alt['id']}")
+            return alt
+    except Exception as e:  # noqa: BLE001  a post must never be lost
+        print(f"  [style-lab] could not check the hard hook ({type(e).__name__}): today's pick")
+    return edit
+
+
 def _pick_lab(post_rows: list, posts_today: int, edit: dict | None, third: dict | None) -> dict | None:
     """The style lab's pick for this post (src/style_lab.py; owner 2026-12-17): the day's
     SECOND post, inside REEL_STYLE_LAB_FROM..UNTIL, airs one of five bold styles on the
@@ -981,6 +1001,7 @@ def main():
     if forced and DRY_RUN and os.environ.get("REEL_FORMAT", "edit") == "edit":
         edit = next((q for q in edits.load() if q["id"] == forced), None) or edit
         print(f"  [lab] REEL_EDIT_ID={forced}: rendering {edit['id'] if edit else 'nothing'}")
+    edit = _lab_safe_edit(post_rows, posts_today, edit, third, forced)
     lab = _pick_lab(post_rows, posts_today, edit, third)
     story = None if (edit or third) else stories.pick(post_rows)
     if third is not None:

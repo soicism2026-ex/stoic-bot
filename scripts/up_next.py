@@ -178,6 +178,11 @@ def _need_cli() -> int:
     third = third_slot.next_id(rows, day, airday.live_cap())
     if third:
         q = {"id": third}
+    elif q and q.get("hookSet"):
+        # the style lab's slot never airs a hard-hook quote (daily_post._lab_safe_edit)
+        import style_lab  # noqa: PLC0415
+        if style_lab.next_style(rows, day, airday.live_cap()):
+            q = edits.pick_without_hookset(rows) or q
     current = None
     try:
         with urllib.request.urlopen(urllib.request.Request(

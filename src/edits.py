@@ -187,6 +187,20 @@ def personal_fresh(post_rows: list[dict]) -> list[dict]:
             and q["id"] not in jammed and not _already_aired(q, aired)]
 
 
+def pick_without_hookset(post_rows: list[dict], limit: int = 12) -> dict | None:
+    """The rotation's next quote that carries no hook under test. The style lab's slot
+    (src/style_lab.py) airs its own style, so a hard-hook quote waits for a normal slot
+    and the hard-hooks test keeps its arms clean (2026-12-17). None if none in reach."""
+    sim = [dict(r) for r in post_rows]
+    for _ in range(limit):
+        q = rotation_pick(sim)
+        if not q or not q.get("hookSet"):
+            return q
+        sim.append({"experiment": f"edit:{q['id']}", "author": q["author"],
+                    "theme": q["theme"], "quote": q["quote"]})
+    return None
+
+
 def rotation_pick(post_rows: list[dict]) -> dict | None:
     """Next quote: never one already used, from the author used LEAST
     recently, avoiding the theme of the last edit.

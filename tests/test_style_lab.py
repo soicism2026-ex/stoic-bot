@@ -495,3 +495,21 @@ def test_the_ledger_entry_prints_in_the_marketing_report():
     r["tests"] = [{**t, **mk.judge(t, posts, views, dt.date(2026, 12, 22))}]
     out = mk.markdown(r)
     assert "Day 3, words_on_black: lab median 280" in out and "ESCALATED" in out and "next lab slot" in out
+
+
+# ---- the owner's hard hooks never air in a lab slot (2026-12-17) -------------------------
+def test_a_hard_hook_quote_waits_for_a_normal_slot_and_the_lab_takes_the_next(lab_on, monkeypatch):
+    import daily_post
+    import edits
+    hard = {"id": "h", "author": "Seneca", "theme": "time", "quote": "Q h", "hook": "Stop wasting your mornings.",
+            "hookSet": "hard-1"}
+    plain = {"id": "p", "author": "Epictetus", "theme": "fear", "quote": "Q p", "hook": "Afraid?"}
+    monkeypatch.setattr(edits, "rotation_pick",
+                        lambda rows: hard if not any(r.get("experiment") == "edit:h" for r in rows) else plain)
+    monkeypatch.setattr(daily_post.style_lab, "pick", lambda rows, n: "one_punch")
+    assert edits.pick_without_hookset([])["id"] == "p"
+    assert daily_post._lab_safe_edit([], 1, hard, None)["id"] == "p"            # the lab airs the plain one
+    monkeypatch.setattr(daily_post.style_lab, "pick", lambda rows, n: None)
+    assert daily_post._lab_safe_edit([], 0, hard, None)["id"] == "h"            # a normal slot airs the hard hook
+    assert daily_post._lab_safe_edit([], 1, plain, None)["id"] == "p"
+    assert daily_post._lab_safe_edit([], 1, hard, None, forced="h")["id"] == "h"  # the design lab's choice stands
