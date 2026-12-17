@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-16T08:59:16Z",
+ "checked": "2026-12-17T00:56:04Z",
  "ok": true,
  "problem": null,
  "ownerAction": false,
@@ -7,7 +7,7 @@
  "buffer": {
   "channelId": "6aefac98e29c69a1719afcdf",
   "organizationId": "6aefac80736a55e56b4fd310",
-  "checked": "2026-12-16",
+  "checked": "2026-12-17",
   "name": "forged.in.stoicism",
   "link": "https://instagram.com/forged.in.stoicism"
  },
@@ -19,17 +19,17 @@
  },
  "numbersProblem": "Echo posts through Buffer, so Instagram's own numbers (followers, views) aren't pulled. Each Reel's link is kept.",
  "lastPost": {
-  "at": "2026-12-16T08:59:16Z",
-  "youtube": "D8smV_FaYS0",
-  "title": "\"Lonely even with people around\" | How to deal with toxic people — Epictetus",
+  "at": "2026-12-17T00:56:04Z",
+  "youtube": "r5LuQTWacpQ",
+  "title": "\"Someone disrespected you. Do this\" | How to not care what others think — Marcus Aurelius",
   "status": "published",
-  "permalink": "https://www.instagram.com/reel/DhAOxd6h-gw/",
+  "permalink": "https://www.instagram.com/reel/DhB8OweB2EN/",
   "reason": null
  },
  "tiktok": {
   "connected": true,
-  "posted": 66,
+  "posted": 67,
   "username": "forged.in.stoicis",
-  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7719824449167428871"
+  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7720070726690016530"
  }
 }
