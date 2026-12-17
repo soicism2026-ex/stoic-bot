@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-17T05:46:38Z",
+ "checked": "2026-12-17T10:58:39Z",
  "ok": true,
  "problem": null,
  "ownerAction": false,
@@ -19,17 +19,17 @@
  },
  "numbersProblem": "Echo posts through Buffer, so Instagram's own numbers (followers, views) aren't pulled. Each Reel's link is kept.",
  "lastPost": {
-  "at": "2026-12-17T05:46:38Z",
-  "youtube": "T2Rxypm5OtI",
-  "title": "\"Why some friends vanish when you're down\" | How to deal with toxic people — Seneca",
+  "at": "2026-12-17T10:58:39Z",
+  "youtube": "YJekS-DBuaY",
+  "title": "3 Things a Stoic Never Does — Marcus Aurelius & Epictetus | Stoicism",
   "status": "published",
-  "permalink": "https://www.instagram.com/reel/DhCdfb5hFcs/",
+  "permalink": "https://www.instagram.com/reel/DhDBMmLheHV/",
   "reason": null
  },
  "tiktok": {
   "connected": true,
-  "posted": 68,
+  "posted": 69,
   "username": "forged.in.stoicis",
-  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7720145618018110741"
+  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7720226138647186709"
  }
 }
