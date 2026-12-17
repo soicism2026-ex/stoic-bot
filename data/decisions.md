@@ -1988,3 +1988,10 @@ Follow-through on change 1 above, still OFF (`REEL_THIRD_FORMAT_FROM` empty in b
 - When something in the bot is broken (a failed upload, broken painting or voice, a bug in the code, a fault in a Short's format such as a cut-off card, a wrong credit or a blocked post), the chief or the crew member whose work it is fixes it at once: test it, ship it, then tell the owner in the HQ what broke, what changed and from which air day.
 - Still his call first: spending money, new accounts, messages or posts to people in his name, and anything that changes one of his decisions (the look, voice, music, cadence, product, prices). A fix may restore what he chose; it never replaces it.
 - This widens the 2026-11-11 autonomy rule for fixes only. New tests and ideas keep that rule: words-and-timing tests may start; everything else is an idea card.
+
+## 2026-12-17: Take risks with the style: a style lab on the 04 UTC Short (owner, in his Claude Duet chat: "take some risks and play around with the styles of our shorts dont be afraid to go off thats how we coudl potentially get a outlier video")
+
+Newest wins over the 2026-12-16 "no change to look, voice, music" for the lab slot only. The evidence (Dec 17): no Short has passed 1,255 views; Oct/Nov Shorts ran about 12 s and were watched 91-105% (they looped), the explained Shorts since Dec 1 run about 31 s and are watched 71%.
+- The 00 UTC Short is the control (unchanged). The 08 UTC lists and true stories keep running to Dec 31.
+- The 04 UTC Short is the lab from air day 2026-12-18 to 2026-12-31: a different bold style each day, each style aired at least twice, judged by day-3 views against the same day's 00 UTC control. A style that beats the control 2x, or any Short past 5,000 views, gets the next three lab slots at once.
+- Limits: no spending beyond current plans and credits (ElevenLabs plan, Cloudflare's free allowance, the music library), every quote verified, doctrine's no-shame rule.
