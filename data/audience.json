@@ -7,13 +7,13 @@
  "countries": [
   {
    "key": "US",
-   "views": 3869,
-   "share": 0.751
+   "views": 3918,
+   "share": 0.754
   },
   {
    "key": "IN",
    "views": 1064,
-   "share": 0.207
+   "share": 0.205
   },
   {
    "key": "CA",
@@ -23,7 +23,7 @@
   {
    "key": "PH",
    "views": 49,
-   "share": 0.01
+   "share": 0.009
   },
   {
    "key": "GB",
@@ -69,12 +69,12 @@
  "sources": [
   {
    "key": "SHORTS",
-   "views": 8988,
+   "views": 9109,
    "share": 0.913
   },
   {
    "key": "YT_SEARCH",
-   "views": 542,
+   "views": 553,
    "share": 0.055
   },
   {
@@ -121,12 +121,12 @@
  "subscribed": [
   {
    "key": "UNSUBSCRIBED",
-   "views": 9484,
+   "views": 9606,
    "share": 0.963
   },
   {
    "key": "SUBSCRIBED",
-   "views": 362,
+   "views": 372,
    "share": 0.037
   }
  ],
@@ -134,17 +134,17 @@
   {
    "key": "stoic lessons on hardship",
    "views": 9,
-   "share": 0.113
+   "share": 0.111
   },
   {
    "key": "stoic discipline shorts",
    "views": 7,
-   "share": 0.087
+   "share": 0.086
   },
   {
    "key": "stoic emotional control",
    "views": 7,
-   "share": 0.087
+   "share": 0.086
   },
   {
    "key": "stay calm under pressure",
@@ -159,10 +159,15 @@
   {
    "key": "get tough",
    "views": 4,
-   "share": 0.05
+   "share": 0.049
   },
   {
    "key": "backrooms music",
+   "views": 3,
+   "share": 0.037
+  },
+  {
+   "key": "how to deal with toxic people",
    "views": 3,
    "share": 0.037
   },
@@ -247,12 +252,7 @@
    "share": 0.025
   },
   {
-   "key": "stoic quotes for a strong mind",
-   "views": 2,
-   "share": 0.025
-  },
-  {
-   "key": "stoicism for self-control",
+   "key": "stoic calm under pressure",
    "views": 2,
    "share": 0.025
   }
