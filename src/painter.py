@@ -208,8 +208,11 @@ LIGHT_WORDS = re.compile(
     r"candlelight|fire|firelight|flame|flames|sun|sunlight|sunrise|sunset|dawn|"
     r"dusk|moon|moonlight|glow|glowing|embers|hearth|brazier|lantern)\b", re.I)
 # Period, stated as physical things (prompt_lint's lesson: name what IS there).
+# 12-10..17 (inspector.csv): nine of eleven flags were a modern garment the scene never
+# named (sweater, knit, button-down, t-shirt, shorts): say what everyone wears.
 ERA = ("period-accurate antiquity: stone, marble, plaster, terracotta and "
-       "timber, wool and linen clothing, every cup, jug and bowl of fired clay "
+       "timber, every person in a plain loose undyed wool or linen tunic with "
+       "bare forearms and leather sandals, rough hand-woven cloth, every cup, jug and bowl of fired clay "
        "or bronze, every light an open flame in a clay oil lamp or a torch")
 # The same period for a shot with nobody in it: things, not clothing or hands.
 ERA_EMPTY = ("period-accurate antiquity: stone, marble, plaster, terracotta, "

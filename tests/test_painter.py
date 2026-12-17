@@ -500,3 +500,10 @@ def test_face_closeups_are_framed_on_the_head_and_neck():
     assert f("Close-up of {man}'s face as he grips the rail, noon sun").count("collarbone") == 0   # names a hand action
     assert f("{man} walking down a road at dawn") == "{man} walking down a road at dawn"
     assert "cropped at the collarbone" in painter.build_prompt(s)
+
+
+def test_every_person_prompt_dresses_everyone_in_a_roman_tunic():
+    p = painter.build_prompt("Close-up of {man}'s clenched fist on a table, torchlight on his knuckles")
+    assert "plain loose undyed wool or linen tunic" in p and "leather sandals" in p
+    empty = painter.build_prompt("A clay cup on a stone table, window light")
+    assert "tunic" not in empty                      # a shot with nobody in it is not told about clothing
