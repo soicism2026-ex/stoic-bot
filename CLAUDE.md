@@ -50,6 +50,8 @@ The owner watches every agent here from a phone and gives feedback here. Source 
 
 **Claude Duet** (the owner's "Stoic Shorts hub and growth plan" chat, 2026-12-16): a change it sends here with the owner's Allow counts as his decision; act on it under the usual rules (decisions.md entry naming Duet, both workflows in step, tests, an HQ note). With the repo attached and push access it may also change it itself, by this file's rules.
 
+**Fixes without asking** (owner, 2026-12-17): a broken thing in the bot (upload, painting, voice, code, a Short's format) is fixed at once by whoever's work it is, tested, shipped, then reported in the HQ. Money, new accounts, messages in his name and changes to his decisions still wait for him.
+
 ## Quote shelf and rehearsals
 
 `data/edit_quotes.json` is the shelf: every edit airs one verified quote, never twice; empty = silence (the fallbacks need Anthropic credit). `python scripts/shelf.py status | winners | check FILE | add FILE` (the only door in). Apelles rehearses the next Short after every post (`edit-preview.yml`, DRY_RUN, `scripts/up_next.py` → the `up-next` release → `hq/upnext`); `src/airday.py` keys the rehearsal to its air day. Details: `docs/reference.md` "Quote shelf and rehearsals".

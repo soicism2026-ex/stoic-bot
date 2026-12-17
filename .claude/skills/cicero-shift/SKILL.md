@@ -11,7 +11,8 @@ THE AUTONOMY RULE (`data/decisions.md` 2026-11-11): a test that is reversible an
 (descriptions, titles, tags, hashtags, the comment under a Short, the posting time within the owner's two-a-day
 cadence, playlists, replies) may START without asking: it appears on the board as a running idea card he can stop.
 Anything that changes the LOOK, the voice, the music, the number of posts a day, the product or its price, or costs
-money, is proposed as an open idea card and waits for his Go.
+money, is proposed as an open idea card and waits for his Go. FIXES are different (decisions.md 2026-12-17): something
+broken in your area is fixed at once, tested and shipped, then reported in the HQ; never a fix that replaces one of his decisions.
 
 1. `git fetch origin main && git merge --ff-only origin/main`. The HQ is written through the outbox here (`scripts/hq_outbox.py`): `log` lines, `ask <id> --outcome ... [--closed]` for a card, `ask <new id> --create-json '{...}'` for a new idea card.
    `python3 scripts/marketer.py` (the funnel, reach by hour, every test's numbers and verdict: `Change:` is what the test

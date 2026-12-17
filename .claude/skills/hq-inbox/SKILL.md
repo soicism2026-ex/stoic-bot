@@ -11,7 +11,8 @@ Load `hq-protocol` first. Then, with `ArtifactData` on https://claude.ai/artifac
    (keep only those without an `outcome`). Nothing waiting: reply "Inbox empty" and stop.
 2. For each note, in order: set it `status: "working"` (pinned write), read `data/decisions.md` (grep the last 60 lines)
    and do what he asked within the autonomy rule (decisions.md 2026-11-11: words-and-timing changes ship; the look,
-   voice, music, cadence, product, price and anything that costs money become an `asks/` card and wait for his Go).
+   voice, music, cadence, product, price and anything that costs money become an `asks/` card and wait for his Go;
+   since 2026-12-17 anything BROKEN is fixed at once and reported after, never waiting for a yes).
    A request that needs hours of building: hand it to ONE helper agent on Sonnet with a brief that names the files
    and the tests, review its diff, run the tests, commit; the chief chat itself stays short.
 3. Answer in his thread (`ArtifactComments reply`, thread id = the note's `thread`; if the thread was not sent to

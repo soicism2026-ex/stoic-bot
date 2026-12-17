@@ -1982,3 +1982,9 @@ Follow-through on change 1 above, still OFF (`REEL_THIRD_FORMAT_FROM` empty in b
 ## 2026-12-16: The third-slot formats go live from air day 2026-12-17 (chief, under the owner's "Okay, do it")
 
 `REEL_THIRD_FORMAT_FROM` "2026-12-17" in daily-short.yml and in both places in edit-preview.yml. The third Short of each air day (the 08 UTC slot) alternates a list and a one-minute true story from data/third_slot.json (14 entries, 7 of each), first "3 things a Stoic never does". A real rehearsal of that list passed first (Brian's voice, the listen-check, the paintings with one repaint by the inspector, 41.5 s, the shorter ending). Any failure falls back to the day's normal edit.
+
+## 2026-12-17: Whoever does the work fixes what's broken without waiting for a yes (owner, in his Claude Duet chat: "theres too many approver issues if a problem needs fixing get the agent tasked at the work full approval over soolving the problem they know best", then "Yes, tell the bot")
+
+- When something in the bot is broken (a failed upload, broken painting or voice, a bug in the code, a fault in a Short's format such as a cut-off card, a wrong credit or a blocked post), the chief or the crew member whose work it is fixes it at once: test it, ship it, then tell the owner in the HQ what broke, what changed and from which air day.
+- Still his call first: spending money, new accounts, messages or posts to people in his name, and anything that changes one of his decisions (the look, voice, music, cadence, product, prices). A fix may restore what he chose; it never replaces it.
+- This widens the 2026-11-11 autonomy rule for fixes only. New tests and ideas keep that rule: words-and-timing tests may start; everything else is an idea card.
