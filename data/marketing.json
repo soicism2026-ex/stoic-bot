@@ -1,30 +1,30 @@
 {
  "audience": {
-  "pulled_on": "2026-12-16",
+  "pulled_on": "2026-12-17",
   "window": [
-   "2026-11-18",
-   "2026-12-16"
+   "2026-11-19",
+   "2026-12-17"
   ],
   "countries": [
    {
     "key": "US",
-    "views": 3964,
-    "share": 0.753
+    "views": 3869,
+    "share": 0.751
    },
    {
     "key": "IN",
-    "views": 1050,
-    "share": 0.2
+    "views": 1064,
+    "share": 0.207
    },
    {
     "key": "CA",
-    "views": 164,
-    "share": 0.031
+    "views": 133,
+    "share": 0.026
    },
    {
     "key": "PH",
     "views": 49,
-    "share": 0.009
+    "share": 0.01
    },
    {
     "key": "GB",
@@ -70,33 +70,33 @@
   "sources": [
    {
     "key": "SHORTS",
-    "views": 9026,
-    "share": 0.91
+    "views": 8988,
+    "share": 0.913
    },
    {
     "key": "YT_SEARCH",
-    "views": 558,
-    "share": 0.056
+    "views": 542,
+    "share": 0.055
    },
    {
     "key": "YT_CHANNEL",
-    "views": 193,
-    "share": 0.019
+    "views": 182,
+    "share": 0.018
    },
    {
     "key": "YT_OTHER_PAGE",
-    "views": 88,
-    "share": 0.009
+    "views": 81,
+    "share": 0.008
    },
    {
     "key": "SUBSCRIBER",
-    "views": 24,
+    "views": 23,
     "share": 0.002
    },
    {
     "key": "EXT_URL",
-    "views": 18,
-    "share": 0.002
+    "views": 14,
+    "share": 0.001
    },
    {
     "key": "PLAYLIST",
@@ -122,13 +122,13 @@
   "subscribed": [
    {
     "key": "UNSUBSCRIBED",
-    "views": 9564,
-    "share": 0.964
+    "views": 9484,
+    "share": 0.963
    },
    {
     "key": "SUBSCRIBED",
-    "views": 359,
-    "share": 0.036
+    "views": 362,
+    "share": 0.037
    }
   ],
   "searchTerms": [
@@ -238,11 +238,6 @@
     "share": 0.025
    },
    {
-    "key": "princess diana death reaction",
-    "views": 2,
-    "share": 0.025
-   },
-   {
     "key": "stay calm under pressure motivation",
     "views": 2,
     "share": 0.025
@@ -253,7 +248,12 @@
     "share": 0.025
    },
    {
-    "key": "stoic ben",
+    "key": "stoic quotes for a strong mind",
+    "views": 2,
+    "share": 0.025
+   },
+   {
+    "key": "stoicism for self-control",
     "views": 2,
     "share": 0.025
    }
@@ -386,37 +386,37 @@
    }
   ]
  },
- "updated": "2026-12-16",
+ "updated": "2026-12-17",
  "source": "scripts/marketer.py (Cicero, free)",
  "funnel": {
-  "asOf": "2026-12-16",
-  "subscribers": 332,
-  "viewsPerDay": 287,
-  "viewsPerDayBefore": 647,
-  "subsPerDay": 1.4,
-  "subsPerDayBefore": 4.0,
-  "subsPer1kViews": 5.0,
+  "asOf": "2026-12-17",
+  "subscribers": 333,
+  "viewsPerDay": 249,
+  "viewsPerDayBefore": 635,
+  "subsPerDay": 1.1,
+  "subsPerDayBefore": 3.7,
+  "subsPer1kViews": 4.6,
   "likesPer100Views": 4.9,
-  "viewsChange": -0.56
+  "viewsChange": -0.61
  },
  "hours": [
   {
    "band": "00-03",
-   "posts": 113,
+   "posts": 114,
    "lift": 1.23,
-   "stalled": 17
+   "stalled": 18
   },
   {
    "band": "04-07",
-   "posts": 38,
+   "posts": 39,
    "lift": 1.01,
-   "stalled": 7
+   "stalled": 8
   },
   {
    "band": "08-11",
-   "posts": 95,
-   "lift": 1.16,
-   "stalled": 15
+   "posts": 96,
+   "lift": 1.15,
+   "stalled": 16
   },
   {
    "band": "12-15",
@@ -709,7 +709,7 @@
    "proposed": "2026-11-23",
    "result": "Withdrawn 2026-11-30: the paused-tie-in run did no better than the news-hook run, so a week more of it would not change the answer.",
    "before": {
-    "shorts": 40,
+    "shorts": 41,
     "median": 131
    }
   },
@@ -764,7 +764,7 @@
     }
    ],
    "during": {
-    "days": 3,
+    "days": 4,
     "replaced": [
      {
       "date": "2026-12-06",
@@ -786,19 +786,19 @@
     },
     "day3": {
      "set": {
-      "shorts": 2,
-      "median": 224
+      "shorts": 3,
+      "median": 162
      },
      "others": {
-      "shorts": 4,
-      "median": 108
+      "shorts": 6,
+      "median": 146
      },
-     "ratio": 2.07
+     "ratio": 1.11
     },
     "age": 3,
     "ends": "2027-01-03"
    },
-   "ratio": 2.07
+   "ratio": 1.11
   },
   {
    "id": "subscribe-line",
@@ -819,13 +819,13 @@
     "per1k": 4.39
    },
    "during": {
-    "days": 10,
-    "subs": 17,
-    "views": 3086,
-    "per1k": 5.51,
+    "days": 11,
+    "subs": 18,
+    "views": 3104,
+    "per1k": 5.8,
     "ends": "2026-12-21"
    },
-   "ratio": 1.26
+   "ratio": 1.32
   },
   {
    "id": "third-slot-formats",
@@ -845,8 +845,8 @@
       "median": null
      },
      "before": {
-      "shorts": 12,
-      "median": 139
+      "shorts": 13,
+      "median": 131
      },
      "lists": {
       "shorts": 0,
@@ -864,8 +864,8 @@
       "median": null
      },
      "before": {
-      "shorts": 10,
-      "median": 184
+      "shorts": 11,
+      "median": 162
      },
      "lists": {
       "shorts": 0,
@@ -881,10 +881,128 @@
     "ends": "2026-12-31"
    },
    "before": {
-    "shorts": 10,
-    "median": 184
+    "shorts": 11,
+    "median": 162
    },
    "ratio": null
+  },
+  {
+   "id": "style-lab",
+   "kind": "style_lab",
+   "question": "Does a bold new style in the 04 UTC Short (a 12-second loop, words on black, a fast cut, a new narrator, a contrast hook) beat the 00 UTC control, and which style?",
+   "change": "From 2026-12-18 to 2026-12-31 the second Short of each day (04 UTC) airs a lab style in turn: one_punch, words_on_black, fast_cut, new_voice, contrast (src/style_lab.py). The 00 UTC Short is the control; the 08 UTC lists and true stories are unchanged. A style whose day-3 views beat the control 2x (2+ airings), or any lab Short past 5,000 views, takes the next three lab slots.",
+   "why": "Owner, in his Claude Duet chat on 2026-12-17: \"take some risks and play around with the styles of our shorts dont be afraid to go off thats how we coudl potentially get a outlier video\". No Short has passed 1,255 views; the 12-second Oct/Nov Shorts were watched 91-105% of the way, the 31-second explained Shorts 71%.",
+   "measure": "median day-3 (and day-1) views of each lab style against the same day's first post (00 UTC), per style and pooled",
+   "status": "running",
+   "started": "2026-12-18",
+   "end": "2026-12-31",
+   "approved": "2026-12-17: owner, in his Claude Duet chat: take some risks and play around with the styles",
+   "during": {
+    "styles": {
+     "one_punch": {
+      "airings": 0,
+      "top_views": 0,
+      "day1": {
+       "shorts": 0,
+       "lab_median": null,
+       "control_median": null,
+       "ratio": null
+      },
+      "day3": {
+       "shorts": 0,
+       "lab_median": null,
+       "control_median": null,
+       "ratio": null
+      }
+     },
+     "words_on_black": {
+      "airings": 0,
+      "top_views": 0,
+      "day1": {
+       "shorts": 0,
+       "lab_median": null,
+       "control_median": null,
+       "ratio": null
+      },
+      "day3": {
+       "shorts": 0,
+       "lab_median": null,
+       "control_median": null,
+       "ratio": null
+      }
+     },
+     "fast_cut": {
+      "airings": 0,
+      "top_views": 0,
+      "day1": {
+       "shorts": 0,
+       "lab_median": null,
+       "control_median": null,
+       "ratio": null
+      },
+      "day3": {
+       "shorts": 0,
+       "lab_median": null,
+       "control_median": null,
+       "ratio": null
+      }
+     },
+     "new_voice": {
+      "airings": 0,
+      "top_views": 0,
+      "day1": {
+       "shorts": 0,
+       "lab_median": null,
+       "control_median": null,
+       "ratio": null
+      },
+      "day3": {
+       "shorts": 0,
+       "lab_median": null,
+       "control_median": null,
+       "ratio": null
+      }
+     },
+     "contrast": {
+      "airings": 0,
+      "top_views": 0,
+      "day1": {
+       "shorts": 0,
+       "lab_median": null,
+       "control_median": null,
+       "ratio": null
+      },
+      "day3": {
+       "shorts": 0,
+       "lab_median": null,
+       "control_median": null,
+       "ratio": null
+      }
+     }
+    },
+    "escalated": [],
+    "next": "one_punch",
+    "all": {
+     "airings": 0,
+     "top_views": 0,
+     "day1": {
+      "shorts": 0,
+      "lab_median": null,
+      "control_median": null,
+      "ratio": null
+     },
+     "day3": {
+      "shorts": 0,
+      "lab_median": null,
+      "control_median": null,
+      "ratio": null
+     }
+    },
+    "age": 3,
+    "ends": "2026-12-31"
+   },
+   "ratio": null,
+   "escalated": []
   }
  ],
  "next": [],
@@ -897,14 +1015,14 @@
    "start": "2027-01-01",
    "deadline": "2027-12-31",
    "started": false,
-   "daysLeft": 380,
+   "daysLeft": 379,
    "targets": [
     {
      "metric": "views",
      "target": 1000000,
      "have": 0,
      "pct": 0.0,
-     "pace": 376.8,
+     "pace": 364.1,
      "needed": 2739.7,
      "status": "starts",
      "onPace": false,
@@ -913,8 +1031,8 @@
     {
      "metric": "subscribers",
      "target": 1000,
-     "have": 332,
-     "pct": 33.2,
+     "have": 333,
+     "pct": 33.3,
      "pace": 1.7,
      "needed": 1.8,
      "status": "behind",
@@ -930,7 +1048,7 @@
        "target": 100000,
        "have": 0,
        "pct": 0.0,
-       "pace": 376.8,
+       "pace": 364.1,
        "needed": 1111.1,
        "status": "starts",
        "onPace": false,
@@ -939,8 +1057,8 @@
       {
        "metric": "subscribers",
        "target": 450,
-       "have": 332,
-       "pct": 73.78,
+       "have": 333,
+       "pct": 74.0,
        "pace": 1.7,
        "needed": 1.1,
        "status": "on track",
@@ -958,7 +1076,7 @@
        "target": 300000,
        "have": 0,
        "pct": 0.0,
-       "pace": 376.8,
+       "pace": 364.1,
        "needed": 1657.5,
        "status": "starts",
        "onPace": false,
@@ -967,8 +1085,8 @@
       {
        "metric": "subscribers",
        "target": 600,
-       "have": 332,
-       "pct": 55.33,
+       "have": 333,
+       "pct": 55.5,
        "pace": 1.7,
        "needed": 1.4,
        "status": "on track",
@@ -986,7 +1104,7 @@
        "target": 600000,
        "have": 0,
        "pct": 0.0,
-       "pace": 376.8,
+       "pace": 364.1,
        "needed": 2197.8,
        "status": "starts",
        "onPace": false,
@@ -995,8 +1113,8 @@
       {
        "metric": "subscribers",
        "target": 800,
-       "have": 332,
-       "pct": 41.5,
+       "have": 333,
+       "pct": 41.62,
        "pace": 1.7,
        "needed": 1.6,
        "status": "on track",
@@ -1014,7 +1132,7 @@
        "target": 1000000,
        "have": 0,
        "pct": 0.0,
-       "pace": 376.8,
+       "pace": 364.1,
        "needed": 2739.7,
        "status": "starts",
        "onPace": false,
@@ -1023,8 +1141,8 @@
       {
        "metric": "subscribers",
        "target": 1000,
-       "have": 332,
-       "pct": 33.2,
+       "have": 333,
+       "pct": 33.3,
        "pace": 1.7,
        "needed": 1.8,
        "status": "behind",
@@ -1043,7 +1161,7 @@
       "target": 100000,
       "have": 0,
       "pct": 0.0,
-      "pace": 376.8,
+      "pace": 364.1,
       "needed": 1111.1,
       "status": "starts",
       "onPace": false,
@@ -1052,8 +1170,8 @@
      {
       "metric": "subscribers",
       "target": 450,
-      "have": 332,
-      "pct": 73.78,
+      "have": 333,
+      "pct": 74.0,
       "pace": 1.7,
       "needed": 1.1,
       "status": "on track",
@@ -1066,5 +1184,5 @@
    "onTrack": false
   }
  },
- "note": "287 views a day (-56% on last week) · 1.4 new subscribers a day · goal: behind · testing: Do pain-first hooks get more views than the current hooks? (+2 more)"
+ "note": "249 views a day (-61% on last week) · 1.1 new subscribers a day · goal: behind · testing: Do pain-first hooks get more views than the current hooks? (+3 more)"
 }
