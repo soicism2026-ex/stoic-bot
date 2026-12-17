@@ -45,6 +45,10 @@ on:
         description: Also put this render in the HQ as the next Short (scheduled runs always do)
         type: boolean
         default: false
+      style:
+        description: 'Rehearse this style-lab style (one_punch, words_on_black, fast_cut, new_voice or contrast) on the next edit, whatever the slot or the date switch. A real DRY_RUN (REEL_LAB_STYLE): nothing is uploaded or logged, and the up-next release and the HQ are untouched unless up_next is also true.'
+        required: false
+        default: ''
       third_id:
         description: 'Rehearse this third-slot entry (an id in data/third_slot.json, a list or a one-minute story), whatever the slot or the date switch. A real DRY_RUN: nothing is uploaded or logged, and the up-next release and the HQ are untouched unless up_next is also true.'
         required: false
@@ -105,6 +109,11 @@ jobs:
         # The third Short's formats decide which entry is "next" (src/third_slot.py next_id):
         # the same value as the render step below and daily-short.yml.
         REEL_THIRD_FORMAT_FROM: "2026-12-17"
+        # The STYLE LAB (owner 2026-12-17, decisions.md; src/style_lab.py): the day's SECOND Short (04 UTC)
+        # airs a bold style from this air day to the last. Same values in daily-short.yml and in both
+        # places edit-preview.yml carries them (the "already rehearsed?" step and the render step).
+        REEL_STYLE_LAB_FROM: "2026-12-18"
+        REEL_STYLE_LAB_UNTIL: "2026-12-31"
       run: |
         if [ "${{ github.event_name }}" = workflow_dispatch ]; then
           echo "go=1" >> "$GITHUB_OUTPUT"; echo "go: asked by hand"
@@ -253,11 +262,19 @@ jobs:
         # change 1; src/third_slot.py). "" = off; the chief sets the air day once a real rehearsal
         # is checked. Same value in daily-short.yml and in the "already rehearsed?" step above.
         REEL_THIRD_FORMAT_FROM: "2026-12-17"
+        # The STYLE LAB (owner 2026-12-17, decisions.md; src/style_lab.py): the day's SECOND Short (04 UTC)
+        # airs a bold style from this air day to the last. Same values in daily-short.yml and in both
+        # places edit-preview.yml carries them (the "already rehearsed?" step and the render step).
+        REEL_STYLE_LAB_FROM: "2026-12-18"
+        REEL_STYLE_LAB_UNTIL: "2026-12-31"
         # The `third_id` dispatch input: that entry is rehearsed whatever the slot (REEL_THIRD_FORMAT=1 is
         # the explicit switch, src/edit_type.third_format_wanted; REEL_THIRD_ID forces the entry, DRY_RUN only).
         # Empty on every other trigger, so scheduled rehearsals follow the date switch as before.
         REEL_THIRD_FORMAT: ${{ inputs.third_id != '' && '1' || '' }}
         REEL_THIRD_ID: ${{ inputs.third_id }}
+        # The `style` dispatch input: that style-lab style is rendered whatever the slot (DRY_RUN only,
+        # scripts/daily_post.py _pick_lab). Empty on every other trigger.
+        REEL_LAB_STYLE: ${{ inputs.style }}
         REEL_STILL_CACHE: data/still_cache
         HF_KEY: ${{ secrets.HF_KEY }}
         REEL_EDIT_MUSIC: ${{ inputs.music }}
@@ -277,9 +294,11 @@ jobs:
           exit 1
         fi
         spoke=$(cat data/preview/voice.txt 2>/dev/null || echo none)
-        echo "voice that spoke: $spoke"
-        if [ "$spoke" != Brian ]; then
-          echo "::error::ElevenLabs did not speak (got $spoke). The render log above has the ElevenLabs error."
+        # Brian, or the style lab's narrator when the rehearsal is a new_voice Short (daily_post.py writes who should speak)
+        want=$(cat data/preview/voice_expected.txt 2>/dev/null || echo Brian)
+        echo "voice that spoke: $spoke (expected $want)"
+        if [ "$spoke" != "$want" ]; then
+          echo "::error::ElevenLabs did not speak as $want (got $spoke). The render log above has the ElevenLabs error."
           exit 1
         fi
     - name: Put it in the HQ as the next Short

@@ -42,7 +42,7 @@ def test_publish_replaces_both_files_in_the_release(tmp_path, monkeypatch):
     assert {Path(a).name for a in up if a.startswith("/")} == {"up-next.mp4", "up-next.json"}
     written = json.loads((tmp_path / "up-next" / "up-next.json").read_text())
     assert written["renderedAt"].endswith("Z") and written["airDay"] == "2026-10-24"
-    assert set(written["plan"]) == {"music", "impact", "whoosh", "topical"}     # what `need` compares
+    assert set(written["plan"]) == {"music", "impact", "whoosh", "topical", "style"}     # what `need` compares
 
 
 def test_fetch_reports_failure_without_raising(tmp_path, monkeypatch):

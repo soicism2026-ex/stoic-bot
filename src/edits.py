@@ -56,9 +56,20 @@ def _already_aired(q: dict, aired: list[str]) -> bool:
     return bool(key) and any(key in a for a in aired)
 
 
+def _is_edit_row(r: dict) -> bool:
+    """An edit that aired: "edit:<id>", or a style-lab Short "style:<name>:<id>" (it airs
+    a shelf quote like any edit, src/style_lab.py)."""
+    e = r.get("experiment") or ""
+    return e.startswith("edit:") or e.startswith("style:")
+
+
+def _edit_id_of(r: dict) -> str:
+    e = r.get("experiment") or ""
+    return e.rsplit(":", 1)[-1] if e.startswith("style:") else e.removeprefix("edit:")
+
+
 def _used(post_rows: list[dict]) -> set:
-    return {(r.get("experiment") or "").removeprefix("edit:")
-            for r in post_rows if (r.get("experiment") or "").startswith("edit:")}
+    return {_edit_id_of(r) for r in post_rows if _is_edit_row(r)}
 
 
 def record_block(edit_id: str, date: str, reason: str) -> None:
@@ -103,7 +114,7 @@ TOPICAL_MAX_AGE_H = 20
 
 
 def edit_post_count(post_rows: list[dict]) -> int:
-    return sum(1 for r in post_rows if (r.get("experiment") or "").startswith("edit:"))
+    return sum(1 for r in post_rows if _is_edit_row(r))
 
 
 def topical_off() -> bool:
@@ -187,7 +198,7 @@ def rotation_pick(post_rows: list[dict]) -> dict | None:
     test. Deterministic: ties break by author name, then bank order.
     """
     used = _used(post_rows)
-    edit_rows = [r for r in post_rows if (r.get("experiment") or "").startswith("edit:")]
+    edit_rows = [r for r in post_rows if _is_edit_row(r)]
     last_theme = edit_rows[-1].get("theme") if edit_rows else None
     own = personal_fresh(post_rows)
     if own:

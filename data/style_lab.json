@@ -1,0 +1,61 @@
+{
+ "_about": "Style lab (src/style_lab.py, decisions 2026-12-17). `contrast`: hand-written contrast hooks for the edits the lab slot airs, each true to its quote and never shaming (doctrine 5: name the behaviour, never mock the man); `gold` is the hook's gold word. An edit without an entry airs its lab slot as one_punch.",
+ "contrast": {
+  "spit_it_out": {
+   "hook": "Applause builds a brand. Secret effort builds discipline.",
+   "gold": "discipline"
+  },
+  "train_minds": {
+   "hook": "Hours on the body. Minutes on the mind.",
+   "gold": "mind"
+  },
+  "change_your_mind_freely": {
+   "hook": "Digging in feels strong. Changing course is free.",
+   "gold": "free"
+  },
+  "bear_the_thirst": {
+   "hook": "Comfort asks for relief. Discipline bears it well.",
+   "gold": "bears it well"
+  },
+  "choose_friends_slowly": {
+   "hook": "Slow to choose. Whole when chosen.",
+   "gold": "Whole"
+  },
+  "judges_you_fear": {
+   "hook": "You fear their verdict. They fear theirs.",
+   "gold": "fear"
+  },
+  "sober_or_pleasant": {
+   "hook": "The old crowd's approval, or your sobriety. Choose.",
+   "gold": "sobriety"
+  },
+  "your_own_stumbling_block": {
+   "hook": "Not the world. Your greatest difficulty is you.",
+   "gold": "you"
+  },
+  "ants_and_bees": {
+   "hook": "Ants don't wait to feel ready. Neither should you.",
+   "gold": "ready"
+  },
+  "habit_of_not_attending": {
+   "hook": "Distraction is a habit. So is focus.",
+   "gold": "focus"
+  },
+  "ask_for_the_work": {
+   "hook": "Not shrinking from work is good. Asking for it is better.",
+   "gold": "Asking"
+  },
+  "reported_not_injured": {
+   "hook": "A rumour says what happened. Only you decide if it hurt.",
+   "gold": "hurt"
+  },
+  "uneasy_to_prove": {
+   "hook": "Proving yourself exhausts. Being yourself rests.",
+   "gold": "rests"
+  },
+  "slave_to_body": {
+   "hook": "Cravings give orders. Freedom waits.",
+   "gold": "waits"
+  }
+ }
+}

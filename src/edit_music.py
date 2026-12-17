@@ -81,6 +81,13 @@ def pick(post_rows: list[dict], seed: str = "") -> dict | None:
     track approved mid-cycle simply joins the tracks still to play. `seed`
     (the date) makes a retried run on the same day pick the same track.
     """
+    force = os.environ.get("REEL_LAB_MUSIC", "").strip()
+    if force:
+        # The style lab's fast cut (src/style_lab.py): one named track, but only an APPROVED one.
+        t = next((x for x in approved() if x["id"] == force), None)
+        if t:
+            return t
+        print(f"[edit_music] lab track {force} is not approved or not here: the shuffle", file=sys.stderr)
     forced = os.environ.get("REEL_EDIT_MUSIC", "").strip()
     if forced and _dry_run():
         t = next((x for x in load() if x["id"] == forced and _exists(x)), None)

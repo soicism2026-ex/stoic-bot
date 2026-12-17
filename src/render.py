@@ -827,6 +827,10 @@ def _third_plan(word_timings: list, hook: str, video_end: float) -> dict | None:
             print("  subscribe outro: words not found in narration - none")
     import edit_type
     stop = (edit_type.outro_start(outro["times"]) - 0.05) if outro else video_end
+    if LOOP_BACK and not outro and video_end > 3.0:
+        # The style lab's one-punch loop (src/style_lab.py): the quote clears a beat before the
+        # last frame, so the end is the hook's picture and the video cuts cleanly back into it.
+        stop = video_end - LOOP_BACK_CLEAR
     items, shown = [], {}
     for k, (it, times, first, last) in enumerate(found):
         nxt = found[k + 1][2] - 0.05 if k + 1 < len(found) else stop
@@ -947,6 +951,8 @@ SUBSCRIBE_TEXT = os.environ.get("REEL_SUBSCRIBE_TEXT", "").strip()
 # order of what is on screen as JSON, e.g. a list's [{"t": "q", "lead": "One.",
 # "n": "1", "quote", "author", "source"}, {"t": "c", "text": <its line>, "n": "1"}].
 THIRD_PLAN = os.environ.get("REEL_THIRD_PLAN", "").strip()
+LOOP_BACK = os.environ.get("REEL_LOOP_BACK", "").strip() == "1"
+LOOP_BACK_CLEAR = 0.45
 WATERMARK = os.environ.get("REEL_WATERMARK")
 # The thumbnail is made after the render, once daily_post has put the style
 # pack's env back; v2 matches the video's black-and-white look from here.

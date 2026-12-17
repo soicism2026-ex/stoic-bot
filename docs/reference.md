@@ -209,6 +209,7 @@ Hook (unchanged) -> Brian reads the quote (unchanged) -> a ~0.4 s beat -> Brian 
 - **Shots** (`daily_post._paint_edit`, `painter._slot_request`): no shot holds past ~5 s. The written shots are revisited in order (never the hook shot) with `REEL_PAINT_REUSE<i>=<j>`: the same painting, its own move, no extra paintings.
 - **Voice reuse** (`tts.voice_cache_*`, for EVERY Short): a rehearsal saves its narration (mp3, word timings, segments) in `<REEL_STILL_CACHE>/voice/<sha1 of voice + model + exact text + silences>.*` (only when ElevenLabs itself spoke); the live post looks there first and spends no characters; a miss synthesizes as before. A bad listen-check read is voiced again with `use_cache=False`. Both workflows' `actions/cache` step covers `data/still_cache`; takes older than 21 days are pruned.
 - **Tests**: `tests/test_explain.py`.
+- **Style lab** (owner 2026-12-17; `src/style_lab.py`, `tests/test_style_lab.py`): the day's SECOND Short (04 UTC) from air day `REEL_STYLE_LAB_FROM` 2026-12-18 to `REEL_STYLE_LAB_UNTIL` 2026-12-31 airs one_punch / words_on_black / fast_cut / new_voice (Bill via `tts.VOICE_OVERRIDE`) / contrast in turn on the normal shelf pick, logged `style:<name>:<edit id>`, titled "<payoff> / <philosopher>"; the control (first) and the third slot are untouched; a style at 2x the control's day-3 median (2+ airings) or any lab Short past 5,000 views takes the next 3 lab slots; any failure airs the normal edit. It narrates through the third slot's parts/plan machinery (no explanation, outro or journal); `REEL_LAB_STYLE` (DRY_RUN, `style` input of edit-preview) renders one style; `up_next.plan` fingerprints the style.
 
 ---
 
@@ -239,6 +240,7 @@ Hook (unchanged) -> Brian reads the quote (unchanged) -> a ~0.4 s beat -> Brian 
 | `data/edit_type.json` | The gold words of the v2 type, the ONE place they live: `emphasis.<quote id>` = `{hook, quote}` (hook: one punch word or short phrase; quote: pipe-separated phrases), hand-picked for every quote still to air; `tests/test_edit_type.py` checks each is in its quote or hook. Varro adds an entry with every new quote (docs/scene_writing.md). |
 | `data/sfx.json` | Sound-effect bank: id, role (impact/whoosh), file, label, provenance (model, prompt, settings, date, licence) and the owner's `approved` flag. |
 | `data/edit_music_styles.json` | The 9 style descriptions (one per song the owner named). Sound only: tests fail if a prompt names a song or artist. |
+| `data/style_lab.json` | The style lab's hand-written contrast hooks `{edit id: {hook, gold}}` (true to the quote, never shaming); a quote without one airs its `contrast` slot as one_punch. Cicero judges the lab by `scripts/marketer.py style_lab_styles` (ledger test `style-lab`). |
 | `data/costs.json` | Editable money registry: subscriptions (Claude, ElevenLabs, API estimates), one-time purchases, free services. ASSUMED/ESTIMATE notes flag guessed numbers. Feeds `scripts/cost_report.py`. |
 | `backups/*.json` + `backups/*.mp4` | Evergreen backup bank (3 videos) used when QA fails |
 | `QA_LOG.md` | Per-run QA issue log |

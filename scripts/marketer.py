@@ -353,6 +353,40 @@ def third_slot_formats(posts: list[dict], views: Views, since: dt.date, until: d
     return out
 
 
+def style_lab_styles(posts: list[dict], views: Views, since: dt.date, until: dt.date,
+                     ages: tuple = (1, 3)) -> dict:
+    """The style lab (src/style_lab.py, decisions 2026-12-17): the 04 UTC Shorts that aired in
+    [since, until) in a lab style (posts.csv experiment "style:<name>:<edit id>"), per style,
+    against the SAME day's first post: median day-1 and day-3 views on each side, the ratio
+    and N. `all` pools the five styles. `escalated` = the styles that qualify now for the
+    next three lab slots (day-3 median 2x the controls over at least 2 airings, or any lab
+    Short past 5,000 views); `next` = the style the next lab slot airs."""
+    sys.path.insert(0, str(ROOT / "src"))
+    import style_lab
+    rows = [r for r in posts if not r.get("date") or _day(r["date"]) < until]
+    got = style_lab.style_numbers(rows, views)
+    out: dict = {"styles": {}, "escalated": style_lab.escalated(rows, views),
+                 "next": style_lab.choose(rows, views)}
+    pooled = {a: {"lab": [], "control": []} for a in ages}
+    for name, d in got.items():
+        entry = {"airings": d["airings"], "top_views": d["top_views"]}
+        for a in ages:
+            arm = d.get(f"day{a}") or {}
+            entry[f"day{a}"] = {k: arm.get(k) for k in ("shorts", "lab_median", "control_median", "ratio")}
+            pooled[a]["lab"] += arm.get("lab", [])
+            pooled[a]["control"] += arm.get("control", [])
+        out["styles"][name] = entry
+    out["all"] = {"airings": sum(d["airings"] for d in got.values()),
+                  "top_views": max([d["top_views"] for d in got.values()] or [0])}
+    for a in ages:
+        lab, ctl = pooled[a]["lab"], pooled[a]["control"]
+        out["all"][f"day{a}"] = {
+            "shorts": len(lab), "lab_median": int(st.median(lab)) if lab else None,
+            "control_median": int(st.median(ctl)) if ctl else None,
+            "ratio": round(st.median(lab) / st.median(ctl), 2) if lab and ctl and st.median(ctl) else None}
+    return out
+
+
 # ---------------------------------------------------------------- the tests
 
 def load_tests() -> dict:
@@ -432,7 +466,9 @@ def judge(test: dict, posts: list[dict], views: Views, today: dt.date,
     `hookset_same_day` (the Shorts that aired with a shelf hook of a `hookSet`,
     against the other Shorts of the same days, median views at 1 and 3 days)
     and `third_slot_formats` (the third-slot lists and stories against the
-    third posts of the 14 days before, median views at 1 and 3 days).
+    third posts of the 14 days before, median views at 1 and 3 days) and
+    `style_lab` (each style-lab Short of the 04 UTC slot against the same day's
+    first post, median views at 1 and 3 days, with the escalation flag).
 
     The judged number is `ratio` in every kind (during over before, or the
     hookSet over the same days' others; the verdict reads it against WIN and
@@ -520,6 +556,23 @@ def judge(test: dict, posts: list[dict], views: Views, today: dt.date,
         enough = (arm.get("third") or {}).get("shorts", 0) >= need and (arm.get("before") or {}).get("shorts", 0) >= need
         if running and today >= end:
             if not enough or out["ratio"] is None:
+                out["verdict"] = "inconclusive"
+            else:
+                out["verdict"] = ("win" if out["ratio"] >= WIN else "loss" if out["ratio"] <= LOSE
+                                  else "no clear change")
+        return out
+    if test.get("kind") == "style_lab":
+        # The 04 UTC Short of each air day from `started` airs a lab style (src/style_lab.py); each
+        # style is judged by its day-3 views against the same day's first post (the control).
+        age = int(test.get("age", 3))
+        got = style_lab_styles(posts, views, start, min(end, today + dt.timedelta(days=1)) if running else end)
+        out["during"] = {**got, "age": age, "ends": (end - dt.timedelta(days=1)).isoformat()}
+        arm = got["all"].get(f"day{age}") or {}
+        out["ratio"] = arm.get("ratio")
+        out["escalated"] = got["escalated"]
+        need = min(MIN_TEST_DAYS, max(1, (end - start).days // 2))
+        if running and today >= end:
+            if arm.get("shorts", 0) < need or out["ratio"] is None:
                 out["verdict"] = "inconclusive"
             else:
                 out["verdict"] = ("win" if out["ratio"] >= WIN else "loss" if out["ratio"] <= LOSE
@@ -676,6 +729,9 @@ def _ratio_of(t: dict) -> str:
     if t.get("kind") == "third_slot_formats":
         age = (t.get("during") or {}).get("age", t.get("age", 3))
         return f"the third-slot lists and stories over the third posts of the 14 days before, at {age} days"
+    if t.get("kind") == "style_lab":
+        age = (t.get("during") or {}).get("age", t.get("age", 3))
+        return f"the lab Shorts (04 UTC) over the same days' first posts, at {age} days"
     return "during over before"
 
 
@@ -759,6 +815,22 @@ def markdown(r: dict) -> str:
                     lines.append(f"  - Split, directional only: " + ", ".join(split))
             if not any(((d.get(f"day{n}") or {}).get("third") or {}).get("median") is not None for n in (1, 3)):
                 lines.append(f"- No third-slot list or story has a view count yet (ends {d.get('ends')}).")
+        elif t.get("kind") == "style_lab":
+            for n in (1, 3):
+                for name, x in [("all styles", d.get("all") or {})] + sorted((d.get("styles") or {}).items()):
+                    arm = x.get(f"day{n}") or {}
+                    if arm.get("lab_median") is None:
+                        continue
+                    lines.append(f"- Day {n}, {name}: lab median {arm['lab_median']:,} views over {arm['shorts']} Shorts, "
+                                 f"the same days' first posts "
+                                 + (f"{arm['control_median']:,}" if arm.get("control_median") is not None else "none yet")
+                                 + (f" ({arm['ratio']}x)" if arm.get("ratio") is not None else ""))
+            airings = ", ".join(f"{k} {v['airings']}" for k, v in sorted((d.get("styles") or {}).items()) if v.get("airings"))
+            lines.append(f"- Aired so far: {airings or 'nothing yet'}; next lab slot: {d.get('next')}")
+            if t.get("escalated"):
+                lines.append(f"- ESCALATED (2x the control, or past 5,000 views): {', '.join(t['escalated'])}: takes the next three lab slots")
+            if not any((((d.get('all') or {}).get(f'day{n}') or {}).get('lab_median')) is not None for n in (1, 3)):
+                lines.append(f"- No lab Short has a view count yet (ends {d.get('ends')}).")
         elif t.get("kind") == "hookset_same_day":
             for n in (1, 3):
                 x = d.get(f"day{n}") or {}

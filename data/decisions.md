@@ -1995,3 +1995,10 @@ Newest wins over the 2026-12-16 "no change to look, voice, music" for the lab sl
 - The 00 UTC Short is the control (unchanged). The 08 UTC lists and true stories keep running to Dec 31.
 - The 04 UTC Short is the lab from air day 2026-12-18 to 2026-12-31: a different bold style each day, each style aired at least twice, judged by day-3 views against the same day's 00 UTC control. A style that beats the control 2x, or any Short past 5,000 views, gets the next three lab slots at once.
 - Limits: no spending beyond current plans and credits (ElevenLabs plan, Cloudflare's free allowance, the music library), every quote verified, doctrine's no-shame rule.
+
+## 2026-12-17: How the style lab is built (implementation of the entry above; chief's brief, built by a helper agent)
+
+- Live from air day 2026-12-18: `REEL_STYLE_LAB_FROM "2026-12-18"` / `REEL_STYLE_LAB_UNTIL "2026-12-31"` in daily-short.yml and in both places edit-preview.yml carries the third-slot switch; the 04 UTC (second) post of each air day airs, in turn, one_punch, words_on_black, fast_cut, new_voice, contrast (so each airs 2-3 times in the 14 days). Experiment in posts.csv: `style:<name>:<edit id>`; the ledger test is `style-lab`. The explicit switch for the design lab is `REEL_LAB_STYLE` (not `REEL_STYLE`: that is the renderer's own pack switch) and the `style` dispatch input of edit-preview (DRY_RUN).
+- The new narrator is ElevenLabs' premade "Bill - Wise, Mature, Balanced" (old, American male, id pqHfZKP75CvOlQylNhV4, on every plan); posts.csv `voice_name` logs "Bill". If anyone else speaks, the day's normal edit airs in Brian.
+- fast_cut airs the approved track `el_bass_felt_dark` (90 BPM, "felt piano motif over pounding low drums", taiko and braams): the most percussive of the approved tracks; the unapproved gospel stomp is more so, but only approved tracks may air.
+- Contrast hooks are behaviour-based, never "weak men" (doctrine 5): data/style_lab.json.

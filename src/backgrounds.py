@@ -490,6 +490,15 @@ def fetch_background(theme: str, out_path: Path, clip_idx: int = 0) -> Path:
     """
     out_path = Path(out_path)
 
+    # WORDS ON BLACK (the style lab, src/style_lab.py): no picture at all, a black frame.
+    if os.environ.get("REEL_BG_BLACK", "").strip() == "1":
+        proc.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i",
+                  "color=c=black:size=1080x1920:rate=1:duration=2", "-c:v", "libx264",
+                  "-preset", "ultrafast", "-crf", "28", "-pix_fmt", "yuv420p", str(out_path)],
+                 check=True, capture_output=True)
+        print(f"[background] SOURCE={_note_source('BLACK')} slot={clip_idx} file={out_path.name}", flush=True)
+        return out_path
+
     # STORYBOARD (highest priority). daily_post pre-generates the approved
     # storyboard's shots and registers them here by slot. A slot whose shot
     # failed is simply absent, and falls through to the normal chain below.

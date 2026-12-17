@@ -85,11 +85,19 @@ _EL_BACKUP_VOICE_ID   = os.environ.get("ELEVENLABS_BACKUP_VOICE_ID", "").strip()
 _EL_BACKUP_VOICE_NAME = os.environ.get("ELEVENLABS_BACKUP_VOICE_NAME", "").strip() or "Owner clone"
 
 
+# The style lab's narrator (src/style_lab.py NEW_VOICE, decisions 2026-12-17): when set to
+# (voice_id, name) it speaks FIRST; the usual voices follow as the fallback, and the caller
+# airs the day's normal edit when anyone but this voice spoke. None = Brian, as always.
+VOICE_OVERRIDE: tuple[str, str] | None = None
+
+
 def _el_voices() -> list[tuple[str, str]]:
     """ElevenLabs voices to try, in order: (voice_id, name logged in posts.csv)."""
     out = [(_EL_VOICE_ID, "Brian" if _EL_VOICE_ID == _EL_BRIAN_VOICE else "ElevenLabs")]
     if _EL_BACKUP_VOICE_ID and _EL_BACKUP_VOICE_ID != _EL_VOICE_ID:
         out.append((_EL_BACKUP_VOICE_ID, _EL_BACKUP_VOICE_NAME))
+    if VOICE_OVERRIDE:
+        out = [tuple(VOICE_OVERRIDE)] + [v for v in out if v[0] != VOICE_OVERRIDE[0]]
     return out
 
 # Pitch/formant depth. <1.0 deepens; 1.0 disables it entirely.
@@ -882,6 +890,8 @@ def voice_cache_key(voice_id: str | None, parts: list, gaps: list, lead: float) 
     """sha1 of the voice, the model and the exact text (and the silences between
     the parts, which are baked into the audio)."""
     voice = (_EL_VOICE_ID if _EL_KEY and _EL_VOICE_ID else voice_id) or ""
+    if VOICE_OVERRIDE and _EL_KEY:
+        voice = VOICE_OVERRIDE[0]            # the style lab's narrator has its own cache entries
     blob = json.dumps({"v": VOICE_CACHE_VERSION, "voice": voice, "model": _EL_MODEL,
                        "parts": [str(x or "").strip() for x in parts],
                        "gaps": [round(float(g), 3) for g in gaps], "lead": round(float(lead), 3)},

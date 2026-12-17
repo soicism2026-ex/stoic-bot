@@ -62,17 +62,30 @@ def _rows() -> list[dict]:
     return list(csv.DictReader(open(p, encoding="utf-8"))) if p.exists() else []
 
 
-def plan(rows: list[dict], air_day: str) -> dict:
+def plan(rows: list[dict], air_day: str, style: str | None = "auto") -> dict:
     """The sounds the live run will pick for the Short airing on `air_day`,
     from the repo alone (no MUSIC_KEY): the music track by its approval flag,
     and the opening impact and whoosh. Stored with each rehearsal, so `need`
     re-renders when they change, e.g. when the owner approves new music
     (2026-10-27: nine tracks joined the shuffle the day after a rehearsal)."""
     sys.path.insert(0, str(ROOT / "src"))
+    import airday  # noqa: PLC0415
     import edit_music  # noqa: PLC0415
     import sfx  # noqa: PLC0415
     music = edit_music.planned(rows, seed=air_day)
-    out = {"music": f"{edit_music.PREFIX}{music}" if music else None}
+    # The style lab (src/style_lab.py, decisions 2026-12-17): the 04 UTC Short airs one of five
+    # styles, fingerprinted like a third-slot entry so a change of style re-rehearses. "auto" =
+    # the style the live run would pick now (REEL_STYLE_LAB_FROM/UNTIL); describe() passes the
+    # style the render actually used. The fast cut airs its own track.
+    import style_lab  # noqa: PLC0415
+    if style == "auto":
+        try:
+            style = style_lab.next_style(rows, air_day, airday.live_cap())
+        except Exception:  # noqa: BLE001  a fingerprint never stops a rehearsal
+            style = None
+    if style in style_lab.STYLES and style_lab.STYLES[style].get("music"):
+        music = style_lab.STYLES[style]["music"]
+    out = {"music": f"{edit_music.PREFIX}{music}" if music else None, "style": style or None}
     for role in sfx.ROLES:
         t = sfx.pick(role, air_day, audition=False)
         out[role] = t["id"] if t else None
@@ -115,7 +128,7 @@ def describe(preview: Path, now: dt.datetime | None = None) -> dict:
     meta["renderedAt"] = (now or dt.datetime.now(dt.timezone.utc)).strftime("%Y-%m-%dT%H:%M:%SZ")
     meta["run"] = os.environ.get("RUN_URL", "")
     if meta.get("airDay"):
-        meta["plan"] = plan(_rows(), meta["airDay"])
+        meta["plan"] = plan(_rows(), meta["airDay"], style=meta.get("style"))
     meta["scenesHash"] = scenes_hash(meta.get("edit"))
     meta["topical"] = meta.get("topical") or None
     return meta

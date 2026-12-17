@@ -44,6 +44,7 @@ import backgrounds                        # noqa: E402
 import stories                            # noqa: E402
 import edits                              # noqa: E402
 import third_slot                         # noqa: E402
+import style_lab                          # noqa: E402
 import epic_music                         # noqa: E402
 import edit_music                         # noqa: E402
 import listen_check                       # noqa: E402
@@ -323,8 +324,42 @@ def _pick_third(post_rows: list, posts_today: int) -> dict | None:
         return None
 
 
+def _pick_lab(post_rows: list, posts_today: int, edit: dict | None, third: dict | None) -> dict | None:
+    """The style lab's pick for this post (src/style_lab.py; owner 2026-12-17): the day's
+    SECOND post, inside REEL_STYLE_LAB_FROM..UNTIL, airs one of five bold styles on the
+    normal shelf pick: {"style", "asked", "edit"} or None (the day's normal edit airs).
+    REEL_LAB_STYLE (DRY_RUN only) renders one named style, whatever the slot: the design
+    lab's way in. Any error is None: a post must never be lost."""
+    if edit is None or third is not None or os.environ.get("REEL_FORMAT", "edit") != "edit":
+        return None
+    try:
+        forced = style_lab.explicit_style() if DRY_RUN else None
+        if forced:
+            asked = forced
+            print(f"  [lab] REEL_LAB_STYLE={forced}: rendering it")
+        else:
+            if DRY_RUN and os.environ.get("REEL_EDIT_ID", "").strip():
+                return None            # the design lab asked for one edit in a look
+            asked = style_lab.pick(post_rows, posts_today)
+            if asked is None:
+                return None
+        style = style_lab.resolve(asked, edit["id"])
+        if style != asked:
+            print(f"  [style-lab] {asked} has no hook for {edit['id']}: it airs as {style}")
+        return {"style": style, "asked": asked, "edit": edit["id"]}
+    except Exception as e:  # noqa: BLE001  a post must never be lost
+        print(f"  [style-lab] could not pick a style ({type(e).__name__}: {str(e)[:160]}): today's normal edit")
+        return None
+
+
+def _fail_over(lab: dict | None) -> None:
+    """The narration failed: switch the lab (or the third slot) off for the re-run, so the
+    day's normal edit airs."""
+    os.environ["REEL_STYLE_LAB" if lab else "REEL_THIRD_FORMAT"] = "0"
+
+
 def _paint_edit(pack: dict, content: dict, fmt: str, broll: list, n_flavors: int,
-                seconds: float = 0.0) -> None:
+                seconds: float = 0.0, lab: dict | None = None) -> None:
     """Turn an edit's style pack into the painted look when it is asked for.
 
     The shot list: the quote's `scenes` (the scene writer's 6-8 shots, in
@@ -338,6 +373,8 @@ def _paint_edit(pack: dict, content: dict, fmt: str, broll: list, n_flavors: int
     picture = os.environ.get("REEL_PICTURE", "").strip().lower()
     if look != "painted" and picture != "painted":
         return
+    if lab and not style_lab.STYLES[lab["style"]]["paint"]:
+        return                        # words on black: no paintings at all (saves Cloudflare neurons)
     pack.update(PAINTED_PICTURE)
     pack["REEL_PAINT_KEY"] = content.get("_edit_id") or ""
     shots = [s for s in (content.get("_scenes") or []) if isinstance(s, str) and s.strip()]
@@ -346,12 +383,22 @@ def _paint_edit(pack: dict, content: dict, fmt: str, broll: list, n_flavors: int
         pack.update(EMOTION_ENV)
         # The face-first shots, when Plutarch wrote them for this quote.
         shots = [s for s in (content.get("_scenes_emotional") or []) if isinstance(s, str) and s.strip()] or shots
+    fast = bool(lab) and lab["style"] == "fast_cut" and content.get("_lab_beats")
+    if fast:
+        # The fast cut: the quote's face-first variants then its scenes, at most 10 paintings,
+        # 8-10 quick slots on the music's beat (a revisit reuses a painting: no new one).
+        shots = style_lab.fast_cut_shots(content) or shots
     if len(shots) >= MIN_SCENES:
-        shots = shots[:MAX_SCENES]
+        shots = shots[:(style_lab.FAST_CUT_MAX_PAINTINGS if fast else MAX_SCENES)]
         fallback = list(broll) or [pack.get("REEL_BG_FLAVOR", "")]
         n_slots = len(shots)
         if (content.get("_explained") or content.get("_third")) and seconds > 0:
             n_slots = max(n_slots, math.ceil(seconds / EXPLAIN_MAX_SHOT_SECONDS))
+        if fast:
+            n_slots = content["_lab_beats"]["slots"]
+        loop_back = bool(lab) and style_lab.STYLES[lab["style"]]["env"].get("REEL_LOOP_BACK") == "1"
+        if loop_back:
+            n_slots += 1               # one more shot: the hook's own picture again, so the end loops into the start
         for i in range(max(n_flavors, n_slots)):
             for k in ("REEL_BG_FLAVOR", "REEL_PAINT_SCENE", "REEL_PAINT_REUSE"):
                 pack.pop(f"{k}{i if i else ''}", None)
@@ -359,6 +406,8 @@ def _paint_edit(pack: dict, content: dict, fmt: str, broll: list, n_flavors: int
         for i in range(n_slots):
             # Past the written shots, revisit them in order (never the hook shot).
             src = i if i < len(shots) else 1 + (i - len(shots)) % (len(shots) - 1)
+            if loop_back and i == n_slots - 1:
+                src = 0                # the last frame is the hook's picture
             pack[f"REEL_PAINT_SCENE{i if i else ''}"] = shots[src].strip()
             pack[f"REEL_BG_FLAVOR{i if i else ''}"] = fallback[src % len(fallback)]
             if src != i:
@@ -406,6 +455,12 @@ def _type_edit(pack: dict, content: dict, fmt: str) -> None:
             if content.get("_subscribe"):
                 pack["REEL_SUBSCRIBE_TEXT"] = tts_mod.SUBSCRIBE_TEXT
                 pack["REEL_TAIL"] = content.get("_subscribe_tail") or SUBSCRIBE_TAIL
+        if content.get("_lab") and content.get("_lab_plan"):
+            # The style lab (src/style_lab.py): the same on-screen plan as the third slot's
+            # (hook, quote, an optional line), with no outro; a contrast hook's own gold word.
+            pack["REEL_THIRD_PLAN"] = json.dumps(content["_lab_plan"], ensure_ascii=False)
+            if "_lab_hook_gold" in content:
+                pack["REEL_HOOK_EMPHASIS"] = content["_lab_hook_gold"]
         top = content.get("_topical")
         if top and top.get("punch"):
             # Fama's hook has its own highlighted word; the quote's gold words stay.
@@ -926,6 +981,7 @@ def main():
     if forced and DRY_RUN and os.environ.get("REEL_FORMAT", "edit") == "edit":
         edit = next((q for q in edits.load() if q["id"] == forced), None) or edit
         print(f"  [lab] REEL_EDIT_ID={forced}: rendering {edit['id'] if edit else 'nothing'}")
+    lab = _pick_lab(post_rows, posts_today, edit, third)
     story = None if (edit or third) else stories.pick(post_rows)
     if third is not None:
         content = third_slot.as_content(third)
@@ -936,6 +992,13 @@ def main():
     elif edit is not None:
         content = edits.as_content(edit)
         print(f"  EDIT: {edit['id']}  ({edits.remaining(post_rows) - 1} left in the bank)")
+        if lab is not None:
+            lab["style"] = style_lab.apply(content, lab["style"])
+            lab_nar = style_lab.narration(lab["style"], content)
+            content["_lab_plan"] = lab_nar["plan"]
+            if lab["style"] == "fast_cut":
+                content["_lab_beats"] = {}      # filled once the voice exists (the beat grid needs its length)
+            print(f"  STYLE LAB: {lab['style']} on {edit['id']}  ({style_lab.STYLES[lab['style']]['label']})")
     elif story is not None:
         content = stories.as_content(story)
         print(f"  STORY: {story['id']}  "
@@ -960,7 +1023,10 @@ def main():
     print(f"  quote: {content['quote'][:60]}...")
 
     voice = pick_voice(post_rows)
-    print(f"  voice: {voice['name']} ({voice['id']})")
+    # The style lab's new narrator (src/tts.py VOICE_OVERRIDE); every other post speaks as Brian.
+    lab_voice = style_lab.STYLES[lab["style"]].get("voice") if lab else None
+    tts_mod.VOICE_OVERRIDE = (lab_voice["id"], lab_voice["name"]) if lab_voice else None
+    print(f"  voice: {voice['name']} ({voice['id']})" + (f"  [style lab: {lab_voice['name']}]" if lab_voice else ""))
     music_track = music_mod.pick_music(post_rows)
     music_path = music_mod.fetch_music(music_track, ROOT / "data" / f"{today}_music.mp3")
     if music_path:
@@ -1004,7 +1070,7 @@ def main():
     # spoken and highlights word by word (render.py, REEL_QUOTE_SPOKEN), and
     # then hands over to the lesson's captions. One text, and it is the one
     # being heard.
-    spoken_quote = (not is_question) and bool(content.get("quote", "").strip()) and third is None
+    spoken_quote = (not is_question) and bool(content.get("quote", "").strip()) and third is None and lab is None
     if spoken_quote:
         act3 = f"{content['quote'].strip()} {act3}"
     # THE EXPLAINED FORMAT (owner 2026-11-29, behind REEL_EXPLAIN / REEL_EXPLAIN_FROM,
@@ -1043,6 +1109,8 @@ def main():
     if third is not None:
         # The journal stays in the description and the pinned comment (the shorter ending).
         content["pinned_comment"] = feedback_ask.pinned() or journal_cta.pinned_for(journal_cta.CLOSING_LINE)
+    elif lab is not None:
+        pass        # hook, quote, nothing: no explanation, no spoken pitch, no journal card, no ask
     elif explain_text:
         apply_explained_journal(content, pitch_text, ask_text, spoken=pitch_spoken)
         print(f"  [explain] explained format: {len(explain_text.split())}-word explanation, "
@@ -1053,21 +1121,26 @@ def main():
 
     # Voiceover once; reused across render attempts
     audio_path = ROOT / "data" / f"{today}_voice.mp3"
+    nar = third_nar if third is not None else (lab_nar if lab is not None else None)
+
     def _voice_it(fresh: bool = False):
         # A rehearsal's narration is reused when this Short airs (src/tts.py,
         # the still cache); `fresh` voices it again (a bad listen-check read).
         explained["outro"] = False
         explained["narration_only"] = None
-        if third is not None:
+        if nar is not None:
             try:
                 p, t, first_end, _seg = tts_mod.synthesize_parts(
-                    third_nar["parts"], third_nar["gaps"], audio_path, voice_id=voice["id"],
+                    nar["parts"], nar["gaps"], audio_path, voice_id=voice["id"],
                     lead_silence=lead, use_cache=not fresh)
-                if edit_type.subscribe_wanted():
+                if lab_voice and tts_mod.LAST_VOICE_NAME != lab_voice["name"]:
+                    raise RuntimeError(f"{tts_mod.LAST_VOICE_NAME} spoke, not the lab's {lab_voice['name']}")
+                if third is not None and edit_type.subscribe_wanted():
                     t, _seg, explained["outro"], explained["narration_only"] = _with_outro(p, t, _seg, voice["id"])
                 return p, t, first_end
             except Exception as e:  # noqa: BLE001  the day's normal edit beats a failed post
-                print(f"  [third] narration failed ({type(e).__name__}: {str(e)[:160]}): today's normal edit")
+                print(f"  [{'style-lab' if lab is not None else 'third'}] narration failed "
+                      f"({type(e).__name__}: {str(e)[:160]}): today's normal edit")
                 raise _ThirdFailed() from e
         if explained["on"]:
             try:
@@ -1108,7 +1181,7 @@ def main():
     try:
         audio_path, word_timings, quote_appear = _voice_it()
     except _ThirdFailed:
-        os.environ["REEL_THIRD_FORMAT"] = "0"
+        _fail_over(lab)
         return main()
     _note_subscribe()
     print(f"  voiceover -> {audio_path.name} ({len(word_timings)} word timings, "
@@ -1123,8 +1196,8 @@ def main():
     # runs. The same words missed twice is the listener's blind spot (an odd
     # name), not the voice's, so it airs. Any failure to listen fails open.
     def _script():
-        if third is not None:
-            return listen_target(audio_path, third_nar["spoken"], explained["outro"], explained.get("narration_only"))
+        if nar is not None:
+            return listen_target(audio_path, nar["spoken"], explained["outro"], explained.get("narration_only"))
         if explained["on"]:
             spoken = spoken_script(act1, act3, explain_text, ask_text, pitch_text if pitch_spoken else "")
             return listen_target(audio_path, spoken, explained["outro"], explained.get("narration_only"))
@@ -1137,7 +1210,7 @@ def main():
         try:
             audio_path, word_timings, quote_appear = _voice_it(fresh=True)
         except _ThirdFailed:
-            os.environ["REEL_THIRD_FORMAT"] = "0"
+            _fail_over(lab)
             return main()
         _note_subscribe()
         heard_path, script = _script()
@@ -1183,6 +1256,8 @@ def main():
         title = f'"{hook_clean}" | {phrase[0].upper()}{phrase[1:]} — {content["author"]}'
     if third is not None:
         title = third["title"].strip()           # the entry's own (shelf-checked: at most 90 characters)
+    elif lab is not None:
+        title = style_lab.title(content)         # the winners' style: the payoff, then the philosopher
     if len(title) > 90:
         title = title[:90].rsplit(" ", 1)[0].rstrip(" —|")
 
@@ -1248,7 +1323,11 @@ def main():
         exp_name = f"edit:{content['_edit_id']}"
     if third is not None:
         exp_name = third_slot.experiment(third)      # "list:<id>" / "story3:<id>", for the analytics
+    if lab is not None:
+        exp_name = style_lab.experiment(lab["style"], content["_edit_id"])     # "style:<name>:<edit id>"
     posted = third_slot.log_fields(third) if third is not None else {}
+    if lab is not None:
+        posted = style_lab.log_fields(lab["style"], content["_edit_id"])
     print(f"  experiment: {exp_name}")
 
     # ---- Style packs: each format gets its own full presentation ----------
@@ -1397,8 +1476,18 @@ def main():
     # library (assets/guide/) can serve them instead of stock search — same
     # character every day instead of a different bust. Harmless when empty.
     pack["REEL_GUIDE_SLOTS"] = "" if no_guide else f"0,{len(flavors) - 1}"
-    _paint_edit(pack, content, fmt, broll, len(flavors), seconds=spoken_seconds + 1.5)
+    if lab is not None and lab["style"] == "fast_cut":
+        content["_lab_beats"] = style_lab.beat_plan(tts_mod._audio_duration(audio_path))
+    _paint_edit(pack, content, fmt, broll, len(flavors), seconds=spoken_seconds + 1.5, lab=lab)
     _type_edit(pack, content, fmt)
+    if lab is not None:
+        pack.update(style_lab.env(lab["style"]))
+        if content.get("_lab_beats"):
+            pack["REEL_BG_SECONDS"] = ",".join(f"{x:.3f}" for x in content["_lab_beats"]["seconds"][:int(pack["REEL_BG_CLIPS"])])
+            pack["REEL_TAIL"] = f"{content['_lab_beats']['tail']:.3f}"
+            if int(pack["REEL_BG_CLIPS"]) != len(content["_lab_beats"]["seconds"]):
+                pack.pop("REEL_BG_SECONDS")       # a count that does not match is ignored by the renderer anyway
+        print(f"  [style-lab] {lab['style']}: tail {pack.get('REEL_TAIL')} s, {pack.get('REEL_BG_CLIPS')} shots")
 
     # ---- STORYBOARD: generated shots for stories with an approved board ------
     # Owner, 2026-09-24, on the first rendered storyboard: "the story board
@@ -1447,6 +1536,8 @@ def main():
         # OWNED ORIGINALS FIRST (src/edit_music.py): tracks generated in the
         # style the owner asked for, shuffled, only once he has approved them.
         got = None
+        # The style lab's fast cut airs one named APPROVED track (src/edit_music.py REEL_LAB_MUSIC).
+        os.environ["REEL_LAB_MUSIC"] = style_lab.STYLES[lab["style"]].get("music", "") if lab else ""
         em = edit_music.pick(post_rows, seed=str(today))
         if em:
             got = edit_music.fetch(em, ROOT / "data" / f"{today}_editmusic.mp3", dur)
@@ -1621,6 +1712,8 @@ def main():
             # (edit-preview fails a brian run when this isn't "Brian").
             spoke = tts_mod.LAST_VOICE_NAME or voice["name"]
             (out / "voice.txt").write_text(spoke + "\n", encoding="utf-8")
+            # Who should have spoken (edit-preview's check): Brian, or the style lab's narrator.
+            (out / "voice_expected.txt").write_text((lab_voice["name"] if lab_voice else "Brian") + "\n", encoding="utf-8")
             # What was rendered, for the HQ's "Up next" (edit-preview's
             # rehearsal of the next post publishes it with the video).
             (out / "meta.json").write_text(json.dumps({
@@ -1630,6 +1723,7 @@ def main():
                 "author": content.get("author", ""),
                 "citation": _citation(content),
                 "format": posted.get("content_format", "edit"),
+                "style": lab["style"] if lab else None,
                 "airDay": today, "voice": spoke, "title": title,
                 "music": music_track.get("name", "") if isinstance(music_track, dict) else "",
                 # Each painted shot and what the inspector did with it, for
