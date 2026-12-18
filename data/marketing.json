@@ -8,13 +8,13 @@
   "countries": [
    {
     "key": "US",
-    "views": 3869,
-    "share": 0.751
+    "views": 3918,
+    "share": 0.754
    },
    {
     "key": "IN",
     "views": 1064,
-    "share": 0.207
+    "share": 0.205
    },
    {
     "key": "CA",
@@ -24,7 +24,7 @@
    {
     "key": "PH",
     "views": 49,
-    "share": 0.01
+    "share": 0.009
    },
    {
     "key": "GB",
@@ -70,12 +70,12 @@
   "sources": [
    {
     "key": "SHORTS",
-    "views": 8988,
+    "views": 9109,
     "share": 0.913
    },
    {
     "key": "YT_SEARCH",
-    "views": 542,
+    "views": 553,
     "share": 0.055
    },
    {
@@ -122,12 +122,12 @@
   "subscribed": [
    {
     "key": "UNSUBSCRIBED",
-    "views": 9484,
+    "views": 9606,
     "share": 0.963
    },
    {
     "key": "SUBSCRIBED",
-    "views": 362,
+    "views": 372,
     "share": 0.037
    }
   ],
@@ -135,17 +135,17 @@
    {
     "key": "stoic lessons on hardship",
     "views": 9,
-    "share": 0.113
+    "share": 0.111
    },
    {
     "key": "stoic discipline shorts",
     "views": 7,
-    "share": 0.087
+    "share": 0.086
    },
    {
     "key": "stoic emotional control",
     "views": 7,
-    "share": 0.087
+    "share": 0.086
    },
    {
     "key": "stay calm under pressure",
@@ -160,10 +160,15 @@
    {
     "key": "get tough",
     "views": 4,
-    "share": 0.05
+    "share": 0.049
    },
    {
     "key": "backrooms music",
+    "views": 3,
+    "share": 0.037
+   },
+   {
+    "key": "how to deal with toxic people",
     "views": 3,
     "share": 0.037
    },
@@ -248,12 +253,7 @@
     "share": 0.025
    },
    {
-    "key": "stoic quotes for a strong mind",
-    "views": 2,
-    "share": 0.025
-   },
-   {
-    "key": "stoicism for self-control",
+    "key": "stoic calm under pressure",
     "views": 2,
     "share": 0.025
    }
@@ -386,43 +386,43 @@
    }
   ]
  },
- "updated": "2026-12-17",
+ "updated": "2026-12-18",
  "source": "scripts/marketer.py (Cicero, free)",
  "funnel": {
-  "asOf": "2026-12-17",
+  "asOf": "2026-12-18",
   "subscribers": 333,
-  "viewsPerDay": 249,
-  "viewsPerDayBefore": 635,
-  "subsPerDay": 1.1,
-  "subsPerDayBefore": 3.7,
-  "subsPer1kViews": 4.6,
+  "viewsPerDay": 197,
+  "viewsPerDayBefore": 602,
+  "subsPerDay": 0.9,
+  "subsPerDayBefore": 4.0,
+  "subsPer1kViews": 4.4,
   "likesPer100Views": 4.9,
-  "viewsChange": -0.61
+  "viewsChange": -0.67
  },
  "hours": [
   {
    "band": "00-03",
-   "posts": 114,
+   "posts": 115,
    "lift": 1.23,
-   "stalled": 18
+   "stalled": 19
   },
   {
    "band": "04-07",
-   "posts": 39,
+   "posts": 40,
    "lift": 1.01,
-   "stalled": 8
+   "stalled": 9
   },
   {
    "band": "08-11",
-   "posts": 96,
-   "lift": 1.15,
+   "posts": 97,
+   "lift": 1.14,
    "stalled": 16
   },
   {
    "band": "12-15",
    "posts": 37,
    "lift": 0.66,
-   "stalled": 9
+   "stalled": 8
   },
   {
    "band": "16-19",
@@ -433,7 +433,7 @@
   {
    "band": "20-23",
    "posts": 58,
-   "lift": 0.83,
+   "lift": 0.87,
    "stalled": 11
   }
  ],
@@ -709,8 +709,8 @@
    "proposed": "2026-11-23",
    "result": "Withdrawn 2026-11-30: the paused-tie-in run did no better than the news-hook run, so a week more of it would not change the answer.",
    "before": {
-    "shorts": 41,
-    "median": 131
+    "shorts": 40,
+    "median": 115
    }
   },
   {
@@ -775,14 +775,14 @@
     ],
     "day1": {
      "set": {
-      "shorts": 3,
-      "median": 148
+      "shorts": 4,
+      "median": 129
      },
      "others": {
-      "shorts": 6,
-      "median": 139
+      "shorts": 7,
+      "median": 131
      },
-     "ratio": 1.06
+     "ratio": 0.98
     },
     "day3": {
      "set": {
@@ -819,13 +819,13 @@
     "per1k": 4.39
    },
    "during": {
-    "days": 11,
+    "days": 12,
     "subs": 18,
-    "views": 3104,
-    "per1k": 5.8,
+    "views": 3118,
+    "per1k": 5.77,
     "ends": "2026-12-21"
    },
-   "ratio": 1.32
+   "ratio": 1.31
   },
   {
    "id": "third-slot-formats",
@@ -841,22 +841,22 @@
    "during": {
     "day1": {
      "third": {
-      "shorts": 0,
-      "median": null
+      "shorts": 1,
+      "median": 3
      },
      "before": {
       "shorts": 13,
       "median": 131
      },
      "lists": {
-      "shorts": 0,
-      "median": null
+      "shorts": 1,
+      "median": 3
      },
      "stories": {
       "shorts": 0,
       "median": null
      },
-     "ratio": null
+     "ratio": 0.02
     },
     "day3": {
      "third": {
@@ -864,8 +864,8 @@
       "median": null
      },
      "before": {
-      "shorts": 11,
-      "median": 162
+      "shorts": 12,
+      "median": 152
      },
      "lists": {
       "shorts": 0,
@@ -881,8 +881,8 @@
     "ends": "2026-12-31"
    },
    "before": {
-    "shorts": 11,
-    "median": 162
+    "shorts": 12,
+    "median": 152
    },
    "ratio": null
   },
@@ -900,7 +900,7 @@
    "during": {
     "styles": {
      "one_punch": {
-      "airings": 0,
+      "airings": 1,
       "top_views": 0,
       "day1": {
        "shorts": 0,
@@ -981,9 +981,9 @@
      }
     },
     "escalated": [],
-    "next": "one_punch",
+    "next": "words_on_black",
     "all": {
-     "airings": 0,
+     "airings": 1,
      "top_views": 0,
      "day1": {
       "shorts": 0,
@@ -1015,14 +1015,14 @@
    "start": "2027-01-01",
    "deadline": "2027-12-31",
    "started": false,
-   "daysLeft": 379,
+   "daysLeft": 378,
    "targets": [
     {
      "metric": "views",
      "target": 1000000,
      "have": 0,
      "pct": 0.0,
-     "pace": 364.1,
+     "pace": 345.9,
      "needed": 2739.7,
      "status": "starts",
      "onPace": false,
@@ -1048,7 +1048,7 @@
        "target": 100000,
        "have": 0,
        "pct": 0.0,
-       "pace": 364.1,
+       "pace": 345.9,
        "needed": 1111.1,
        "status": "starts",
        "onPace": false,
@@ -1076,7 +1076,7 @@
        "target": 300000,
        "have": 0,
        "pct": 0.0,
-       "pace": 364.1,
+       "pace": 345.9,
        "needed": 1657.5,
        "status": "starts",
        "onPace": false,
@@ -1104,7 +1104,7 @@
        "target": 600000,
        "have": 0,
        "pct": 0.0,
-       "pace": 364.1,
+       "pace": 345.9,
        "needed": 2197.8,
        "status": "starts",
        "onPace": false,
@@ -1132,7 +1132,7 @@
        "target": 1000000,
        "have": 0,
        "pct": 0.0,
-       "pace": 364.1,
+       "pace": 345.9,
        "needed": 2739.7,
        "status": "starts",
        "onPace": false,
@@ -1161,7 +1161,7 @@
       "target": 100000,
       "have": 0,
       "pct": 0.0,
-      "pace": 364.1,
+      "pace": 345.9,
       "needed": 1111.1,
       "status": "starts",
       "onPace": false,
@@ -1184,5 +1184,5 @@
    "onTrack": false
   }
  },
- "note": "249 views a day (-61% on last week) · 1.1 new subscribers a day · goal: behind · testing: Do pain-first hooks get more views than the current hooks? (+3 more)"
+ "note": "197 views a day (-67% on last week) · 0.9 new subscribers a day · goal: behind · testing: Do pain-first hooks get more views than the current hooks? (+3 more)"
 }
