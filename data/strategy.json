@@ -1,19 +1,19 @@
 {
- "updated": "2026-12-17",
+ "updated": "2026-12-18",
  "by": "Frontinus (scripts/strategist.py, no paid API)",
  "window_days": 28,
  "settled_edits": 69,
- "median_views_day3": 123,
- "median_retention": 86.7,
+ "median_views_day3": 119,
+ "median_retention": 79.3,
  "theme_rank": {
   "duty": 2,
   "discipline": 2,
   "friendship": 2,
-  "ego": 1,
   "fear": 1,
   "anger": 1,
-  "adversity": 1,
+  "ego": 1,
   "resilience": 1,
+  "adversity": 0,
   "time": 0,
   "desire": 0
  },
@@ -21,10 +21,10 @@
   "theme": [
    {
     "key": "duty",
-    "n": 12,
-    "median_views_day3": 217.5,
-    "lift": 1.76,
-    "median_retention": 65.7,
+    "n": 11,
+    "median_views_day3": 226,
+    "lift": 1.92,
+    "median_retention": 61.4,
     "verdict": "winner"
    },
    {
@@ -39,55 +39,55 @@
     "key": "friendship",
     "n": 4,
     "median_views_day3": 171.0,
-    "lift": 1.37,
-    "median_retention": 81.2,
+    "lift": 1.47,
+    "median_retention": 80.9,
     "verdict": "winner"
-   },
-   {
-    "key": "ego",
-    "n": 4,
-    "median_views_day3": 160.5,
-    "lift": 1.2,
-    "median_retention": 57.3,
-    "verdict": "even"
    },
    {
     "key": "fear",
     "n": 5,
-    "median_views_day3": 149,
-    "lift": 1.09,
+    "median_views_day3": 148,
+    "lift": 1.17,
     "median_retention": 64.2,
     "verdict": "even"
    },
    {
     "key": "anger",
-    "n": 9,
-    "median_views_day3": 145,
-    "lift": 1.08,
-    "median_retention": 86.8,
+    "n": 8,
+    "median_views_day3": 119.5,
+    "lift": 1.15,
+    "median_retention": 86.7,
     "verdict": "even"
    },
    {
-    "key": "adversity",
-    "n": 8,
-    "median_views_day3": 88.0,
-    "lift": 0.87,
-    "median_retention": 224.7,
+    "key": "ego",
+    "n": 7,
+    "median_views_day3": 78,
+    "lift": 0.97,
+    "median_retention": 57.3,
     "verdict": "even"
    },
    {
     "key": "resilience",
     "n": 11,
     "median_views_day3": 70,
-    "lift": 0.86,
+    "lift": 0.92,
     "median_retention": 206.2,
     "verdict": "even"
+   },
+   {
+    "key": "adversity",
+    "n": 7,
+    "median_views_day3": 56,
+    "lift": 0.69,
+    "median_retention": 224.7,
+    "verdict": "loser"
    },
    {
     "key": "time",
     "n": 8,
     "median_views_day3": 40.5,
-    "lift": 0.53,
+    "lift": 0.63,
     "median_retention": 102.8,
     "verdict": "loser"
    },
@@ -95,7 +95,7 @@
     "key": "desire",
     "n": 3,
     "median_views_day3": 52,
-    "lift": 0.36,
+    "lift": 0.39,
     "median_retention": null,
     "verdict": "loser"
    }
@@ -103,17 +103,17 @@
   "author": [
    {
     "key": "Marcus Aurelius",
-    "n": 22,
-    "median_views_day3": 145.0,
-    "lift": 1.21,
+    "n": 21,
+    "median_views_day3": 120,
+    "lift": 1.17,
     "median_retention": 93.0,
     "verdict": "even"
    },
    {
     "key": "Epictetus",
-    "n": 22,
-    "median_views_day3": 130.5,
-    "lift": 1.07,
+    "n": 23,
+    "median_views_day3": 129,
+    "lift": 1.05,
     "median_retention": 72.6,
     "verdict": "even"
    },
@@ -121,7 +121,7 @@
     "key": "Seneca",
     "n": 25,
     "median_views_day3": 74,
-    "lift": 0.79,
+    "lift": 0.85,
     "median_retention": 65.7,
     "verdict": "even"
    }
@@ -131,24 +131,24 @@
     "key": "command",
     "n": 3,
     "median_views_day3": 229,
-    "lift": 1.65,
-    "median_retention": 86.8,
+    "lift": 1.73,
+    "median_retention": 86.5,
     "verdict": "winner"
    },
    {
     "key": "statement",
     "n": 20,
     "median_views_day3": 139.0,
-    "lift": 1.52,
+    "lift": 1.61,
     "median_retention": 79.3,
     "verdict": "winner"
    },
    {
     "key": "question",
     "n": 46,
-    "median_views_day3": 104.5,
-    "lift": 0.9,
-    "median_retention": 86.8,
+    "median_views_day3": 76.0,
+    "lift": 0.88,
+    "median_retention": 79.7,
     "verdict": "even"
    }
   ],
@@ -157,62 +157,54 @@
     "key": "long (7+)",
     "n": 8,
     "median_views_day3": 236.0,
-    "lift": 1.75,
+    "lift": 1.79,
     "median_retention": 79.3,
     "verdict": "winner"
    },
    {
-    "key": "short (<=4 words)",
-    "n": 23,
-    "median_views_day3": 129,
-    "lift": 1.05,
-    "median_retention": 77.6,
+    "key": "medium (5-6)",
+    "n": 39,
+    "median_views_day3": 119,
+    "lift": 1.0,
+    "median_retention": 89.2,
     "verdict": "even"
    },
    {
-    "key": "medium (5-6)",
-    "n": 38,
-    "median_views_day3": 119.5,
-    "lift": 0.98,
-    "median_retention": 89.2,
+    "key": "short (<=4 words)",
+    "n": 22,
+    "median_views_day3": 72.0,
+    "lift": 0.85,
+    "median_retention": 62.7,
     "verdict": "even"
    }
   ],
   "quote_len": [
    {
     "key": "long (25+)",
-    "n": 19,
-    "median_views_day3": 129,
-    "lift": 1.08,
+    "n": 18,
+    "median_views_day3": 122.0,
+    "lift": 1.11,
     "median_retention": 83.0,
-    "verdict": "even"
-   },
-   {
-    "key": "medium (13-24)",
-    "n": 35,
-    "median_views_day3": 123,
-    "lift": 1.06,
-    "median_retention": 89.3,
     "verdict": "even"
    },
    {
     "key": "short (<=12 words)",
     "n": 15,
     "median_views_day3": 123,
-    "lift": 1.0,
+    "lift": 1.11,
     "median_retention": 68.2,
+    "verdict": "even"
+   },
+   {
+    "key": "medium (13-24)",
+    "n": 36,
+    "median_views_day3": 98.5,
+    "lift": 0.94,
+    "median_retention": 82.1,
     "verdict": "even"
    }
   ],
   "music": [
-   {
-    "key": "el_bass_felt_dark",
-    "n": 7,
-    "median_views_day3": 145,
-    "lift": 1.65,
-    "median_retention": 107.0,
-    "verdict": "winner"
-   },
    {
     "key": "el3_upright_tape",
     "n": 6,
@@ -222,34 +214,26 @@
     "verdict": "winner"
    },
    {
-    "key": "el_bass_piano",
+    "key": "el_bass_felt_dark",
     "n": 7,
-    "median_views_day3": 155,
-    "lift": 1.44,
-    "median_retention": 76.3,
+    "median_views_day3": 120,
+    "lift": 1.5,
+    "median_retention": 146.4,
     "verdict": "winner"
    },
    {
-    "key": "el3_choir_braam",
+    "key": "el_bass_piano",
     "n": 6,
-    "median_views_day3": 181.5,
-    "lift": 1.31,
-    "median_retention": 70.8,
+    "median_views_day3": 145.0,
+    "lift": 1.5,
+    "median_retention": 65.7,
     "verdict": "winner"
-   },
-   {
-    "key": "el3_heartbeat",
-    "n": 6,
-    "median_views_day3": 139.5,
-    "lift": 1.07,
-    "median_retention": 68.2,
-    "verdict": "even"
    },
    {
     "key": "el3_minimal_sub",
     "n": 6,
     "median_views_day3": 128.0,
-    "lift": 1.05,
+    "lift": 1.09,
     "median_retention": null,
     "verdict": "even"
    },
@@ -257,25 +241,41 @@
     "key": "el3_taiko_distant",
     "n": 6,
     "median_views_day3": 133.0,
-    "lift": 0.94,
+    "lift": 1.02,
     "median_retention": 106.7,
     "verdict": "even"
    },
    {
     "key": "el3_grand_braam",
-    "n": 7,
-    "median_views_day3": 80,
-    "lift": 0.93,
+    "n": 6,
+    "median_views_day3": 75.0,
+    "lift": 0.98,
     "median_retention": 564.5,
+    "verdict": "even"
+   },
+   {
+    "key": "el3_choir_braam",
+    "n": 7,
+    "median_views_day3": 134,
+    "lift": 0.97,
+    "median_retention": 70.3,
     "verdict": "even"
    },
    {
     "key": "el3_more_like_1",
     "n": 6,
-    "median_views_day3": 102.5,
-    "lift": 0.85,
+    "median_views_day3": 102.0,
+    "lift": 0.91,
     "median_retention": 130.6,
     "verdict": "even"
+   },
+   {
+    "key": "el3_heartbeat",
+    "n": 7,
+    "median_views_day3": 54,
+    "lift": 0.69,
+    "median_retention": 68.2,
+    "verdict": "loser"
    },
    {
     "key": "el3_strings_ostinato",
@@ -289,7 +289,7 @@
     "key": "el3_felt_cello",
     "n": 6,
     "median_views_day3": 31.0,
-    "lift": 0.35,
+    "lift": 0.38,
     "median_retention": 381.1,
     "verdict": "loser"
    }
@@ -298,9 +298,9 @@
    {
     "key": "Brian",
     "n": 69,
-    "median_views_day3": 123,
-    "lift": 1.06,
-    "median_retention": 86.7,
+    "median_views_day3": 119,
+    "lift": 1.0,
+    "median_retention": 79.3,
     "verdict": "even"
    }
   ],
@@ -308,50 +308,42 @@
    {
     "key": "second of the day",
     "n": 44,
-    "median_views_day3": 125.0,
+    "median_views_day3": 117.5,
     "lift": 1.09,
-    "median_retention": 71.7,
+    "median_retention": 70.3,
     "verdict": "even"
    },
    {
     "key": "first of the day",
     "n": 25,
-    "median_views_day3": 123,
-    "lift": 0.97,
-    "median_retention": 107.0,
+    "median_views_day3": 119,
+    "lift": 1.0,
+    "median_retention": 137.6,
     "verdict": "even"
    }
   ],
   "weekday": [
    {
-    "key": "Sunday",
-    "n": 9,
-    "median_views_day3": 166,
-    "lift": 1.65,
-    "median_retention": 78.8,
-    "verdict": "winner"
-   },
-   {
     "key": "Saturday",
     "n": 12,
     "median_views_day3": 148.5,
-    "lift": 1.49,
+    "lift": 1.78,
     "median_retention": 93.0,
     "verdict": "winner"
    },
    {
-    "key": "Thursday",
-    "n": 12,
-    "median_views_day3": 155.5,
-    "lift": 1.11,
-    "median_retention": 64.2,
-    "verdict": "even"
+    "key": "Sunday",
+    "n": 9,
+    "median_views_day3": 166,
+    "lift": 1.73,
+    "median_retention": 78.5,
+    "verdict": "winner"
    },
    {
     "key": "Monday",
     "n": 9,
     "median_views_day3": 143,
-    "lift": 1.08,
+    "lift": 1.2,
     "median_retention": 72.6,
     "verdict": "even"
    },
@@ -364,19 +356,27 @@
     "verdict": "even"
    },
    {
-    "key": "Wednesday",
-    "n": 8,
-    "median_views_day3": 49.0,
-    "lift": 0.49,
-    "median_retention": 206.2,
-    "verdict": "loser"
+    "key": "Thursday",
+    "n": 9,
+    "median_views_day3": 134,
+    "lift": 0.92,
+    "median_retention": 57.1,
+    "verdict": "even"
    },
    {
     "key": "Tuesday",
-    "n": 8,
-    "median_views_day3": 48.0,
-    "lift": 0.48,
+    "n": 11,
+    "median_views_day3": 52,
+    "lift": 0.69,
     "median_retention": null,
+    "verdict": "loser"
+   },
+   {
+    "key": "Wednesday",
+    "n": 8,
+    "median_views_day3": 49.0,
+    "lift": 0.53,
+    "median_retention": 206.2,
     "verdict": "loser"
    }
   ]
@@ -397,7 +397,41 @@
    "voice": "Brian",
    "slot": "first of the day",
    "weekday": "Friday",
-   "rel": 3.317073170731707
+   "rel": 4.317460317460317
+  },
+  {
+   "id": "little_time_for_the_common_good",
+   "date": "2026-11-20",
+   "views": 244,
+   "retention": 102.8,
+   "theme": "time",
+   "author": "Marcus Aurelius",
+   "hook": "Don't waste energy on what helps no one.",
+   "hook_form": "command",
+   "hook_len": "long (7+)",
+   "quote_len": "short (<=12 words)",
+   "music": "el3_upright_tape",
+   "voice": "Brian",
+   "slot": "second of the day",
+   "weekday": "Friday",
+   "rel": 3.873015873015873
+  },
+  {
+   "id": "cold_or_warm",
+   "date": "2026-11-21",
+   "views": 251,
+   "retention": 93.0,
+   "theme": "duty",
+   "author": "Marcus Aurelius",
+   "hook": "Tired and cold? Do it anyway.",
+   "hook_form": "statement",
+   "hook_len": "medium (5-6)",
+   "quote_len": "long (25+)",
+   "music": "el3_choir_braam",
+   "voice": "Brian",
+   "slot": "second of the day",
+   "weekday": "Saturday",
+   "rel": 3.774436090225564
   },
   {
    "id": "you_dont_know_why",
@@ -417,55 +451,21 @@
    "rel": 3.0757575757575757
   },
   {
-   "id": "little_time_for_the_common_good",
-   "date": "2026-11-20",
-   "views": 244,
-   "retention": 102.8,
-   "theme": "time",
-   "author": "Marcus Aurelius",
-   "hook": "Don't waste energy on what helps no one.",
-   "hook_form": "command",
-   "hook_len": "long (7+)",
-   "quote_len": "short (<=12 words)",
-   "music": "el3_upright_tape",
-   "voice": "Brian",
-   "slot": "second of the day",
-   "weekday": "Friday",
-   "rel": 2.975609756097561
-  },
-  {
-   "id": "make_it_good",
-   "date": "2026-12-05",
-   "views": 352,
-   "retention": 68.2,
-   "theme": "adversity",
+   "id": "be_kind_you_never_know",
+   "date": "2026-11-21",
+   "views": 199,
+   "retention": 91.6,
+   "theme": "friendship",
    "author": "Epictetus",
-   "hook": "Facing a tough opponent?",
-   "hook_form": "question",
-   "hook_len": "short (<=4 words)",
-   "quote_len": "short (<=12 words)",
-   "music": "el3_heartbeat",
-   "voice": "Brian",
-   "slot": "second of the day",
-   "weekday": "Saturday",
-   "rel": 2.861788617886179
-  },
-  {
-   "id": "small_things_first",
-   "date": "2026-12-06",
-   "views": 360,
-   "retention": 121.7,
-   "theme": "discipline",
-   "author": "Epictetus",
-   "hook": "Stuck in a time loop?",
-   "hook_form": "question",
+   "hook": "Certainty is absurd. Be kind.",
+   "hook_form": "statement",
    "hook_len": "medium (5-6)",
    "quote_len": "medium (13-24)",
    "music": "el3_taiko_distant",
    "voice": "Brian",
    "slot": "second of the day",
-   "weekday": "Sunday",
-   "rel": 2.727272727272727
+   "weekday": "Saturday",
+   "rel": 2.992481203007519
   }
  ],
  "bottom": [
@@ -484,7 +484,7 @@
    "voice": "Brian",
    "slot": "second of the day",
    "weekday": "Saturday",
-   "rel": 0.04697986577181208
+   "rel": 0.05054151624548736
   },
   {
    "id": "not_crushed_by_the_present",
@@ -501,7 +501,7 @@
    "voice": "Brian",
    "slot": "first of the day",
    "weekday": "Saturday",
-   "rel": 0.0738255033557047
+   "rel": 0.07942238267148015
   },
   {
    "id": "instruct_kindly",
