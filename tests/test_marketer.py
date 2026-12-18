@@ -548,7 +548,7 @@ def test_the_real_third_slot_entry_loads_validates_and_prints():
     got = mk.judge(t, [], mk.Views([]), dt.date(2026, 12, 17))
     assert got["ratio"] is None and "verdict" not in got
     text = mk.markdown(mk.read(dt.date(2026, 12, 17)))
-    assert "Do lists and one-minute true stories" in text and "No third-slot list or story" in text
+    assert "Do lists and one-minute true stories" in text  # the numbers under it follow the live posts, so are not pinned here
     posts, views = _third_world()
     shown = {**t, **mk.judge(t, posts, views, dt.date(2026, 12, 23))}
     r = mk.read(dt.date(2026, 12, 23))
