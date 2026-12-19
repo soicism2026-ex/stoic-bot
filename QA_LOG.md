@@ -8200,3 +8200,49 @@ for any recurring defects.
 - severity: low
 - issues:
   - QA API error: Error code: 400 - {'type': 'error', 'error': {'type': 'invalid_request_error', 'message': 'Your credit balance is too low to access the Anthropic API. Please go
+
+## Visual QA — 2026-12-19 08:47 UTC
+**File:** `2026-12-19_reel.mp4` | **Verdict:** `UNREVIEWED`
+**Hook:** What's worth more than money?
+**Scores:** NOT REVIEWED — no scores were produced
+**Reasoning:** Not reviewed — language model calls are off (the Anthropic key has no credit or was refused).
+**Issues:**
+- llm_disabled: the Anthropic key has no credit or was refused
+**Flagged dims:** not_reviewed, llm_disabled
+
+
+## Visual QA — 2026-12-19 08:48 UTC
+**File:** `2026-12-19_reel.mp4` | **Verdict:** `UNREVIEWED`
+**Hook:** What's worth more than money?
+**Scores:** NOT REVIEWED — no scores were produced
+**Reasoning:** Not reviewed — language model calls are off (the Anthropic key has no credit or was refused).
+**Issues:**
+- llm_disabled: the Anthropic key has no credit or was refused
+**Flagged dims:** not_reviewed, llm_disabled
+
+
+## Visual QA — 2026-12-19 08:48 UTC
+**File:** `2026-12-19_reel.mp4` | **Verdict:** `UNREVIEWED`
+**Hook:** What's worth more than money?
+**Scores:** NOT REVIEWED — no scores were produced
+**Reasoning:** Not reviewed — language model calls are off (the Anthropic key has no credit or was refused).
+**Issues:**
+- llm_disabled: the Anthropic key has no credit or was refused
+**Flagged dims:** not_reviewed, llm_disabled
+
+
+## Visual QA — 2026-12-19 08:49 UTC
+**File:** `2026-12-19_reel.mp4` | **Verdict:** `UNREVIEWED`
+**Hook:** What's worth more than money?
+**Scores:** NOT REVIEWED — no scores were produced
+**Reasoning:** Not reviewed — language model calls are off (the Anthropic key has no credit or was refused).
+**Issues:**
+- llm_disabled: the Anthropic key has no credit or was refused
+**Flagged dims:** not_reviewed, llm_disabled
+
+
+## 2026-12-19 — attempt 4
+- uploaded: True
+- severity: low
+- issues:
+  - vision check skipped (the Anthropic key has no credit or was refused); ffmpeg checks only
