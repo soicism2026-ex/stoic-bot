@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-19T08:49:56Z",
+ "checked": "2026-12-19T12:55:07Z",
  "ok": true,
  "problem": null,
  "ownerAction": false,
@@ -19,17 +19,17 @@
  },
  "numbersProblem": "Echo posts through Buffer, so Instagram's own numbers (followers, views) aren't pulled. Each Reel's link is kept.",
  "lastPost": {
-  "at": "2026-12-19T08:49:56Z",
-  "youtube": "fNtUi-7JEyc",
-  "title": "What's Worth More Than Money? / Epictetus",
+  "at": "2026-12-19T12:55:07Z",
+  "youtube": "0Fs2OPlDqlY",
+  "title": "3 Things a Stoic Never Tolerates — Marcus Aurelius & Seneca | Stoicism",
   "status": "published",
-  "permalink": "https://www.instagram.com/reel/DhH8EJiIDz-/",
+  "permalink": "https://www.instagram.com/reel/DhIYID_QTz-/",
   "reason": null
  },
  "tiktok": {
   "connected": true,
-  "posted": 74,
+  "posted": 75,
   "username": "forged.in.stoicis",
-  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7720934965285899528"
+  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7720998291030183189"
  }
 }
