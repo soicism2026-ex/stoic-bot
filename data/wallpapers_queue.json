@@ -1,9 +1,5 @@
 [
  {
-  "pack": "seneca",
-  "size": "desktop"
- },
- {
   "pack": "epictetus",
   "size": "desktop"
  }
