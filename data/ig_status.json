@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-18T15:00:19Z",
+ "checked": "2026-12-19T01:56:00Z",
  "ok": true,
  "problem": null,
  "ownerAction": false,
@@ -7,7 +7,7 @@
  "buffer": {
   "channelId": "6aefac98e29c69a1719afcdf",
   "organizationId": "6aefac80736a55e56b4fd310",
-  "checked": "2026-12-18",
+  "checked": "2026-12-19",
   "name": "forged.in.stoicism",
   "link": "https://instagram.com/forged.in.stoicism"
  },
@@ -19,17 +19,17 @@
  },
  "numbersProblem": "Echo posts through Buffer, so Instagram's own numbers (followers, views) aren't pulled. Each Reel's link is kept.",
  "lastPost": {
-  "at": "2026-12-18T13:33:25Z",
-  "youtube": "977DvAwvqH8",
-  "title": "Diogenes Told Alexander the Great to Move | Stoicism",
-  "status": "published",
-  "permalink": "https://www.instagram.com/reel/DhF30iLF5eH/",
+  "at": "2026-12-19T01:56:00Z",
+  "youtube": "NnlEtMZWxuo",
+  "title": "\"Most men skip this workout\" | How to stay disciplined — Seneca",
+  "status": "queued",
+  "permalink": null,
   "reason": null
  },
  "tiktok": {
   "connected": true,
-  "posted": 72,
+  "posted": 73,
   "username": "forged.in.stoicis",
-  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7720637754140380423"
+  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7720828636290452756"
  }
 }
