@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-19T12:55:07Z",
+ "checked": "2026-12-20T01:45:12Z",
  "ok": true,
  "problem": null,
  "ownerAction": false,
@@ -7,7 +7,7 @@
  "buffer": {
   "channelId": "6aefac98e29c69a1719afcdf",
   "organizationId": "6aefac80736a55e56b4fd310",
-  "checked": "2026-12-19",
+  "checked": "2026-12-20",
   "name": "forged.in.stoicism",
   "link": "https://instagram.com/forged.in.stoicism"
  },
@@ -19,17 +19,17 @@
  },
  "numbersProblem": "Echo posts through Buffer, so Instagram's own numbers (followers, views) aren't pulled. Each Reel's link is kept.",
  "lastPost": {
-  "at": "2026-12-19T12:55:07Z",
-  "youtube": "0Fs2OPlDqlY",
-  "title": "3 Things a Stoic Never Tolerates — Marcus Aurelius & Seneca | Stoicism",
+  "at": "2026-12-20T01:45:12Z",
+  "youtube": "DabcTdHZwR4",
+  "title": "\"Stuck on a big decision\" | How to stop overthinking — Marcus Aurelius",
   "status": "published",
-  "permalink": "https://www.instagram.com/reel/DhIYID_QTz-/",
+  "permalink": "https://www.instagram.com/reel/DhJwPLVhgc3/",
   "reason": null
  },
  "tiktok": {
   "connected": true,
-  "posted": 75,
+  "posted": 76,
   "username": "forged.in.stoicis",
-  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7720998291030183189"
+  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7721196632259317013"
  }
 }
