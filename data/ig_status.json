@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-20T13:01:39Z",
+ "checked": "2026-12-20T14:29:33Z",
  "ok": true,
  "problem": null,
  "ownerAction": false,
@@ -22,14 +22,14 @@
   "at": "2026-12-20T13:01:39Z",
   "youtube": "ETAxGLVGFfk",
   "title": "A Shipwreck Made Zeno a Philosopher | Stoicism",
-  "status": "queued",
-  "permalink": null,
+  "status": "published",
+  "permalink": "https://www.instagram.com/reel/DhK9y-9vraL/",
   "reason": null
  },
  "tiktok": {
   "connected": true,
-  "posted": 77,
+  "posted": 78,
   "username": "forged.in.stoicis",
-  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7721307364418211093"
+  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7721371448262085940"
  }
 }
