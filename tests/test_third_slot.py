@@ -180,6 +180,9 @@ def test_an_entry_never_reuses_an_id_or_a_quote():
 def test_the_shelf_command_checks_and_adds_third_slot_entries(tmp_path, monkeypatch):
     bank = tmp_path / "third_slot.json"
     monkeypatch.setattr(third_slot, "BANK", bank)
+    # The two samples have aired since (Dec 17-18): read an empty post log, so this test
+    # checks the command itself, not today's history (test_an_entry_never_reuses_... covers that)
+    monkeypatch.setattr(shelf, "_rows", lambda: [])
     f = tmp_path / "new.json"
     f.write_text(json.dumps([LIST, STORY]), encoding="utf-8")
     monkeypatch.setattr(sys, "argv", ["shelf.py", "check", str(f)])
