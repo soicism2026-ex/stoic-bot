@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19",
+ "updated": "2026-12-20",
  "window": 30,
  "searched": [
   "stoicism",
@@ -9,99 +9,99 @@
   "seneca",
   "epictetus"
  ],
- "videos": 246,
- "outliers": 103,
+ "videos": 245,
+ "outliers": 102,
  "themes": [
   {
    "key": "(none of ours)",
-   "outliers": 66,
-   "medianViews": 68114,
-   "medianScore": 21.0
+   "outliers": 69,
+   "medianViews": 66115,
+   "medianScore": 22.9
   },
   {
    "key": "anger",
    "outliers": 11,
-   "medianViews": 56090,
-   "medianScore": 24.8
-  },
-  {
-   "key": "resilience",
-   "outliers": 8,
-   "medianViews": 94938,
-   "medianScore": 7.8
+   "medianViews": 57155,
+   "medianScore": 25.0
   },
   {
    "key": "control",
    "outliers": 8,
-   "medianViews": 61086,
+   "medianViews": 61530,
    "medianScore": 47.5
+  },
+  {
+   "key": "resilience",
+   "outliers": 7,
+   "medianViews": 90853,
+   "medianScore": 8.3
   },
   {
    "key": "friendship",
    "outliers": 4,
-   "medianViews": 145396,
-   "medianScore": 26.6
+   "medianViews": 147206,
+   "medianScore": 24.4
   },
   {
    "key": "discipline",
    "outliers": 4,
-   "medianViews": 90935,
-   "medianScore": 23.6
+   "medianViews": 95191,
+   "medianScore": 24.1
   },
   {
    "key": "fear",
    "outliers": 3,
-   "medianViews": 66777,
+   "medianViews": 66964,
    "medianScore": 64.1
   },
   {
    "key": "time",
-   "outliers": 3,
-   "medianViews": 59368,
-   "medianScore": 59.4
+   "outliers": 2,
+   "medianViews": 63407,
+   "medianScore": 63.5
   },
   {
    "key": "mortality",
-   "outliers": 2,
-   "medianViews": 653246,
-   "medianScore": 14.2
-  },
-  {
-   "key": "adversity",
-   "outliers": 2,
-   "medianViews": 166378,
-   "medianScore": 21.9
-  },
-  {
-   "key": "ego",
-   "outliers": 2,
-   "medianViews": 68741,
-   "medianScore": 20.6
+   "outliers": 1,
+   "medianViews": 1053713,
+   "medianScore": 10.5
   },
   {
    "key": "duty",
    "outliers": 1,
-   "medianViews": 658322,
-   "medianScore": 21.2
+   "medianViews": 762766,
+   "medianScore": 24.2
+  },
+  {
+   "key": "ego",
+   "outliers": 1,
+   "medianViews": 78911,
+   "medianScore": 4.9
+  },
+  {
+   "key": "adversity",
+   "outliers": 1,
+   "medianViews": 73198,
+   "medianScore": 22.7
   }
  ],
  "authors": [
   {
    "key": "Marcus Aurelius",
-   "outliers": 32,
-   "medianViews": 51006,
-   "medianScore": 32.9
+   "outliers": 31,
+   "medianViews": 52821,
+   "medianScore": 35.6
   },
   {
    "key": "Seneca",
-   "outliers": 10,
-   "medianViews": 59264,
-   "medianScore": 25.9
+   "outliers": 11,
+   "medianViews": 57152,
+   "medianScore": 25.8
   },
   {
    "key": "Epictetus",
    "outliers": 5,
-   "medianViews": 37012,
+   "medianViews": 37871,
    "medianScore": 32.7
   }
  ],
@@ -109,9 +109,9 @@
   {
    "title": "What Marcus Aurelius Did When His Wife Cheated #lethimmansplain",
    "channel": "LearClips HQ",
-   "views": 277196,
-   "subscribers": 171,
-   "score": 277.2,
+   "views": 306539,
+   "subscribers": 192,
+   "score": 306.5,
    "published": "2026-12-16",
    "seconds": 46,
    "themes": [],
@@ -119,23 +119,11 @@
    "url": "https://youtube.com/shorts/av56xxapRyk"
   },
   {
-   "title": "Wounded, But Still The King 🦁 #mindset",
-   "channel": "Pirets wildshepard ",
-   "views": 549189,
-   "subscribers": 2230,
-   "score": 246.3,
-   "published": "2026-12-10",
-   "seconds": 7,
-   "themes": [],
-   "author": null,
-   "url": "https://youtube.com/shorts/qCw-Vmamy-8"
-  },
-  {
    "title": "🐟🐟buddhawisdom #mindset #overthinking #stoicism #innerpeace #gautambuddha #lifelessons #psychology",
    "channel": "BINDU_AI",
-   "views": 227434,
-   "subscribers": 579,
-   "score": 227.4,
+   "views": 262289,
+   "subscribers": 708,
+   "score": 262.3,
    "published": "2026-12-17",
    "seconds": 11,
    "themes": [
@@ -145,11 +133,23 @@
    "url": "https://youtube.com/shorts/JuaQ11VoTbI"
   },
   {
+   "title": "Wounded, But Still The King 🦁 #mindset",
+   "channel": "Pirets wildshepard ",
+   "views": 564506,
+   "subscribers": 2250,
+   "score": 250.9,
+   "published": "2026-12-10",
+   "seconds": 7,
+   "themes": [],
+   "author": null,
+   "url": "https://youtube.com/shorts/qCw-Vmamy-8"
+  },
+  {
    "title": "The Meaning Of Life In 5 Words 🧬 #jimmycarr #diaryofaceo #meaningoflife #mindset #selfimprovement",
    "channel": "The Asymmetric Mind",
-   "views": 207334,
-   "subscribers": 785,
-   "score": 207.3,
+   "views": 242696,
+   "subscribers": 897,
+   "score": 242.7,
    "published": "2026-12-17",
    "seconds": 49,
    "themes": [],
@@ -159,8 +159,8 @@
   {
    "title": "Stop Letting Others Control Your Emotions | Marcus Aurelius",
    "channel": "SILENT ASCENT ",
-   "views": 152592,
-   "subscribers": 218,
+   "views": 152614,
+   "subscribers": 220,
    "score": 152.6,
    "published": "2026-12-03",
    "seconds": 8,
@@ -174,7 +174,7 @@
   {
    "title": "He Told the Most Powerful Man to Move #shorts  #philosophy",
    "channel": "Stoic Wisdom",
-   "views": 300484,
+   "views": 300575,
    "subscribers": 2330,
    "score": 129.0,
    "published": "2026-12-05",
@@ -186,9 +186,9 @@
   {
    "title": "5 Things You Must NEVER Give A Woman | Stoicism",
    "channel": "The Mind Uncovered",
-   "views": 849669,
-   "subscribers": 6820,
-   "score": 124.6,
+   "views": 857219,
+   "subscribers": 6870,
+   "score": 124.8,
    "published": "2026-11-26",
    "seconds": 148,
    "themes": [],
@@ -208,23 +208,11 @@
    "url": "https://youtube.com/shorts/dJboqXD5JTw"
   },
   {
-   "title": "Never Tell People These 8 Things 🤫",
-   "channel": "Stick Nexis",
-   "views": 108797,
-   "subscribers": 685,
-   "score": 108.8,
-   "published": "2026-12-09",
-   "seconds": 124,
-   "themes": [],
-   "author": null,
-   "url": "https://youtube.com/shorts/ysTrc72Z-7E"
-  },
-  {
    "title": "Strong Man 🆚 Weak Man | #marcusaurelius",
    "channel": "AndInnerEcho 🌍",
-   "views": 207700,
-   "subscribers": 2000,
-   "score": 103.8,
+   "views": 207870,
+   "subscribers": 2010,
+   "score": 103.4,
    "published": "2026-12-08",
    "seconds": 7,
    "themes": [
@@ -236,7 +224,7 @@
   {
    "title": "—Marcus Aurelius | STOIC | i2ytalk #wiseadvise #quotes  Stoicism",
    "channel": "I2y Talk",
-   "views": 92693,
+   "views": 92704,
    "subscribers": 363,
    "score": 92.7,
    "published": "2026-12-12",
@@ -246,23 +234,11 @@
    "url": "https://youtube.com/shorts/rRB8mOgVqJE"
   },
   {
-   "title": "Gli torcevano la gamba… e lui disse solo questo (Epitteto)",
-   "channel": "Saggezza In Pratica",
-   "views": 132753,
-   "subscribers": 1550,
-   "score": 85.6,
-   "published": "2026-12-05",
-   "seconds": 108,
-   "themes": [],
-   "author": null,
-   "url": "https://youtube.com/shorts/p1jTMNd0jRY"
-  },
-  {
    "title": "\"Gerçek Özgürlük Nerede Başlar?\" - Marcus Aurelius  #felsefe #alıntılar #edebiyat",
    "channel": "Kerem Kayval",
-   "views": 244807,
+   "views": 245814,
    "subscribers": 2970,
-   "score": 82.4,
+   "score": 82.8,
    "published": "2026-12-01",
    "seconds": 9,
    "themes": [],
@@ -270,11 +246,23 @@
    "url": "https://youtube.com/shorts/vAKjUiwJa3s"
   },
   {
+   "title": "—Haddon Spurgeon | STOIC | i2y talk #wiseadvise #quotes",
+   "channel": "I2y Talk",
+   "views": 79435,
+   "subscribers": 363,
+   "score": 79.4,
+   "published": "2026-12-02",
+   "seconds": 6,
+   "themes": [],
+   "author": null,
+   "url": "https://youtube.com/shorts/LseknGENkyM"
+  },
+  {
    "title": "Seneca - AX-1",
    "channel": "Seneca",
-   "views": 67432,
-   "subscribers": 461,
-   "score": 67.4,
+   "views": 67668,
+   "subscribers": 465,
+   "score": 67.7,
    "published": "2026-12-07",
    "seconds": 156,
    "themes": [],
@@ -284,9 +272,9 @@
   {
    "title": "Brutally honest quoted of all time #motivation #shorts #edit #stoicism #mindset #discipline#courage",
    "channel": "Hitanshu Desai",
-   "views": 66777,
-   "subscribers": 395,
-   "score": 66.8,
+   "views": 66964,
+   "subscribers": 398,
+   "score": 67.0,
    "published": "2026-12-07",
    "seconds": 26,
    "themes": [
@@ -296,6 +284,18 @@
    ],
    "author": null,
    "url": "https://youtube.com/shorts/BucmOppIPxI"
+  },
+  {
+   "title": "Quisieron enterrarlo vivo, pero hizo algo increíble 😳",
+   "channel": "Camiloclip",
+   "views": 316863,
+   "subscribers": 4740,
+   "score": 66.8,
+   "published": "2026-12-11",
+   "seconds": 77,
+   "themes": [],
+   "author": null,
+   "url": "https://youtube.com/shorts/xH9xXtJKt04"
   }
  ]
 }

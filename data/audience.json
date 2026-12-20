@@ -1,29 +1,29 @@
 {
- "pulled_on": "2026-12-19",
+ "pulled_on": "2026-12-20",
  "window": [
-  "2026-11-21",
-  "2026-12-19"
+  "2026-11-22",
+  "2026-12-20"
  ],
  "countries": [
   {
    "key": "US",
-   "views": 3525,
-   "share": 0.763
+   "views": 3294,
+   "share": 0.777
   },
   {
    "key": "IN",
-   "views": 954,
-   "share": 0.207
+   "views": 842,
+   "share": 0.199
   },
   {
    "key": "CA",
-   "views": 90,
-   "share": 0.019
+   "views": 56,
+   "share": 0.013
   },
   {
    "key": "PH",
    "views": 49,
-   "share": 0.011
+   "share": 0.012
   },
   {
    "key": "GB",
@@ -69,27 +69,27 @@
  "sources": [
   {
    "key": "SHORTS",
-   "views": 8189,
-   "share": 0.912
+   "views": 7508,
+   "share": 0.909
   },
   {
    "key": "YT_SEARCH",
-   "views": 530,
-   "share": 0.059
+   "views": 509,
+   "share": 0.062
   },
   {
    "key": "YT_CHANNEL",
-   "views": 149,
+   "views": 142,
    "share": 0.017
   },
   {
    "key": "YT_OTHER_PAGE",
-   "views": 65,
+   "views": 58,
    "share": 0.007
   },
   {
    "key": "SUBSCRIBER",
-   "views": 22,
+   "views": 19,
    "share": 0.002
   },
   {
@@ -121,13 +121,13 @@
  "subscribed": [
   {
    "key": "UNSUBSCRIBED",
-   "views": 8643,
-   "share": 0.962
+   "views": 7937,
+   "share": 0.96
   },
   {
    "key": "SUBSCRIBED",
-   "views": 340,
-   "share": 0.038
+   "views": 327,
+   "share": 0.04
   }
  ],
  "searchTerms": [
