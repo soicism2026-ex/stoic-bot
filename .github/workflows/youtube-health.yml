@@ -1,0 +1,31 @@
+# YouTube health check (2026-12-20: the Shorts from Dec 16 on sat at 0-12 views in every
+# slot). Asks YouTube itself with the bot's own credentials and only prints: each recent
+# upload's status and counts, the channel's status, and the Analytics API's daily views and
+# traffic sources (scripts/yt_health.py). Manual only; it changes nothing on the channel.
+name: YouTube health
+on:
+  workflow_dispatch:
+    inputs:
+      since:
+        description: Air day of the first upload to check (YYYY-MM-DD)
+        default: ""
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the Google client
+        run: pip install -q "google-api-python-client>=2.120.0,<3" "google-auth>=2.28.0,<3"
+      - name: Ask YouTube
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          SINCE: ${{ inputs.since }}
+        run: python scripts/yt_health.py ${SINCE:+--since "$SINCE"}
