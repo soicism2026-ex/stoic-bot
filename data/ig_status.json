@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-20T10:05:59Z",
+ "checked": "2026-12-20T13:01:39Z",
  "ok": true,
  "problem": null,
  "ownerAction": false,
@@ -19,11 +19,11 @@
  },
  "numbersProblem": "Echo posts through Buffer, so Instagram's own numbers (followers, views) aren't pulled. Each Reel's link is kept.",
  "lastPost": {
-  "at": "2026-12-20T08:53:36Z",
-  "youtube": "Y-uEDenEb3U",
-  "title": "When Did You Last See Your Friends? / Seneca",
-  "status": "published",
-  "permalink": "https://www.instagram.com/reel/DhKhS9xoll4/",
+  "at": "2026-12-20T13:01:39Z",
+  "youtube": "ETAxGLVGFfk",
+  "title": "A Shipwreck Made Zeno a Philosopher | Stoicism",
+  "status": "queued",
+  "permalink": null,
   "reason": null
  },
  "tiktok": {
