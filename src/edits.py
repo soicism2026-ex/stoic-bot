@@ -157,15 +157,52 @@ def topical_for(post_rows: list[dict], now=None) -> dict | None:
         return None
 
 
-def pick(post_rows: list[dict]) -> dict | None:
+def _day_str(day=None) -> str:
+    """The air day as YYYY-MM-DD: the argument (a date or a string), else airday.today()
+    (REEL_TODAY in a rehearsal, the runner's date live)."""
+    if day is None:
+        import airday  # noqa: PLC0415
+        day = airday.today()
+    return day if isinstance(day, str) else day.isoformat()
+
+
+def _held(q: dict, day: str) -> bool:
+    """A quote with a future `air_day` waits for its day (owner 2026-12-20): the rotation,
+    the owner's own thoughts and the hook tests must not air it early. On and after its
+    day it is an ordinary quote again."""
+    ad = q.get("air_day")
+    return bool(ad) and ad > day
+
+
+def air_day_pick(post_rows: list[dict], day=None) -> dict | None:
+    """The quote whose `air_day` is today, on the FIRST post of the air day only (no post
+    row dated today yet). Never one already used or aired: it airs once, then it is an
+    ordinary aired quote. The style lab (2nd post) and the third slot (3rd) come later
+    in the day, so they never see it."""
+    d = _day_str(day)
+    if any((r.get("date") or "") == d for r in post_rows):
+        return None
+    used, jammed, aired = _used(post_rows), jammed_ids(), _aired_quotes(post_rows)
+    for q in load():
+        if q.get("air_day") == d and q["id"] not in used and q["id"] not in jammed \
+                and not _already_aired(q, aired):
+            return q
+    return None
+
+
+def pick(post_rows: list[dict], day=None) -> dict | None:
     """The quote to air: Fama's topical one when she has a fresh plan for this
     post (returned as a copy carrying `_topical`), else the rotation's. The
     owner's own thoughts (`personal`, below) air before either, and so does a
     quote whose hook is under test (`hookSet`: the owner's hard hooks) when the
     rotation reaches it: Fama's picks jumped the queue on almost every post, so
     only 2 of the 14 hard hooks aired in the week after the owner's Go (2026-12-13)."""
-    nxt = rotation_pick(post_rows)
-    if personal_fresh(post_rows) or (nxt and nxt.get("hookSet")):
+    d = _day_str(day)
+    fixed = air_day_pick(post_rows, d)
+    if fixed:
+        return fixed
+    nxt = rotation_pick(post_rows, d)
+    if personal_fresh(post_rows, d) or (nxt and nxt.get("hookSet")):
         return nxt
     plan = topical_for(post_rows)
     if plan:
@@ -174,7 +211,7 @@ def pick(post_rows: list[dict]) -> dict | None:
     return nxt
 
 
-def personal_fresh(post_rows: list[dict]) -> list[dict]:
+def personal_fresh(post_rows: list[dict], day=None) -> list[dict]:
     """The owner's own thoughts still to air, in shelf order.
 
     Owner 2026-11-19, in the HQ: "I want to make the short more personal and
@@ -183,17 +220,18 @@ def personal_fresh(post_rows: list[dict]) -> list[dict]:
     time, ahead of Fama's topical plan and the author rotation.
     """
     used, jammed, aired = _used(post_rows), jammed_ids(), _aired_quotes(post_rows)
+    d = _day_str(day)
     return [q for q in load() if q.get("personal") is True and q["id"] not in used
-            and q["id"] not in jammed and not _already_aired(q, aired)]
+            and q["id"] not in jammed and not _already_aired(q, aired) and not _held(q, d)]
 
 
-def pick_without_hookset(post_rows: list[dict], limit: int = 12) -> dict | None:
+def pick_without_hookset(post_rows: list[dict], limit: int = 12, day=None) -> dict | None:
     """The rotation's next quote that carries no hook under test. The style lab's slot
     (src/style_lab.py) airs its own style, so a hard-hook quote waits for a normal slot
     and the hard-hooks test keeps its arms clean (2026-12-17). None if none in reach."""
     sim = [dict(r) for r in post_rows]
     for _ in range(limit):
-        q = rotation_pick(sim)
+        q = rotation_pick(sim, day) if day else rotation_pick(sim)
         if not q or not q.get("hookSet"):
             return q
         sim.append({"experiment": f"edit:{q['id']}", "author": q["author"],
@@ -201,7 +239,7 @@ def pick_without_hookset(post_rows: list[dict], limit: int = 12) -> dict | None:
     return None
 
 
-def rotation_pick(post_rows: list[dict]) -> dict | None:
+def rotation_pick(post_rows: list[dict], day=None) -> dict | None:
     """Next quote: never one already used, from the author used LEAST
     recently, avoiding the theme of the last edit.
 
@@ -214,13 +252,14 @@ def rotation_pick(post_rows: list[dict]) -> dict | None:
     used = _used(post_rows)
     edit_rows = [r for r in post_rows if _is_edit_row(r)]
     last_theme = edit_rows[-1].get("theme") if edit_rows else None
-    own = personal_fresh(post_rows)
+    d = _day_str(day)
+    own = personal_fresh(post_rows, d)
     if own:
         return own[0]
     jammed = jammed_ids()
     aired = _aired_quotes(post_rows)
     fresh = [q for q in load() if q["id"] not in used and q["id"] not in jammed
-             and not _already_aired(q, aired)]
+             and not _already_aired(q, aired) and not _held(q, d)]
     if not fresh:
         return None
     seen = {}

@@ -171,8 +171,8 @@ def _need_cli() -> int:
     import edits  # noqa: PLC0415
     import third_slot  # noqa: PLC0415
     rows = _rows()
-    q = edits.pick(rows)
     day = airday.next_air_day(rows, airday.live_cap()).isoformat()
+    q = edits.pick(rows, day)     # an entry's `air_day` is keyed to the day the post airs
     # The day's third Short may be a list or a story (decisions 2026-12-16): its entry id
     # is what the rehearsal must hold, exactly as the live run will pick it.
     third = third_slot.next_id(rows, day, airday.live_cap())
@@ -182,7 +182,7 @@ def _need_cli() -> int:
         # the style lab's slot never airs a hard-hook quote (daily_post._lab_safe_edit)
         import style_lab  # noqa: PLC0415
         if style_lab.next_style(rows, day, airday.live_cap()):
-            q = edits.pick_without_hookset(rows) or q
+            q = edits.pick_without_hookset(rows, day=day) or q
     current = None
     try:
         with urllib.request.urlopen(urllib.request.Request(

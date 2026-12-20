@@ -29,7 +29,7 @@ def test_stock_queries_are_short_keywords_not_sentences():
 def test_pick_never_repeats_and_rotates_theme():
     rows, seen = [], set()
     while True:
-        q = edits.pick(rows)
+        q = edits.pick(rows, "2099-01-01")   # past every entry's air_day
         if q is None:
             break
         assert q["id"] not in seen

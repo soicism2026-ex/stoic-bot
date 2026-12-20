@@ -187,6 +187,12 @@
   "content_short_time": {"hook": "live it well", "quote": "short time|orderly way"},
   "everything_is_opinion": {"hook": "up to you", "quote": "everything is opinion|in thy power"},
   "correcting_thy_opinion": {"hook": "Change the story", "quote": "correcting thy opinion|who hinders thee"},
-  "no_reason_for_trouble": {"hook": "Stop caring", "quote": "no reason to take any trouble|opinion about thee"}
+  "no_reason_for_trouble": {"hook": "Stop caring", "quote": "no reason to take any trouble|opinion about thee"},
+  "transformed_not_reformed": {"hook": "came back", "quote": "not only reformed, but transformed"},
+  "value_any_time": {"hook": "the weekend", "quote": "places any value on his time"},
+  "wealth_health_reputation": {"hook": "your job", "quote": "Neither wealth is in our power"},
+  "nothing_we_can_own": {"hook": "crash", "quote": "nothing which we can really own"},
+  "show_what_is_in_thy_power": {"hook": "smarter than you", "quote": "altogether in thy power"},
+  "adorn_your_will": {"hook": "Looksmaxxing", "quote": "adorn your will"}
  }
 }

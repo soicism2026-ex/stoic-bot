@@ -93,6 +93,9 @@ EXPLAIN_KEYS = ["explain", "explain_red", "pitch"]
 HOOKSET_KEYS = ["hookSet"]
 # The owner's own thoughts (2026-11-19): optional, between KEYS and scenes; src/edits.py airs them first.
 PERSONAL_KEYS = ["personal"]
+# Air this quote on the FIRST post of one chosen day (owner 2026-12-20, topical Shorts): "air_day": "2026-12-21";
+# optional, anywhere after KEYS. src/edits.py airs it ahead of every other pick that day, once.
+AIRDAY_KEYS = ["air_day"]
 # The same words tests/test_edits.py checks: these return women's fitness
 # footage unless the query names a man.
 PEOPLE = {"boxer", "boxing", "training", "weight", "weightlifting", "lifting",
@@ -264,7 +267,7 @@ def keys_in_order(q: dict) -> bool:
     """KEYS first, in order; then personal / scenes / scenes_emotional in that
     order; the explain keys may sit anywhere after KEYS."""
     allk = list(q.keys())
-    free = EXPLAIN_KEYS + HOOKSET_KEYS
+    free = EXPLAIN_KEYS + HOOKSET_KEYS + AIRDAY_KEYS
     if any(k in free for k in allk[:len(KEYS)]):
         return False
     keys = [k for k in allk if k not in free]
@@ -352,6 +355,16 @@ def problems(q: dict, bank: list[dict], rows: list[dict], batch_ids: set | None 
     qid = q["id"]
     if "personal" in q and q["personal"] is not True:
         out.append('personal: true or leave it out')
+    if "air_day" in q:
+        ad = q["air_day"]
+        try:
+            ok = isinstance(ad, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", ad) and dt.date.fromisoformat(ad)
+        except ValueError:
+            ok = False
+        if not ok:
+            out.append('air_day: a real date as "YYYY-MM-DD" or leave it out')
+        elif any(b.get("air_day") == ad for b in bank):
+            out.append(f"air_day {ad} already belongs to another shelf entry")
     if not re.fullmatch(r"[a-z][a-z0-9_]{2,40}", qid or ""):
         out.append("id: lowercase words joined by underscores")
     if qid in {b["id"] for b in bank} or (batch_ids and qid in batch_ids):
