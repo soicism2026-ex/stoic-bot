@@ -1,35 +1,35 @@
 {
  "audience": {
-  "pulled_on": "2026-12-18",
+  "pulled_on": "2026-12-19",
   "window": [
-   "2026-11-20",
-   "2026-12-18"
+   "2026-11-21",
+   "2026-12-19"
   ],
   "countries": [
    {
     "key": "US",
-    "views": 3714,
-    "share": 0.757
+    "views": 3525,
+    "share": 0.763
    },
    {
     "key": "IN",
-    "views": 1019,
-    "share": 0.208
+    "views": 954,
+    "share": 0.207
    },
    {
     "key": "CA",
     "views": 90,
-    "share": 0.018
+    "share": 0.019
    },
    {
     "key": "PH",
     "views": 49,
-    "share": 0.01
+    "share": 0.011
    },
    {
     "key": "GB",
-    "views": 35,
-    "share": 0.007
+    "views": 0,
+    "share": 0.0
    },
    {
     "key": "ID",
@@ -70,23 +70,23 @@
   "sources": [
    {
     "key": "SHORTS",
-    "views": 8676,
-    "share": 0.914
+    "views": 8189,
+    "share": 0.912
    },
    {
     "key": "YT_SEARCH",
-    "views": 543,
-    "share": 0.057
+    "views": 530,
+    "share": 0.059
    },
    {
     "key": "YT_CHANNEL",
     "views": 149,
-    "share": 0.016
+    "share": 0.017
    },
    {
     "key": "YT_OTHER_PAGE",
-    "views": 74,
-    "share": 0.008
+    "views": 65,
+    "share": 0.007
    },
    {
     "key": "SUBSCRIBER",
@@ -122,12 +122,12 @@
   "subscribed": [
    {
     "key": "UNSUBSCRIBED",
-    "views": 9133,
+    "views": 8643,
     "share": 0.962
    },
    {
     "key": "SUBSCRIBED",
-    "views": 359,
+    "views": 340,
     "share": 0.038
    }
   ],
@@ -243,17 +243,17 @@
     "share": 0.025
    },
    {
+    "key": "stoic discipline mindset",
+    "views": 2,
+    "share": 0.025
+   },
+   {
     "key": "stoic quotes for a strong mind",
     "views": 2,
     "share": 0.025
    },
    {
     "key": "stoicism for self-control",
-    "views": 2,
-    "share": 0.025
-   },
-   {
-    "key": "thomas shelby sigma",
     "views": 2,
     "share": 0.025
    }
@@ -386,24 +386,24 @@
    }
   ]
  },
- "updated": "2026-12-19",
+ "updated": "2026-12-20",
  "source": "scripts/marketer.py (Cicero, free)",
  "funnel": {
-  "asOf": "2026-12-19",
-  "subscribers": 333,
-  "viewsPerDay": 178,
-  "viewsPerDayBefore": 534,
-  "subsPerDay": 0.9,
+  "asOf": "2026-12-20",
+  "subscribers": 334,
+  "viewsPerDay": 158,
+  "viewsPerDayBefore": 418,
+  "subsPerDay": 0.6,
   "subsPerDayBefore": 3.1,
-  "subsPer1kViews": 4.8,
-  "likesPer100Views": 4.9,
-  "viewsChange": -0.67
+  "subsPer1kViews": 3.6,
+  "likesPer100Views": 4.5,
+  "viewsChange": -0.62
  },
  "hours": [
   {
    "band": "00-03",
-   "posts": 116,
-   "lift": 1.21,
+   "posts": 117,
+   "lift": 1.23,
    "stalled": 20
   },
   {
@@ -414,15 +414,15 @@
   },
   {
    "band": "08-11",
-   "posts": 98,
-   "lift": 1.13,
-   "stalled": 17
+   "posts": 99,
+   "lift": 1.11,
+   "stalled": 18
   },
   {
    "band": "12-15",
-   "posts": 38,
+   "posts": 39,
    "lift": 0.66,
-   "stalled": 9
+   "stalled": 10
   },
   {
    "band": "16-19",
@@ -709,8 +709,8 @@
    "proposed": "2026-11-23",
    "result": "Withdrawn 2026-11-30: the paused-tie-in run did no better than the news-hook run, so a week more of it would not change the answer.",
    "before": {
-    "shorts": 38,
-    "median": 106
+    "shorts": 36,
+    "median": 76
    }
   },
   {
@@ -786,19 +786,19 @@
     },
     "day3": {
      "set": {
-      "shorts": 3,
-      "median": 162
+      "shorts": 4,
+      "median": 138
      },
      "others": {
-      "shorts": 6,
-      "median": 146
+      "shorts": 7,
+      "median": 143
      },
-     "ratio": 1.11
+     "ratio": 0.97
     },
     "age": 3,
     "ends": "2027-01-03"
    },
-   "ratio": 1.11
+   "ratio": 0.97
   },
   {
    "id": "subscribe-line",
@@ -819,13 +819,13 @@
     "per1k": 4.39
    },
    "during": {
-    "days": 13,
-    "subs": 18,
-    "views": 3123,
-    "per1k": 5.76,
+    "days": 14,
+    "subs": 19,
+    "views": 3168,
+    "per1k": 6.0,
     "ends": "2026-12-21"
    },
-   "ratio": 1.31
+   "ratio": 1.37
   },
   {
    "id": "third-slot-formats",
@@ -841,7 +841,7 @@
    "during": {
     "day1": {
      "third": {
-      "shorts": 2,
+      "shorts": 3,
       "median": 1
      },
      "before": {
@@ -849,8 +849,8 @@
       "median": 131
      },
      "lists": {
-      "shorts": 1,
-      "median": 3
+      "shorts": 2,
+      "median": 2
      },
      "stories": {
       "shorts": 1,
@@ -860,22 +860,22 @@
     },
     "day3": {
      "third": {
-      "shorts": 0,
-      "median": null
+      "shorts": 1,
+      "median": 4
      },
      "before": {
       "shorts": 13,
       "median": 143
      },
      "lists": {
-      "shorts": 0,
-      "median": null
+      "shorts": 1,
+      "median": 4
      },
      "stories": {
       "shorts": 0,
       "median": null
      },
-     "ratio": null
+     "ratio": 0.03
     },
     "age": 3,
     "ends": "2026-12-31"
@@ -884,7 +884,7 @@
     "shorts": 13,
     "median": 143
    },
-   "ratio": null
+   "ratio": 0.03
   },
   {
    "id": "style-lab",
@@ -901,7 +901,7 @@
     "styles": {
      "one_punch": {
       "airings": 1,
-      "top_views": 3,
+      "top_views": 17,
       "day1": {
        "shorts": 1,
        "lab_median": 3,
@@ -917,12 +917,12 @@
      },
      "words_on_black": {
       "airings": 1,
-      "top_views": 1,
+      "top_views": 5,
       "day1": {
-       "shorts": 0,
-       "lab_median": null,
-       "control_median": null,
-       "ratio": null
+       "shorts": 1,
+       "lab_median": 5,
+       "control_median": 16,
+       "ratio": 0.31
       },
       "day3": {
        "shorts": 0,
@@ -932,7 +932,7 @@
       }
      },
      "fast_cut": {
-      "airings": 0,
+      "airings": 1,
       "top_views": 0,
       "day1": {
        "shorts": 0,
@@ -981,15 +981,15 @@
      }
     },
     "escalated": [],
-    "next": "fast_cut",
+    "next": "new_voice",
     "all": {
-     "airings": 2,
-     "top_views": 3,
+     "airings": 3,
+     "top_views": 17,
      "day1": {
-      "shorts": 1,
-      "lab_median": 3,
-      "control_median": 6,
-      "ratio": 0.5
+      "shorts": 2,
+      "lab_median": 4,
+      "control_median": 11,
+      "ratio": 0.36
      },
      "day3": {
       "shorts": 0,
@@ -1015,14 +1015,14 @@
    "start": "2027-01-01",
    "deadline": "2027-12-31",
    "started": false,
-   "daysLeft": 377,
+   "daysLeft": 376,
    "targets": [
     {
      "metric": "views",
      "target": 1000000,
      "have": 0,
      "pct": 0.0,
-     "pace": 326.1,
+     "pace": 301.3,
      "needed": 2739.7,
      "status": "starts",
      "onPace": false,
@@ -1031,8 +1031,8 @@
     {
      "metric": "subscribers",
      "target": 1000,
-     "have": 333,
-     "pct": 33.3,
+     "have": 334,
+     "pct": 33.4,
      "pace": 1.6,
      "needed": 1.8,
      "status": "behind",
@@ -1048,7 +1048,7 @@
        "target": 100000,
        "have": 0,
        "pct": 0.0,
-       "pace": 326.1,
+       "pace": 301.3,
        "needed": 1111.1,
        "status": "starts",
        "onPace": false,
@@ -1057,8 +1057,8 @@
       {
        "metric": "subscribers",
        "target": 450,
-       "have": 333,
-       "pct": 74.0,
+       "have": 334,
+       "pct": 74.22,
        "pace": 1.6,
        "needed": 1.1,
        "status": "on track",
@@ -1076,7 +1076,7 @@
        "target": 300000,
        "have": 0,
        "pct": 0.0,
-       "pace": 326.1,
+       "pace": 301.3,
        "needed": 1657.5,
        "status": "starts",
        "onPace": false,
@@ -1085,8 +1085,8 @@
       {
        "metric": "subscribers",
        "target": 600,
-       "have": 333,
-       "pct": 55.5,
+       "have": 334,
+       "pct": 55.67,
        "pace": 1.6,
        "needed": 1.4,
        "status": "on track",
@@ -1104,7 +1104,7 @@
        "target": 600000,
        "have": 0,
        "pct": 0.0,
-       "pace": 326.1,
+       "pace": 301.3,
        "needed": 2197.8,
        "status": "starts",
        "onPace": false,
@@ -1113,11 +1113,11 @@
       {
        "metric": "subscribers",
        "target": 800,
-       "have": 333,
-       "pct": 41.62,
+       "have": 334,
+       "pct": 41.75,
        "pace": 1.6,
        "needed": 1.6,
-       "status": "on track",
+       "status": "behind",
        "label": "Subscribers"
       }
      ],
@@ -1132,7 +1132,7 @@
        "target": 1000000,
        "have": 0,
        "pct": 0.0,
-       "pace": 326.1,
+       "pace": 301.3,
        "needed": 2739.7,
        "status": "starts",
        "onPace": false,
@@ -1141,8 +1141,8 @@
       {
        "metric": "subscribers",
        "target": 1000,
-       "have": 333,
-       "pct": 33.3,
+       "have": 334,
+       "pct": 33.4,
        "pace": 1.6,
        "needed": 1.8,
        "status": "behind",
@@ -1161,7 +1161,7 @@
       "target": 100000,
       "have": 0,
       "pct": 0.0,
-      "pace": 326.1,
+      "pace": 301.3,
       "needed": 1111.1,
       "status": "starts",
       "onPace": false,
@@ -1170,8 +1170,8 @@
      {
       "metric": "subscribers",
       "target": 450,
-      "have": 333,
-      "pct": 74.0,
+      "have": 334,
+      "pct": 74.22,
       "pace": 1.6,
       "needed": 1.1,
       "status": "on track",
@@ -1184,5 +1184,5 @@
    "onTrack": false
   }
  },
- "note": "178 views a day (-67% on last week) · 0.9 new subscribers a day · goal: behind · testing: Do pain-first hooks get more views than the current hooks? (+3 more)"
+ "note": "158 views a day (-62% on last week) · 0.6 new subscribers a day · goal: behind · testing: Do pain-first hooks get more views than the current hooks? (+3 more)"
 }
