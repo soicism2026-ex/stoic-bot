@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-20T01:45:12Z",
+ "checked": "2026-12-20T08:53:36Z",
  "ok": true,
  "problem": null,
  "ownerAction": false,
@@ -19,17 +19,17 @@
  },
  "numbersProblem": "Echo posts through Buffer, so Instagram's own numbers (followers, views) aren't pulled. Each Reel's link is kept.",
  "lastPost": {
-  "at": "2026-12-20T01:45:12Z",
-  "youtube": "DabcTdHZwR4",
-  "title": "\"Stuck on a big decision\" | How to stop overthinking — Marcus Aurelius",
-  "status": "published",
-  "permalink": "https://www.instagram.com/reel/DhJwPLVhgc3/",
+  "at": "2026-12-20T08:53:36Z",
+  "youtube": "Y-uEDenEb3U",
+  "title": "When Did You Last See Your Friends? / Seneca",
+  "status": "queued",
+  "permalink": null,
   "reason": null
  },
  "tiktok": {
   "connected": true,
-  "posted": 76,
+  "posted": 77,
   "username": "forged.in.stoicis",
-  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7721196632259317013"
+  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7721307364418211093"
  }
 }
