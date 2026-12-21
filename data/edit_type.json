@@ -193,6 +193,16 @@
   "wealth_health_reputation": {"hook": "your job", "quote": "Neither wealth is in our power"},
   "nothing_we_can_own": {"hook": "crash", "quote": "nothing which we can really own"},
   "show_what_is_in_thy_power": {"hook": "smarter than you", "quote": "altogether in thy power"},
-  "adorn_your_will": {"hook": "Looksmaxxing", "quote": "adorn your will"}
+  "adorn_your_will": {"hook": "Looksmaxxing", "quote": "adorn your will"},
+  "keep_what_is_your_own": {"hook": "their life", "quote": "Keep by every means|what is your own|do not desire"},
+  "remember_who_you_rule": {"hook": "Remember", "quote": "who you are|whom you rule"},
+  "dismiss_what_doesnt_concern_you": {"hook": "Drop", "quote": "dismiss these things|do not concern you"},
+  "lay_aside_fear": {"hook": "Fear", "quote": "see clearer|laid aside fear"},
+  "desire_does_not_happen": {"hook": "wishes", "quote": "when you desire a thing|does it not happen"},
+  "happiness_and_absent_desire": {"hook": "later", "quote": "never possible for happiness|desire of what is not present"},
+  "shame_to_give_way": {"hook": "quits", "quote": "first to give way|does not give way"},
+  "yielding_to_pain": {"hook": "Name it", "quote": "yielding to pain"},
+  "no_need_of_anger": {"hook": "Don't explode", "quote": "thou wilt cure him|no need of anger"},
+  "opinion_i_ought": {"hook": "choose", "quote": "that opinion|which I ought to have"}
  }
 }
