@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-21T01:52:06Z",
+ "checked": "2026-12-21T06:21:16Z",
  "ok": true,
  "problem": null,
  "ownerAction": false,
@@ -19,17 +19,17 @@
  },
  "numbersProblem": "Echo posts through Buffer, so Instagram's own numbers (followers, views) aren't pulled. Each Reel's link is kept.",
  "lastPost": {
-  "at": "2026-12-21T01:52:06Z",
-  "youtube": "55aFEIQFK2Q",
-  "title": "\"Robert Downey Jr. came back. So can you\" | How to stay calm under pressure — Seneca",
-  "status": "published",
-  "permalink": "https://www.instagram.com/reel/DhMV050O9UW/",
+  "at": "2026-12-21T06:21:16Z",
+  "youtube": "TAq6ur9Z1Ec",
+  "title": "Stop Letting Events Decide Your Mood / Marcus Aurelius",
+  "status": "queued",
+  "permalink": null,
   "reason": null
  },
  "tiktok": {
   "connected": true,
-  "posted": 79,
+  "posted": 80,
   "username": "forged.in.stoicis",
-  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7721569499358432519"
+  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7721639140370042113"
  }
 }
