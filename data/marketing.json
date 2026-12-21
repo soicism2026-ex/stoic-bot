@@ -1,30 +1,30 @@
 {
  "audience": {
-  "pulled_on": "2026-12-19",
+  "pulled_on": "2026-12-20",
   "window": [
-   "2026-11-21",
-   "2026-12-19"
+   "2026-11-22",
+   "2026-12-20"
   ],
   "countries": [
    {
     "key": "US",
-    "views": 3525,
-    "share": 0.763
+    "views": 3294,
+    "share": 0.777
    },
    {
     "key": "IN",
-    "views": 954,
-    "share": 0.207
+    "views": 842,
+    "share": 0.199
    },
    {
     "key": "CA",
-    "views": 90,
-    "share": 0.019
+    "views": 56,
+    "share": 0.013
    },
    {
     "key": "PH",
     "views": 49,
-    "share": 0.011
+    "share": 0.012
    },
    {
     "key": "GB",
@@ -70,27 +70,27 @@
   "sources": [
    {
     "key": "SHORTS",
-    "views": 8189,
-    "share": 0.912
+    "views": 7508,
+    "share": 0.909
    },
    {
     "key": "YT_SEARCH",
-    "views": 530,
-    "share": 0.059
+    "views": 509,
+    "share": 0.062
    },
    {
     "key": "YT_CHANNEL",
-    "views": 149,
+    "views": 142,
     "share": 0.017
    },
    {
     "key": "YT_OTHER_PAGE",
-    "views": 65,
+    "views": 58,
     "share": 0.007
    },
    {
     "key": "SUBSCRIBER",
-    "views": 22,
+    "views": 19,
     "share": 0.002
    },
    {
@@ -122,13 +122,13 @@
   "subscribed": [
    {
     "key": "UNSUBSCRIBED",
-    "views": 8643,
-    "share": 0.962
+    "views": 7937,
+    "share": 0.96
    },
    {
     "key": "SUBSCRIBED",
-    "views": 340,
-    "share": 0.038
+    "views": 327,
+    "share": 0.04
    }
   ],
   "searchTerms": [
@@ -386,25 +386,25 @@
    }
   ]
  },
- "updated": "2026-12-20",
+ "updated": "2026-12-21",
  "source": "scripts/marketer.py (Cicero, free)",
  "funnel": {
-  "asOf": "2026-12-20",
+  "asOf": "2026-12-21",
   "subscribers": 334,
-  "viewsPerDay": 158,
-  "viewsPerDayBefore": 418,
-  "subsPerDay": 0.6,
-  "subsPerDayBefore": 3.1,
-  "subsPer1kViews": 3.6,
-  "likesPer100Views": 4.5,
-  "viewsChange": -0.62
+  "viewsPerDay": 87,
+  "viewsPerDayBefore": 373,
+  "subsPerDay": 0.3,
+  "subsPerDayBefore": 2.4,
+  "subsPer1kViews": 3.3,
+  "likesPer100Views": 4.4,
+  "viewsChange": -0.77
  },
  "hours": [
   {
    "band": "00-03",
-   "posts": 117,
-   "lift": 1.23,
-   "stalled": 20
+   "posts": 118,
+   "lift": 1.21,
+   "stalled": 18
   },
   {
    "band": "04-07",
@@ -414,15 +414,15 @@
   },
   {
    "band": "08-11",
-   "posts": 99,
-   "lift": 1.11,
-   "stalled": 18
+   "posts": 100,
+   "lift": 1.13,
+   "stalled": 17
   },
   {
    "band": "12-15",
-   "posts": 39,
-   "lift": 0.66,
-   "stalled": 10
+   "posts": 40,
+   "lift": 0.64,
+   "stalled": 11
   },
   {
    "band": "16-19",
@@ -709,8 +709,8 @@
    "proposed": "2026-11-23",
    "result": "Withdrawn 2026-11-30: the paused-tie-in run did no better than the news-hook run, so a week more of it would not change the answer.",
    "before": {
-    "shorts": 36,
-    "median": 76
+    "shorts": 34,
+    "median": 54
    }
   },
   {
@@ -807,25 +807,21 @@
    "change": "Every Short ends with the owner's line in Brian's voice: \"If you liked this content and want to learn more about Stoicism, consider subscribing.\"",
    "why": "Owner, in chat, 2026-12-06: \"add to the end of each reel if you liked this content and want to learn more about stoicism consider subscribing\"",
    "measure": "New subscribers per 1,000 views, the 14 days from Dec 7 against the 14 before (channel_stats.csv); day-3 views per Short watched alongside, a loss goes to the owner.",
-   "status": "running",
+   "status": "done",
    "proposed": "2026-12-06",
    "approved": "2026-12-06: owner, in chat: add to the end of each reel ... consider subscribing",
    "started": "2026-12-07",
    "end": "2026-12-20",
+   "ended": "2026-12-21",
+   "verdict": "win",
+   "adopted": "the spoken subscribe line stays on every Short",
+   "result": "5.97 subscribers per 1,000 views over 15 days (19 on 3,182 views) against 4.39 before (18 on 4,104): 1.36x, a win with no cost found. The line stays on (switched by air day, REEL_SUBSCRIBE_FROM); nothing to revert.",
    "before": {
     "days": 14,
     "subs": 18,
     "views": 4104,
     "per1k": 4.39
-   },
-   "during": {
-    "days": 14,
-    "subs": 19,
-    "views": 3168,
-    "per1k": 6.0,
-    "ends": "2026-12-21"
-   },
-   "ratio": 1.37
+   }
   },
   {
    "id": "third-slot-formats",
@@ -841,7 +837,7 @@
    "during": {
     "day1": {
      "third": {
-      "shorts": 3,
+      "shorts": 4,
       "median": 1
      },
      "before": {
@@ -853,15 +849,15 @@
       "median": 2
      },
      "stories": {
-      "shorts": 1,
-      "median": 0
+      "shorts": 2,
+      "median": 1
      },
      "ratio": 0.01
     },
     "day3": {
      "third": {
-      "shorts": 1,
-      "median": 4
+      "shorts": 2,
+      "median": 3
      },
      "before": {
       "shorts": 13,
@@ -872,10 +868,10 @@
       "median": 4
      },
      "stories": {
-      "shorts": 0,
-      "median": null
+      "shorts": 1,
+      "median": 3
      },
-     "ratio": 0.03
+     "ratio": 0.02
     },
     "age": 3,
     "ends": "2026-12-31"
@@ -884,7 +880,7 @@
     "shorts": 13,
     "median": 143
    },
-   "ratio": 0.03
+   "ratio": 0.02
   },
   {
    "id": "style-lab",
@@ -901,7 +897,7 @@
     "styles": {
      "one_punch": {
       "airings": 1,
-      "top_views": 17,
+      "top_views": 26,
       "day1": {
        "shorts": 1,
        "lab_median": 3,
@@ -909,15 +905,15 @@
        "ratio": 0.5
       },
       "day3": {
-       "shorts": 0,
-       "lab_median": null,
-       "control_median": null,
-       "ratio": null
+       "shorts": 1,
+       "lab_median": 26,
+       "control_median": 8,
+       "ratio": 3.25
       }
      },
      "words_on_black": {
       "airings": 1,
-      "top_views": 5,
+      "top_views": 6,
       "day1": {
        "shorts": 1,
        "lab_median": 5,
@@ -933,12 +929,12 @@
      },
      "fast_cut": {
       "airings": 1,
-      "top_views": 0,
+      "top_views": 2,
       "day1": {
-       "shorts": 0,
-       "lab_median": null,
-       "control_median": null,
-       "ratio": null
+       "shorts": 1,
+       "lab_median": 3,
+       "control_median": 4,
+       "ratio": 0.75
       },
       "day3": {
        "shorts": 0,
@@ -948,8 +944,8 @@
       }
      },
      "new_voice": {
-      "airings": 0,
-      "top_views": 0,
+      "airings": 1,
+      "top_views": 1,
       "day1": {
        "shorts": 0,
        "lab_median": null,
@@ -981,27 +977,27 @@
      }
     },
     "escalated": [],
-    "next": "new_voice",
+    "next": "contrast",
     "all": {
-     "airings": 3,
-     "top_views": 17,
+     "airings": 4,
+     "top_views": 26,
      "day1": {
-      "shorts": 2,
-      "lab_median": 4,
-      "control_median": 11,
-      "ratio": 0.36
+      "shorts": 3,
+      "lab_median": 3,
+      "control_median": 6,
+      "ratio": 0.5
      },
      "day3": {
-      "shorts": 0,
-      "lab_median": null,
-      "control_median": null,
-      "ratio": null
+      "shorts": 1,
+      "lab_median": 26,
+      "control_median": 8,
+      "ratio": 3.25
      }
     },
     "age": 3,
     "ends": "2026-12-31"
    },
-   "ratio": null,
+   "ratio": 3.25,
    "escalated": []
   }
  ],
@@ -1015,14 +1011,14 @@
    "start": "2027-01-01",
    "deadline": "2027-12-31",
    "started": false,
-   "daysLeft": 376,
+   "daysLeft": 375,
    "targets": [
     {
      "metric": "views",
      "target": 1000000,
      "have": 0,
      "pct": 0.0,
-     "pace": 301.3,
+     "pace": 292.5,
      "needed": 2739.7,
      "status": "starts",
      "onPace": false,
@@ -1048,7 +1044,7 @@
        "target": 100000,
        "have": 0,
        "pct": 0.0,
-       "pace": 301.3,
+       "pace": 292.5,
        "needed": 1111.1,
        "status": "starts",
        "onPace": false,
@@ -1060,7 +1056,7 @@
        "have": 334,
        "pct": 74.22,
        "pace": 1.6,
-       "needed": 1.1,
+       "needed": 1.2,
        "status": "on track",
        "label": "Subscribers"
       }
@@ -1076,7 +1072,7 @@
        "target": 300000,
        "have": 0,
        "pct": 0.0,
-       "pace": 301.3,
+       "pace": 292.5,
        "needed": 1657.5,
        "status": "starts",
        "onPace": false,
@@ -1104,7 +1100,7 @@
        "target": 600000,
        "have": 0,
        "pct": 0.0,
-       "pace": 301.3,
+       "pace": 292.5,
        "needed": 2197.8,
        "status": "starts",
        "onPace": false,
@@ -1132,7 +1128,7 @@
        "target": 1000000,
        "have": 0,
        "pct": 0.0,
-       "pace": 301.3,
+       "pace": 292.5,
        "needed": 2739.7,
        "status": "starts",
        "onPace": false,
@@ -1161,7 +1157,7 @@
       "target": 100000,
       "have": 0,
       "pct": 0.0,
-      "pace": 301.3,
+      "pace": 292.5,
       "needed": 1111.1,
       "status": "starts",
       "onPace": false,
@@ -1173,7 +1169,7 @@
       "have": 334,
       "pct": 74.22,
       "pace": 1.6,
-      "needed": 1.1,
+      "needed": 1.2,
       "status": "on track",
       "label": "Subscribers"
      }
@@ -1184,5 +1180,5 @@
    "onTrack": false
   }
  },
- "note": "158 views a day (-62% on last week) · 0.6 new subscribers a day · goal: behind · testing: Do pain-first hooks get more views than the current hooks? (+3 more)"
+ "note": "87 views a day (-77% on last week) · 0.3 new subscribers a day · goal: behind · testing: Do pain-first hooks get more views than the current hooks? (+2 more)"
 }
