@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-20T14:29:33Z",
+ "checked": "2026-12-21T01:52:06Z",
  "ok": true,
  "problem": null,
  "ownerAction": false,
@@ -7,7 +7,7 @@
  "buffer": {
   "channelId": "6aefac98e29c69a1719afcdf",
   "organizationId": "6aefac80736a55e56b4fd310",
-  "checked": "2026-12-20",
+  "checked": "2026-12-21",
   "name": "forged.in.stoicism",
   "link": "https://instagram.com/forged.in.stoicism"
  },
@@ -19,17 +19,17 @@
  },
  "numbersProblem": "Echo posts through Buffer, so Instagram's own numbers (followers, views) aren't pulled. Each Reel's link is kept.",
  "lastPost": {
-  "at": "2026-12-20T13:01:39Z",
-  "youtube": "ETAxGLVGFfk",
-  "title": "A Shipwreck Made Zeno a Philosopher | Stoicism",
+  "at": "2026-12-21T01:52:06Z",
+  "youtube": "55aFEIQFK2Q",
+  "title": "\"Robert Downey Jr. came back. So can you\" | How to stay calm under pressure — Seneca",
   "status": "published",
-  "permalink": "https://www.instagram.com/reel/DhK9y-9vraL/",
+  "permalink": "https://www.instagram.com/reel/DhMV050O9UW/",
   "reason": null
  },
  "tiktok": {
   "connected": true,
-  "posted": 78,
+  "posted": 79,
   "username": "forged.in.stoicis",
-  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7721371448262085940"
+  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7721569499358432519"
  }
 }
