@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-22T01:19:55Z",
+ "checked": "2026-12-22T06:40:24Z",
  "ok": true,
  "problem": null,
  "ownerAction": false,
@@ -19,17 +19,17 @@
  },
  "numbersProblem": "Echo posts through Buffer, so Instagram's own numbers (followers, views) aren't pulled. Each Reel's link is kept.",
  "lastPost": {
-  "at": "2026-12-22T01:19:55Z",
-  "youtube": "dej4RHk_IUY",
-  "title": "\"Lost the weekend to GTA 6\" | How to stop procrastinating — Seneca",
+  "at": "2026-12-22T06:40:24Z",
+  "youtube": "lhYjCIAyQ7U",
+  "title": "Chasing What You Can't Control? / Marcus Aurelius",
   "status": "published",
-  "permalink": "https://www.instagram.com/reel/DhO279HuEOM/",
+  "permalink": "https://www.instagram.com/reel/DhPbn8WJf99/",
   "reason": null
  },
  "tiktok": {
   "connected": true,
-  "posted": 82,
+  "posted": 83,
   "username": "forged.in.stoicis",
-  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7721932322949319944"
+  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7722014907322961173"
  }
 }
