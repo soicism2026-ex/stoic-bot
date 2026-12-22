@@ -8,22 +8,22 @@
   {
    "key": "US",
    "views": 3190,
-   "share": 0.782
+   "share": 0.777
   },
   {
    "key": "IN",
    "views": 814,
-   "share": 0.2
+   "share": 0.198
+  },
+  {
+   "key": "CA",
+   "views": 55,
+   "share": 0.013
   },
   {
    "key": "PH",
    "views": 49,
    "share": 0.012
-  },
-  {
-   "key": "CA",
-   "views": 24,
-   "share": 0.006
   },
   {
    "key": "GB",
@@ -69,18 +69,18 @@
  "sources": [
   {
    "key": "SHORTS",
-   "views": 7295,
-   "share": 0.911
+   "views": 7299,
+   "share": 0.906
   },
   {
    "key": "YT_SEARCH",
-   "views": 514,
-   "share": 0.064
+   "views": 537,
+   "share": 0.067
   },
   {
    "key": "YT_CHANNEL",
-   "views": 97,
-   "share": 0.012
+   "views": 125,
+   "share": 0.016
   },
   {
    "key": "YT_OTHER_PAGE",
@@ -111,17 +111,22 @@
    "key": "RELATED_VIDEO",
    "views": 3,
    "share": 0.0
+  },
+  {
+   "key": "NOTIFICATION",
+   "views": 1,
+   "share": 0.0
   }
  ],
  "subscribed": [
   {
    "key": "UNSUBSCRIBED",
-   "views": 7688,
+   "views": 7743,
    "share": 0.961
   },
   {
    "key": "SUBSCRIBED",
-   "views": 316,
+   "views": 317,
    "share": 0.039
   }
  ],
@@ -129,57 +134,57 @@
   {
    "key": "stoic lessons on hardship",
    "views": 9,
-   "share": 0.11
+   "share": 0.108
   },
   {
    "key": "stoic discipline shorts",
    "views": 7,
-   "share": 0.085
+   "share": 0.084
   },
   {
    "key": "stoic emotional control",
    "views": 7,
-   "share": 0.085
+   "share": 0.084
   },
   {
    "key": "how to deal with toxic people",
    "views": 5,
-   "share": 0.061
+   "share": 0.06
   },
   {
    "key": "stay calm under pressure",
    "views": 5,
-   "share": 0.061
+   "share": 0.06
   },
   {
    "key": "stoic patience exercises",
    "views": 5,
-   "share": 0.061
+   "share": 0.06
   },
   {
    "key": "get tough",
    "views": 4,
-   "share": 0.049
+   "share": 0.048
+  },
+  {
+   "key": "stoic views on friendship",
+   "views": 4,
+   "share": 0.048
   },
   {
    "key": "backrooms music",
    "views": 3,
-   "share": 0.037
+   "share": 0.036
   },
   {
    "key": "how to stay calm under pressure",
    "views": 3,
-   "share": 0.037
+   "share": 0.036
   },
   {
    "key": "stoic discipline mindset",
    "views": 3,
-   "share": 0.037
-  },
-  {
-   "key": "stoic views on friendship",
-   "views": 3,
-   "share": 0.037
+   "share": 0.036
   },
   {
    "key": "1117 angel number",
