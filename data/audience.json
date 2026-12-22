@@ -1,29 +1,29 @@
 {
- "pulled_on": "2026-12-20",
+ "pulled_on": "2026-12-22",
  "window": [
-  "2026-11-22",
-  "2026-12-20"
+  "2026-11-24",
+  "2026-12-22"
  ],
  "countries": [
   {
    "key": "US",
-   "views": 3294,
-   "share": 0.777
+   "views": 3190,
+   "share": 0.782
   },
   {
    "key": "IN",
-   "views": 842,
-   "share": 0.199
-  },
-  {
-   "key": "CA",
-   "views": 56,
-   "share": 0.013
+   "views": 814,
+   "share": 0.2
   },
   {
    "key": "PH",
    "views": 49,
    "share": 0.012
+  },
+  {
+   "key": "CA",
+   "views": 24,
+   "share": 0.006
   },
   {
    "key": "GB",
@@ -69,32 +69,32 @@
  "sources": [
   {
    "key": "SHORTS",
-   "views": 7508,
-   "share": 0.909
+   "views": 7295,
+   "share": 0.911
   },
   {
    "key": "YT_SEARCH",
-   "views": 509,
-   "share": 0.062
+   "views": 514,
+   "share": 0.064
   },
   {
    "key": "YT_CHANNEL",
-   "views": 142,
-   "share": 0.017
+   "views": 97,
+   "share": 0.012
   },
   {
    "key": "YT_OTHER_PAGE",
-   "views": 58,
+   "views": 57,
    "share": 0.007
   },
   {
    "key": "SUBSCRIBER",
-   "views": 19,
+   "views": 20,
    "share": 0.002
   },
   {
    "key": "EXT_URL",
-   "views": 12,
+   "views": 9,
    "share": 0.001
   },
   {
@@ -109,11 +109,6 @@
   },
   {
    "key": "RELATED_VIDEO",
-   "views": 4,
-   "share": 0.0
-  },
-  {
-   "key": "NOTIFICATION",
    "views": 3,
    "share": 0.0
   }
@@ -121,45 +116,45 @@
  "subscribed": [
   {
    "key": "UNSUBSCRIBED",
-   "views": 7937,
-   "share": 0.96
+   "views": 7688,
+   "share": 0.961
   },
   {
    "key": "SUBSCRIBED",
-   "views": 327,
-   "share": 0.04
+   "views": 316,
+   "share": 0.039
   }
  ],
  "searchTerms": [
   {
    "key": "stoic lessons on hardship",
    "views": 9,
-   "share": 0.111
+   "share": 0.11
   },
   {
    "key": "stoic discipline shorts",
    "views": 7,
-   "share": 0.086
+   "share": 0.085
   },
   {
    "key": "stoic emotional control",
    "views": 7,
-   "share": 0.086
+   "share": 0.085
   },
   {
    "key": "how to deal with toxic people",
    "views": 5,
-   "share": 0.062
+   "share": 0.061
   },
   {
    "key": "stay calm under pressure",
    "views": 5,
-   "share": 0.062
+   "share": 0.061
   },
   {
    "key": "stoic patience exercises",
    "views": 5,
-   "share": 0.062
+   "share": 0.061
   },
   {
    "key": "get tough",
@@ -177,84 +172,84 @@
    "share": 0.037
   },
   {
-   "key": "stoic motivation",
+   "key": "stoic discipline mindset",
+   "views": 3,
+   "share": 0.037
+  },
+  {
+   "key": "stoic views on friendship",
    "views": 3,
    "share": 0.037
   },
   {
    "key": "1117 angel number",
    "views": 2,
-   "share": 0.025
+   "share": 0.024
   },
   {
    "key": "717 angel number meaning",
    "views": 2,
-   "share": 0.025
+   "share": 0.024
   },
   {
    "key": "calm under pressure",
    "views": 2,
-   "share": 0.025
+   "share": 0.024
   },
   {
    "key": "duang with you",
    "views": 2,
-   "share": 0.025
+   "share": 0.024
   },
   {
    "key": "ferrari sp3",
    "views": 2,
-   "share": 0.025
+   "share": 0.024
   },
   {
    "key": "forget stoicism try rocky",
    "views": 2,
-   "share": 0.025
+   "share": 0.024
   },
   {
    "key": "hard times motivation",
    "views": 2,
-   "share": 0.025
+   "share": 0.024
   },
   {
    "key": "hindi animals",
    "views": 2,
-   "share": 0.025
+   "share": 0.024
   },
   {
    "key": "hindi cartoon hindi cartoon",
    "views": 2,
-   "share": 0.025
+   "share": 0.024
   },
   {
    "key": "stay calm under pressure motivation",
    "views": 2,
-   "share": 0.025
+   "share": 0.024
   },
   {
    "key": "staying calm under pressure",
    "views": 2,
-   "share": 0.025
+   "share": 0.024
   },
   {
    "key": "stoic calm under pressure",
    "views": 2,
-   "share": 0.025
+   "share": 0.024
   },
   {
-   "key": "stoic discipline mindset",
+   "key": "stoic motivation",
    "views": 2,
-   "share": 0.025
+   "share": 0.024
   },
   {
    "key": "stoic quotes for a strong mind",
    "views": 2,
-   "share": 0.025
-  },
-  {
-   "key": "stoicism for self-control",
-   "views": 2,
-   "share": 0.025
+   "share": 0.024
   }
  ],
  "searchTermsAllTime": [
