@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-22T06:40:24Z",
+ "checked": "2026-12-22T11:34:09Z",
  "ok": true,
  "problem": null,
  "ownerAction": false,
@@ -19,17 +19,17 @@
  },
  "numbersProblem": "Echo posts through Buffer, so Instagram's own numbers (followers, views) aren't pulled. Each Reel's link is kept.",
  "lastPost": {
-  "at": "2026-12-22T06:40:24Z",
-  "youtube": "lhYjCIAyQ7U",
-  "title": "Chasing What You Can't Control? / Marcus Aurelius",
+  "at": "2026-12-22T11:34:09Z",
+  "youtube": "T2nLRngZIsI",
+  "title": "Cleanthes Carried Water by Night and Studied by Day | Stoicism",
   "status": "published",
-  "permalink": "https://www.instagram.com/reel/DhPbn8WJf99/",
+  "permalink": "https://www.instagram.com/reel/DhP9UF3hdgX/",
   "reason": null
  },
  "tiktok": {
   "connected": true,
-  "posted": 83,
+  "posted": 84,
   "username": "forged.in.stoicis",
-  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7722014907322961173"
+  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7722090818202242310"
  }
 }
