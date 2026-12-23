@@ -43,5 +43,14 @@
   "run": "https://github.com/soicism2026-ex/stoic-bot/actions/runs/50490329822",
   "freeCount": 5,
   "updated": "2026-12-19T13:04:30Z"
+ },
+ {
+  "pack": "epictetus",
+  "size": "desktop",
+  "cover": "https://github.com/soicism2026-ex/stoic-bot/releases/download/wallpapers/epictetus-desktop-cover.jpg",
+  "count": 10,
+  "run": "https://github.com/soicism2026-ex/stoic-bot/actions/runs/51357641002",
+  "freeCount": 5,
+  "updated": "2026-12-23T14:40:00Z"
  }
 ]
