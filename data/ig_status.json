@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-23T03:08:02Z",
+ "checked": "2026-12-23T09:26:46Z",
  "ok": true,
  "problem": null,
  "ownerAction": false,
@@ -19,17 +19,17 @@
  },
  "numbersProblem": "Echo posts through Buffer, so Instagram's own numbers (followers, views) aren't pulled. Each Reel's link is kept.",
  "lastPost": {
-  "at": "2026-12-23T03:08:02Z",
-  "youtube": "d-2UJoSpyrM",
-  "title": "\"Afraid AI will take your job\" | How to stop overthinking — Epictetus",
+  "at": "2026-12-23T09:26:46Z",
+  "youtube": "Xd17HIQz9sE",
+  "title": "Worried About a Rumour? / Seneca",
   "status": "published",
-  "permalink": "https://www.instagram.com/reel/DhRoHQJhdxx/",
+  "permalink": "https://www.instagram.com/reel/DhSTd1Dh8B2/",
   "reason": null
  },
  "tiktok": {
   "connected": true,
-  "posted": 85,
+  "posted": 86,
   "username": "forged.in.stoicis",
-  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7722331299020639489"
+  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7722428943155907860"
  }
 }
