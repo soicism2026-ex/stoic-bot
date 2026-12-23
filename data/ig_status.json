@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-23T09:26:46Z",
+ "checked": "2026-12-23T14:30:09Z",
  "ok": true,
  "problem": null,
  "ownerAction": false,
@@ -19,17 +19,17 @@
  },
  "numbersProblem": "Echo posts through Buffer, so Instagram's own numbers (followers, views) aren't pulled. Each Reel's link is kept.",
  "lastPost": {
-  "at": "2026-12-23T09:26:46Z",
-  "youtube": "Xd17HIQz9sE",
-  "title": "Worried About a Rumour? / Seneca",
+  "at": "2026-12-23T14:30:09Z",
+  "youtube": "2pWyihz22go",
+  "title": "3 Habits Marcus Aurelius Kept — From His Own Private Notes | Stoicism",
   "status": "published",
-  "permalink": "https://www.instagram.com/reel/DhSTd1Dh8B2/",
+  "permalink": "https://www.instagram.com/reel/DhS2RPahrxL/",
   "reason": null
  },
  "tiktok": {
   "connected": true,
-  "posted": 86,
+  "posted": 87,
   "username": "forged.in.stoicis",
-  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7722428943155907860"
+  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7722507641221598485"
  }
 }
