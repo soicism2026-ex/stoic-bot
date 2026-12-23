@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-22T11:34:09Z",
+ "checked": "2026-12-23T03:08:02Z",
  "ok": true,
  "problem": null,
  "ownerAction": false,
@@ -7,7 +7,7 @@
  "buffer": {
   "channelId": "6aefac98e29c69a1719afcdf",
   "organizationId": "6aefac80736a55e56b4fd310",
-  "checked": "2026-12-22",
+  "checked": "2026-12-23",
   "name": "forged.in.stoicism",
   "link": "https://instagram.com/forged.in.stoicism"
  },
@@ -19,17 +19,17 @@
  },
  "numbersProblem": "Echo posts through Buffer, so Instagram's own numbers (followers, views) aren't pulled. Each Reel's link is kept.",
  "lastPost": {
-  "at": "2026-12-22T11:34:09Z",
-  "youtube": "T2nLRngZIsI",
-  "title": "Cleanthes Carried Water by Night and Studied by Day | Stoicism",
+  "at": "2026-12-23T03:08:02Z",
+  "youtube": "d-2UJoSpyrM",
+  "title": "\"Afraid AI will take your job\" | How to stop overthinking — Epictetus",
   "status": "published",
-  "permalink": "https://www.instagram.com/reel/DhP9UF3hdgX/",
+  "permalink": "https://www.instagram.com/reel/DhRoHQJhdxx/",
   "reason": null
  },
  "tiktok": {
   "connected": true,
-  "posted": 84,
+  "posted": 85,
   "username": "forged.in.stoicis",
-  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7722090818202242310"
+  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7722331299020639489"
  }
 }
