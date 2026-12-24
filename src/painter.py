@@ -499,7 +499,11 @@ def period_objects(text: str) -> str:
 # A close-up of a face is framed on the head and neck, so no hands are drawn.
 FACE_CLOSE = re.compile(r"\b(?:extreme |tight )?close-up of [^,.]{0,40}\b(?:face|eyes|jaw|brow|smile|expression)\b", re.I)
 HAND_WORDS = re.compile(r"\b(?:hands?|fists?|fingers?|knuckles?|palms?|arms?|hold\w*|grip\w*|grasp\w*|clutch\w*|clasp\w*)\b", re.I)
-FACE_FRAME = "framed tight on the head and neck, cropped at the collarbone"
+# 12-17..24: the collarbone crop shows only a collar, and the model painted a
+# ribbed knit one (five of six flags, Longinus fixed each by naming the tunic).
+# Name the garment at the crop.
+FACE_FRAME = ("framed tight on the head and neck, cropped at the collarbone, "
+              "the plain round neckline of an undyed linen tunic at the edge of the frame")
 
 
 def face_framing(scene: str) -> str:
