@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23",
+ "updated": "2026-12-24",
  "window": 30,
  "searched": [
   "stoicism",
@@ -10,96 +10,102 @@
   "epictetus"
  ],
  "videos": 249,
- "outliers": 101,
+ "outliers": 91,
  "themes": [
   {
    "key": "(none of ours)",
-   "outliers": 69,
-   "medianViews": 77882,
-   "medianScore": 34.0
-  },
-  {
-   "key": "control",
-   "outliers": 8,
-   "medianViews": 64935,
-   "medianScore": 45.0
-  },
-  {
-   "key": "anger",
-   "outliers": 8,
-   "medianViews": 62935,
-   "medianScore": 25.7
+   "outliers": 64,
+   "medianViews": 87115,
+   "medianScore": 34.6
   },
   {
    "key": "resilience",
    "outliers": 6,
-   "medianViews": 88669,
-   "medianScore": 6.3
+   "medianViews": 91791,
+   "medianScore": 6.5
+  },
+  {
+   "key": "control",
+   "outliers": 5,
+   "medianViews": 152676,
+   "medianScore": 46.6
   },
   {
    "key": "discipline",
    "outliers": 5,
-   "medianViews": 77866,
-   "medianScore": 18.1
+   "medianViews": 78049,
+   "medianScore": 33.4
   },
   {
    "key": "friendship",
    "outliers": 5,
-   "medianViews": 64246,
-   "medianScore": 27.0
+   "medianViews": 64618,
+   "medianScore": 25.6
   },
   {
-   "key": "time",
+   "key": "anger",
    "outliers": 4,
-   "medianViews": 44586,
-   "medianScore": 30.9
+   "medianViews": 83050,
+   "medianScore": 46.6
   },
   {
    "key": "fear",
    "outliers": 3,
-   "medianViews": 67228,
-   "medianScore": 64.2
+   "medianViews": 67280,
+   "medianScore": 64.3
+  },
+  {
+   "key": "time",
+   "outliers": 3,
+   "medianViews": 60626,
+   "medianScore": 31.1
   },
   {
    "key": "ego",
    "outliers": 1,
-   "medianViews": 100818,
-   "medianScore": 6.1
+   "medianViews": 105223,
+   "medianScore": 6.3
   },
   {
    "key": "adversity",
    "outliers": 1,
-   "medianViews": 83583,
-   "medianScore": 18.8
+   "medianViews": 85093,
+   "medianScore": 17.1
+  },
+  {
+   "key": "mortality",
+   "outliers": 1,
+   "medianViews": 66410,
+   "medianScore": 3.3
   }
  ],
  "authors": [
   {
    "key": "Marcus Aurelius",
-   "outliers": 27,
-   "medianViews": 56065,
-   "medianScore": 30.2
+   "outliers": 26,
+   "medianViews": 53876,
+   "medianScore": 33.0
   },
   {
    "key": "Seneca",
-   "outliers": 12,
-   "medianViews": 64549,
-   "medianScore": 21.6
+   "outliers": 9,
+   "medianViews": 68166,
+   "medianScore": 25.2
   },
   {
    "key": "Epictetus",
-   "outliers": 3,
-   "medianViews": 38640,
-   "medianScore": 38.6
+   "outliers": 2,
+   "medianViews": 30191,
+   "medianScore": 26.2
   }
  ],
  "top": [
   {
    "title": "Doom vs reeds monologue",
    "channel": "Rey",
-   "views": 581699,
-   "subscribers": 88,
-   "score": 581.7,
+   "views": 648225,
+   "subscribers": 96,
+   "score": 648.2,
    "published": "2026-12-19",
    "seconds": 38,
    "themes": [],
@@ -109,9 +115,9 @@
   {
    "title": "What Marcus Aurelius Did When His Wife Cheated #lethimmansplain",
    "channel": "LearClips HQ",
-   "views": 497330,
-   "subscribers": 325,
-   "score": 497.3,
+   "views": 536045,
+   "subscribers": 367,
+   "score": 536.0,
    "published": "2026-12-16",
    "seconds": 46,
    "themes": [],
@@ -121,9 +127,9 @@
   {
    "title": "Wounded, But Still The King 🦁 #mindset",
    "channel": "Pirets wildshepard ",
-   "views": 621111,
-   "subscribers": 2310,
-   "score": 268.9,
+   "views": 630216,
+   "subscribers": 2320,
+   "score": 271.6,
    "published": "2026-12-10",
    "seconds": 7,
    "themes": [],
@@ -133,7 +139,7 @@
   {
    "title": "🐟🐟buddhawisdom #mindset #overthinking #stoicism #innerpeace #gautambuddha #lifelessons #psychology",
    "channel": "BINDU_AI",
-   "views": 262352,
+   "views": 262365,
    "subscribers": 700,
    "score": 262.4,
    "published": "2026-12-17",
@@ -147,9 +153,9 @@
   {
    "title": "The Meaning Of Life In 5 Words 🧬 #jimmycarr #diaryofaceo #meaningoflife #mindset #selfimprovement",
    "channel": "The Asymmetric Mind",
-   "views": 345572,
-   "subscribers": 1510,
-   "score": 228.9,
+   "views": 371922,
+   "subscribers": 1950,
+   "score": 190.7,
    "published": "2026-12-17",
    "seconds": 49,
    "themes": [],
@@ -157,22 +163,10 @@
    "url": "https://youtube.com/shorts/eCO3-ETDIPg"
   },
   {
-   "title": "Léelo al revés: lo que te frena también te da fuerza",
-   "channel": "Nuestro Camino Al Éxito",
-   "views": 168945,
-   "subscribers": 100,
-   "score": 168.9,
-   "published": "2026-12-22",
-   "seconds": 10,
-   "themes": [],
-   "author": null,
-   "url": "https://youtube.com/shorts/z0ly_kj5fjw"
-  },
-  {
    "title": "Stop Letting Others Control Your Emotions | Marcus Aurelius",
    "channel": "SILENT ASCENT ",
-   "views": 152655,
-   "subscribers": 231,
+   "views": 152676,
+   "subscribers": 235,
    "score": 152.7,
    "published": "2026-12-03",
    "seconds": 8,
@@ -184,11 +178,35 @@
    "url": "https://youtube.com/shorts/3Aj8qAJxSjY"
   },
   {
+   "title": "Crossroads Baptist Church Seneca, SC",
+   "channel": "Kline Matthews",
+   "views": 147950,
+   "subscribers": 333,
+   "score": 147.9,
+   "published": "2026-12-20",
+   "seconds": 22,
+   "themes": [],
+   "author": "Seneca",
+   "url": "https://youtube.com/shorts/ISOoA52fXbA"
+  },
+  {
+   "title": "He Told the Most Powerful Man to Move #shorts  #philosophy",
+   "channel": "Stoic Wisdom",
+   "views": 300774,
+   "subscribers": 2360,
+   "score": 127.4,
+   "published": "2026-12-05",
+   "seconds": 122,
+   "themes": [],
+   "author": null,
+   "url": "https://youtube.com/shorts/XrUTZsItMIM"
+  },
+  {
    "title": "5 Things You Must NEVER Give A Woman | Stoicism",
    "channel": "The Mind Uncovered",
-   "views": 876526,
-   "subscribers": 7000,
-   "score": 125.2,
+   "views": 885729,
+   "subscribers": 7060,
+   "score": 125.5,
    "published": "2026-11-26",
    "seconds": 148,
    "themes": [],
@@ -208,33 +226,35 @@
    "url": "https://youtube.com/shorts/dJboqXD5JTw"
   },
   {
-   "title": "Crossroads Baptist Church Seneca, SC",
-   "channel": "Kline Matthews",
-   "views": 102495,
-   "subscribers": 317,
-   "score": 102.5,
-   "published": "2026-12-20",
-   "seconds": 22,
-   "themes": [],
-   "author": "Seneca",
-   "url": "https://youtube.com/shorts/ISOoA52fXbA"
-  },
-  {
-   "title": "Why You Should NEVER Argue With a Fool #wolfmindset #comics #animation",
-   "channel": "The Velvet Wolf",
-   "views": 757524,
-   "subscribers": 7530,
-   "score": 100.6,
-   "published": "2026-12-04",
-   "seconds": 46,
+   "title": "#estoicismo #psychology #shorts #viral #shortvideo #youtubeshorts #viralvideo 20Dic26",
+   "channel": "PntrValGonz",
+   "views": 150189,
+   "subscribers": 1250,
+   "score": 120.2,
+   "published": "2026-12-23",
+   "seconds": 6,
    "themes": [],
    "author": null,
-   "url": "https://youtube.com/shorts/Uij69KbFWVA"
+   "url": "https://youtube.com/shorts/wDGLrXLcS4E"
+  },
+  {
+   "title": "4 Habits That Make You Impossible to Push Around | Stoicism  #motivation",
+   "channel": "Stoic Monk",
+   "views": 94185,
+   "subscribers": 906,
+   "score": 94.2,
+   "published": "2026-12-21",
+   "seconds": 165,
+   "themes": [
+    "discipline"
+   ],
+   "author": null,
+   "url": "https://youtube.com/shorts/7cA5AG1XWEs"
   },
   {
    "title": "—Marcus Aurelius | STOIC | i2ytalk #wiseadvise #quotes  Stoicism",
    "channel": "I2y Talk",
-   "views": 92777,
+   "views": 92778,
    "subscribers": 362,
    "score": 92.8,
    "published": "2026-12-12",
@@ -244,23 +264,11 @@
    "url": "https://youtube.com/shorts/rRB8mOgVqJE"
   },
   {
-   "title": "Something you want u must remember. #shorts #philosophy #quotes #inspire #stoicism",
-   "channel": "LumenXtian",
-   "views": 87146,
-   "subscribers": 302,
-   "score": 87.1,
-   "published": "2026-12-19",
-   "seconds": 5,
-   "themes": [],
-   "author": null,
-   "url": "https://youtube.com/shorts/nTmG_WqXa8Y"
-  },
-  {
    "title": "#humansvsnature #stoicism #lostpoets #savetheworld",
    "channel": "AL- The forgotten philosophers ",
-   "views": 83254,
-   "subscribers": 514,
-   "score": 83.3,
+   "views": 92042,
+   "subscribers": 535,
+   "score": 92.0,
    "published": "2026-12-20",
    "seconds": 14,
    "themes": [],
@@ -268,16 +276,16 @@
    "url": "https://youtube.com/shorts/F2Mnzi5baTo"
   },
   {
-   "title": "6 Signs Of A Two-Faced Person #psychology #mindset #stoicism #shorts",
-   "channel": "Eisen",
-   "views": 80463,
-   "subscribers": 487,
-   "score": 80.5,
-   "published": "2026-12-21",
-   "seconds": 9,
+   "title": "Something you want u must remember. #shorts #philosophy #quotes #inspire #stoicism",
+   "channel": "LumenXtian",
+   "views": 88084,
+   "subscribers": 305,
+   "score": 88.1,
+   "published": "2026-12-19",
+   "seconds": 5,
    "themes": [],
    "author": null,
-   "url": "https://youtube.com/shorts/9CSBmBo8ml4"
+   "url": "https://youtube.com/shorts/nTmG_WqXa8Y"
   }
  ]
 }

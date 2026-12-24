@@ -1,19 +1,19 @@
 {
- "pulled_on": "2026-12-23",
+ "pulled_on": "2026-12-24",
  "window": [
-  "2026-11-25",
-  "2026-12-23"
+  "2026-11-26",
+  "2026-12-24"
  ],
  "countries": [
   {
    "key": "US",
-   "views": 3079,
-   "share": 0.77
+   "views": 2943,
+   "share": 0.762
   },
   {
    "key": "IN",
    "views": 814,
-   "share": 0.204
+   "share": 0.211
   },
   {
    "key": "CA",
@@ -23,7 +23,7 @@
   {
    "key": "PH",
    "views": 49,
-   "share": 0.012
+   "share": 0.013
   },
   {
    "key": "GB",
@@ -69,12 +69,12 @@
  "sources": [
   {
    "key": "SHORTS",
-   "views": 7152,
-   "share": 0.905
+   "views": 6994,
+   "share": 0.904
   },
   {
    "key": "YT_SEARCH",
-   "views": 529,
+   "views": 519,
    "share": 0.067
   },
   {
@@ -84,7 +84,7 @@
   },
   {
    "key": "YT_OTHER_PAGE",
-   "views": 56,
+   "views": 54,
    "share": 0.007
   },
   {
@@ -94,7 +94,7 @@
   },
   {
    "key": "EXT_URL",
-   "views": 9,
+   "views": 8,
    "share": 0.001
   },
   {
@@ -121,267 +121,267 @@
  "subscribed": [
   {
    "key": "UNSUBSCRIBED",
-   "views": 7603,
-   "share": 0.962
+   "views": 7451,
+   "share": 0.964
   },
   {
    "key": "SUBSCRIBED",
-   "views": 301,
-   "share": 0.038
+   "views": 282,
+   "share": 0.036
   }
  ],
  "searchTerms": [
   {
+   "key": "stoic views on friendship",
+   "views": 21,
+   "share": 0.212
+  },
+  {
    "key": "stoic lessons on hardship",
    "views": 9,
-   "share": 0.105
+   "share": 0.091
   },
   {
    "key": "stoic discipline shorts",
    "views": 7,
-   "share": 0.081
+   "share": 0.071
   },
   {
    "key": "stoic emotional control",
-   "views": 7,
-   "share": 0.081
-  },
-  {
-   "key": "stoic views on friendship",
-   "views": 7,
-   "share": 0.081
+   "views": 6,
+   "share": 0.061
   },
   {
    "key": "how to deal with toxic people",
    "views": 5,
-   "share": 0.058
+   "share": 0.051
   },
   {
    "key": "stay calm under pressure",
    "views": 5,
-   "share": 0.058
+   "share": 0.051
   },
   {
    "key": "stoic patience exercises",
    "views": 5,
-   "share": 0.058
+   "share": 0.051
   },
   {
    "key": "get tough",
    "views": 4,
-   "share": 0.047
+   "share": 0.04
   },
   {
    "key": "backrooms music",
    "views": 3,
-   "share": 0.035
+   "share": 0.03
   },
   {
    "key": "how to stay calm under pressure",
    "views": 3,
-   "share": 0.035
+   "share": 0.03
   },
   {
    "key": "stoic discipline mindset",
    "views": 3,
-   "share": 0.035
+   "share": 0.03
   },
   {
    "key": "1117 angel number",
    "views": 2,
-   "share": 0.023
+   "share": 0.02
   },
   {
    "key": "717 angel number meaning",
    "views": 2,
-   "share": 0.023
+   "share": 0.02
   },
   {
    "key": "calm under pressure",
    "views": 2,
-   "share": 0.023
+   "share": 0.02
   },
   {
    "key": "duang with you",
    "views": 2,
-   "share": 0.023
+   "share": 0.02
   },
   {
    "key": "ferrari sp3",
    "views": 2,
-   "share": 0.023
+   "share": 0.02
   },
   {
    "key": "forget stoicism try rocky",
    "views": 2,
-   "share": 0.023
+   "share": 0.02
   },
   {
    "key": "hard times motivation",
    "views": 2,
-   "share": 0.023
+   "share": 0.02
   },
   {
    "key": "hindi animals",
    "views": 2,
-   "share": 0.023
+   "share": 0.02
   },
   {
    "key": "hindi cartoon hindi cartoon",
    "views": 2,
-   "share": 0.023
+   "share": 0.02
   },
   {
    "key": "stay calm under pressure motivation",
    "views": 2,
-   "share": 0.023
+   "share": 0.02
   },
   {
    "key": "staying calm under pressure",
    "views": 2,
-   "share": 0.023
+   "share": 0.02
   },
   {
    "key": "stoic calm under pressure",
    "views": 2,
-   "share": 0.023
+   "share": 0.02
   },
   {
    "key": "stoic motivation",
    "views": 2,
-   "share": 0.023
+   "share": 0.02
   },
   {
    "key": "stoic quotes for a strong mind",
    "views": 2,
-   "share": 0.023
+   "share": 0.02
   }
  ],
  "searchTermsAllTime": [
   {
    "key": "stoicism",
    "views": 61,
-   "share": 0.223
+   "share": 0.212
+  },
+  {
+   "key": "stoic views on friendship",
+   "views": 21,
+   "share": 0.073
   },
   {
    "key": "marcus aurelius",
    "views": 18,
-   "share": 0.066
+   "share": 0.062
   },
   {
    "key": "stoic",
    "views": 18,
-   "share": 0.066
+   "share": 0.062
   },
   {
    "key": "stoicism marcus aurelius",
    "views": 18,
-   "share": 0.066
+   "share": 0.062
   },
   {
    "key": "stoicism motivation",
    "views": 17,
-   "share": 0.062
+   "share": 0.059
   },
   {
    "key": "epictetus",
    "views": 11,
-   "share": 0.04
+   "share": 0.038
   },
   {
    "key": "stoicism philosophy",
    "views": 11,
-   "share": 0.04
+   "share": 0.038
   },
   {
    "key": "marcus aurelius meditations",
    "views": 10,
-   "share": 0.036
+   "share": 0.035
   },
   {
    "key": "stoic lessons on hardship",
    "views": 9,
-   "share": 0.033
+   "share": 0.031
   },
   {
    "key": "stoic mindset",
    "views": 8,
-   "share": 0.029
+   "share": 0.028
   },
   {
    "key": "stoic motivation",
    "views": 8,
-   "share": 0.029
+   "share": 0.028
   },
   {
    "key": "stoic wisdom",
    "views": 8,
-   "share": 0.029
+   "share": 0.028
   },
   {
    "key": "stoic discipline shorts",
    "views": 7,
-   "share": 0.026
+   "share": 0.024
   },
   {
    "key": "stoic emotional control",
    "views": 7,
-   "share": 0.026
+   "share": 0.024
   },
   {
    "key": "stoic reset",
    "views": 7,
-   "share": 0.026
-  },
-  {
-   "key": "stoic views on friendship",
-   "views": 7,
-   "share": 0.026
+   "share": 0.024
   },
   {
    "key": "marcus aurelius stoicism",
    "views": 6,
-   "share": 0.022
+   "share": 0.021
   },
   {
    "key": "stocism",
    "views": 6,
-   "share": 0.022
+   "share": 0.021
   },
   {
    "key": "stoic ben",
    "views": 6,
-   "share": 0.022
+   "share": 0.021
   },
   {
    "key": "stoic dre",
    "views": 6,
-   "share": 0.022
+   "share": 0.021
   },
   {
    "key": "blue lotus",
    "views": 5,
-   "share": 0.018
+   "share": 0.017
   },
   {
    "key": "how to deal with toxic people",
    "views": 5,
-   "share": 0.018
+   "share": 0.017
   },
   {
    "key": "marcus aurelius quotes",
    "views": 5,
-   "share": 0.018
+   "share": 0.017
   },
   {
    "key": "stay calm under pressure",
    "views": 5,
-   "share": 0.018
+   "share": 0.017
   },
   {
    "key": "stoic journal",
    "views": 5,
-   "share": 0.018
+   "share": 0.017
   }
  ]
 }
