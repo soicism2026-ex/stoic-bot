@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-24T09:40:19Z",
+ "checked": "2026-12-24T14:32:49Z",
  "ok": true,
  "problem": null,
  "ownerAction": false,
@@ -19,17 +19,17 @@
  },
  "numbersProblem": "Echo posts through Buffer, so Instagram's own numbers (followers, views) aren't pulled. Each Reel's link is kept.",
  "lastPost": {
-  "at": "2026-12-24T09:40:19Z",
-  "youtube": "jeaUDvHGvS8",
-  "title": "Hate Being Wrong? Read This / Marcus Aurelius",
+  "at": "2026-12-24T14:32:49Z",
+  "youtube": "-5WU9Siyfjw",
+  "title": "Diogenes Put His Head Under the Stick | Stoicism",
   "status": "published",
-  "permalink": "https://www.instagram.com/reel/DhU5zpHBQBM/",
+  "permalink": "https://www.instagram.com/reel/DhVbVATwZvY/",
   "reason": null
  },
  "tiktok": {
   "connected": true,
-  "posted": 89,
+  "posted": 90,
   "username": "forged.in.stoicis",
-  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7722803522936294663"
+  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7722878925164072244"
  }
 }
