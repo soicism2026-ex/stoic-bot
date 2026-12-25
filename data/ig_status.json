@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-25T05:52:19Z",
+ "checked": "2026-12-25T06:59:13Z",
  "ok": true,
  "problem": null,
  "ownerAction": false,
@@ -19,17 +19,17 @@
  },
  "numbersProblem": "Echo posts through Buffer, so Instagram's own numbers (followers, views) aren't pulled. Each Reel's link is kept.",
  "lastPost": {
-  "at": "2026-12-25T02:57:48Z",
-  "youtube": "VSpksHW1Axc",
-  "title": "\"AI is smarter than you now. So what\" | How to not care what others think — Marcus",
+  "at": "2026-12-25T06:59:13Z",
+  "youtube": "gLRRF922iwU",
+  "title": "Fight It. Just Don't Fight Alone / Seneca",
   "status": "published",
-  "permalink": "https://www.instagram.com/reel/DhWwkHiwNEA/",
+  "permalink": "https://www.instagram.com/reel/DhXMJdvzX3P/",
   "reason": null
  },
  "tiktok": {
   "connected": true,
-  "posted": 91,
+  "posted": 92,
   "username": "forged.in.stoicis",
-  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7723071159465446677"
+  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7723133159193333012"
  }
 }
