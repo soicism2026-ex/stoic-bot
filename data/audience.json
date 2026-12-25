@@ -1,19 +1,19 @@
 {
- "pulled_on": "2026-12-24",
+ "pulled_on": "2026-12-25",
  "window": [
-  "2026-11-26",
-  "2026-12-24"
+  "2026-11-27",
+  "2026-12-25"
  ],
  "countries": [
   {
    "key": "US",
-   "views": 2943,
-   "share": 0.762
+   "views": 2911,
+   "share": 0.76
   },
   {
    "key": "IN",
    "views": 814,
-   "share": 0.211
+   "share": 0.213
   },
   {
    "key": "CA",
@@ -69,12 +69,12 @@
  "sources": [
   {
    "key": "SHORTS",
-   "views": 6994,
-   "share": 0.904
+   "views": 7017,
+   "share": 0.905
   },
   {
    "key": "YT_SEARCH",
-   "views": 519,
+   "views": 517,
    "share": 0.067
   },
   {
@@ -94,7 +94,7 @@
   },
   {
    "key": "EXT_URL",
-   "views": 8,
+   "views": 6,
    "share": 0.001
   },
   {
@@ -121,13 +121,13 @@
  "subscribed": [
   {
    "key": "UNSUBSCRIBED",
-   "views": 7451,
-   "share": 0.964
+   "views": 7496,
+   "share": 0.967
   },
   {
    "key": "SUBSCRIBED",
-   "views": 282,
-   "share": 0.036
+   "views": 256,
+   "share": 0.033
   }
  ],
  "searchTerms": [
@@ -247,12 +247,12 @@
    "share": 0.02
   },
   {
-   "key": "stoic motivation",
+   "key": "stoic journal",
    "views": 2,
    "share": 0.02
   },
   {
-   "key": "stoic quotes for a strong mind",
+   "key": "stoic motivation",
    "views": 2,
    "share": 0.02
   }
@@ -261,7 +261,7 @@
   {
    "key": "stoicism",
    "views": 61,
-   "share": 0.212
+   "share": 0.211
   },
   {
    "key": "stoic views on friendship",
@@ -359,6 +359,11 @@
    "share": 0.021
   },
   {
+   "key": "stoic journal",
+   "views": 6,
+   "share": 0.021
+  },
+  {
    "key": "blue lotus",
    "views": 5,
    "share": 0.017
@@ -375,11 +380,6 @@
   },
   {
    "key": "stay calm under pressure",
-   "views": 5,
-   "share": 0.017
-  },
-  {
-   "key": "stoic journal",
    "views": 5,
    "share": 0.017
   }
