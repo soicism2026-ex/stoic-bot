@@ -277,12 +277,13 @@ def test_the_owners_own_thoughts_air_first_one_at_a_time(monkeypatch):
     other = next(q for q in bank if not q.get("personal"))
     monkeypatch.setattr(edits, "topical_for", lambda rows, now=None: {"edit": other["id"], "hook": "h", "lead": "l"})
     rows, order = [], []
+    day = "2026-11-20"             # a day no entry is written for (`air_day`), whatever today is
     for _ in range(len(mine)):
-        q = edits.pick(rows)
+        q = edits.pick(rows, day)
         assert "_topical" not in q
         order.append(q["id"])
         rows.append({"experiment": f"edit:{q['id']}", "quote": q["quote"], "theme": q["theme"]})
     assert order == [q["id"] for q in mine]
-    assert edits.personal_fresh(rows) == []
+    assert edits.personal_fresh(rows, day) == []
     # and the ordinary rotation resumes after them
-    assert not edits.pick(rows).get("personal")
+    assert not edits.pick(rows, day).get("personal")

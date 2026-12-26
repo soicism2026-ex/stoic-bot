@@ -1,0 +1,15 @@
+{
+ "_about": "Days YouTube itself was not showing Shorts. Shorts that aired on them are left out of every growth test, every winners list and the prune (src/outages.py). `from` and `to` are air days, both included. Add a window here only with evidence of a platform problem, never because a Short did badly.",
+ "outages": [
+  {
+   "from": "2026-12-16",
+   "to": "2026-12-22",
+   "what": "YouTube's Shorts outage: Shorts showed zero views or a sudden drop, on many channels at once",
+   "evidence": "Shorts-feed views on this channel: 130 on Dec 15, 4 on Dec 16, near zero to Dec 21, 27 on Dec 22, 123 on Dec 23 (data/youtube_health.md). No strikes in YouTube Studio (owner's screenshot, 2026-12-26).",
+   "sources": [
+    "https://www.storyboard18.com/digital/youtube-investigating-technical-glitch-affecting-shorts-view-counts-ws-l-117167.htm",
+    "https://support.google.com/youtube/thread/482113939"
+   ]
+  }
+ ]
+}

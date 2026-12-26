@@ -34,6 +34,8 @@ from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "src"))
+import outages  # noqa: E402
 DATA = ROOT / "data"
 TESTS = DATA / "marketing_tests.json"
 REPORT_MD = DATA / "marketing.md"
@@ -94,9 +96,10 @@ class Views:
                     self.latest[v] = (day, n, likes)
 
     def at_age(self, video: str, days: int = 1) -> int | None:
-        """Views at the first snapshot at least `days` after upload."""
+        """Views at the first snapshot at least `days` after upload. None when YouTube's own
+        outage took any of those days (src/outages.py): no test may read that number."""
         pub = self.published.get(video)
-        if pub is None:
+        if pub is None or outages.touches(pub.date(), days):
             return None
         for day, n in sorted(self.snaps.get(video, {}).items()):
             if (_day(day) - pub.date()).days >= days:
@@ -234,7 +237,8 @@ def views_by_age(posts: list[dict], views: Views, since: dt.date, until: dt.date
 
 def subs_per_1k(stats: list[dict], since: dt.date, until: dt.date) -> dict:
     """Subscribers gained per 1,000 views gained in [since, until), from the
-    daily channel totals (the first and last snapshot inside the window)."""
+    daily channel totals (the first and last snapshot inside the window). What
+    was gained on a day YouTube was not showing Shorts is taken out (src/outages.py)."""
     by_day: dict[str, tuple[int, int]] = {}
     for r in stats:
         try:
@@ -245,8 +249,10 @@ def subs_per_1k(stats: list[dict], since: dt.date, until: dt.date) -> dict:
     days = sorted(by_day)
     if len(days) < 2:
         return {"days": len(days), "subs": None, "views": None, "per1k": None}
-    a, b = by_day[days[0]], by_day[days[-1]]
-    subs, views = b[0] - a[0], b[1] - a[1]
+    fair = [(x, y) for x, y in zip(days, days[1:]) if not outages.covers(y)]
+    subs = sum(by_day[y][0] - by_day[x][0] for x, y in fair)
+    views = sum(by_day[y][1] - by_day[x][1] for x, y in fair)
+    days = [d for d in days if not outages.covers(d)]
     return {"days": len(days), "subs": subs, "views": views,
             "per1k": round(1000 * subs / views, 2) if views > 0 else None}
 

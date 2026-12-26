@@ -205,11 +205,11 @@ def source_location(quote: str, author: str) -> str | None:
 # only a marker that is exactly the next number counts ("I. " as a pronoun or
 # a footnote's "ix." can never move the count).
 _DIALOGUES = {"THIRD": ("Of Anger", 1), "FOURTH": ("Of Anger", 2), "FIFTH": ("Of Anger", 3),
-              "TENTH": ("Of the Shortness of Life", None)}
+              "TENTH": ("Of the Shortness of Life", None), "FIRST": ("Of Providence", None)}
 
 
 def _dialogue_location(quote: str) -> str | None:
-    """'Of Anger 3.36' or 'Of the Shortness of Life 3'; None if not found or not one of those."""
+    """'Of Anger 3.36', 'Of the Shortness of Life 3' or 'Of Providence 5'; None if not found or not one of those."""
     t = _flat("seneca_stewart_dialogues.txt")
     i = _locate(t, quote)
     if i < 0:
@@ -283,7 +283,7 @@ def check_citation(quote: str, author: str, citation: str) -> str:
             return "unchecked"
         return "ok" if got == m.group(1) else f"WRONG (source: {got})"
     m = (re.search(r"Meditations (\d+\.\d+)", citation) if "Marcus" in author else
-         re.search(r"(Of Anger \d\.\d+|Of the Shortness of Life \d+)(?=,)", citation)
+         re.search(r"(Of Anger \d\.\d+|Of the Shortness of Life \d+|Of Providence \d)(?=,)", citation)
          or re.search(r"Letters? (\d+)", citation) if "Seneca" in author else
          re.search(r"((?:Enchiridion|Discourses) [IVX]*\.?\d+)", citation) if "Epictetus" in author
          else None)

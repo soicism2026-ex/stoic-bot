@@ -19,6 +19,8 @@ broken in your area is fixed at once, tested and shipped, then reported in the H
    changed, in words; `Ratio:` is its judged number so far, `ratio` in `data/marketing.json`), `python3 scripts/goals.py`
    (the 2027 goal: a million views and 1,000 subscribers; the pace now against the pace needed; next checkpoint 100,000
    views by Mar 31). Read `data/marketing_tests.json`.
+   Days YouTube was not showing Shorts are out of every number (`data/outages.json`). A sudden fall on EVERY Short at once is checked first with
+   `youtube-health.yml` (Shorts-feed views per day) and a search for a YouTube outage; only then is it read as a verdict on our Shorts.
 2. Finished tests (a verdict is present, or `end` has passed): set `status: "done"`, `verdict`, `ended` (today). A win,
    or "no clear change" at no cost: keep the change (`adopted`: what stays on). A loss: revert the change in code or
    config in the same commit and say so. For each: `python3 scripts/hq_outbox.py ask <its ask id> --outcome "<one plain line with the numbers>"

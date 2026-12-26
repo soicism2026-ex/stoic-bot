@@ -1,5 +1,6 @@
 """The STYLE LAB (owner 2026-12-17; src/style_lab.py, data/style_lab.json): the day's SECOND
-Short (04 UTC) airs one of five bold styles from air day 2026-12-18 to 2026-12-31.
+Short (04 UTC) airs one of five bold styles from air day 2026-12-18 to 2027-01-05 (Dec 31
+as approved, plus the five days YouTube's outage took).
 
 Pinned here: only the second post and only inside the window; the rotation and the escalation;
 that a rehearsal and the live run agree (the same style, fingerprinted in up_next); each style's
@@ -32,6 +33,8 @@ def _clean_env(monkeypatch):
     for k in ("REEL_STYLE_LAB", "REEL_STYLE_LAB_FROM", "REEL_STYLE_LAB_UNTIL", "REEL_LAB_STYLE",
               "REEL_THIRD_FORMAT", "REEL_THIRD_FORMAT_FROM"):
         monkeypatch.delenv(k, raising=False)
+    # the dated five-rules run (Dec 27-31) reads the real queue: tests/test_five_rules.py
+    monkeypatch.setattr(sl, "rules_left", lambda rows, day=None: False)
 
 
 @pytest.fixture
@@ -95,7 +98,7 @@ def test_the_workflows_carry_the_same_switches_everywhere_the_third_slot_does():
     for name in ("daily-short.yml", "edit-preview.yml"):
         text = (ROOT / ".github" / "workflows" / name).read_text()
         assert text.count('REEL_STYLE_LAB_FROM: "2026-12-18"') == text.count('REEL_THIRD_FORMAT_FROM: "2026-12-17"') >= 1
-        assert text.count('REEL_STYLE_LAB_UNTIL: "2026-12-31"') == text.count('REEL_THIRD_FORMAT_FROM: "2026-12-17"')
+        assert text.count('REEL_STYLE_LAB_UNTIL: "2027-01-05"') == text.count('REEL_THIRD_FORMAT_FROM: "2026-12-17"')
     assert "REEL_LAB_STYLE: ${{ inputs.style }}" in (ROOT / ".github/workflows/edit-preview.yml").read_text()
 
 
@@ -473,7 +476,7 @@ def test_the_ledger_entry_and_the_judge():
     ledger = json.loads((ROOT / "data" / "marketing_tests.json").read_text())
     t = next(t for t in ledger["tests"] if t["id"] == "style-lab")
     assert t["kind"] == "style_lab" and t["status"] == "running"
-    assert t["started"] == "2026-12-18" and t["end"] == "2026-12-31"
+    assert t["started"] == "2026-12-18" and t["end"] == "2027-01-05"
     assert "take some risks and play around with the styles of our shorts" in t["why"]
     assert all(t.get(k) for k in ("question", "change", "why", "measure", "approved"))
     posts, views = _cicero_world()
@@ -481,7 +484,7 @@ def test_the_ledger_entry_and_the_judge():
     assert out["id"] == "style-lab" and out["escalated"] == ["words_on_black"]
     assert out["ratio"] == 2.05                                     # pooled day-3: lab median 205 over the controls' 100
     assert "verdict" not in out                                    # still running
-    done = mk.judge(t, posts, views, dt.date(2027, 1, 2))
+    done = mk.judge(t, posts, views, dt.date(2027, 1, 7))
     assert done["verdict"] in ("inconclusive", "win", "loss", "no clear change")
     assert mk._ratio_of({**t, "during": {"age": 3}}).startswith("the lab Shorts")
 

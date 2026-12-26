@@ -294,7 +294,8 @@ def _pick_third(post_rows: list, posts_today: int) -> dict | None:
     queue alternates list and story and never repeats an entry. An entry that
     breaks the shelf's rules (scripts/shelf.py third_problems) or any error is
     None too: a post must never be lost. A rehearsal's REEL_THIRD_ID (DRY_RUN
-    only) forces an entry, the design lab's way to look at one."""
+    only) forces an entry, the design lab's way to look at one. The day's SECOND
+    post may be a five-rules entry, when the style lab calls for one."""
     if os.environ.get("REEL_FORMAT", "edit") != "edit":
         return None
     if DRY_RUN and os.environ.get("REEL_EDIT_ID", "").strip():
@@ -308,6 +309,8 @@ def _pick_third(post_rows: list, posts_today: int) -> dict | None:
             print(f"  [lab] REEL_THIRD_ID={forced}: " + ("rendering it" if entry else "not in the queue"))
         else:
             entry = third_slot.pick(post_rows, posts_today)
+            if entry is None and not (DRY_RUN and style_lab.explicit_style()):
+                entry = third_slot.pick_rules(post_rows, posts_today)
             if entry is None and posts_today == third_slot.THIRD_POST_INDEX:
                 print("  [third] the queue holds nothing to air: today's normal edit")
         if entry is None:
@@ -360,7 +363,8 @@ def _pick_lab(post_rows: list, posts_today: int, edit: dict | None, third: dict 
         else:
             if DRY_RUN and os.environ.get("REEL_EDIT_ID", "").strip():
                 return None            # the design lab asked for one edit in a look
-            asked = style_lab.pick(post_rows, posts_today)
+            # a five-rules entry airs through _pick_third; here it has none left, or it broke a rule
+            asked = style_lab.pick(post_rows, posts_today, rules=False)
             if asked is None:
                 return None
         style = style_lab.resolve(asked, edit["id"])
@@ -372,10 +376,13 @@ def _pick_lab(post_rows: list, posts_today: int, edit: dict | None, third: dict 
         return None
 
 
-def _fail_over(lab: dict | None) -> None:
+def _fail_over(lab: dict | None, third: dict | None = None) -> None:
     """The narration failed: switch the lab (or the third slot) off for the re-run, so the
-    day's normal edit airs."""
-    os.environ["REEL_STYLE_LAB" if lab else "REEL_THIRD_FORMAT"] = "0"
+    day's normal edit airs. A five-rules Short is both: the lab's slot, the third slot's code."""
+    if lab or (third or {}).get("kind") == third_slot.RULES:
+        os.environ["REEL_STYLE_LAB"] = "0"
+    if not lab:
+        os.environ["REEL_THIRD_FORMAT"] = "0"
 
 
 def _paint_edit(pack: dict, content: dict, fmt: str, broll: list, n_flavors: int,
@@ -403,20 +410,23 @@ def _paint_edit(pack: dict, content: dict, fmt: str, broll: list, n_flavors: int
         pack.update(EMOTION_ENV)
         # The face-first shots, when Plutarch wrote them for this quote.
         shots = [s for s in (content.get("_scenes_emotional") or []) if isinstance(s, str) and s.strip()] or shots
+    # Five rules: two pictures a rule, cut on its number and on its quote (src/third_slot.py).
+    ruled = third_slot.rule_shots(content, emotional) if content.get("_third_kind") == third_slot.RULES else []
+    shots = ruled or shots
     fast = bool(lab) and lab["style"] == "fast_cut" and content.get("_lab_beats")
     if fast:
         # The fast cut: the quote's face-first variants then its scenes, at most 10 paintings,
         # 8-10 quick slots on the music's beat (a revisit reuses a painting: no new one).
         shots = style_lab.fast_cut_shots(content) or shots
     if len(shots) >= MIN_SCENES:
-        shots = shots[:(style_lab.FAST_CUT_MAX_PAINTINGS if fast else MAX_SCENES)]
+        shots = shots[:(style_lab.FAST_CUT_MAX_PAINTINGS if fast else len(shots) if ruled else MAX_SCENES)]
         fallback = list(broll) or [pack.get("REEL_BG_FLAVOR", "")]
         n_slots = len(shots)
-        if (content.get("_explained") or content.get("_third")) and seconds > 0:
+        if (content.get("_explained") or content.get("_third")) and seconds > 0 and not ruled:
             n_slots = max(n_slots, math.ceil(seconds / EXPLAIN_MAX_SHOT_SECONDS))
         if fast:
             n_slots = content["_lab_beats"]["slots"]
-        loop_back = bool(lab) and style_lab.STYLES[lab["style"]]["env"].get("REEL_LOOP_BACK") == "1"
+        loop_back = bool(ruled) or (bool(lab) and style_lab.STYLES[lab["style"]]["env"].get("REEL_LOOP_BACK") == "1")
         if loop_back:
             n_slots += 1               # one more shot: the hook's own picture again, so the end loops into the start
         for i in range(max(n_flavors, n_slots)):
@@ -432,6 +442,8 @@ def _paint_edit(pack: dict, content: dict, fmt: str, broll: list, n_flavors: int
             pack[f"REEL_BG_FLAVOR{i if i else ''}"] = fallback[src % len(fallback)]
             if src != i:
                 pack[f"REEL_PAINT_REUSE{i if i else ''}"] = str(src)
+        if ruled and content.get("_cuts") and len(content["_cuts"]) == n_slots:
+            pack["REEL_BG_SECONDS"] = ",".join(f"{x:.3f}" for x in content["_cuts"])
     print(f"  [painter] painted picture: "
           f"{len(shots) if len(shots) >= MIN_SCENES else 0} written shots, "
           f"{pack.get('REEL_BG_CLIPS')} slots")
@@ -1008,8 +1020,8 @@ def main():
         content = third_slot.as_content(third)
         third_nar = third_slot.narration(third)
         content["_third_plan"] = third_nar["plan"]
-        print(f"  THIRD SLOT: {third['kind']} {third['id']}  "
-              f"({len(third_slot.candidates(post_rows)) - 1} more in the queue)")
+        print(f"  {'STYLE LAB: ' + style_lab.RULES_STYLE if third['kind'] == third_slot.RULES else 'THIRD SLOT: ' + third['kind']} "
+              f"{third['id']}  ({len(third_slot.candidates(post_rows, kinds=(third['kind'],))) - 1} more of its kind in the queue)")
     elif edit is not None:
         content = edits.as_content(edit)
         print(f"  EDIT: {edit['id']}  ({edits.remaining(post_rows) - 1} left in the bank)")
@@ -1202,7 +1214,7 @@ def main():
     try:
         audio_path, word_timings, quote_appear = _voice_it()
     except _ThirdFailed:
-        _fail_over(lab)
+        _fail_over(lab, third)
         return main()
     _note_subscribe()
     print(f"  voiceover -> {audio_path.name} ({len(word_timings)} word timings, "
@@ -1231,7 +1243,7 @@ def main():
         try:
             audio_path, word_timings, quote_appear = _voice_it(fresh=True)
         except _ThirdFailed:
-            _fail_over(lab)
+            _fail_over(lab, third)
             return main()
         _note_subscribe()
         heard_path, script = _script()
@@ -1499,6 +1511,11 @@ def main():
     pack["REEL_GUIDE_SLOTS"] = "" if no_guide else f"0,{len(flavors) - 1}"
     if lab is not None and lab["style"] == "fast_cut":
         content["_lab_beats"] = style_lab.beat_plan(tts_mod._audio_duration(audio_path))
+    if third is not None and third["kind"] == third_slot.RULES:
+        content["_cuts"] = third_slot.rule_cuts(
+            word_timings, third, tts_mod._audio_duration(audio_path) + float(content.get("_subscribe_tail") or SUBSCRIBE_TAIL))
+        print("  [five-rules] " + (f"{len(content['_cuts'])} cuts, on every number and quote" if content["_cuts"]
+                                   else "the words are not where the script puts them: even cuts"))
     _paint_edit(pack, content, fmt, broll, len(flavors), seconds=spoken_seconds + 1.5, lab=lab)
     _type_edit(pack, content, fmt)
     if lab is not None:
@@ -1744,7 +1761,7 @@ def main():
                 "author": content.get("author", ""),
                 "citation": _citation(content),
                 "format": posted.get("content_format", "edit"),
-                "style": lab["style"] if lab else None,
+                "style": lab["style"] if lab else style_lab.RULES_STYLE if (third or {}).get("kind") == third_slot.RULES else None,
                 "airDay": today, "voice": spoke, "title": title,
                 "music": music_track.get("name", "") if isinstance(music_track, dict) else "",
                 # Each painted shot and what the inspector did with it, for

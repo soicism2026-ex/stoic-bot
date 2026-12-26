@@ -317,6 +317,7 @@ def test_the_queue_step_exits_zero_with_an_empty_pack_when_yielding(monkeypatch,
     out = tmp_path / "gh"
     monkeypatch.setenv("GITHUB_OUTPUT", str(out))
     monkeypatch.setattr(w, "yield_reason", lambda today=None: "yielding to the long video: 5 of 37 scenes unpainted")
+    monkeypatch.setattr(w, "queue_head", lambda *a, **k: {"pack": "marcus", "size": "phone", "limit": 10})   # the real queue runs empty
     assert w.main(["queue"]) == 0
     assert "pack=\n" in out.read_text() and "yielding" in capsys.readouterr().out
 

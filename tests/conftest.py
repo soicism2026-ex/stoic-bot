@@ -32,3 +32,14 @@ def _feedback_round_off(request, monkeypatch):
         return
     import feedback_ask
     monkeypatch.setattr(feedback_ask, "CONFIG", ROOT / "data" / "_no_feedback_round.json")
+
+
+@pytest.fixture(autouse=True)
+def _no_outages(request, monkeypatch):
+    """data/outages.json names real days (YouTube's Shorts outage, Dec 16-22, 2026) whose
+    numbers no test of the channel may read. The unit tests' made-up numbers sit on the same
+    dates, so they run with no outage; only tests/test_outages.py sees the real file."""
+    if request.module.__name__.endswith("test_outages"):
+        return
+    import outages
+    monkeypatch.setattr(outages, "FILE", ROOT / "data" / "_no_outages.json")

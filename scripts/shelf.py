@@ -51,6 +51,7 @@ sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "scripts"))
 import airday  # noqa: E402
 import edits  # noqa: E402
+import outages  # noqa: E402
 import third_slot  # noqa: E402
 import prompt_lint  # noqa: E402
 import validate_quotes as vq  # noqa: E402
@@ -65,7 +66,8 @@ CITATION = {
     "Marcus Aurelius": re.compile(r"^Meditations \d{1,2}\.\d{1,3}, trans\. George Long$"),
     "Seneca": re.compile(r"^(?:Moral Letters \d{1,3}, trans\. Richard M\. Gummere"
                          r"|Of Anger [123]\.\d{1,2}, trans\. Aubrey Stewart"
-                         r"|Of the Shortness of Life \d{1,2}, trans\. Aubrey Stewart)$"),
+                         r"|Of the Shortness of Life \d{1,2}, trans\. Aubrey Stewart"
+                         r"|Of Providence \d, trans\. Aubrey Stewart)$"),
     "Epictetus": re.compile(r"^(?:Discourses [IV]{1,3}\.\d{1,2}|Enchiridion \d{1,2}), "
                             r"trans\. George Long$"),
     # The third daily Short's two extra sources (decisions 2026-12-16; sources in
@@ -465,6 +467,8 @@ def winners(rows: list[dict] | None = None, stats: list[dict] | None = None,
         a = latest.get(r.get("video_id") or "")
         if not exp.startswith("edit:") or not a or not a.get("published_at"):
             continue
+        if outages.covers(r.get("date")):
+            continue               # YouTube was not showing Shorts: its views say nothing
         pub = dt.datetime.fromisoformat(a["published_at"].replace("Z", "+00:00"))
         age = (now - pub).total_seconds() / 3600
         if age < min_age_hours or age > days * 24:
@@ -489,7 +493,13 @@ THIRD_KEYS = {
     "story": ["id", "kind", "hook", "title", "theme", "description", "question", "story",
               "quote", "author", "citation", "lesson", "scenes", "scenes_emotional"],
 }
-THIRD_OPTIONAL = ["hook_gold", "quote_gold", "lesson_red"]
+THIRD_KEYS[third_slot.RULES] = THIRD_KEYS["list"]     # five rules for the style lab's slot (src/style_lab.py)
+THIRD_OPTIONAL = ["hook_gold", "quote_gold", "lesson_red", "air_day"]
+RULES_COUNT = 5
+RULE_WORDS = (2, 7)              # a rule: a short command, said before its quote
+RULE_QUOTE_WORDS = (3, 14)
+RULE_QUOTES_TOTAL = 60
+RULES_SPOKEN_MAX = 100           # about 40 s, 45 with the subscribe line: June's lists ran 37-42 s
 ITEM_KEYS = ["quote", "author", "citation", "line"]
 LINE_WORDS = (4, 20)             # a list item's plain-English line
 LESSON_WORDS = (4, 20)           # a story's closing lesson
@@ -611,24 +621,41 @@ def third_problems(e: dict, bank: list[dict], rows: list[dict], batch_ids: set |
         out += scene_problems(e)
     texts = {"hook": e["hook"], "title": title, "description": e["description"], "question": e["question"]}
     qs, spoken = [], [str(e["hook"])]
-    if kind == "list":
+    ruled = kind == third_slot.RULES
+    if "air_day" in e:
+        try:
+            ok = ruled and str(dt.date.fromisoformat(e["air_day"])) == e["air_day"]
+        except (TypeError, ValueError):
+            ok = False
+        if not ok:
+            out.append("air_day: a five-rules entry only, YYYY-MM-DD")
+    if ruled:
+        if not re.match(r"5 rules\b", str(e["hook"])):
+            out.append("hook: starts with '5 rules' and promises the viewer something (never the philosopher)")
+        for key in ("scenes", "scenes_emotional"):
+            if isinstance(e.get(key), list) and len(e[key]) != RULES_COUNT + 1:
+                out.append(f"{key}: exactly {RULES_COUNT + 1} shots for five rules (the hook, then one per rule, in order)")
+    if kind in third_slot.NUMBERED:
         items = e["items"]
-        if not isinstance(items, list) or len(items) != 3:
-            return out + ["items: exactly 3 {quote, author, citation, line}"]
+        count = RULES_COUNT if ruled else 3
+        if not isinstance(items, list) or len(items) != count:
+            return out + [f"items: exactly {count} {{quote, author, citation, line}}"]
+        q_words, l_words = (RULE_QUOTE_WORDS, RULE_WORDS) if ruled else (LIST_QUOTE_WORDS, LINE_WORDS)
+        q_total = RULE_QUOTES_TOTAL if ruled else LIST_QUOTES_TOTAL
         total = 0
         for n, it in enumerate(items, 1):
             tag = f"item {n}"
             if not isinstance(it, dict) or list(it) != ITEM_KEYS:
                 out.append(f"{tag}: keys exactly {ITEM_KEYS} in that order")
                 continue
-            out += _quote_source_problems(tag, it["quote"], it["author"], it["citation"], LIST_QUOTE_WORDS, rows)
-            out += _plain_line_problems(f"{tag} line", it["line"], LINE_WORDS)
+            out += _quote_source_problems(tag, it["quote"], it["author"], it["citation"], q_words, rows)
+            out += _plain_line_problems(f"{tag} line", it["line"], l_words)
             total += len(str(it["quote"]).split())
             qs.append(it["quote"])
             texts[f"{tag} line"] = it["line"]
             spoken += [NUMBER_WORD[n - 1], str(it["quote"]), str(it["line"])]
-        if total > LIST_QUOTES_TOTAL:
-            out.append(f"the three quotes hold {total} words; at most {LIST_QUOTES_TOTAL}")
+        if total > q_total:
+            out.append(f"the {count} quotes hold {total} words; at most {q_total}")
         if len({edits._norm(q)[:50] for q in qs}) != len(qs):
             out.append("two items share a quote")
     else:
@@ -655,8 +682,9 @@ def third_problems(e: dict, bank: list[dict], rows: list[dict], batch_ids: set |
         spoken += [full, str(e["lesson"])]
     out += _shame_problems(texts)
     words = sum(len(x.split()) for x in spoken)
-    if words > SPOKEN_WORDS_MAX:
-        out.append(f"{words} spoken words; at most {SPOKEN_WORDS_MAX} (about a minute with the subscribe line)")
+    most = RULES_SPOKEN_MAX if ruled else SPOKEN_WORDS_MAX
+    if words > most:
+        out.append(f"{words} spoken words; at most {most} (before the subscribe line)")
     # No overlap with the edit shelf or another queued entry (a quote airs once, in any format).
     for q in qs:
         key = _norm(q)

@@ -38,7 +38,9 @@ once; everything below is the shift.
    lists and stories alternating (a list of 3 verbatim, cited quotes with a plain-English `line` each, or a one-minute true story of
    90-130 words with its verbatim quote, a `lesson` and the scenes), quotes only from `data/sources/` (two new sources:
    Diogenes Laertius Books VI-VII, Plutarch's Life of Alexander); `python3 scripts/shelf.py add <file>` validates and appends them,
-   `python3 -m pytest -q tests/test_third_slot.py` afterwards. Stories never invent events or dialogue the source does not give.
+   `python3 -m pytest -q tests/test_third_slot.py tests/test_five_rules.py` afterwards. Stories never invent events or dialogue the source does not give.
+   Lists promise the VIEWER something ("5 rules that make you hard to break"), never the philosopher ("3 things a Stoic does"). "rules" entries
+   (the lab's `five_rules`, `docs/reference.md`) are restocked, 3 at a time, only while Cicero's verdict or the lab's 2x rule keeps that style on air.
 6. Commit ("shelf: +N verified quotes (Librarian)" or "shelf: scenes for K quotes (Librarian)"), push to main (merge
    origin/main first, never force). When you restocked: `hq_outbox.py log --who Varro --kind done --text "Restocked the shelf: +N quotes, now D days
    (runs out <date>)"`, committed with the quotes. Something that needs the owner's call: `hq_outbox.py ask

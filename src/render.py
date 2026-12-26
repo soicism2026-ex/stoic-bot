@@ -804,7 +804,7 @@ def _third_plan(word_timings: list, hook: str, video_end: float) -> dict | None:
     found = []          # (spec item, word times, first on-screen moment, last word end)
     for it in spec:
         lead_t = []
-        if it.get("t") == "q" and it.get("lead"):
+        if it.get("lead"):            # "One." before a list's quote, or before a five-rules rule
             lead_t = _phrase_times(it["lead"], word_timings, cursor + 0.0)
             if not lead_t:
                 print(f"  third: '{it['lead']}' not found in narration - plain Short")

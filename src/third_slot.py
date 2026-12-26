@@ -15,20 +15,26 @@ changes (painted look, Brian, music, type, posting times).
     narration()              the takes Brian speaks, the gaps, the listen-check script
                              and the on-screen order (src/render.py REEL_THIRD_PLAN)
 
-An entry (`kind` "list" or "story"):
+A third kind, "rules", airs in the STYLE LAB's slot instead (src/style_lab.py
+RULES_STYLE, 2026-12-26): five plain rules, each backed by its verbatim quote.
+
+An entry (`kind` "list", "story" or "rules"):
 
     list   id, kind, hook, title, theme, description, question,
            items [3 x {quote, author, citation, line}], scenes, scenes_emotional
     story  id, kind, hook, title, theme, description, question,
            story (90-130 words, one "{quote}" marker), quote, author, citation,
            lesson (at most 20 words), scenes, scenes_emotional
+    rules  as a list, with items [5 x {quote, author, citation, line}]; `line` is the
+           rule itself, a short command, spoken BEFORE the quote that backs it
     both   optional: hook_gold (the hook's red word); story: quote_gold, lesson_red
 
 Narration, list: the hook; then for each item "One." / "Two." / "Three." and the
 quote, and its plain-English line; then the subscribe outro (src/tts.py). Story:
 the hook; the retelling, with the quote spoken where the marker sits; the lesson;
-then the outro. Posts are logged with format "list" / "story3" and experiment
-"list:<id>" / "story3:<id>", so the analytics can set them against the edits.
+then the outro. Rules: the hook; then "One." and the rule, and its quote, five times. Posts are
+logged with format "list" / "story3" / "rules" and experiment "list:<id>" /
+"story3:<id>" / "style:five_rules:<id>", so the analytics can set them against the edits.
 """
 from __future__ import annotations
 
@@ -38,10 +44,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 BANK = ROOT / "data" / "third_slot.json"
 
-KINDS = ("list", "story")
-FORMAT = {"list": "list", "story": "story3"}          # posts.csv `format`
-PREFIX = {"list": "list:", "story": "story3:"}        # posts.csv `experiment`
-NUMBERS = ("One", "Two", "Three")
+KINDS = ("list", "story")                             # what the third slot airs, in turn
+RULES = "rules"                                       # what the style lab's slot may air
+NUMBERED = ("list", RULES)                            # kinds made of numbered items
+FORMAT = {"list": "list", "story": "story3", RULES: "rules"}      # posts.csv `format`
+PREFIX = {"list": "list:", "story": "story3:", RULES: "style:five_rules:"}    # posts.csv `experiment`
+NUMBERS = ("One", "Two", "Three", "Four", "Five")
 THIRD_POST_INDEX = 2                                  # the third post of an air day: two already aired
 QUOTE_MARKER = "{quote}"
 
@@ -49,6 +57,8 @@ QUOTE_MARKER = "{quote}"
 GAP_AFTER_HOOK = 0.35
 GAP_QUOTE_LINE = 0.45
 GAP_ITEM = 0.6
+GAP_RULE = 0.45                                       # five rules move faster than a list of three
+GAP_RULE_QUOTE = 0.25
 GAP_AROUND_QUOTE = 0.3
 GAP_BEFORE_LESSON = 0.55
 
@@ -68,8 +78,9 @@ def experiment(entry: dict) -> str:
 
 
 def aired(post_rows: list[dict]) -> list[tuple[str, str]]:
-    """(kind, id) of every third-slot Short already posted, oldest first, from
-    posts.csv's experiment column ("list:<id>" / "story3:<id>")."""
+    """(kind, id) of every list, story and five-rules Short already posted, oldest
+    first, from posts.csv's experiment column ("list:<id>" / "story3:<id>" /
+    "style:five_rules:<id>")."""
     out = []
     for r in post_rows:
         exp = (r.get("experiment") or "")
@@ -82,14 +93,14 @@ def aired(post_rows: list[dict]) -> list[tuple[str, str]]:
 def wanted_kind(post_rows: list[dict]) -> str:
     """Lists and stories alternate by the third-slot Shorts already aired:
     a list first, then the other kind than the last one aired."""
-    done = aired(post_rows)
+    done = [x for x in aired(post_rows) if x[0] in KINDS]
     if not done:
         return "list"
     return "story" if done[-1][0] == "list" else "list"
 
 
-def candidates(post_rows: list[dict], bank: list[dict] | None = None) -> list[dict]:
-    """Entries that may still air: never aired (by id), not jammed (blocked on
+def candidates(post_rows: list[dict], bank: list[dict] | None = None, kinds: tuple = KINDS) -> list[dict]:
+    """Entries of `kinds` that may still air: never aired (by id), not jammed (blocked on
     two separate runs, edits.jammed_ids), and none of their quotes already aired
     in any format (the edits' dedup, src/edits.py)."""
     import edits
@@ -98,7 +109,7 @@ def candidates(post_rows: list[dict], bank: list[dict] | None = None) -> list[di
     jammed = edits.jammed_ids()
     seen = edits._aired_quotes(post_rows)
     return [e for e in bank
-            if e.get("kind") in KINDS and e.get("id") not in used and e.get("id") not in jammed
+            if e.get("kind") in kinds and e.get("id") not in used and e.get("id") not in jammed
             and not any(edits._already_aired({"quote": q["quote"]}, seen) for q in entry_quotes(e))]
 
 
@@ -118,18 +129,42 @@ def pick(post_rows: list[dict], posts_today: int, day=None, bank: list[dict] | N
     return next((e for e in left if e["kind"] == want), None) or left[0]
 
 
+def rules_entry(post_rows: list[dict], day=None, bank: list[dict] | None = None) -> dict | None:
+    """The five-rules entry that would air on `day`, or None: one written for that very day
+    (`air_day`, e.g. the New Year's list) first, then the queue's order. An entry with
+    another day's `air_day` waits for it."""
+    if day is None:
+        import airday
+        day = airday.today()
+    left = candidates(post_rows, bank, (RULES,))
+    due = [e for e in left if e.get("air_day") == str(day)[:10]]
+    return (due or [e for e in left if not e.get("air_day")] or [None])[0]
+
+
+def pick_rules(post_rows: list[dict], posts_today: int, day=None, views=None) -> dict | None:
+    """The five-rules entry the next post airs, or None: only when the style lab
+    calls for that style (src/style_lab.py)."""
+    import style_lab
+    if style_lab.pick(post_rows, posts_today, day, views) != style_lab.RULES_STYLE:
+        return None
+    return rules_entry(post_rows, day)
+
+
 def next_id(post_rows: list[dict], air_day, cap: int = 3) -> str | None:
-    """The id the NEXT post would air as a third-slot Short, for the rehearsal's
-    "is the next Short rehearsed?" check (scripts/up_next.py): the air day's
-    posts so far are counted from posts.csv, as the live run counts them."""
+    """The id the NEXT post would air as a third-slot or five-rules Short, for the
+    rehearsal's "is the next Short rehearsed?" check (scripts/up_next.py): the air
+    day's posts so far are counted from posts.csv, as the live run counts them."""
     done = sum(1 for r in post_rows if r.get("date") == str(air_day))
-    e = pick(post_rows, done, air_day) if done < cap else None
+    if done >= cap:
+        return None
+    e = pick(post_rows, done, air_day) or pick_rules(post_rows, done, air_day)
     return e["id"] if e else None
 
 
 def entry_quotes(entry: dict) -> list[dict]:
-    """The quotes an entry airs: [{quote, author, citation}] (a list's three, a story's one)."""
-    if entry.get("kind") == "list":
+    """The quotes an entry airs: [{quote, author, citation}] (a list's three, five rules' five,
+    a story's one)."""
+    if entry.get("kind") in NUMBERED:
         return [{"quote": i.get("quote", ""), "author": i.get("author", ""), "citation": i.get("citation", "")}
                 for i in (entry.get("items") or [])]
     return [{"quote": entry.get("quote", ""), "author": entry.get("author", ""),
@@ -162,7 +197,19 @@ def narration(entry: dict, source_line=None) -> dict:
         import edit_type
         source_line = edit_type.source_line
     parts, gaps, plan = [hook_sentence(entry)], [], []
-    if entry["kind"] == "list":
+    if entry["kind"] == RULES:
+        # The rule first, in plain words, then the line that backs it: the promise of the
+        # hook is paid every few seconds, and nobody has to decode an old quote to get it.
+        for n, item in enumerate(entry["items"]):
+            lead = NUMBERS[n] + "."
+            gaps.append(GAP_AFTER_HOOK if n == 0 else GAP_RULE)
+            parts.append(f"{lead} {item['line'].strip()}")
+            gaps.append(GAP_RULE_QUOTE)
+            parts.append(item["quote"].strip())
+            plan.append({"t": "c", "lead": lead, "text": item["line"].strip(), "n": str(n + 1)})
+            plan.append({"t": "q", "n": str(n + 1), "quote": item["quote"].strip(),
+                         "author": item["author"], "source": source_line(item["citation"])})
+    elif entry["kind"] == "list":
         for n, item in enumerate(entry["items"]):
             lead = NUMBERS[n] + "."
             gaps.append(GAP_AFTER_HOOK if n == 0 else GAP_ITEM)
@@ -185,6 +232,49 @@ def narration(entry: dict, source_line=None) -> dict:
     return {"parts": parts, "gaps": gaps, "spoken": " ".join(parts).replace("  ", " "), "plan": plan}
 
 
+# ---- the picture of a five-rules Short: it changes on every number and on every quote
+
+RULE_CUT_LEAD = 0.12          # a cut lands this long before the word it belongs to
+
+
+def rule_shots(content: dict, emotional: bool = True) -> list[str]:
+    """The paintings in order: the hook's face, then two per rule (the face-first shot while
+    the rule is said, the wider scene while its quote is read). The hook's picture closes the
+    Short too, so it loops. [] when the entry has no such set."""
+    face = [s for s in content.get("_scenes_emotional") or [] if s.strip()]
+    wide = [s for s in content.get("_scenes") or [] if s.strip()]
+    if not emotional:
+        face, wide = wide, face
+    n = len(content["_third"]["items"])
+    if len(face) <= n or len(wide) <= n:
+        return []
+    return [face[0]] + [s for k in range(1, n + 1) for s in (face[k], wide[k])]
+
+
+def rule_cuts(word_timings: list, entry: dict, total: float) -> list[float] | None:
+    """How long each picture stays, in seconds: the hook, then for each rule its number and
+    its quote, then the outro (len(rule_shots) + 1). Read from the narration's own word
+    times; None when the words are not where the script puts them (= even cuts)."""
+    def bare(w) -> str:
+        return "".join(c for c in str(w).lower() if c.isalnum())
+
+    at, marks = len(hook_sentence(entry).split()), []
+    for n, item in enumerate(entry["items"]):
+        rule, quote = item["line"].split(), item["quote"].split()
+        for word, where in ((NUMBERS[n], at), (quote[0], at + 1 + len(rule))):
+            if where >= len(word_timings) or bare(word_timings[where][0]) != bare(word):
+                return None
+            marks.append(float(word_timings[where][1]) - RULE_CUT_LEAD)
+        at += 1 + len(rule) + len(quote)
+    if at < len(word_timings):                       # the subscribe line
+        marks.append(float(word_timings[at][1]) - RULE_CUT_LEAD)
+    else:                                            # no outro: the last second is the hook's picture
+        marks.append(max(marks[-1] + 0.5, float(total) - 1.0))
+    edges = [0.0] + marks + [float(total)]
+    cuts = [round(b - a, 3) for a, b in zip(edges, edges[1:])]
+    return cuts if all(c > 0.2 for c in cuts) else None
+
+
 def description(content: dict) -> str:
     """The YouTube description of a third-slot Short: its paragraphs, the
     question for the comments, every quote word for word with its source (the
@@ -194,10 +284,11 @@ def description(content: dict) -> str:
     body = (e.get("description") or "").strip()
     ask = (e.get("question") or "").strip()
     blocks = []
-    for q in entry_quotes(e):
+    for n, q in enumerate(entry_quotes(e)):
         src = ", ".join(x for x in (q["author"], q["citation"]) if x)
-        blocks.append(f"“{q['quote'].strip()}”\n— {src}")
-    if e["kind"] == "list":
+        rule = f"{e['items'][n]['line'].strip()}\n" if e["kind"] == RULES else ""
+        blocks.append(f"{rule}“{q['quote'].strip()}”\n— {src}")
+    if e["kind"] in NUMBERED:
         blocks = [f"{n + 1}. {b}" for n, b in enumerate(blocks)]
     parts = [body, edits.QUESTION_LINE.format(question=ask) if ask else "", "\n\n".join(blocks),
              edits.follow_line(), " ".join(content["hashtags"])]
@@ -207,7 +298,7 @@ def description(content: dict) -> str:
 def as_content(entry: dict) -> dict:
     """The entry in the shape every edit has (edits.as_content), so the painter,
     the type, QA, upload and the log run unchanged. `format` stays "edit" inside
-    the run; it is logged as "list" / "story3"."""
+    the run; it is logged as "list" / "story3" / "rules"."""
     qs = entry_quotes(entry)
     first = qs[0]
     caption = "\n".join(f"{q['quote']}\n— {q['author']}, {q['citation']}" for q in qs)

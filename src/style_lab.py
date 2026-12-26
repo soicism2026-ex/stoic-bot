@@ -25,6 +25,13 @@ Cicero (scripts/marketer.py `style_lab_styles`) can judge each style by its day-
 views against the same day's first Short.
 
 Rotation: one_punch, words_on_black, fast_cut, new_voice, contrast, then again.
+Five rules (2026-12-26): from RULES_FROM to RULES_UNTIL the slot airs "5 rules ..." lists
+(data/third_slot.json, kind "rules": five plain rules, each with the verbatim quote behind
+it) while the queue holds one; the rotation then resumes where it stood. Why: the two most
+viewed Shorts ever are June's "5 Rules ..." lists; those five held 54% of the people the
+feed showed them to, against 40% for the other Shorts of the same days, and beat them in
+views on 4 days of 5 (825 against 672 on median). Other small Stoic channels' breakouts
+include the same shape (data/scout.md). June's rules were invented; these are quoted.
 Escalation: a style whose day-3 views beat the same day's control by 2x on median
 over at least 2 airings, or any lab Short past 5,000 views, takes the next 3 lab
 slots (once per style); then the rotation resumes where it left off.
@@ -47,6 +54,9 @@ DATA_FILE = ROOT / "data" / "style_lab.json"      # the contrast hooks, written 
 PREFIX = "style:"                                  # posts.csv `experiment`: style:<name>:<edit id>
 LAB_POST_INDEX = 1                                 # the second post of an air day: one already aired
 ORDER = ["one_punch", "words_on_black", "fast_cut", "new_voice", "contrast"]
+RULES_STYLE = "five_rules"                         # not in the rotation: a dated run, then on its numbers
+RULES_FROM, RULES_UNTIL = dt.date(2026, 12, 27), dt.date(2026, 12, 31)
+ALL = ORDER + [RULES_STYLE]
 ESCALATE_RATIO = 2.0                               # day-3 median vs the same days' controls
 ESCALATE_MIN_AIRINGS = 2
 ESCALATE_VIEWS = 5000                              # any lab Short past this
@@ -94,6 +104,11 @@ STYLES = {
     "contrast": {
         "label": "One punch on a contrast hook",
         "env": dict(_ONE_PUNCH), "explain": False, "paint": True, "needs_contrast": True,
+    },
+    # Its content and narration are src/third_slot.py's (kind "rules"), not an edit's.
+    RULES_STYLE: {
+        "label": "Five rules: a plain rule, then the quote behind it, five times (about 45 s)",
+        "env": {}, "explain": False, "paint": True,
     },
 }
 
@@ -189,7 +204,7 @@ def style_numbers(rows: list[dict], views, upto: int | None = None) -> dict:
         air = air[:upto]
     ctrl = controls(rows)
     out = {s: {"airings": 0, "day1": {"lab": [], "control": []}, "day3": {"lab": [], "control": []},
-               "top_views": 0} for s in ORDER}
+               "top_views": 0} for s in ALL}
     for a in air:
         d = out[a["style"]]
         d["airings"] += 1
@@ -222,7 +237,7 @@ def escalated(rows: list[dict], views, upto: int | None = None) -> list[str]:
     controls over at least ESCALATE_MIN_AIRINGS, or any lab Short past ESCALATE_VIEWS."""
     got = style_numbers(rows, views, upto)
     out = []
-    for s in ORDER:
+    for s in ALL:
         d = got[s]
         d3 = d["day3"]
         if (d3["shorts"] >= ESCALATE_MIN_AIRINGS and d3["ratio"] is not None
@@ -235,10 +250,13 @@ def _state(rows: list[dict], views) -> dict:
     """Replay the lab Shorts aired so far: the rotation pointer, any boost running and
     the styles already boosted. A boost starts when a style qualified (on the numbers of
     the lab Shorts before that slot) and runs for ESCALATE_SLOTS slots without moving
-    the rotation."""
+    the rotation. A five-rules Short of the dated run moves neither the rotation nor
+    another style's boost: both wait for it."""
     air = lab_airings(rows)
     pointer, boost, left, done = 0, None, 0, []
     for k, a in enumerate(air):
+        if a["style"] == RULES_STYLE and not (left > 0 and boost == RULES_STYLE):
+            continue
         if left == 0 and views is not None:
             for s in escalated(rows, views, upto=k):
                 if s not in done:
@@ -247,24 +265,34 @@ def _state(rows: list[dict], views) -> dict:
                     break
         if left > 0:
             left -= 1
-        else:
+        elif a["style"] in ORDER:
             pointer = (ORDER.index(a["style"]) + 1) % len(ORDER)
     return {"pointer": pointer, "boost": boost, "left": left, "boosted": done, "n": len(air)}
 
 
-def choose(rows: list[dict], views=None) -> str:
-    """The style the next lab slot airs."""
+def rules_left(rows: list[dict], day=None) -> bool:
+    """Does the queue hold a five-rules entry that may air that day?"""
+    import third_slot
+    return third_slot.rules_entry(rows, _as_day(day)) is not None
+
+
+def choose(rows: list[dict], views=None, day=None, rules: bool = True) -> str:
+    """The style the next lab slot airs. `rules` False = the rotation without the
+    five-rules Shorts (their entry could not air)."""
+    rules = rules and rules_left(rows, day)
+    if rules and RULES_FROM <= _as_day(day) <= RULES_UNTIL:
+        return RULES_STYLE
     stt = _state(rows, views)
     if stt["left"] == 0 and views is not None:
         for s in escalated(rows, views):
-            if s not in stt["boosted"]:
+            if s not in stt["boosted"] and (rules or s != RULES_STYLE):
                 return s
-    if stt["left"] > 0 and stt["boost"]:
+    if stt["left"] > 0 and stt["boost"] and (rules or stt["boost"] != RULES_STYLE):
         return stt["boost"]
     return ORDER[stt["pointer"]]
 
 
-def pick(rows: list[dict], posts_today: int, day=None, views=None) -> str | None:
+def pick(rows: list[dict], posts_today: int, day=None, views=None, rules: bool = True) -> str | None:
     """The style the next post airs, or None (the normal edit). Only the day's SECOND
     post (one already aired that air day) and only while the lab is on for the air day.
     `views` defaults to the repo's analytics (a failure to read them = plain rotation)."""
@@ -275,7 +303,7 @@ def pick(rows: list[dict], posts_today: int, day=None, views=None) -> str | None
             views = load_views()
         except Exception:  # noqa: BLE001  numbers that cannot be read never stop a post
             views = None
-    return choose(rows, views)
+    return choose(rows, views, day, rules)
 
 
 def next_style(rows: list[dict], air_day, cap: int = 3) -> str | None:

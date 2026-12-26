@@ -549,5 +549,296 @@
    "Close-up of {man}'s eyes, wonder dawning, shaded noon light",
    "Tiny ruler in a vast torchlit hall beside an empty chair, torchlight"
   ]
+ },
+ {
+  "id": "five_rules_hard_to_break",
+  "kind": "rules",
+  "hook": "5 rules that make you hard to break",
+  "title": "5 Rules That Make You Hard to Break — Seneca | Stoicism",
+  "theme": "resilience",
+  "description": "Something went wrong, and you are still standing in the middle of it.\n\nSeneca wrote these lines to his friend Lucilius. He had known exile and illness himself. Bad luck shifts, your character stays yours, and how you carry the weight counts for more than the weight.\n\nPick one rule and use it on the next hard hour.",
+  "question": "Which rule do you need most this week?",
+  "items": [
+   {
+    "quote": "Even bad fortune is fickle.",
+    "author": "Seneca",
+    "citation": "Moral Letters 13, trans. Richard M. Gummere",
+    "line": "Expect bad luck to change."
+   },
+   {
+    "quote": "Fortune has no jurisdiction over character.",
+    "author": "Seneca",
+    "citation": "Moral Letters 36, trans. Richard M. Gummere",
+    "line": "Guard your character first."
+   },
+   {
+    "quote": "It does not matter what you bear, but how you bear it.",
+    "author": "Seneca",
+    "citation": "Of Providence 2, trans. Aubrey Stewart",
+    "line": "Watch how you carry it."
+   },
+   {
+    "quote": "Fire tries gold, misfortune tries brave men.",
+    "author": "Seneca",
+    "citation": "Of Providence 5, trans. Aubrey Stewart",
+    "line": "Let the hard part shape you."
+   },
+   {
+    "quote": "Oftentimes a reverse has but made room for more prosperous fortune.",
+    "author": "Seneca",
+    "citation": "Moral Letters 91, trans. Richard M. Gummere",
+    "line": "Look for what it opens."
+   }
+  ],
+  "scenes": [
+   "{man} standing alone on a rain-lashed stone pier as a huge wave breaks behind him, cloak whipping, lightning over the sea",
+   "A small wooden boat sliding out of a dark storm into calm bright water, {man} at the oar, sunlight ahead of him",
+   "{seneca} seated upright on a plain wooden stool in an emptied marble house, two servants carrying a couch away, window light on his face",
+   "{man} climbing a steep mountain path with a heavy sack on his shoulders, back straight, low golden hour light",
+   "Molten gold pouring from a clay crucible into a stone mould, a smith's steady hands in thick leather, glowing firelight",
+   "{man} standing in the ruins of a burned house, looking out over wide green fields, sunrise light on his face"
+  ],
+  "scenes_emotional": [
+   "Extreme close-up of {man}'s face streaked with rain and dust, resolve burning in his eyes, torchlight from one side, rim light on his wet hair",
+   "Close-up of {man}'s eyes lifting toward a break in black storm clouds, the first sunlight falling across his face",
+   "Close-up of {seneca}'s calm face as shouting men blur behind him, warm lamplight on his brow",
+   "Close-up of {man}'s hands gripping a rough stone block against his chest, forearms straining, hard noon sun",
+   "Close-up of {man}'s sweating face lit orange beside a blazing forge, jaw set, firelight in his eyes",
+   "Close-up of {man}'s hand pushing open a heavy wooden door, golden sunrise light spilling over his fingers"
+  ],
+  "hook_gold": "hard to break"
+ },
+ {
+  "id": "five_rules_stop_overthinking",
+  "kind": "rules",
+  "hook": "5 rules to stop overthinking",
+  "title": "5 Rules to Stop Overthinking — Seneca & Marcus Aurelius | Stoicism",
+  "theme": "fear",
+  "description": "It is late, nothing has happened, and your mind is already three disasters ahead.\n\nSeneca and Marcus Aurelius both wrote about this. Their lines say the same thing: ask what you really know, drop the pictures you made up, and live the day you are in.\n\nTonight, try only the first rule. Ask what you can prove.",
+  "question": "What were you overthinking this week?",
+  "items": [
+   {
+    "quote": "First of all, consider whether your proofs of future trouble are sure.",
+    "author": "Seneca",
+    "citation": "Moral Letters 13, trans. Richard M. Gummere",
+    "line": "Check the proof first."
+   },
+   {
+    "quote": "Wipe out the imagination.",
+    "author": "Marcus Aurelius",
+    "citation": "Meditations 7.29, trans. George Long",
+    "line": "Stop picturing the worst."
+   },
+   {
+    "quote": "And there is nothing more wretched or foolish than premature fear.",
+    "author": "Seneca",
+    "citation": "Moral Letters 98, trans. Richard M. Gummere",
+    "line": "Don't suffer it early."
+   },
+   {
+    "quote": "It is according to opinion that we suffer.",
+    "author": "Seneca",
+    "citation": "Moral Letters 78, trans. Richard M. Gummere",
+    "line": "Change the story you tell."
+   },
+   {
+    "quote": "No one has any right to draw for himself upon the future.",
+    "author": "Seneca",
+    "citation": "Moral Letters 101, trans. Richard M. Gummere",
+    "line": "Stay inside today."
+   }
+  ],
+  "scenes": [
+   "{man} sitting on the edge of a narrow bed at night, head in his hands, a single oil lamp throwing his shadow huge on the wall",
+   "{man} raising a torch toward a frightening shape on a cave wall that is only a twisted tree root, warm torchlight",
+   "{marcus} alone in a campaign tent at night, sweeping carved wooden figures off a table with one arm, brazier light",
+   "{man} standing waist deep in a calm sea with his arms raised to brace himself, flat silver water all around, moonlight",
+   "Two travellers on the same rainy road, one hunched under his cloak, {man} beside him walking tall with his face lifted, dusk light",
+   "{man} eating bread and olives in a quiet courtyard, both hands around a clay cup, bright morning sun"
+  ],
+  "scenes_emotional": [
+   "Extreme close-up of {man}'s face awake in the dark, dread in his wide eyes, a single oil lamp burning beside him, rim light on his cheek",
+   "Close-up of {man}'s narrowed eyes studying a shadow on a stone wall, torchlight moving across his face",
+   "Close-up of {marcus}'s hand wiping dust from a bronze mirror, his calm face appearing in it, lamplight",
+   "Close-up of {man}'s clenched fists slowly opening on a wooden table, soft dawn light through a window",
+   "Close-up of {seneca}'s face, worry loosening into a faint smile, warm lamplight",
+   "Close-up of {man}'s face tilted up with eyes closed, breathing in, morning sunlight on his skin"
+  ],
+  "hook_gold": "overthinking"
+ },
+ {
+  "id": "five_rules_stop_wanting_more",
+  "kind": "rules",
+  "hook": "5 rules to stop wanting more",
+  "title": "5 Rules to Stop Wanting More — Seneca | Stoicism",
+  "theme": "desire",
+  "description": "You got the thing you wanted, and a week later you wanted the next thing.\n\nSeneca was one of the richest men in Rome, and he still wrote to a friend about how little is enough. His answer: stop feeding the want, and hold on to what no one can take from you.\n\nName one thing you could stop chasing today.",
+  "question": "What is one thing you could stop wanting?",
+  "items": [
+   {
+    "quote": "No man is born rich.",
+    "author": "Seneca",
+    "citation": "Moral Letters 20, trans. Richard M. Gummere",
+    "line": "Remember where you started."
+   },
+   {
+    "quote": "Would you rather have much, or enough?",
+    "author": "Seneca",
+    "citation": "Moral Letters 119, trans. Richard M. Gummere",
+    "line": "Pick enough over more."
+   },
+   {
+    "quote": "Let us cease to desire that which we have been desiring.",
+    "author": "Seneca",
+    "citation": "Moral Letters 61, trans. Richard M. Gummere",
+    "line": "Drop one old want."
+   },
+   {
+    "quote": "The shortest cut to riches is to despise riches.",
+    "author": "Seneca",
+    "citation": "Moral Letters 62, trans. Richard M. Gummere",
+    "line": "Let money matter less."
+   },
+   {
+    "quote": "That which Fortune has not given, she cannot take away.",
+    "author": "Seneca",
+    "citation": "Moral Letters 59, trans. Richard M. Gummere",
+    "line": "Love what can't be taken."
+   }
+  ],
+  "scenes": [
+   "{man} reaching through a crowd toward a merchant's table piled with gold cups, torchlight on the metal",
+   "{man} washing his face at a simple stone basin in a bare white room, bright morning sun through a doorway",
+   "A long banquet table heaped with food, {seneca} at its far end with only bread and a clay cup, warm lamplight",
+   "{man} walking out of a crowded night market with open empty hands, his face at ease, torchlight falling behind him",
+   "{man} stepping over scattered gold coins on a marble floor toward an open sunlit doorway",
+   "{man} standing on a cliff above a wide calm sea, arms loose at his sides, golden hour light"
+  ],
+  "scenes_emotional": [
+   "Extreme close-up of {man}'s face, longing in his eyes, the glow of heaped gold reflected in them, torchlight from one side, rim light on his jaw",
+   "Close-up of {man}'s bare dusty feet standing in an empty stone room, soft window light",
+   "Close-up of {seneca}'s hands pushing away a heaped golden plate and keeping a small loaf, lamplight",
+   "Close-up of {man}'s fingers opening, a gold ring falling from his palm, low sunset light",
+   "Close-up of {seneca}'s calm face as gold coins spill past him onto the floor, firelight on his brow",
+   "Close-up of {man}'s real smile with eyes closed, sunrise light warming his face"
+  ],
+  "hook_gold": "wanting more"
+ },
+ {
+  "id": "five_rules_when_someone_hurts_you",
+  "kind": "rules",
+  "hook": "5 rules for when someone hurts you",
+  "title": "5 Rules for When Someone Hurts You — Marcus Aurelius & Seneca | Stoicism",
+  "theme": "anger",
+  "description": "Someone you trusted said something, and you have replayed it all day.\n\nMarcus Aurelius and Seneca ask for something harder than hitting back: leave room for doubt, let the insult go, and remember who was good to you. The second rule is about Cato, struck by a stranger in a public bath, who answered that he did not remember it.\n\nWho deserves your thoughts more tonight?",
+  "question": "Which of these is the hardest for you?",
+  "items": [
+   {
+    "quote": "But perhaps he has not done wrong.",
+    "author": "Marcus Aurelius",
+    "citation": "Meditations 9.38, trans. George Long",
+    "line": "Give them one doubt."
+   },
+   {
+    "quote": "He thought it better to ignore the insult than to revenge it.",
+    "author": "Seneca",
+    "citation": "Of Anger 2.32, trans. Aubrey Stewart",
+    "line": "Let the insult die."
+   },
+   {
+    "quote": "That cannot be a great mind which is disturbed by injury.",
+    "author": "Seneca",
+    "citation": "Of Anger 3.5, trans. Aubrey Stewart",
+    "line": "Stay bigger than it."
+   },
+   {
+    "quote": "I reckon a benefit at a higher rate than an injury.",
+    "author": "Seneca",
+    "citation": "Moral Letters 81, trans. Richard M. Gummere",
+    "line": "Count the good louder."
+   },
+   {
+    "quote": "He who does wrong does wrong against himself.",
+    "author": "Marcus Aurelius",
+    "citation": "Meditations 9.4, trans. George Long",
+    "line": "Leave the harm with them."
+   }
+  ],
+  "scenes": [
+   "{man} standing alone in a busy forum as a friend walks away from him, hard noon sun",
+   "{marcus} and a young soldier sitting across a small table, talking quietly, an oil lamp between them",
+   "An older Roman man with a reddened cheek standing calmly in a steaming bathhouse while a stranger shouts at him, window light",
+   "Huge waves breaking against a cliff far below {man}, who stands above them with a level gaze, overcast noon light",
+   "{man} sharing bread with an old friend on a low stone wall, both laughing, low sunset light",
+   "A man throwing a stone into his own reflection in a dark pool, water splashing back over him, moonlight"
+  ],
+  "scenes_emotional": [
+   "Extreme close-up of {man}'s face, hurt and anger in his wet eyes, torchlight from one side, rim light on his jaw",
+   "Close-up of {marcus}'s eyes softening as he listens to someone, window light on his face",
+   "Close-up of {man}'s clenched fist slowly opening at his side, hard noon sun",
+   "Low close-up of {seneca}'s steady face against a vast evening sky, dusk light",
+   "Close-up of two weathered hands clasping in friendship, warm firelight",
+   "Close-up of {man}'s calm face in profile as he turns away from a shouting crowd, golden hour light"
+  ],
+  "hook_gold": "hurts you"
+ },
+ {
+  "id": "five_rules_start_the_new_year",
+  "kind": "rules",
+  "hook": "5 rules to start the new year",
+  "title": "5 Rules to Start the New Year — Seneca & Marcus Aurelius | Stoicism",
+  "theme": "time",
+  "description": "A new year is about to start, and part of you has already promised too much.\n\nSeneca and Marcus Aurelius keep it smaller: look at yourself first, take one day, protect your hours, repeat what matters, and stop waiting for someday.\n\nChoose one rule for the first of January and leave the rest for later.",
+  "question": "What is your one rule for the new year?",
+  "items": [
+   {
+    "quote": "But begin with thyself, and examine thyself first.",
+    "author": "Marcus Aurelius",
+    "citation": "Meditations 10.37, trans. George Long",
+    "line": "Start with yourself."
+   },
+   {
+    "quote": "And one day, mind you, is a stage on life’s journey.",
+    "author": "Seneca",
+    "citation": "Moral Letters 12, trans. Richard M. Gummere",
+    "line": "Take it one day at a time."
+   },
+   {
+    "quote": "Let us see to it that all time belongs to us.",
+    "author": "Seneca",
+    "citation": "Moral Letters 71, trans. Richard M. Gummere",
+    "line": "Own your hours."
+   },
+   {
+    "quote": "As our acts and our thoughts are, so will our lives be.",
+    "author": "Seneca",
+    "citation": "Moral Letters 95, trans. Richard M. Gummere",
+    "line": "Repeat who you want to be."
+   },
+   {
+    "quote": "Some men have left off living before they have begun.",
+    "author": "Seneca",
+    "citation": "Moral Letters 23, trans. Richard M. Gummere",
+    "line": "Live now, not someday."
+   }
+  ],
+  "scenes": [
+   "{man} standing on a hilltop above a sleeping ancient city as the sun comes up, cloak lifting in the wind, sunrise light",
+   "{marcus} kneeling to light a small oil lamp in a dark stone room, the flame spreading its glow across his face",
+   "{man} walking a long white road through green hills with a wooden staff in his hand, morning sun",
+   "{seneca} alone in a quiet walled garden while crowds pass beyond the open gate, soft morning sun",
+   "{man} laying one stone on a half-built wall, the finished part stretching far behind him, sunrise light",
+   "{man} running barefoot into the sea with his arms open, warm sunset light"
+  ],
+  "scenes_emotional": [
+   "Extreme close-up of {man}'s face turned toward the first sunrise, resolve and wonder in his eyes, rim light on his hair",
+   "Close-up of {marcus}'s eyes meeting his own reflection in a bronze basin of water, lamplight",
+   "Close-up of {man}'s sandalled foot taking the first step onto a long dusty road, low dawn light",
+   "Close-up of {seneca}'s hands cupping water that drips from a bronze spout, window light",
+   "Close-up of {man}'s calloused hands shaping wet clay on a potter's wheel, warm firelight",
+   "Close-up of {man} laughing with his head thrown back, golden hour light on his face"
+  ],
+  "hook_gold": "new year",
+  "air_day": "2026-12-31"
  }
 ]

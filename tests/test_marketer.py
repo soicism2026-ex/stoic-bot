@@ -320,7 +320,7 @@ def test_the_real_hard_hooks_entry_loads_validates_and_prints():
     ledger = json.loads((ROOT / "data" / "marketing_tests.json").read_text(encoding="utf-8"))
     t = next(t for t in ledger["tests"] if t["id"] == "hard-hooks")
     assert t["kind"] == "hookset_same_day" and t["hookSet"] == "hard-1" and t["status"] == "running"
-    assert t["started"] == "2026-12-06" and t["end"] == "2027-01-03" and t["ask"] == "idea-hard-hooks"
+    assert t["started"] == "2026-12-06" and t["end"] == "2027-01-10" and t["ask"] == "idea-hard-hooks"
     quotes = json.loads((ROOT / "data" / "edit_quotes.json").read_text(encoding="utf-8"))
     assert sum(1 for q in quotes if q.get("hookSet") == "hard-1") == 14
     got = mk.judge(t, [], mk.Views([]), dt.date(2026, 12, 7), quotes=quotes)
@@ -542,7 +542,7 @@ def test_the_real_third_slot_entry_loads_validates_and_prints():
     ledger = json.loads((ROOT / "data" / "marketing_tests.json").read_text(encoding="utf-8"))
     t = next(t for t in ledger["tests"] if t["id"] == "third-slot-formats")
     assert t["kind"] == "third_slot_formats" and t["status"] == "running"
-    assert t["started"] == "2026-12-17" and t["end"] == "2026-12-31" and "Okay, do it" in t["approved"]
+    assert t["started"] == "2026-12-17" and t["end"] == "2027-01-06" and "Okay, do it" in t["approved"]
     for k in ("question", "change", "why", "measure"):
         assert t[k]
     got = mk.judge(t, [], mk.Views([]), dt.date(2026, 12, 17))

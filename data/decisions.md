@@ -2017,3 +2017,10 @@ Newest wins over the 2026-12-16 "no change to look, voice, music" for the lab sl
 ## 2026-12-26: Three Shorts a day stay (owner, in the HQ: "Keep three a day"), and nothing is blocked on the channel (owner, in chat, with a YouTube Studio screenshot: no copyright strikes, no Community Guidelines strikes)
 
 Answer to the HQ card "Slow down while YouTube isn't showing our Shorts?". The drop from Dec 16 matches a Shorts outage YouTube confirmed on Dec 21, not a limit on the channel (data/youtube_health.md, which corrects the Dec 20 reading).
+
+## 2026-12-26: "theres a way to 10x our views can you find it?" (owner, in chat): the lever is how many people stay, and "5 Rules" lists hold them best
+
+- **What was found.** No switch does it. YouTube shows a Short to a few people and widens it when they stay. On this channel a median 33% stay past the first seconds (engaged views / views, 340 Shorts with 40+ views). June's five "5 Rules ..." lists kept 54%, against 40% for the 14 other Shorts of the same days; they beat those on views 4 days of 5 (median 825 against 672, so 1.2x, not 10x) and are the two most viewed Shorts ever (1,266 and 1,265). Single "Rule N" Shorts (Jul-Aug, 20) did 1.9x their days' others. Small Stoic channels' breakouts include the same shape ("4 Habits That Make You Impossible to Push Around", 115k views on about 1,000 subscribers).
+- **What changed.** Under the owner's style-lab yes (2026-12-17: "take some risks and play around with the styles"): the 04 UTC slot airs five "5 rules ..." lists on Dec 27-31, the last one a New Year's list. June's rules were invented and credited to philosophers; these say a plain rule, then the verbatim, cited quote behind it. The 00 UTC control and the 08 UTC lists and stories are unchanged; no change to look, voice, music, cadence or prices.
+- **Fair numbers.** The outage days (Dec 16-22) are out of every test; the style lab, third-slot and hard-hooks tests end 5, 6 and 7 days later (Jan 5, 6 and 10).
+- **Next.** Decide on Jan 3-5: at 2x the control the lab gives the lists three more slots (new entries are written then); putting them in the other two slots is the owner's call.

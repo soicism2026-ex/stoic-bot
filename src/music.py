@@ -16,6 +16,7 @@ from datetime import date
 from pathlib import Path
 
 import requests
+import outages
 import proc
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -58,7 +59,7 @@ def _load_analytics() -> dict[str, int]:
 
 def _avg_views(track_name: str, rows: list[dict], analytics: dict[str, int]) -> float | None:
     """Average views for posts that used this track.  Returns None if not enough data."""
-    matching = [r for r in rows
+    matching = [r for r in outages.keep(rows)
                 if r.get("music_track") == track_name and r.get("video_id")]
     if len(matching) < MIN_POSTS_FOR_WEIGHT:
         return None

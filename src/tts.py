@@ -30,6 +30,7 @@ import json
 import os
 import re
 import subprocess
+import outages
 import proc
 import sys
 from datetime import date
@@ -140,7 +141,7 @@ def pick_voice(rows: list[dict]) -> dict:
     analytics = _load_analytics()
 
     def avg_views(voice_name: str) -> float | None:
-        matching = [r for r in rows
+        matching = [r for r in outages.keep(rows)
                     if r.get("voice_name") == voice_name and r.get("video_id")]
         if len(matching) < MIN_POSTS_FOR_WEIGHT:
             return None

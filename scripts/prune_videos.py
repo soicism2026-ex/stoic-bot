@@ -32,6 +32,9 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
+import outages  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 
 VIEW_FLOOR        = int(os.environ.get("PRUNE_VIEW_THRESHOLD", "300"))
@@ -181,6 +184,10 @@ def main():
         return
 
     posts_dates = _load_posts_dates()
+    # A Short that aired while YouTube was not showing Shorts was never seen: its views are
+    # no reason to unlist it, and they must not drag the threshold (src/outages.py).
+    all_stats = {v: d for v, d in all_stats.items()
+                 if not outages.covers(posts_dates.get(v) or d.get("published_at") or "")}
 
     threshold, median = _effective_threshold(all_stats, posts_dates)
     if median is not None:

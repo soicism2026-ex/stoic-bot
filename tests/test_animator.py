@@ -179,9 +179,9 @@ def test_the_ledger_test_is_in_the_file_as_the_owner_approved_it():
     assert t["kind"] == "views_before_after" and t["ask"] == "video-storyboard"
     assert (t["started"], t["end"]) == ("2026-11-23", "2026-12-22") and "test cheapest for 1 month" in t["approved"]
     assert animator.WINDOW == (dt.date(2026, 11, 23), dt.date(2026, 12, 22))
-    # 2026-12-11: it never ran (the model address answered 404 and Higgsfield held 4 credits), so it
-    # waits as queued for the owner's call and the animator stays off meanwhile
-    assert t["status"] == "queued" and "Never ran" in t["note"]
+    # 2026-12-11: it never ran (the model address answered 404 and Higgsfield held 4 credits). It waited
+    # as queued for the owner's call, then its window ended; either way it never reads as a result.
+    assert "Never ran" in t["note"] and (t["status"], t.get("verdict")) in (("queued", None), ("done", "inconclusive"))
     assert not animator._test_running()
 
 

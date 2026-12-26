@@ -261,8 +261,9 @@
    "status": "running",
    "proposed": "2026-12-04",
    "started": "2026-12-06",
-   "end": "2027-01-03",
-   "approved": "2026-12-06: owner, in the HQ: Go"
+   "end": "2027-01-10",
+   "approved": "2026-12-06: owner, in the HQ: Go",
+   "extended": "2026-12-26: YouTube's own Shorts outage (2026-12-16 to 22, data/outages.json) took 7 of its days; it gets them back, and no Short from those days counts."
   },
   {
    "id": "subscribe-line",
@@ -290,20 +291,22 @@
    "measure": "median day-1 and day-3 views of the third-slot lists and stories against the third posts of the 14 days before",
    "status": "running",
    "started": "2026-12-17",
-   "end": "2026-12-31",
-   "approved": "2026-12-16: owner, in the chief chat: Okay, do it"
+   "end": "2027-01-06",
+   "approved": "2026-12-16: owner, in the chief chat: Okay, do it",
+   "extended": "2026-12-26: YouTube's own Shorts outage (2026-12-16 to 22, data/outages.json) took 6 of its days; it gets them back, and no Short from those days counts."
   },
   {
    "id": "style-lab",
    "kind": "style_lab",
    "question": "Does a bold new style in the 04 UTC Short (a 12-second loop, words on black, a fast cut, a new narrator, a contrast hook) beat the 00 UTC control, and which style?",
-   "change": "From 2026-12-18 to 2026-12-31 the second Short of each day (04 UTC) airs a lab style in turn: one_punch, words_on_black, fast_cut, new_voice, contrast (src/style_lab.py). The 00 UTC Short is the control; the 08 UTC lists and true stories are unchanged. A style whose day-3 views beat the control 2x (2+ airings), or any lab Short past 5,000 views, takes the next three lab slots.",
+   "change": "From 2026-12-18 to 2027-01-05 the second Short of each day (04 UTC) airs a lab style in turn: one_punch, words_on_black, fast_cut, new_voice, contrast (src/style_lab.py). The 00 UTC Short is the control; the 08 UTC lists and true stories are unchanged. A style whose day-3 views beat the control 2x (2+ airings), or any lab Short past 5,000 views, takes the next three lab slots. From 2026-12-27 to 31 that slot airs a sixth style, five_rules: \"5 rules ...\" lists, each plain rule followed by its verbatim quote; the rotation then goes on.",
    "why": "Owner, in his Claude Duet chat on 2026-12-17: \"take some risks and play around with the styles of our shorts dont be afraid to go off thats how we coudl potentially get a outlier video\". No Short has passed 1,255 views; the 12-second Oct/Nov Shorts were watched 91-105% of the way, the 31-second explained Shorts 71%.",
    "measure": "median day-3 (and day-1) views of each lab style against the same day's first post (00 UTC), per style and pooled",
    "status": "running",
    "started": "2026-12-18",
-   "end": "2026-12-31",
-   "approved": "2026-12-17: owner, in his Claude Duet chat: take some risks and play around with the styles"
+   "end": "2027-01-05",
+   "approved": "2026-12-17: owner, in his Claude Duet chat: take some risks and play around with the styles",
+   "extended": "2026-12-26: YouTube's own Shorts outage (2026-12-16 to 22, data/outages.json) took 5 of its days; it gets them back, and no Short from those days counts."
   }
  ],
  "next": []

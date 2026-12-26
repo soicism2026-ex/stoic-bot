@@ -693,8 +693,9 @@ def test_the_credit_never_pairs_a_speaker_with_a_work_he_did_not_write():
 
 # ---- the two weeks' queue: 7 lists and 7 stories, every one checked ------------------------
 def test_the_queue_holds_two_weeks_of_lists_and_stories_that_alternate():
-    assert len(BANK) == 14 and [e["kind"] for e in BANK] == ["list", "story"] * 7
-    assert len({e["id"] for e in BANK}) == 14
+    queue = [e for e in BANK if e["kind"] in third_slot.KINDS][:14]     # "rules" entries are the style lab's
+    assert [e["kind"] for e in queue] == ["list", "story"] * 7
+    assert len({e["id"] for e in BANK}) == len(BANK)
     rows, aired_ids = [], []
     for day in range(14):
         want = third_slot.wanted_kind(rows)
@@ -702,7 +703,7 @@ def test_the_queue_holds_two_weeks_of_lists_and_stories_that_alternate():
         aired_ids.append(e["id"])
         rows.append({"date": f"2027-01-{day + 1:02d}", "experiment": third_slot.experiment(e),
                      "quote": third_slot.log_fields(e)["quote"]})
-    assert aired_ids == [e["id"] for e in BANK]
+    assert aired_ids == [e["id"] for e in queue]
 
 
 def test_every_story_is_at_most_120_spoken_words_and_every_hook_is_kind():
