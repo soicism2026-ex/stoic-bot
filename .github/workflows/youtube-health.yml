@@ -9,6 +9,10 @@ on:
       since:
         description: Air day of the first upload to check (YYYY-MM-DD)
         default: ""
+      holds:
+        description: Only the stay-or-swipe table (engaged views / views) for every Short ever posted
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
@@ -28,4 +32,5 @@ jobs:
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
           SINCE: ${{ inputs.since }}
-        run: python scripts/yt_health.py ${SINCE:+--since "$SINCE"}
+          HOLDS: ${{ inputs.holds && '1' || '' }}
+        run: python scripts/yt_health.py ${SINCE:+--since "$SINCE"} ${HOLDS:+--holds}

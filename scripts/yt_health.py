@@ -121,11 +121,30 @@ def per_video(ya, rows, start, end):
         print(f"  {r['date']} {r['video_id']} analytics views/avg%/avg s: {got.get(r['video_id'], 'none')}")
 
 
+def holds(ya, start, end):
+    """Stay or swipe: engaged views / views for every Short ever posted. YouTube counts a view the
+    moment a Short starts; an ENGAGED view is someone who stayed. One CSV line per video."""
+    ids = list(dict.fromkeys(r["video_id"] for r in recent_rows("2026-06-01")))
+    print("  HOLDS video,views,engaged,avg_pct,avg_s,likes,shares,subs")
+    for i in range(0, len(ids), 100):
+        res = ya.reports().query(ids="channel==MINE", startDate=start, endDate=end, dimensions="video",
+                                 filters="video==" + ",".join(ids[i:i + 100]),
+                                 metrics="views,engagedViews,averageViewPercentage,averageViewDuration,"
+                                         "likes,shares,subscribersGained").execute()
+        for row in res.get("rows", []):
+            print("  HOLDS " + ",".join(str(x) for x in row))
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--since", default=(dt.date.today() - dt.timedelta(days=10)).isoformat())
     ap.add_argument("--days", type=int, default=21)
+    ap.add_argument("--holds", action="store_true", help="only the stay-or-swipe table, every Short ever")
     a = ap.parse_args(argv)
+    if a.holds:
+        section("Stay or swipe, every Short (Analytics API)",
+                lambda: holds(_analytics(), "2026-06-01", dt.date.today().isoformat()))
+        return 0
     end = dt.date.today().isoformat()
     start = (dt.date.today() - dt.timedelta(days=a.days)).isoformat()
     rows = recent_rows(a.since)

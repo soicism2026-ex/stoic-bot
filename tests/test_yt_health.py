@@ -30,3 +30,24 @@ def test_the_workflow_is_manual_and_read_only():
     wf = (ROOT / ".github" / "workflows" / "youtube-health.yml").read_text()
     assert "workflow_dispatch" in wf and "schedule" not in wf and "contents: read" in wf
     assert "python scripts/yt_health.py" in wf
+
+
+def test_holds_prints_one_line_per_short_in_batches(capsys, monkeypatch):
+    calls = []
+
+    class YA:
+        def reports(self):
+            return self
+
+        def query(self, **kw):
+            calls.append(kw)
+            return self
+
+        def execute(self):
+            return {"rows": [[calls[-1]["filters"].split("==")[1].split(",")[0], 100, 30, 70.0, 20, 1, 0, 0]]}
+
+    monkeypatch.setattr(yt_health, "recent_rows", lambda since: [{"video_id": f"v{i}"} for i in range(150)] * 2)
+    yt_health.holds(YA(), "2026-06-01", "2026-12-26")
+    out = capsys.readouterr().out
+    assert len(calls) == 2 and "engagedViews" in calls[0]["metrics"]        # 150 unique ids, 100 a batch
+    assert "HOLDS v0,100,30,70.0,20,1,0,0" in out and "HOLDS v100," in out
