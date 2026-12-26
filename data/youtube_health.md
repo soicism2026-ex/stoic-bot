@@ -1,5 +1,15 @@
 # YouTube health: the Dec 16 reach cut
 
+## Update 2026-12-26: it was YouTube's own Shorts outage, not a limit on the channel
+
+- **No strikes.** The owner opened YouTube Studio > Account status on Dec 26: Copyright strikes: None. Community Guidelines strikes: None.
+- **YouTube confirmed a platform problem.** On Dec 21 it said creators were seeing "zero views", "sudden drops in views and impressions" on Shorts and that "our teams are actively working on a fix" ([Storyboard18](https://www.storyboard18.com/digital/youtube-investigating-technical-glitch-affecting-shorts-view-counts-ws-l-117167.htm)). Its support thread is now titled "[FIXED] YouTube Shorts show 0 views or sudden drop in views" ([YouTube Community](https://support.google.com/youtube/thread/482113939); only the title could be read from here).
+- **Our numbers fit it.** Views from the Shorts feed: 130 on Dec 15, 4 on Dec 16, near zero to Dec 21, then 27 on Dec 22 and 123 on Dec 23. Recent Shorts are still uneven (0 to 58 views on Dec 24-26), so it is coming back, not back.
+- **The Dec 20 reading below was wrong** in pointing to a strike, a warning or a "repetitive content" flag. The numbers in it stand.
+- **Shorts that aired Dec 16-22 say nothing about what works.** They are left out of every test (data/outages.json).
+
+## The first check, 2026-12-20
+
 _Checked 2026-12-20 03:08 UTC with `scripts/yt_health.py` (workflow `youtube-health.yml`, the bot's own credentials)._
 
 ## What YouTube says
