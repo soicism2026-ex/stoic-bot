@@ -429,10 +429,11 @@ def _word_width(word: str, emph: bool, fs: float, roman: Font, italic: Font) -> 
 def layout_hook(hook: str, emphasis: str = "", caps: bool = True,
                 center_y: float = CENTER_Y, max_lines: int = HOOK_MAX_LINES,
                 fs_max: int = HOOK_FS_MAX, fs_good: int = HOOK_FS_GOOD,
-                text_w: int = TEXT_W) -> Block:
+                text_w: int = TEXT_W, whole: bool = False) -> Block:
     """The hook as big as it can be in at most 3 lines inside the measure,
     broken where the sense breaks ("WINNING / RIGHT NOW? / HOLD IT LOOSELY.").
-    The thumbnail asks for a poster: 4 lines, a wider measure, bigger type."""
+    The thumbnail asks for a poster: 4 lines, a wider measure, bigger type.
+    `whole`: a red phrase is never split over two lines ("BAD / LUCK")."""
     from itertools import combinations
     if emotion() and max_lines == HOOK_MAX_LINES:
         fs_good = fs_max            # as big as the 3-line rule allows (legibility rules stay)
@@ -465,6 +466,8 @@ def layout_hook(hook: str, emphasis: str = "", caps: bool = True,
             if n > 1:
                 score -= 22 * (max(widths) - min(widths)) / max(widths)
             score -= 6 * (n - 1)
+            if whole:
+                score -= 60 * sum(1 for ln in lines[:-1] if emph[ln[-1]] and emph[ln[-1] + 1])
             if best is None or score > best[0]:
                 best = (score, fs, lines)
     _, fs, lines = best
@@ -1166,6 +1169,23 @@ def layout_third_quote(quote: str, author: str, emphasis: str = "", source: str 
                         center_y=floor + (first.bottom - first.top) / 2, floor=floor)
 
 
+RULE_FS_MAX, RULE_FS_GOOD = 190, 190          # under the numeral, a step below the hook's own size; size counts in full
+RULE_BLOCK_H = 420                            # the room a rule may take: 3 lines at most
+
+
+def layout_rule(text: str, red: str = "") -> Block:
+    """A five-rules rule (src/third_slot.py): the hook's poster type, hugging the space
+    under its numeral, its key words red."""
+    floor = NUMERAL_BASE + NUMERAL_GAP
+    fs = RULE_FS_MAX
+    while True:
+        b = layout_hook(text, red, center_y=floor + RULE_BLOCK_H / 2, fs_max=fs, fs_good=min(fs, RULE_FS_GOOD), whole=True)
+        if b.bottom - b.top <= RULE_BLOCK_H or fs <= HOOK_FS_MIN:
+            break
+        fs -= 10
+    return layout_hook(text, red, center_y=floor + (b.bottom - b.top) / 2, fs_max=fs, fs_good=min(fs, RULE_FS_GOOD), whole=True)
+
+
 def _caption_block(numbered: bool) -> Block:
     """Where a caption chunk sits (for its band): one line at the centre, or
     from the numeral down to it."""
@@ -1177,8 +1197,10 @@ def third_events(items: list, band_plan: list = None) -> list:
     """The third Short's body, from timed items (src/render.py builds them from
     the narration): {"kind": "numeral", "text", "start", "end"}, {"kind":
     "quote", "quote", "author", "source", "emphasis", "times", "numbered",
-    "start", "end"} and {"kind": "caption", "words", "times", "red",
-    "numbered", "end"}. A band sits behind each quote or caption block."""
+    "start", "end"}, {"kind": "caption", "words", "times", "red",
+    "numbered", "end"} and {"kind": "rule", "text", "red", "times", "start", "end"}
+    (whole from its number on, each word gold as it is said). A band sits behind
+    each quote, caption or rule block."""
     out = []
     for it in items:
         k = it["kind"]
@@ -1191,6 +1213,11 @@ def third_events(items: list, band_plan: list = None) -> list:
             end = max(it["end"], start + 1.0)
             out += quote_events(block, it.get("times") or [], start, end, 220, fade_out_ms=300)
             out += bands(None, None, block, (start, end), band_plan)
+        elif k == "rule":
+            block = layout_rule(it["text"], it.get("red") or "")
+            starts = [t[0] for t in it["times"]] if len(it["times"]) == len(block.words) else []
+            out += hook_events(block, starts, it["start"], it["end"], fade_in_ms=90, fade_out_ms=120)
+            out += bands(None, None, Block([], [], 0, [], [], numeral_top(), block.bottom), (it["start"], it["end"]), band_plan)
         elif k == "caption":
             words, times = it["words"], it["times"]
             if not words or len(times) != len(words):

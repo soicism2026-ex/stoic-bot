@@ -840,6 +840,10 @@ def _third_plan(word_timings: list, hook: str, video_end: float) -> dict | None:
             items.append({"kind": "quote", "quote": it["quote"], "author": it.get("author", ""),
                           "source": it.get("source", ""), "emphasis": it.get("gold", ""),
                           "times": times, "numbered": bool(n), "start": first, "end": hide})
+        elif it.get("t") == "r":
+            # a five-rules rule: big from its number on, gone as its quote's block comes in
+            items.append({"kind": "rule", "text": it["text"], "red": it.get("red") or "", "times": times,
+                          "start": max(0.0, first), "end": max(min(nxt - 0.25, stop), times[-1][0] + 0.2)})
         else:
             items.append({"kind": "caption", "words": it["text"].split(), "times": times,
                           "red": it.get("red") or [], "numbered": bool(n),

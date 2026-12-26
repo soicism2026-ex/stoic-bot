@@ -159,8 +159,8 @@ def test_the_plain_rule_comes_first_then_the_quote_behind_it():
     n = ts.narration(FIRST)
     assert n["parts"][0] == "5 rules that make you hard to break."
     assert n["parts"][1] == "One. Expect bad luck to change." and n["parts"][2] == "Even bad fortune is fickle."
-    assert [p["t"] for p in n["plan"]] == ["c", "q"] * 5
-    assert [p["lead"] for p in n["plan"] if p["t"] == "c"] == ["One.", "Two.", "Three.", "Four.", "Five."]
+    assert [p["t"] for p in n["plan"]] == ["r", "q"] * 5 and n["plan"][0]["red"] == "bad luck"
+    assert [p["lead"] for p in n["plan"] if p["t"] == "r"] == ["One.", "Two.", "Three.", "Four.", "Five."]
     assert n["plan"][5]["source"] == "Of Providence 2" and all(p["n"] for p in n["plan"])
 
 
@@ -173,13 +173,20 @@ def test_the_render_puts_a_number_over_each_rule_and_its_quote(monkeypatch, e):
     assert plan and plan["outro"]
     nums = sorted((i for i in plan["items"] if i["kind"] == "numeral"), key=lambda i: i["text"])
     body = [i for i in plan["items"] if i["kind"] != "numeral"]
-    assert [i["text"] for i in nums] == list("12345") and [i["kind"] for i in body] == ["caption", "quote"] * 5
+    assert [i["text"] for i in nums] == list("12345") and [i["kind"] for i in body] == ["rule", "quote"] * 5
     for k, num in enumerate(nums):
         rule, quote = body[2 * k], body[2 * k + 1]
         assert num["start"] < rule["times"][0][0] and num["end"] >= quote["times"][-1][1]
-        assert rule["end"] <= quote["times"][0][0] + 0.05                       # the rule has cleared when its quote starts
+        assert rule["start"] <= num["start"] + 0.01 and rule["times"][-1][0] < rule["end"] <= quote["times"][0][0] - 0.15
     ev = "\n".join(edit_type.third_events(plan["items"]))
     assert all(i["author"].upper() in ev for i in e["items"])
+    # every rule is set in the hook's poster type, big, inside the frame and under its numeral
+    for i, red in zip(e["items"], e["rule_red"]):
+        b = edit_type.layout_rule(i["line"], red)
+        assert b.fs >= edit_type.HOOK_FS_MIN and len(b.lines) <= 3 and any(b.emph)
+        assert b.top >= edit_type.NUMERAL_BASE + 40 and b.bottom <= edit_type.TEXT_BOTTOM
+        assert not any(b.emph[ln[-1]] and b.emph[ln[-1] + 1] for ln in b.lines[:-1]), i["line"]     # red words stay together
+        assert "".join(w for w in i["line"].upper().split()[0]) in ev
 
 
 @pytest.mark.parametrize("e", RULES, ids=[e["id"] for e in RULES])
@@ -192,7 +199,7 @@ def test_the_picture_changes_on_every_number_and_every_quote(e):
     assert len(cuts) == len(shots) + 1 and sum(cuts) == pytest.approx(end + 0.4, abs=0.02)
     edges = [sum(cuts[:k]) for k in range(1, 12)]
     words = {t for w, t, _ in timings if w in ("One.", "Two.", "Three.", "Four.", "Five.")}
-    assert all(any(abs(t - ts.RULE_CUT_LEAD - x) < 0.02 for x in edges) for t in words)
+    assert all(any(abs(t - ts.RULE_CUT_LEAD - x) < 0.02 for x in edges) for t in words)       # with the number
     assert max(cuts[:-1]) < 7.5                                                  # no picture outstays its line
 
 
@@ -221,6 +228,38 @@ def test_the_painter_gets_eleven_pictures_twelve_slots_and_a_loop(monkeypatch):
     pack = {}
     daily_post._paint_edit(pack, ts.as_content(a_list), "edit", [], 6, seconds=48.0)
     assert "REEL_BG_SECONDS" not in pack and int(pack["REEL_BG_CLIPS"]) <= 10
+
+
+def test_a_painting_that_cannot_be_made_borrows_another_never_stock(monkeypatch, tmp_path):
+    """2026-12-26: the day's free paint ran out at the eighth of eleven pictures and three
+    stock clips aired in a painted Short (the first rehearsal)."""
+    import painter
+    monkeypatch.setenv("REEL_EDIT_LOOK", "painted")
+    monkeypatch.setenv("REEL_EMOTION", "1")
+    pack, chosen = {}, {}
+    daily_post._paint_edit(pack, ts.as_content(FIRST), "edit", [], 6, seconds=36.0)
+    assert pack["REEL_PAINT_BORROW"] == "1"
+    for k, v in pack.items():
+        monkeypatch.setenv(k, str(v))
+    monkeypatch.setattr(painter, "_CHOSEN", chosen)
+    asked = []
+
+    def still(prompt, seed, scene=""):
+        asked.append(prompt)
+        return chosen.get((prompt, seed))
+    monkeypatch.setattr(painter, "painted_still", still)
+    monkeypatch.setattr(painter, "prepare_still", lambda src, out: {"luma": (30, 36), "from": str(src)} if src else None)
+    for i in range(8):
+        scene, seed, prompt, _, _ = painter._slot_request(i, "")
+        chosen[(prompt, seed)] = {"path": str(tmp_path / f"{i}.png"), "seed_used": seed, "model": "m", "neurons": 0}
+    asked.clear()
+    got = painter._borrowed(9, "")
+    assert got["path"].endswith("7.png") and asked == []                 # the nearest one, nothing newly asked for
+    monkeypatch.setattr(painter, "_CHOSEN", {})
+    assert painter._borrowed(9, "") is None                              # nothing painted: the stock chain as before
+    monkeypatch.setattr(painter, "_CHOSEN", chosen)
+    monkeypatch.delenv("REEL_PAINT_BORROW")
+    assert painter._borrowed(9, "") is None
 
 
 def test_the_description_gives_each_rule_its_quote_and_source():

@@ -494,7 +494,7 @@ THIRD_KEYS = {
               "quote", "author", "citation", "lesson", "scenes", "scenes_emotional"],
 }
 THIRD_KEYS[third_slot.RULES] = THIRD_KEYS["list"]     # five rules for the style lab's slot (src/style_lab.py)
-THIRD_OPTIONAL = ["hook_gold", "quote_gold", "lesson_red", "air_day"]
+THIRD_OPTIONAL = ["hook_gold", "quote_gold", "lesson_red", "air_day", "rule_red"]
 RULES_COUNT = 5
 RULE_WORDS = (2, 7)              # a rule: a short command, said before its quote
 RULE_QUOTE_WORDS = (3, 14)
@@ -705,6 +705,11 @@ def third_problems(e: dict, bank: list[dict], rows: list[dict], batch_ids: set |
         hg = e["hook_gold"]
         if not isinstance(hg, str) or not hg.strip() or _norm(hg) not in _norm(e["hook"]):
             out.append("hook_gold: a word or short phrase of the hook")
+    if "rule_red" in e:
+        rr = e["rule_red"]
+        if not ruled or not isinstance(rr, list) or len(rr) != RULES_COUNT or not all(
+                isinstance(w, str) and w.strip() and _norm(w) in _norm(i["line"]) for w, i in zip(rr, e["items"])):
+            out.append(f"rule_red: five-rules entries only; {RULES_COUNT} phrases, each a word or two of its rule, in order")
     if "quote_gold" in e:
         if kind != "story" or not isinstance(e["quote_gold"], str) or not all(
                 p.strip() and _norm(p) in _norm(e["quote"]) for p in e["quote_gold"].split("|")):

@@ -960,6 +960,23 @@ def prefetch(n_slots: int, theme: str = "") -> None:
         list(pool.map(lambda r: painted_still(r[0], r[1], r[2]), reqs))
 
 
+def _borrowed(slot: int, theme: str = "") -> dict | None:
+    """REEL_PAINT_BORROW=1: a slot whose painting could not be made (the day's free paint is
+    spent, the model failed) shows this Short's nearest finished painting instead of a stock
+    clip, with its own move: one look from start to end. None when nothing was painted."""
+    if os.environ.get("REEL_PAINT_BORROW", "").strip() != "1":
+        return None
+    n = int(_f("REEL_BG_CLIPS", 0))
+    for other in sorted((i for i in range(n) if i != slot and i not in BANNED_SLOTS),
+                        key=lambda i: (abs(i - slot), i > slot)):
+        scene, seed, prompt, _, _ = _slot_request(other, theme)
+        got = _CHOSEN.get((prompt, seed))          # only what is already painted: never a new request
+        if got:
+            print(f"  [painter] slot {slot}: no painting; showing slot {other}'s", flush=True)
+            return got
+    return None
+
+
 def fetch_slot(slot: int, out_path: Path, theme: str = "") -> Path | None:
     """The painted clip for one render slot, or None (the caller falls back to
     stock for this slot)."""
@@ -971,7 +988,7 @@ def fetch_slot(slot: int, out_path: Path, theme: str = "") -> Path | None:
     scene, seed, prompt, handwritten, why = _slot_request(slot, theme)
     if why:
         print(f"  [painter] slot {slot}: {why}", flush=True)
-    got = painted_still(prompt, seed, scene)
+    got = painted_still(prompt, seed, scene) or _borrowed(slot, theme)
     out_path = Path(out_path)
     PAINTED_CLIPS.discard(str(out_path))
     if not got:

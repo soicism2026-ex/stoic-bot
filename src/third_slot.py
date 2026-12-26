@@ -26,7 +26,8 @@ An entry (`kind` "list", "story" or "rules"):
            story (90-130 words, one "{quote}" marker), quote, author, citation,
            lesson (at most 20 words), scenes, scenes_emotional
     rules  as a list, with items [5 x {quote, author, citation, line}]; `line` is the
-           rule itself, a short command, spoken BEFORE the quote that backs it
+           rule itself, a short command, spoken BEFORE the quote that backs it and
+           shown as big as the hook; optional rule_red [5 phrases], each rule's red words
     both   optional: hook_gold (the hook's red word); story: quote_gold, lesson_red
 
 Narration, list: the hook; then for each item "One." / "Two." / "Three." and the
@@ -58,7 +59,7 @@ GAP_AFTER_HOOK = 0.35
 GAP_QUOTE_LINE = 0.45
 GAP_ITEM = 0.6
 GAP_RULE = 0.45                                       # five rules move faster than a list of three
-GAP_RULE_QUOTE = 0.25
+GAP_RULE_QUOTE = 0.4                                  # the quote's block fades in 0.3 s before its first word
 GAP_AROUND_QUOTE = 0.3
 GAP_BEFORE_LESSON = 0.55
 
@@ -206,7 +207,8 @@ def narration(entry: dict, source_line=None) -> dict:
             parts.append(f"{lead} {item['line'].strip()}")
             gaps.append(GAP_RULE_QUOTE)
             parts.append(item["quote"].strip())
-            plan.append({"t": "c", "lead": lead, "text": item["line"].strip(), "n": str(n + 1)})
+            red = (entry.get("rule_red") or [""] * len(entry["items"]))[n]
+            plan.append({"t": "r", "lead": lead, "text": item["line"].strip(), "n": str(n + 1), "red": red})
             plan.append({"t": "q", "n": str(n + 1), "quote": item["quote"].strip(),
                          "author": item["author"], "source": source_line(item["citation"])})
     elif entry["kind"] == "list":
@@ -234,7 +236,8 @@ def narration(entry: dict, source_line=None) -> dict:
 
 # ---- the picture of a five-rules Short: it changes on every number and on every quote
 
-RULE_CUT_LEAD = 0.12          # a cut lands this long before the word it belongs to
+RULE_CUT_LEAD = 0.15          # a cut lands with the number, which shows this long before it is said
+QUOTE_CUT_LEAD = 0.3          # ... and with the quote's block (edit_type.third_events)
 
 
 def rule_shots(content: dict, emotional: bool = True) -> list[str]:
@@ -261,10 +264,10 @@ def rule_cuts(word_timings: list, entry: dict, total: float) -> list[float] | No
     at, marks = len(hook_sentence(entry).split()), []
     for n, item in enumerate(entry["items"]):
         rule, quote = item["line"].split(), item["quote"].split()
-        for word, where in ((NUMBERS[n], at), (quote[0], at + 1 + len(rule))):
+        for word, where, lead in ((NUMBERS[n], at, RULE_CUT_LEAD), (quote[0], at + 1 + len(rule), QUOTE_CUT_LEAD)):
             if where >= len(word_timings) or bare(word_timings[where][0]) != bare(word):
                 return None
-            marks.append(float(word_timings[where][1]) - RULE_CUT_LEAD)
+            marks.append(float(word_timings[where][1]) - lead)
         at += 1 + len(rule) + len(quote)
     if at < len(word_timings):                       # the subscribe line
         marks.append(float(word_timings[at][1]) - RULE_CUT_LEAD)

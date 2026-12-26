@@ -606,7 +606,14 @@
    "Close-up of {man}'s sweating face lit orange beside a blazing forge, jaw set, firelight in his eyes",
    "Close-up of {man}'s hand pushing open a heavy wooden door, golden sunrise light spilling over his fingers"
   ],
-  "hook_gold": "hard to break"
+  "hook_gold": "hard to break",
+  "rule_red": [
+   "bad luck",
+   "character",
+   "how",
+   "shape you",
+   "opens"
+  ]
  },
  {
   "id": "five_rules_stop_overthinking",
@@ -664,7 +671,14 @@
    "Close-up of {seneca}'s face, worry loosening into a faint smile, warm lamplight",
    "Close-up of {man}'s face tilted up with eyes closed, breathing in, morning sunlight on his skin"
   ],
-  "hook_gold": "overthinking"
+  "hook_gold": "overthinking",
+  "rule_red": [
+   "proof",
+   "the worst",
+   "early",
+   "story",
+   "today"
+  ]
  },
  {
   "id": "five_rules_stop_wanting_more",
@@ -722,7 +736,14 @@
    "Close-up of {seneca}'s calm face as gold coins spill past him onto the floor, firelight on his brow",
    "Close-up of {man}'s real smile with eyes closed, sunrise light warming his face"
   ],
-  "hook_gold": "wanting more"
+  "hook_gold": "wanting more",
+  "rule_red": [
+   "started",
+   "enough",
+   "one",
+   "less",
+   "can't be taken"
+  ]
  },
  {
   "id": "five_rules_when_someone_hurts_you",
@@ -780,7 +801,14 @@
    "Close-up of two weathered hands clasping in friendship, warm firelight",
    "Close-up of {man}'s calm face in profile as he turns away from a shouting crowd, golden hour light"
   ],
-  "hook_gold": "hurts you"
+  "hook_gold": "hurts you",
+  "rule_red": [
+   "one doubt",
+   "die",
+   "bigger",
+   "the good",
+   "with them"
+  ]
  },
  {
   "id": "five_rules_start_the_new_year",
@@ -839,6 +867,13 @@
    "Close-up of {man} laughing with his head thrown back, golden hour light on his face"
   ],
   "hook_gold": "new year",
-  "air_day": "2026-12-31"
+  "air_day": "2026-12-31",
+  "rule_red": [
+   "yourself",
+   "one day",
+   "your hours",
+   "want to be",
+   "now"
+  ]
  }
 ]

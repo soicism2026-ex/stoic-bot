@@ -404,6 +404,7 @@ def _paint_edit(pack: dict, content: dict, fmt: str, broll: list, n_flavors: int
         return                        # words on black: no paintings at all (saves Cloudflare neurons)
     pack.update(PAINTED_PICTURE)
     pack["REEL_PAINT_KEY"] = content.get("_edit_id") or ""
+    pack["REEL_PAINT_BORROW"] = "1"          # a painting that cannot be made: another of this Short's, never stock
     shots = [s for s in (content.get("_scenes") or []) if isinstance(s, str) and s.strip()]
     emotional = emotion_wanted()
     if emotional:
