@@ -1,20 +1,20 @@
 {
  "audience": {
-  "pulled_on": "2026-12-24",
+  "pulled_on": "2026-12-25",
   "window": [
-   "2026-11-26",
-   "2026-12-24"
+   "2026-11-27",
+   "2026-12-25"
   ],
   "countries": [
    {
     "key": "US",
-    "views": 2943,
-    "share": 0.762
+    "views": 2911,
+    "share": 0.76
    },
    {
     "key": "IN",
     "views": 814,
-    "share": 0.211
+    "share": 0.213
    },
    {
     "key": "CA",
@@ -70,12 +70,12 @@
   "sources": [
    {
     "key": "SHORTS",
-    "views": 6994,
-    "share": 0.904
+    "views": 7017,
+    "share": 0.905
    },
    {
     "key": "YT_SEARCH",
-    "views": 519,
+    "views": 517,
     "share": 0.067
    },
    {
@@ -95,7 +95,7 @@
    },
    {
     "key": "EXT_URL",
-    "views": 8,
+    "views": 6,
     "share": 0.001
    },
    {
@@ -122,13 +122,13 @@
   "subscribed": [
    {
     "key": "UNSUBSCRIBED",
-    "views": 7451,
-    "share": 0.964
+    "views": 7496,
+    "share": 0.967
    },
    {
     "key": "SUBSCRIBED",
-    "views": 282,
-    "share": 0.036
+    "views": 256,
+    "share": 0.033
    }
   ],
   "searchTerms": [
@@ -248,12 +248,12 @@
     "share": 0.02
    },
    {
-    "key": "stoic motivation",
+    "key": "stoic journal",
     "views": 2,
     "share": 0.02
    },
    {
-    "key": "stoic quotes for a strong mind",
+    "key": "stoic motivation",
     "views": 2,
     "share": 0.02
    }
@@ -262,7 +262,7 @@
    {
     "key": "stoicism",
     "views": 61,
-    "share": 0.212
+    "share": 0.211
    },
    {
     "key": "stoic views on friendship",
@@ -360,6 +360,11 @@
     "share": 0.021
    },
    {
+    "key": "stoic journal",
+    "views": 6,
+    "share": 0.021
+   },
+   {
     "key": "blue lotus",
     "views": 5,
     "share": 0.017
@@ -378,51 +383,46 @@
     "key": "stay calm under pressure",
     "views": 5,
     "share": 0.017
-   },
-   {
-    "key": "stoic journal",
-    "views": 5,
-    "share": 0.017
    }
   ]
  },
- "updated": "2026-12-25",
+ "updated": "2026-12-26",
  "source": "scripts/marketer.py (Cicero, free)",
  "funnel": {
-  "asOf": "2026-12-25",
+  "asOf": "2026-12-26",
   "subscribers": 336,
-  "viewsPerDay": 44,
-  "viewsPerDayBefore": 197,
+  "viewsPerDay": 47,
+  "viewsPerDayBefore": 179,
   "subsPerDay": 0.4,
   "subsPerDayBefore": 0.9,
-  "subsPer1kViews": 9.7,
-  "likesPer100Views": 2.9,
-  "viewsChange": -0.78
+  "subsPer1kViews": 9.2,
+  "likesPer100Views": 2.7,
+  "viewsChange": -0.74
  },
  "hours": [
   {
    "band": "00-03",
-   "posts": 122,
+   "posts": 115,
    "lift": 1.23,
-   "stalled": 20
+   "stalled": 18
   },
   {
    "band": "04-07",
-   "posts": 42,
-   "lift": 1.05,
-   "stalled": 9
+   "posts": 38,
+   "lift": 1.01,
+   "stalled": 7
   },
   {
    "band": "08-11",
-   "posts": 104,
-   "lift": 1.13,
+   "posts": 97,
+   "lift": 1.14,
    "stalled": 15
   },
   {
    "band": "12-15",
-   "posts": 42,
+   "posts": 39,
    "lift": 0.66,
-   "stalled": 11
+   "stalled": 9
   },
   {
    "band": "16-19",
@@ -433,7 +433,7 @@
   {
    "band": "20-23",
    "posts": 58,
-   "lift": 0.87,
+   "lift": 0.83,
    "stalled": 11
   }
  ],
@@ -712,8 +712,8 @@
    "proposed": "2026-11-23",
    "result": "Withdrawn 2026-11-30: the paused-tie-in run did no better than the news-hook run, so a week more of it would not change the answer.",
    "before": {
-    "shorts": 26,
-    "median": 14
+    "shorts": 12,
+    "median": 83
    }
   },
   {
@@ -756,8 +756,9 @@
    "status": "running",
    "proposed": "2026-12-04",
    "started": "2026-12-06",
-   "end": "2027-01-03",
+   "end": "2027-01-10",
    "approved": "2026-12-06: owner, in the HQ: Go",
+   "extended": "2026-12-26: YouTube's own Shorts outage (2026-12-16 to 22, data/outages.json) took 7 of its days; it gets them back, and no Short from those days counts.",
    "replaced": [
     {
      "date": "2026-12-06",
@@ -778,30 +779,30 @@
     ],
     "day1": {
      "set": {
-      "shorts": 4,
-      "median": 129
+      "shorts": 3,
+      "median": 148
      },
      "others": {
-      "shorts": 7,
-      "median": 131
+      "shorts": 6,
+      "median": 139
      },
-     "ratio": 0.98
+     "ratio": 1.06
     },
     "day3": {
      "set": {
-      "shorts": 4,
-      "median": 138
+      "shorts": 2,
+      "median": 224
      },
      "others": {
-      "shorts": 7,
-      "median": 143
+      "shorts": 4,
+      "median": 108
      },
-     "ratio": 0.97
+     "ratio": 2.07
     },
     "age": 3,
-    "ends": "2027-01-03"
+    "ends": "2027-01-10"
    },
-   "ratio": 0.97
+   "ratio": 2.07
   },
   {
    "id": "subscribe-line",
@@ -835,131 +836,133 @@
    "measure": "median day-1 and day-3 views of the third-slot lists and stories against the third posts of the 14 days before",
    "status": "running",
    "started": "2026-12-17",
-   "end": "2026-12-31",
+   "end": "2027-01-06",
    "approved": "2026-12-16: owner, in the chief chat: Okay, do it",
+   "extended": "2026-12-26: YouTube's own Shorts outage (2026-12-16 to 22, data/outages.json) took 6 of its days; it gets them back, and no Short from those days counts.",
    "during": {
     "day1": {
      "third": {
-      "shorts": 8,
-      "median": 3
+      "shorts": 3,
+      "median": 7
      },
      "before": {
-      "shorts": 13,
-      "median": 131
+      "shorts": 11,
+      "median": 148
      },
      "lists": {
-      "shorts": 4,
-      "median": 5
+      "shorts": 2,
+      "median": 51
      },
      "stories": {
-      "shorts": 4,
-      "median": 2
+      "shorts": 1,
+      "median": 7
      },
-     "ratio": 0.02
+     "ratio": 0.05
     },
     "day3": {
      "third": {
-      "shorts": 6,
-      "median": 3
+      "shorts": 1,
+      "median": 103
      },
      "before": {
-      "shorts": 13,
-      "median": 143
+      "shorts": 9,
+      "median": 162
      },
      "lists": {
-      "shorts": 3,
-      "median": 4
+      "shorts": 1,
+      "median": 103
      },
      "stories": {
-      "shorts": 3,
-      "median": 3
+      "shorts": 0,
+      "median": null
      },
-     "ratio": 0.02
+     "ratio": 0.64
     },
     "age": 3,
-    "ends": "2026-12-31"
+    "ends": "2027-01-06"
    },
    "before": {
-    "shorts": 13,
-    "median": 143
+    "shorts": 9,
+    "median": 162
    },
-   "ratio": 0.02
+   "ratio": 0.64
   },
   {
    "id": "style-lab",
    "kind": "style_lab",
    "question": "Does a bold new style in the 04 UTC Short (a 12-second loop, words on black, a fast cut, a new narrator, a contrast hook) beat the 00 UTC control, and which style?",
-   "change": "From 2026-12-18 to 2026-12-31 the second Short of each day (04 UTC) airs a lab style in turn: one_punch, words_on_black, fast_cut, new_voice, contrast (src/style_lab.py). The 00 UTC Short is the control; the 08 UTC lists and true stories are unchanged. A style whose day-3 views beat the control 2x (2+ airings), or any lab Short past 5,000 views, takes the next three lab slots.",
+   "change": "From 2026-12-18 to 2027-01-05 the second Short of each day (04 UTC) airs a lab style in turn: one_punch, words_on_black, fast_cut, new_voice, contrast (src/style_lab.py). The 00 UTC Short is the control; the 08 UTC lists and true stories are unchanged. A style whose day-3 views beat the control 2x (2+ airings), or any lab Short past 5,000 views, takes the next three lab slots. From 2026-12-27 to 31 that slot airs a sixth style, five_rules: \"5 rules ...\" lists, each plain rule followed by its verbatim quote; the rotation then goes on.",
    "why": "Owner, in his Claude Duet chat on 2026-12-17: \"take some risks and play around with the styles of our shorts dont be afraid to go off thats how we coudl potentially get a outlier video\". No Short has passed 1,255 views; the 12-second Oct/Nov Shorts were watched 91-105% of the way, the 31-second explained Shorts 71%.",
    "measure": "median day-3 (and day-1) views of each lab style against the same day's first post (00 UTC), per style and pooled",
    "status": "running",
    "started": "2026-12-18",
-   "end": "2026-12-31",
+   "end": "2027-01-05",
    "approved": "2026-12-17: owner, in his Claude Duet chat: take some risks and play around with the styles",
+   "extended": "2026-12-26: YouTube's own Shorts outage (2026-12-16 to 22, data/outages.json) took 5 of its days; it gets them back, and no Short from those days counts.",
    "during": {
     "styles": {
      "one_punch": {
       "airings": 3,
-      "top_views": 26,
+      "top_views": 27,
       "day1": {
-       "shorts": 2,
-       "lab_median": 5,
-       "control_median": 3,
-       "ratio": 1.67
+       "shorts": 1,
+       "lab_median": 24,
+       "control_median": 14,
+       "ratio": 1.71
       },
       "day3": {
-       "shorts": 2,
-       "lab_median": 17,
-       "control_median": 4,
-       "ratio": 4.25
+       "shorts": 0,
+       "lab_median": null,
+       "control_median": null,
+       "ratio": null
       }
      },
      "words_on_black": {
-      "airings": 2,
-      "top_views": 30,
+      "airings": 3,
+      "top_views": 44,
       "day1": {
-       "shorts": 2,
-       "lab_median": 16,
-       "control_median": 8,
-       "ratio": 2.0
+       "shorts": 1,
+       "lab_median": 27,
+       "control_median": 0,
+       "ratio": null
       },
       "day3": {
        "shorts": 1,
-       "lab_median": 6,
-       "control_median": 17,
-       "ratio": 0.35
+       "lab_median": 30,
+       "control_median": 0,
+       "ratio": null
       }
      },
      "fast_cut": {
       "airings": 2,
-      "top_views": 4,
+      "top_views": 5,
       "day1": {
-       "shorts": 2,
-       "lab_median": 3,
-       "control_median": 4,
-       "ratio": 0.75
+       "shorts": 1,
+       "lab_median": 5,
+       "control_median": 5,
+       "ratio": 1.0
       },
       "day3": {
-       "shorts": 1,
-       "lab_median": 2,
-       "control_median": 4,
-       "ratio": 0.5
+       "shorts": 0,
+       "lab_median": null,
+       "control_median": null,
+       "ratio": null
       }
      },
      "new_voice": {
       "airings": 1,
       "top_views": 9,
       "day1": {
-       "shorts": 1,
-       "lab_median": 8,
-       "control_median": 7,
-       "ratio": 1.14
+       "shorts": 0,
+       "lab_median": null,
+       "control_median": null,
+       "ratio": null
       },
       "day3": {
-       "shorts": 1,
-       "lab_median": 9,
-       "control_median": 7,
-       "ratio": 1.29
+       "shorts": 0,
+       "lab_median": null,
+       "control_median": null,
+       "ratio": null
       }
      },
      "contrast": {
@@ -977,35 +980,47 @@
        "control_median": null,
        "ratio": null
       }
+     },
+     "five_rules": {
+      "airings": 0,
+      "top_views": 0,
+      "day1": {
+       "shorts": 0,
+       "lab_median": null,
+       "control_median": null,
+       "ratio": null
+      },
+      "day3": {
+       "shorts": 0,
+       "lab_median": null,
+       "control_median": null,
+       "ratio": null
+      }
      }
     },
-    "escalated": [
-     "one_punch"
-    ],
-    "next": "words_on_black",
+    "escalated": [],
+    "next": "fast_cut",
     "all": {
-     "airings": 8,
-     "top_views": 30,
+     "airings": 9,
+     "top_views": 44,
      "day1": {
-      "shorts": 7,
-      "lab_median": 5,
+      "shorts": 3,
+      "lab_median": 24,
       "control_median": 5,
-      "ratio": 1.0
+      "ratio": 4.8
      },
      "day3": {
-      "shorts": 5,
-      "lab_median": 8,
-      "control_median": 7,
-      "ratio": 1.14
+      "shorts": 1,
+      "lab_median": 30,
+      "control_median": 0,
+      "ratio": null
      }
     },
     "age": 3,
-    "ends": "2026-12-31"
+    "ends": "2027-01-05"
    },
-   "ratio": 1.14,
-   "escalated": [
-    "one_punch"
-   ]
+   "ratio": null,
+   "escalated": []
   }
  ],
  "next": [],
@@ -1018,14 +1033,14 @@
    "start": "2027-01-01",
    "deadline": "2027-12-31",
    "started": false,
-   "daysLeft": 371,
+   "daysLeft": 370,
    "targets": [
     {
      "metric": "views",
      "target": 1000000,
      "have": 0,
      "pct": 0.0,
-     "pace": 277.8,
+     "pace": 270.8,
      "needed": 2739.7,
      "status": "starts",
      "onPace": false,
@@ -1051,7 +1066,7 @@
        "target": 100000,
        "have": 0,
        "pct": 0.0,
-       "pace": 277.8,
+       "pace": 270.8,
        "needed": 1111.1,
        "status": "starts",
        "onPace": false,
@@ -1079,7 +1094,7 @@
        "target": 300000,
        "have": 0,
        "pct": 0.0,
-       "pace": 277.8,
+       "pace": 270.8,
        "needed": 1657.5,
        "status": "starts",
        "onPace": false,
@@ -1107,7 +1122,7 @@
        "target": 600000,
        "have": 0,
        "pct": 0.0,
-       "pace": 277.8,
+       "pace": 270.8,
        "needed": 2197.8,
        "status": "starts",
        "onPace": false,
@@ -1135,7 +1150,7 @@
        "target": 1000000,
        "have": 0,
        "pct": 0.0,
-       "pace": 277.8,
+       "pace": 270.8,
        "needed": 2739.7,
        "status": "starts",
        "onPace": false,
@@ -1164,7 +1179,7 @@
       "target": 100000,
       "have": 0,
       "pct": 0.0,
-      "pace": 277.8,
+      "pace": 270.8,
       "needed": 1111.1,
       "status": "starts",
       "onPace": false,
@@ -1187,5 +1202,5 @@
    "onTrack": false
   }
  },
- "note": "44 views a day (-78% on last week) · 0.4 new subscribers a day · goal: behind · testing: Do pain-first hooks get more views than the current hooks? (+2 more)"
+ "note": "47 views a day (-74% on last week) · 0.4 new subscribers a day · goal: behind · testing: Do pain-first hooks get more views than the current hooks? (+2 more)"
 }
