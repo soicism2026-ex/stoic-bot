@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-25T11:48:41Z",
+ "checked": "2026-12-26T02:49:42Z",
  "ok": true,
  "problem": null,
  "ownerAction": false,
@@ -7,7 +7,7 @@
  "buffer": {
   "channelId": "6aefac98e29c69a1719afcdf",
   "organizationId": "6aefac80736a55e56b4fd310",
-  "checked": "2026-12-25",
+  "checked": "2026-12-26",
   "name": "forged.in.stoicism",
   "link": "https://instagram.com/forged.in.stoicism"
  },
@@ -19,11 +19,11 @@
  },
  "numbersProblem": "Echo posts through Buffer, so Instagram's own numbers (followers, views) aren't pulled. Each Reel's link is kept.",
  "lastPost": {
-  "at": "2026-12-25T11:34:25Z",
-  "youtube": "cTMjGkH8EFs",
-  "title": "3 Lines From Seneca for When You Are Angry | Stoicism",
+  "at": "2026-12-26T02:49:42Z",
+  "youtube": "SvH_5d7N8gs",
+  "title": "\"Looksmaxxing getting in your head\" | How to not care what others think — Epictetus",
   "status": "published",
-  "permalink": "https://www.instagram.com/reel/DhXrrN3CgnI/",
+  "permalink": "https://www.instagram.com/reel/DhZUagMT6OM/",
   "reason": null
  },
  "tiktok": {
