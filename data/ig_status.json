@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-26T09:18:13Z",
+ "checked": "2026-12-26T13:52:43Z",
  "ok": true,
  "problem": null,
  "ownerAction": false,
@@ -19,17 +19,17 @@
  },
  "numbersProblem": "Echo posts through Buffer, so Instagram's own numbers (followers, views) aren't pulled. Each Reel's link is kept.",
  "lastPost": {
-  "at": "2026-12-26T09:18:13Z",
-  "youtube": "BAS0ICMmMmk",
-  "title": "That Old Thought is Back? Tell it This / Marcus Aurelius",
+  "at": "2026-12-26T13:52:43Z",
+  "youtube": "lN6hLQf0H-o",
+  "title": "Alexander Drank the Cup He Was Warned About | Stoicism",
   "status": "published",
-  "permalink": "https://www.instagram.com/reel/DhaA4KxSrgk/",
+  "permalink": "https://www.instagram.com/reel/DhagRMMhntk/",
   "reason": null
  },
  "tiktok": {
   "connected": true,
-  "posted": 95,
+  "posted": 96,
   "username": "forged.in.stoicis",
-  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7723540038218255636"
+  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7723610677520157960"
  }
 }
