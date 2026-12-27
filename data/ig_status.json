@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-27T02:21:28Z",
+ "checked": "2026-12-27T06:37:28Z",
  "ok": true,
  "problem": null,
  "ownerAction": false,
@@ -19,17 +19,17 @@
  },
  "numbersProblem": "Echo posts through Buffer, so Instagram's own numbers (followers, views) aren't pulled. Each Reel's link is kept.",
  "lastPost": {
-  "at": "2026-12-27T02:21:28Z",
-  "youtube": "iSs7RuEhg9E",
-  "title": "\"Choose friends slowly. Then fully\" | How to deal with toxic people — Seneca",
+  "at": "2026-12-27T06:37:28Z",
+  "youtube": "Ti-4Wfg_NZg",
+  "title": "5 Rules That Make You Hard to Break — Seneca | Stoicism",
   "status": "published",
-  "permalink": "https://www.instagram.com/reel/Dhb19Pui8td/",
+  "permalink": "https://www.instagram.com/reel/DhcTR5DBrOi/",
   "reason": null
  },
  "tiktok": {
   "connected": true,
-  "posted": 97,
+  "posted": 98,
   "username": "forged.in.stoicis",
-  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7723803611620248838"
+  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7723869683333582100"
  }
 }
