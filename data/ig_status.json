@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-27T06:37:28Z",
+ "checked": "2026-12-27T11:12:36Z",
  "ok": true,
  "problem": null,
  "ownerAction": false,
@@ -19,17 +19,17 @@
  },
  "numbersProblem": "Echo posts through Buffer, so Instagram's own numbers (followers, views) aren't pulled. Each Reel's link is kept.",
  "lastPost": {
-  "at": "2026-12-27T06:37:28Z",
-  "youtube": "Ti-4Wfg_NZg",
-  "title": "5 Rules That Make You Hard to Break — Seneca | Stoicism",
+  "at": "2026-12-27T11:12:36Z",
+  "youtube": "bNXdbwPSKok",
+  "title": "3 Stoic Rules for a Hard Day — Epictetus & Marcus Aurelius | Stoicism",
   "status": "published",
-  "permalink": "https://www.instagram.com/reel/DhcTR5DBrOi/",
+  "permalink": "https://www.instagram.com/reel/Dhcyv5nB8oF/",
   "reason": null
  },
  "tiktok": {
   "connected": true,
-  "posted": 98,
+  "posted": 99,
   "username": "forged.in.stoicis",
-  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7723869683333582100"
+  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7723940567549218100"
  }
 }
