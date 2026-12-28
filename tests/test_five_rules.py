@@ -122,11 +122,11 @@ def test_the_rotation_and_the_third_slot_wait_for_the_run_untouched(monkeypatch)
     for d, s in ((25, "one_punch"), (26, "words_on_black")):
         rows += [_control(f"2026-12-{d}"), {"date": f"2026-12-{d}", "experiment": f"style:{s}:e{d}", "video_id": f"l{d}"}]
     rows += [{"date": "2026-12-26", "experiment": "story3:alexander_and_the_cup", "video_id": "t"}]
-    before = ts.wanted_kind(rows)
+    before = ts.wanted_kind(rows, "2026-12-26")
     for d, e in zip(range(27, 32), RULES):
         rows += [_control(f"2026-12-{d}"), _aired(e, f"2026-12-{d}")]
-    assert sl.choose(rows, None, "2027-01-01") == "fast_cut"           # what was due after words_on_black
-    assert ts.wanted_kind(rows) == before == "list"                    # lists and stories still alternate
+    assert sl.choose(rows, None, "2027-01-06") == "fast_cut"           # what was due after words_on_black
+    assert ts.wanted_kind(rows, "2026-12-26") == before == "list"                    # lists and stories still alternate
     assert all(e["kind"] in ts.KINDS for e in ts.candidates(rows))     # and the third slot never airs one
 
 
@@ -148,9 +148,9 @@ def test_its_numbers_can_win_it_three_more_slots(monkeypatch):
     v = _Views(day3)
     assert sl.escalated(rows, v) == [sl.RULES_STYLE]
     assert sl.style_numbers(rows, v)[sl.RULES_STYLE]["day3"]["ratio"] == 2.6
-    assert sl.choose(rows, v, "2027-01-02") == sl.RULES_STYLE          # past the run, on its numbers
+    assert sl.choose(rows, v, "2027-01-06") == sl.RULES_STYLE          # past the run, on its numbers
     monkeypatch.setattr(sl, "rules_left", lambda rows, day=None: False)
-    assert sl.choose(rows, v, "2027-01-02") in sl.ORDER                # but never without an entry to air
+    assert sl.choose(rows, v, "2027-01-06") in sl.ORDER                # but never without an entry to air
 
 
 # ---- what is said and shown --------------------------------------------------------------

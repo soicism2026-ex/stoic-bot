@@ -39,6 +39,7 @@ logged with format "list" / "story3" / "rules" and experiment "list:<id>" /
 """
 from __future__ import annotations
 
+import datetime as dt
 import json
 from pathlib import Path
 
@@ -46,6 +47,9 @@ ROOT = Path(__file__).resolve().parent.parent
 BANK = ROOT / "data" / "third_slot.json"
 
 KINDS = ("list", "story")                             # what the third slot airs, in turn
+# The true stories are paused: the slot airs only lists (owner, 2026-12-28, through his Claude
+# Duet chat; after YouTube's outage the lists had 104, 43 and 4 views, the stories 8, 6 and 14).
+STORIES_PAUSED_FROM = dt.date(2026, 12, 29)
 RULES = "rules"                                       # what the style lab's slot may air
 NUMBERED = ("list", RULES)                            # kinds made of numbered items
 FORMAT = {"list": "list", "story": "story3", RULES: "rules"}      # posts.csv `format`
@@ -91,9 +95,26 @@ def aired(post_rows: list[dict]) -> list[tuple[str, str]]:
     return out
 
 
-def wanted_kind(post_rows: list[dict]) -> str:
+def slot_kinds(day=None) -> tuple:
+    """What the third slot may air on that air day: lists only while the stories are paused."""
+    if isinstance(day, str):
+        try:
+            day = dt.date.fromisoformat(day[:10])
+        except ValueError:
+            day = None
+    if day is None:
+        import airday
+        day = airday.today()
+    return ("list",) if day >= STORIES_PAUSED_FROM else KINDS
+
+
+def wanted_kind(post_rows: list[dict], day=None) -> str:
     """Lists and stories alternate by the third-slot Shorts already aired:
-    a list first, then the other kind than the last one aired."""
+    a list first, then the other kind than the last one aired. While the
+    stories are paused (slot_kinds) it is always a list."""
+    kinds = slot_kinds(day)
+    if len(kinds) == 1:
+        return kinds[0]
     done = [x for x in aired(post_rows) if x[0] in KINDS]
     if not done:
         return "list"
@@ -119,14 +140,15 @@ def pick(post_rows: list[dict], posts_today: int, day=None, bank: list[dict] | N
     day's THIRD post (two already aired that air day: the count the slot logic
     uses) and only when the switch is on for the air day. It alternates list and
     story, never repeats an entry, and falls back to the other kind when the
-    wanted one has run out; an empty queue is None."""
+    wanted one has run out; an empty queue is None. While the stories are
+    paused only a list may air: no list left is None, never a story."""
     import edit_type
     if posts_today != THIRD_POST_INDEX or not edit_type.third_format_wanted(day):
         return None
-    left = candidates(post_rows, bank)
+    left = candidates(post_rows, bank, slot_kinds(day))
     if not left:
         return None
-    want = wanted_kind(post_rows)
+    want = wanted_kind(post_rows, day)
     return next((e for e in left if e["kind"] == want), None) or left[0]
 
 

@@ -2024,3 +2024,19 @@ Answer to the HQ card "Slow down while YouTube isn't showing our Shorts?". The d
 - **What changed.** Under the owner's style-lab yes (2026-12-17: "take some risks and play around with the styles"): the 04 UTC slot airs five "5 rules ..." lists on Dec 27-31, the last one a New Year's list. June's rules were invented and credited to philosophers; these say a plain rule, then the verbatim, cited quote behind it. The 00 UTC control and the 08 UTC lists and stories are unchanged; no change to look, voice, music, cadence or prices.
 - **Fair numbers.** The outage days (Dec 16-22) are out of every test; the style lab, third-slot and hard-hooks tests end 5, 6 and 7 days later (Jan 5, 6 and 10).
 - **Next.** Decide on Jan 3-5: at 2x the control the lab gives the lists three more slots (new entries are written then); putting them in the other two slots is the owner's call.
+
+## 2026-12-28: Lists only at 08 UTC, then words on black in the lab (owner's Dec 28 ask for work on "the quality and performance of the Shorts", sent through his Claude Duet chat with his Allow)
+
+The 18 Shorts since the feed came back (Dec 23-28): lists and "5 rules" 104, 87, 43, 17, 4 views; words on black 31, 108; true stories 8, 6, 14 (three aired; the message counted four); hand-written news Shorts 0, 5, 16, 4; ordinary edits 44, 16.
+
+1. **08 UTC: lists only from Dec 29.** The one-minute true stories are paused (`third_slot.STORIES_PAUSED_FROM`). Ten new lists, every quote verbatim and cited; if the lists run out the slot airs a normal edit, never a story. Cicero's third-slot verdict (Jan 6) is judged on the lists (`judgedOn`).
+2. **04 UTC: words on black Jan 1-5**, after the "5 rules" run ends Dec 31 (`style_lab.RUNS`): the lab's remaining slots.
+3. **00 UTC is the unchanged control. No news-tied Shorts for now** (Fama's hooks stay off; the hand-written run ended Dec 26).
+4. **Fixed without asking** (his Dec 17 rule):
+   - Words on black aired on washed-out grey: the darkness check failed it three times a Short and each retry brightened it. It is black now.
+   - Pictures went missing or stayed flawed: Cloudflare's free paint is a rolling 24 hours, not a day that resets at midnight. The bot counts it that way now, uses 9,400 of the 10,000 instead of 8,000, and lets a "5 rules" Short paint all eleven pictures and their repaints in one run.
+   - Seven scenes with a mirror or a reflection passed the shelf but the painter refuses them and paints a generic picture instead ("5 rules to stop overthinking" aired a mountain temple). Rewritten; the shelf refuses such scenes now.
+   - The source line of three stories ran off both sides of the screen. Long sources wrap onto two lines.
+   - The citation checker misnumbered every chapter after 37 of Seneca's Of Anger III. Fixed before one aired.
+
+Not changed: look, voice, music, three Shorts a day, prices. Topping up the Anthropic key costs money, so it stays the owner's call.

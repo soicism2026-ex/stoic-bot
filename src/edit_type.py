@@ -482,6 +482,25 @@ def layout_hook(hook: str, emphasis: str = "", caps: bool = True,
                  {"cap": cap, "pitch": pitch, "em": em})
 
 
+def source_lines(source: str) -> list:
+    """The source as it sits under the author: one line when it fits the measure, else two,
+    broken after the book's author ("quoted by Diogenes Laertius, / Lives of the Philosophers
+    6.4"). The section label in brackets goes first; the description carries the whole citation.
+    (Three stories in December ran this line 1,008 px wide, off both edges of a phone.)"""
+    src, f = (source or "").strip(), font(QUOTE_FONT, True)
+    if not src:
+        return []
+    if f.width(src, SOURCE_FS) <= TEXT_W:
+        return [src]
+    src = re.sub(r"\s*\([^)]*\)$", "", src)
+    head, _, tail = src.partition(", ")
+    if f.width(src, SOURCE_FS) <= TEXT_W:
+        return [src]
+    if tail and max(f.width(head + ",", SOURCE_FS), f.width(tail, SOURCE_FS)) <= TEXT_W:
+        return [head + ",", tail]
+    return wrap_card_line(src, f, SOURCE_FS, TEXT_W)
+
+
 def layout_quote(quote: str, author: str, emphasis: str = "", source: str = "",
                  center_y: float = CENTER_Y, floor: float = TEXT_TOP) -> Block:
     """The quote, a gold rule, the author and the source as one block centred
@@ -491,6 +510,7 @@ def layout_quote(quote: str, author: str, emphasis: str = "", source: str = "",
     emph = emphasis_mask(words, emphasis)
     roman, italic = font(QUOTE_FONT), font(QUOTE_FONT, True)
     auth = font(AUTHOR_FONT)
+    srcs = source_lines(source)
     chosen = None
     # 6 lines at the biggest size down to QUOTE_FS_MIN; only a quote that
     # would need smaller type than that gets a 7th line, then an 8th.
@@ -506,7 +526,7 @@ def layout_quote(quote: str, author: str, emphasis: str = "", source: str = "",
             n0 = _min_lines(widths, space, TEXT_W)
             if n0 > max_lines:
                 continue
-            if _quote_geometry(fs, n0, roman, auth, bool(source))["height"] > TEXT_BOTTOM - floor:
+            if _quote_geometry(fs, n0, roman, auth, len(srcs))["height"] > TEXT_BOTTOM - floor:
                 continue
             for n in (n0, n0 + 1):
                 if n <= max_lines:
@@ -523,18 +543,18 @@ def layout_quote(quote: str, author: str, emphasis: str = "", source: str = "",
     if not chosen:                     # pathological: a word wider than the measure
         chosen = (QUOTE_FS_FLOOR, [[i] for i in range(len(words))])
     fs, lines = chosen
-    geo = _quote_geometry(fs, len(lines), roman, auth, bool(source))
+    geo = _quote_geometry(fs, len(lines), roman, auth, len(srcs))
     top = max(floor, min(center_y - geo["height"] / 2, TEXT_BOTTOM - geo["height"]))
     baselines = [top + geo["asc"] + k * geo["pitch"] for k in range(len(lines))]
     rule_y = baselines[-1] + geo["desc"] + geo["gap_rule"]
     author_base = rule_y + geo["gap_author"] + geo["author_cap"]
     source_base = author_base + geo["gap_source"] + geo["source_x"] if source else author_base
     extra = dict(geo, rule_y=rule_y, author_base=author_base, source_base=source_base,
-                 author=author.upper(), source=source)
+                 author=author.upper(), source=source, source_lines=srcs)
     return Block(words, emph, fs, lines, baselines, top, top + geo["height"], extra)
 
 
-def _quote_geometry(fs: int, n_lines: int, roman: Font, auth: Font, has_source: bool) -> dict:
+def _quote_geometry(fs: int, n_lines: int, roman: Font, auth: Font, n_source: int) -> dict:
     em = fs * roman.upm / roman.cell
     asc = em * roman.cap_height / roman.upm * 1.12     # caps plus ascender overshoot
     desc = em * 0.24                                   # descenders of the last line
@@ -543,10 +563,10 @@ def _quote_geometry(fs: int, n_lines: int, roman: Font, auth: Font, has_source: 
     source_x = SOURCE_FS * roman.x_height / roman.cell
     g = dict(em=em, asc=asc, desc=desc, pitch=pitch, author_cap=author_cap,
              source_x=source_x, gap_rule=em * 0.42, gap_author=em * 0.40,
-             gap_source=author_cap * 1.05)
+             gap_source=author_cap * 1.05, source_pitch=SOURCE_FS * roman.upm / roman.cell * 1.02)
     h = asc + (n_lines - 1) * pitch + desc + g["gap_rule"] + g["gap_author"] + author_cap
-    if has_source:
-        h += g["gap_source"] + source_x + SOURCE_FS * 0.12
+    if n_source:
+        h += g["gap_source"] + source_x + SOURCE_FS * 0.12 + (n_source - 1) * g["source_pitch"]
     g["height"] = h
     return g
 
@@ -817,9 +837,9 @@ def quote_events(block: Block, times: list, start: float, end: float,
     out.append(_dialogue(2, start, end, "TypeAuthor",
                          f"{{\\an2\\pos(540,{ay})\\q2\\fn{AUTHOR_FONT}\\fs{AUTHOR_FS}"
                          f"\\fsp{AUTHOR_SPACING}\\bord0\\shad0\\1c{gold}{fade}}}{name}"))
-    if x.get("source"):
-        sy = _baseline_pos(roman, SOURCE_FS, x["source_base"])
-        src = _esc(x["source"])
+    for k, line in enumerate(x.get("source_lines") or []):
+        sy = _baseline_pos(roman, SOURCE_FS, x["source_base"] + k * x["source_pitch"])
+        src = _esc(line)
         out += _shade_events(1, start, end, fade, QUOTE_FONT, SOURCE_FS, 540, sy, src, italic=True)
         out.append(_dialogue(2, start, end, "TypeQuote",
                              f"{{\\an2\\pos(540,{sy})\\q2\\fn{QUOTE_FONT}\\fs{SOURCE_FS}\\i1"

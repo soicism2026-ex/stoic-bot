@@ -443,6 +443,8 @@ def _paint_edit(pack: dict, content: dict, fmt: str, broll: list, n_flavors: int
             pack[f"REEL_BG_FLAVOR{i if i else ''}"] = fallback[src % len(fallback)]
             if src != i:
                 pack[f"REEL_PAINT_REUSE{i if i else ''}"] = str(src)
+        if ruled:
+            pack["REEL_PAINT_MAX_PER_RUN"] = "20"     # eleven pictures and their repaints (the default 12 left two unpainted)
         if ruled and content.get("_cuts") and len(content["_cuts"]) == n_slots:
             pack["REEL_BG_SECONDS"] = ",".join(f"{x:.3f}" for x in content["_cuts"])
     print(f"  [painter] painted picture: "
@@ -1704,7 +1706,8 @@ def main():
             # single frame being inspected, and when one finally was it showed
             # a melted AI bust at 12.8% luminance. Both were invisible to
             # every metric and obvious in ten seconds of looking.
-            pf = preflight_review(video_path, FRAMES_DIR / today)
+            pf = preflight_review(video_path, FRAMES_DIR / today,
+                                  dark=current_env.get("REEL_DARK_ON_PURPOSE") == "1")
             preflight_verdict = pf["verdict"]
             print(f"  [preflight] {pf['verdict'].upper()} "
                   f"luma={pf.get('mean_pct', 0):.1%} "

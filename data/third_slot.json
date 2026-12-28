@@ -666,7 +666,7 @@
   "scenes_emotional": [
    "Extreme close-up of {man}'s face awake in the dark, dread in his wide eyes, rough undyed linen tunic with a bare round neckline at his collarbone, a single bronze oil lamp burning beside him, rim light on his cheek",
    "Close-up of {man}'s narrowed eyes studying a shadow on a stone wall, torchlight moving across his face",
-   "Close-up of {marcus}'s hand wiping dust from a bronze mirror, his calm face appearing in it, lamplight",
+   "Close-up of {marcus}'s calm face emerging from deep shadow into warm lamplight",
    "Close-up of {man}'s two bare hands and forearms resting open-palmed on a plain wooden table, the sleeves of a plain undyed linen tunic at his elbows, soft dawn light through a window",
    "Close-up of {seneca}'s face, worry loosening into a faint smile, warm lamplight",
    "Close-up of {man}'s face tilted up with eyes closed, breathing in, morning sunlight on his skin"
@@ -729,7 +729,7 @@
    "{man} standing on a cliff above a wide calm sea, arms loose at his sides, golden hour light"
   ],
   "scenes_emotional": [
-   "Extreme close-up of {man}'s face, longing in his eyes, the glow of heaped gold reflected in them, torchlight from one side, rim light on his jaw",
+   "Extreme close-up of {man}'s face, longing in his eyes, the warm glow of heaped gold lighting him from below, torchlight from one side, rim light on his jaw",
    "Close-up of {man}'s bare dusty feet standing in an empty stone room, soft window light",
    "Close-up of {seneca}'s hands pushing away a heaped golden plate and keeping a small loaf, lamplight",
    "Close-up of {man}'s fingers opening, a gold ring falling from his palm, low sunset light",
@@ -791,7 +791,7 @@
    "An older Roman man with a reddened cheek standing calmly in a steaming bathhouse while a stranger shouts at him, window light",
    "Huge waves breaking against a cliff far below {man}, who stands above them with a level gaze, overcast noon light",
    "{man} sharing bread with an old friend on a low stone wall, both laughing, low sunset light",
-   "A man throwing a stone into his own reflection in a dark pool, water splashing back over him, moonlight"
+   "A man hurling a stone straight up on a dark hillside, shielding his head as it drops back toward him, moonlight"
   ],
   "scenes_emotional": [
    "Extreme close-up of {man}'s face, hurt and anger in his wet eyes, torchlight from one side, rim light on his jaw",
@@ -860,7 +860,7 @@
   ],
   "scenes_emotional": [
    "Extreme close-up of {man}'s face turned toward the first sunrise, resolve and wonder in his eyes, rim light on his hair",
-   "Close-up of {marcus}'s eyes meeting his own reflection in a bronze basin of water, lamplight",
+   "Close-up of {marcus}'s face with his eyes lowered in thought, one hand pressed to his chest, warm lamplight",
    "Close-up of {man}'s sandalled foot taking the first step onto a long dusty road, low dawn light",
    "Close-up of {seneca}'s hands cupping water that drips from a bronze spout, window light",
    "Close-up of {man}'s calloused hands shaping wet clay on a potter's wheel, warm firelight",
@@ -875,5 +875,465 @@
    "want to be",
    "now"
   ]
+ },
+ {
+  "id": "three_signs_friendship_is_real",
+  "kind": "list",
+  "hook": "3 signs a friendship is real",
+  "title": "3 Signs a Friendship Is Real — Seneca | Stoicism",
+  "theme": "friendship",
+  "description": "You have a hundred contacts and still wonder who you could call tonight.\n\nSeneca wrote about friendship to a friend he clearly missed. His test is simple: your lives are shared, you come away better, and there is no fear between you.\n\nThink of one person who passes all three, and tell them today.",
+  "question": "Who in your life passes all three?",
+  "items": [
+   {
+    "quote": "Friendship produces between us a partnership in all our interests.",
+    "author": "Seneca",
+    "citation": "Moral Letters 48, trans. Richard M. Gummere",
+    "line": "Your good news is theirs, and so is your bad day."
+   },
+   {
+    "quote": "Friendship, accordingly, is always helpful, but love sometimes even does harm.",
+    "author": "Seneca",
+    "citation": "Moral Letters 35, trans. Richard M. Gummere",
+    "line": "You walk away from them better than you came."
+   },
+   {
+    "quote": "Respect means love, and love and fear cannot be mingled.",
+    "author": "Seneca",
+    "citation": "Moral Letters 47, trans. Richard M. Gummere",
+    "line": "You are never afraid of how they will react."
+   }
+  ],
+  "scenes": [
+   "{man} and an old friend sitting on a low stone wall above a harbour, talking, low sunset light",
+   "Two men carrying a heavy wooden beam together up a dusty street, bright morning sun",
+   "{seneca} walking beside a younger companion through a colonnade, deep in talk, soft morning sun",
+   "{man} pouring wine for a tired traveller at a wooden table, warm firelight",
+   "Two friends laughing in a small courtyard under a fig tree, golden hour light",
+   "{man} waving from a hilltop to a friend on the road below, sunrise light"
+  ],
+  "scenes_emotional": [
+   "Extreme close-up of {man}'s face, longing in his eyes, rough linen tunic collar at his neck, torchlight from one side, rim light on his hair",
+   "Close-up of {man}'s face breaking into a wide smile as he sees someone he knows, golden hour light",
+   "Close-up of {seneca}'s face listening with kind eyes, warm lamplight",
+   "Medium shot of {man} and a friend shoulder to shoulder on a stone wall, both laughing, low sunset light",
+   "Close-up of {man}'s relaxed face with eyes closed, head resting against a wall, soft window light",
+   "Tiny {man} and one friend walking a wide empty shore side by side, sunrise light"
+  ],
+  "hook_gold": "real"
+ },
+ {
+  "id": "three_reasons_to_walk_away",
+  "kind": "list",
+  "hook": "3 reasons to walk away from a fight",
+  "title": "3 Reasons to Walk Away From a Fight — Seneca | Stoicism",
+  "theme": "anger",
+  "description": "Your heart is pounding, the message is typed, and your thumb is over the button.\n\nSeneca wrote three books about anger, and he kept coming back to one point: it takes the wheel, and you pay for the ride. Wait until your hands are steady.\n\nPut it down for ten minutes. If it still matters, say it calmly.",
+  "question": "What helps you walk away?",
+  "items": [
+   {
+    "quote": "While you are angry, you ought not to be allowed to do anything.",
+    "author": "Seneca",
+    "citation": "Of Anger 3.12, trans. Aubrey Stewart",
+    "line": "Do nothing yet. The furious version of you picks badly."
+   },
+   {
+    "quote": "The other vices move our minds; anger hurls them headlong.",
+    "author": "Seneca",
+    "citation": "Of Anger 3.1, trans. Aubrey Stewart",
+    "line": "Anger does not steer you. It throws you."
+   },
+   {
+    "quote": "What is more restful than a mind at peace, and what more toilsome than anger?",
+    "author": "Seneca",
+    "citation": "Of Anger 2.13, trans. Aubrey Stewart",
+    "line": "Staying calm costs you less than winning does."
+   }
+  ],
+  "scenes": [
+   "{man} standing nose to nose with a shouting stranger in a crowded market, hard noon sun",
+   "{man} turning his back on a jeering crowd and walking away, golden hour light",
+   "A runaway chariot tearing down a dusty road, the driver leaning back on the reins, harsh noon light",
+   "{seneca} sitting under an olive tree as a storm passes over the hills, soft overcast light",
+   "{man} splashing cold water over his face at a stone fountain, bright morning sun",
+   "{man} sitting on a harbour wall watching the sea grow quiet, low sunset light"
+  ],
+  "scenes_emotional": [
+   "Extreme close-up of {man}'s face, rage in his eyes, jaw tight, rough linen tunic collar at his neck, torchlight from one side, rim light on his cheek",
+   "Close-up of {man}'s face with eyes shut, breathing out slowly, soft dawn light",
+   "Close-up of a charioteer's strained face in a cloud of dust, harsh noon light",
+   "Close-up of {seneca}'s calm face, wind moving his grey hair, overcast noon light",
+   "Close-up of {man}'s wet face lifting from a stone fountain, relief in his eyes, morning sun",
+   "Tiny {man} walking away from a distant torchlit crowd into an open field, dusk light"
+  ],
+  "hook_gold": "walk away"
+ },
+ {
+  "id": "three_ways_people_who_annoy_you",
+  "kind": "list",
+  "hook": "3 ways to handle people who annoy you",
+  "title": "3 Ways to Handle People Who Annoy You — Seneca | Stoicism",
+  "theme": "control",
+  "description": "Same person, same comment, same knot in your stomach.\n\nSeneca lived at court, around people who tested him. His advice is lighter than you would expect: laugh at most of it, make peace where you can, and work on your own faults first.\n\nPick one person today and try the first one.",
+  "question": "Who tested your patience this week?",
+  "items": [
+   {
+    "quote": "There are many ways in which anger may be checked; most things may be turned into jest.",
+    "author": "Seneca",
+    "citation": "Of Anger 3.11, trans. Aubrey Stewart",
+    "line": "Laugh first. Most of it was never serious."
+   },
+   {
+    "quote": "How can we gain more glory than by turning anger into friendship?",
+    "author": "Seneca",
+    "citation": "Of Anger 2.34, trans. Aubrey Stewart",
+    "line": "Be the one who makes peace. It beats winning."
+   },
+   {
+    "quote": "It helps little to have cast out your own faults if you must quarrel with those of others.",
+    "author": "Seneca",
+    "citation": "Moral Letters 28, trans. Richard M. Gummere",
+    "line": "Work on yourself, and let their faults be theirs."
+   }
+  ],
+  "scenes": [
+   "{man} squeezed on a bench between two loud arguing men at a tavern table, warm lamplight",
+   "{man} laughing at a spilled jug of wine while another man stares at him, warm firelight",
+   "{seneca} offering a cup to a scowling neighbour across a low wall, golden hour light",
+   "{man} sweeping his own doorstep while two neighbours argue in the street, bright morning sun",
+   "Two former rivals sharing bread on a stone step, low sunset light",
+   "{man} strolling through a noisy market with an easy smile, bright noon sun"
+  ],
+  "scenes_emotional": [
+   "Extreme close-up of {man}'s face, anger held behind tight lips, rough linen tunic collar at his neck, lamplight from one side, rim light on his jaw",
+   "Close-up of {man}'s face bursting into laughter, eyes creased, warm firelight",
+   "Close-up of {seneca}'s face with a slow warm smile, golden hour light",
+   "Medium shot of {man} and a former rival sitting on a stone step, sharing bread, low sunset light",
+   "Close-up of {man}'s thoughtful face in profile, soft window light",
+   "Close-up of {man}'s easy smile as a blurred crowd passes behind him, bright noon sun"
+  ],
+  "hook_gold": "annoy you"
+ },
+ {
+  "id": "three_reasons_stop_comparing",
+  "kind": "list",
+  "hook": "3 reasons to stop comparing yourself",
+  "title": "3 Reasons to Stop Comparing Yourself — Seneca | Stoicism",
+  "theme": "ego",
+  "description": "You were fine until you saw how well someone else is doing.\n\nSeneca told his friend Lucilius to turn around and look at the road behind him, too. What you think of yourself is the opinion you live with every day, so make that the one you work for.\n\nWrite down one thing you did well this week.",
+  "question": "What is something you did well that nobody saw?",
+  "items": [
+   {
+    "quote": "When you see many ahead of you, think how many are behind!",
+    "author": "Seneca",
+    "citation": "Moral Letters 15, trans. Richard M. Gummere",
+    "line": "Someone would love to be where you are now."
+   },
+   {
+    "quote": "However, what you think of yourself is much more to the point than what others think of you.",
+    "author": "Seneca",
+    "citation": "Moral Letters 29, trans. Richard M. Gummere",
+    "line": "Your own opinion of you is the one you live with."
+   },
+   {
+    "quote": "Be your own spectator; seek your own applause.",
+    "author": "Seneca",
+    "citation": "Moral Letters 78, trans. Richard M. Gummere",
+    "line": "Do it well, and let that be enough."
+   }
+  ],
+  "scenes": [
+   "{man} standing in a crowd watching a rich man ride past on a white horse, hard noon sun",
+   "{man} halfway up a long mountain path, looking back at the valley far below, golden hour light",
+   "{seneca} working at a small wooden table while a parade passes outside, window light",
+   "{man} finishing a carved wooden bowl alone in his workshop, warm lamplight",
+   "An empty marble theatre at dawn, {man} standing on the stage with arms open, sunrise light",
+   "{man} reaching a mountain ridge as the clouds part, sunrise light"
+  ],
+  "scenes_emotional": [
+   "Extreme close-up of {man}'s face, longing in his eyes as he watches someone pass, rough linen tunic collar at his neck, noon sun from one side, rim light on his hair",
+   "Close-up of {man}'s face looking back over his shoulder, surprise turning to a smile, golden hour light",
+   "Close-up of {seneca}'s face bent over his work, content, window light",
+   "Close-up of {man}'s quiet proud smile in a dim workshop, warm lamplight",
+   "Tiny {man} alone on the stage of an empty marble theatre, arms open, sunrise light",
+   "Close-up of {man}'s face lifted to the wind on a mountain ridge, sunrise light"
+  ],
+  "hook_gold": "comparing"
+ },
+ {
+  "id": "three_rules_being_alone",
+  "kind": "list",
+  "hook": "3 rules for being alone without feeling lonely",
+  "title": "3 Rules for Being Alone Without Feeling Lonely — Seneca | Stoicism",
+  "theme": "resilience",
+  "description": "The house is quiet, the phone is quiet, and it feels louder than a crowd.\n\nSeneca spent years in exile, far from the people he loved. He learned to be good company for himself, and to use the quiet instead of filling it.\n\nTonight, sit with yourself for five minutes before you reach for the phone.",
+  "question": "What do you do when the house goes quiet?",
+  "items": [
+   {
+    "quote": "That was indeed a great benefit; such a person can never be alone.",
+    "author": "Seneca",
+    "citation": "Moral Letters 6, trans. Richard M. Gummere",
+    "line": "Be a friend to yourself, and you always have company."
+   },
+   {
+    "quote": "When you withdraw from the world your business is to talk with yourself, not to have men talk about you.",
+    "author": "Seneca",
+    "citation": "Moral Letters 68, trans. Richard M. Gummere",
+    "line": "Use the quiet to hear yourself, and forget what they say."
+   },
+   {
+    "quote": "He that owns himself has lost nothing.",
+    "author": "Seneca",
+    "citation": "Moral Letters 42, trans. Richard M. Gummere",
+    "line": "You still have you. That was always the important part."
+   }
+  ],
+  "scenes": [
+   "{man} sitting alone at a long empty table, one oil lamp burning beside him",
+   "{seneca} standing on a rocky island shore, looking out to sea, dusk light",
+   "{man} cooking a simple meal over a small fire, humming to himself, warm firelight",
+   "{seneca} walking alone through a quiet garden at first light, soft morning sun",
+   "{man} lying in tall grass watching the stars, moonlight",
+   "{man} opening the shutters of a small stone house, sunrise light pouring in"
+  ],
+  "scenes_emotional": [
+   "Extreme close-up of {man}'s face, sorrow in his eyes in an empty room, rough linen tunic collar at his neck, lamplight from one side, rim light on his cheek",
+   "Close-up of {seneca}'s weathered face with wind off the sea, dusk light",
+   "Close-up of {man}'s face softening into a small smile beside a cooking fire, warm firelight",
+   "Close-up of {seneca}'s face with eyes closed, listening, soft morning sun",
+   "Tiny {man} under an enormous starry sky on a grassy hill, moonlight",
+   "Close-up of {man}'s peaceful face in an open window, sunrise light"
+  ],
+  "hook_gold": "lonely"
+ },
+ {
+  "id": "three_signs_making_progress",
+  "kind": "list",
+  "hook": "3 signs you are making progress",
+  "title": "3 Signs You Are Making Progress — Seneca | Stoicism",
+  "theme": "discipline",
+  "description": "You have been at it for weeks and it looks like nothing has changed.\n\nSeneca was past sixty and still counted himself a learner. He says the wanting is already most of the road, that faith matters more than results, and that honesty with yourself is part of the work.\n\nLook back three months. You will see it.",
+  "question": "What are you better at than you were last year?",
+  "items": [
+   {
+    "quote": "There remains much more of the road than we have put behind us; but the greater part of progress is the desire to progress.",
+    "author": "Seneca",
+    "citation": "Moral Letters 71, trans. Richard M. Gummere",
+    "line": "You want to do better. That already counts as moving."
+   },
+   {
+    "quote": "I do not know whether I shall make progress; but I should prefer to lack success rather than to lack faith.",
+    "author": "Seneca",
+    "citation": "Moral Letters 25, trans. Richard M. Gummere",
+    "line": "You keep going, even before there is any proof."
+   },
+   {
+    "quote": "At times be harsh with yourself.",
+    "author": "Seneca",
+    "citation": "Moral Letters 28, trans. Richard M. Gummere",
+    "line": "You tell yourself the truth before anyone else has to."
+   }
+  ],
+  "scenes": [
+   "{man} sitting on a half-built stone wall, looking at how much is left to build, hard noon sun",
+   "{man} walking a long road across an open plain with a pack on his back, sunrise light",
+   "{seneca} sitting awake late at night beside a single oil lamp, chin in his hand",
+   "{man} lifting a heavy stone into place on a wall, golden hour light",
+   "{seneca} climbing a flight of worn stone steps one at a time, soft morning sun",
+   "{man} looking out from a finished stone wall over the valley, sunset light"
+  ],
+  "scenes_emotional": [
+   "Extreme close-up of {man}'s face, resolve in his tired eyes, dust on his skin, rough linen tunic collar at his neck, noon sun from one side, rim light on his hair",
+   "Close-up of {man}'s face turned toward the horizon, sunrise light",
+   "Close-up of {seneca}'s face lit by a single oil lamp, deep in thought",
+   "Close-up of {man}'s straining face as he lifts a stone, golden hour light",
+   "Close-up of {seneca}'s determined face climbing toward the light, soft morning sun",
+   "Tiny {man} on a long road that has almost reached the hills, sunset light"
+  ],
+  "hook_gold": "progress"
+ },
+ {
+  "id": "three_truths_when_you_lose_someone",
+  "kind": "list",
+  "hook": "3 truths for when you lose someone",
+  "title": "3 Truths for When You Lose Someone — Seneca | Stoicism",
+  "theme": "mortality",
+  "description": "Some days the empty chair is the loudest thing in the room.\n\nSeneca wrote these lines to a friend who had just lost a friend, and he admitted he had once wept too much himself. He does not ask you to be made of stone. He asks you to let the love outlast the pain.\n\nSay their name today. Tell someone a good story about them.",
+  "question": "What is a good memory of someone you miss?",
+  "items": [
+   {
+    "quote": "Let not the eyes be dry when we have lost a friend, nor let them overflow.",
+    "author": "Seneca",
+    "citation": "Moral Letters 63, trans. Richard M. Gummere",
+    "line": "Cry. Just keep a part of you for the living."
+   },
+   {
+    "quote": "Let us see to it that the recollection of those whom we have lost becomes a pleasant memory to us.",
+    "author": "Seneca",
+    "citation": "Moral Letters 63, trans. Richard M. Gummere",
+    "line": "Tell the good stories. That keeps them close."
+   },
+   {
+    "quote": "For I have had them as if I should one day lose them; I have lost them as if I have them still.",
+    "author": "Seneca",
+    "citation": "Moral Letters 63, trans. Richard M. Gummere",
+    "line": "Love people while they are here, and they stay with you."
+   }
+  ],
+  "scenes": [
+   "{man} sitting beside an empty chair at a wooden table, one oil lamp burning low",
+   "{seneca} standing at a family tomb on a cypress-lined road, soft dusk light",
+   "{man} and an old woman smiling over a shared memory by the hearth, warm firelight",
+   "{man} planting a young olive tree on a hillside, morning sun",
+   "Two friends walking arm in arm along a beach, golden hour light",
+   "{man} looking up at the evening sky with a gentle smile, dusk light"
+  ],
+  "scenes_emotional": [
+   "Extreme close-up of {man}'s face, grief in his eyes, one tear on his cheek, rough linen tunic collar at his neck, lamplight from one side, rim light on his hair",
+   "Close-up of {seneca}'s face, sorrow and kindness in his eyes, soft dusk light",
+   "Close-up of {man}'s face smiling through tears, warm firelight",
+   "Close-up of an old woman's face laughing softly at a memory, hearth light",
+   "Tiny {man} beside a young olive tree on a wide green hill, morning sun",
+   "Close-up of {man}'s peaceful face lifted to the evening sky, dusk light"
+  ],
+  "hook_gold": "lose someone"
+ },
+ {
+  "id": "three_ways_stop_wasting_days",
+  "kind": "list",
+  "hook": "3 ways to stop wasting your days",
+  "title": "3 Ways to Stop Wasting Your Days — Seneca | Stoicism",
+  "theme": "time",
+  "description": "Another evening went somewhere, and you could not say where.\n\nSeneca counted his hours like a careful man counts money. He says we have less of it than a slow day suggests, and that the time to start keeping it is now.\n\nPick one hour tomorrow and decide tonight what it is for.",
+  "question": "Where does most of your time go?",
+  "items": [
+   {
+    "quote": "Nature has not given us such a generous and free-handed space of time that we can have the leisure to waste any of it.",
+    "author": "Seneca",
+    "citation": "Moral Letters 117, trans. Richard M. Gummere",
+    "line": "You have less time than a slow day makes it feel."
+   },
+   {
+    "quote": "Life is a matter which does not admit of waste, and we have no spare time to throw away.",
+    "author": "Seneca",
+    "citation": "Of Anger 3.42, trans. Aubrey Stewart",
+    "line": "Spend an hour as carefully as you spend money."
+   },
+   {
+    "quote": "I advise you, however, to keep what is really yours; and you cannot begin too early.",
+    "author": "Seneca",
+    "citation": "Moral Letters 1, trans. Richard M. Gummere",
+    "line": "Guard your hours from today. Early is the whole trick."
+   }
+  ],
+  "scenes": [
+   "{man} slumped on a marble bench as the shadows grow long around him, late sunset light",
+   "Water dripping from a bronze spout into a stone basin, {seneca} watching it, soft window light",
+   "{man} picking up his tools as the first light reaches his workshop, dawn light",
+   "{seneca} rising from his couch and rolling up his sleeves, bright morning sun",
+   "{man} clearing a heap of fallen stones from a path one by one, noon sun",
+   "{man} resting beside a finished day's work, golden hour light"
+  ],
+  "scenes_emotional": [
+   "Extreme close-up of {man}'s face, dread in his eyes as the light fades, rough linen tunic collar at his neck, sunset light from one side, rim light on his cheek",
+   "Close-up of {seneca}'s face watching water fall drop by drop, soft window light",
+   "Close-up of {man}'s eyes opening wide at first light, dawn light",
+   "Close-up of {seneca}'s face, firm and awake, bright morning sun",
+   "Medium shot of {man} lifting stones off a blocked path, sweat on his face, noon sun",
+   "Close-up of {man}'s tired, satisfied smile, golden hour light"
+  ],
+  "hook_gold": "wasting"
+ },
+ {
+  "id": "three_things_when_it_falls_apart",
+  "kind": "list",
+  "hook": "3 things to remember when everything falls apart",
+  "title": "3 Things to Remember When Everything Falls Apart — Seneca | Stoicism",
+  "theme": "adversity",
+  "description": "It all went wrong at once, and you do not know which piece to pick up first.\n\nSeneca wrote one of these lines after a whole city burned down in a night. His next thought was about what gets built after. Start with this hour, and with who you are.\n\nOne piece at a time.",
+  "question": "What helped you start again?",
+  "items": [
+   {
+    "quote": "Many structures have fallen only to rise to a greater height.",
+    "author": "Seneca",
+    "citation": "Moral Letters 91, trans. Richard M. Gummere",
+    "line": "What you rebuild can be better than what broke."
+   },
+   {
+    "quote": "The present alone can make no man wretched.",
+    "author": "Seneca",
+    "citation": "Moral Letters 5, trans. Richard M. Gummere",
+    "line": "Come back to right now. You can carry right now."
+   },
+   {
+    "quote": "As long as your virtue is unharmed, you will not feel the loss of anything that has been withdrawn from you.",
+    "author": "Seneca",
+    "citation": "Moral Letters 74, trans. Richard M. Gummere",
+    "line": "Keep who you are, and you can start again."
+   }
+  ],
+  "scenes": [
+   "{man} standing in the smoking ruins of a burned city street, sunrise light through the smoke",
+   "Builders raising a new marble column beside a fallen one, bright morning sun",
+   "{seneca} sitting calmly on a step amid broken stone, soft overcast light",
+   "{man} washing the ash from his arms at a fountain, morning sun",
+   "{man} setting the first stone of a new wall, golden hour light",
+   "A rebuilt city on a hill, {man} walking toward its open gate, sunrise light"
+  ],
+  "scenes_emotional": [
+   "Extreme close-up of {man}'s face covered in ash, despair in his eyes, rough linen tunic collar at his neck, firelight from one side, rim light on his hair",
+   "Close-up of {man}'s eyes lifting toward a shaft of light in the smoke, sunrise light",
+   "Close-up of {seneca}'s calm face amid drifting ash, soft overcast light",
+   "Close-up of {man}'s wet face, the ash washed away, breathing deeply, morning sun",
+   "Medium shot of {man} setting a new stone on a wall, resolve in his face, golden hour light",
+   "Tiny {man} walking toward a bright city gate on a hill, sunrise light"
+  ],
+  "hook_gold": "falls apart"
+ },
+ {
+  "id": "three_reasons_stop_chasing_approval",
+  "kind": "list",
+  "hook": "3 reasons to stop chasing approval",
+  "title": "3 Reasons to Stop Chasing Approval — Seneca | Stoicism",
+  "theme": "ego",
+  "description": "You changed the plan, the words, the outfit, and they still did not notice.\n\nSeneca saw how crowds worked in Rome: loud today, gone tomorrow. He asks a sharper question. Do they like you, or what they get from you?\n\nToday, do one thing exactly the way you think is right.",
+  "question": "Whose approval did you stop needing?",
+  "items": [
+   {
+    "quote": "But none of these men courts you for yourself; they merely court something from you.",
+    "author": "Seneca",
+    "citation": "Moral Letters 19, trans. Richard M. Gummere",
+    "line": "Some people like what you give them, not you."
+   },
+   {
+    "quote": "Now all that which the crowd gapes after, ebbs and flows.",
+    "author": "Seneca",
+    "citation": "Moral Letters 72, trans. Richard M. Gummere",
+    "line": "What they cheer today, they forget by Friday."
+   },
+   {
+    "quote": "But, if you really understand, that is not praise; it is merely applause.",
+    "author": "Seneca",
+    "citation": "Moral Letters 52, trans. Richard M. Gummere",
+    "line": "Clapping is easy. Respect takes longer."
+   }
+  ],
+  "scenes": [
+   "{man} bowing on a stage as half the crowd is already leaving, hard noon sun",
+   "Flatterers crowding around a rich man's doorway with baskets held out, morning sun",
+   "{seneca} walking against the flow of a cheering crowd, golden hour light",
+   "An empty arena at dusk with scattered flowers on the sand, {man} standing in the middle, dusk light",
+   "{man} laughing with one old friend at a small table, warm lamplight",
+   "{man} walking his own path along a ridge above a crowded road, sunrise light"
+  ],
+  "scenes_emotional": [
+   "Extreme close-up of {man}'s face, longing in his eyes as he looks out at a crowd, rough linen tunic collar at his neck, noon sun from one side, rim light on his hair",
+   "Close-up of a flatterer's wide smile with greedy eyes, torchlight",
+   "Close-up of {seneca}'s face, calm and amused, as a crowd blurs past him, golden hour light",
+   "Tiny {man} alone in the middle of an enormous empty arena, dusk light",
+   "Close-up of {man}'s face laughing with a friend across a small table, warm lamplight",
+   "Close-up of {man}'s steady face with wind in his hair, sunrise light"
+  ],
+  "hook_gold": "approval"
  }
 ]

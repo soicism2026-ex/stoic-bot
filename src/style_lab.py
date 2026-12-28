@@ -56,6 +56,11 @@ LAB_POST_INDEX = 1                                 # the second post of an air d
 ORDER = ["one_punch", "words_on_black", "fast_cut", "new_voice", "contrast"]
 RULES_STYLE = "five_rules"                         # not in the rotation: a dated run, then on its numbers
 RULES_FROM, RULES_UNTIL = dt.date(2026, 12, 27), dt.date(2026, 12, 31)
+# Dated runs: on these air days the slot airs this style, ahead of the rotation and any boost, and
+# the run moves neither. Words on black (31 and 108 views, the other lab style people watched) has
+# the slots after the five rules, to the lab's last day (owner, 2026-12-28, through his Duet chat).
+RUNS = [(RULES_STYLE, RULES_FROM, RULES_UNTIL),
+        ("words_on_black", dt.date(2027, 1, 1), dt.date(2027, 1, 5))]
 ALL = ORDER + [RULES_STYLE]
 ESCALATE_RATIO = 2.0                               # day-3 median vs the same days' controls
 ESCALATE_MIN_AIRINGS = 2
@@ -89,7 +94,8 @@ STYLES = {
     },
     "words_on_black": {
         "label": "Words on black, timed to the voice; no paintings (15-20 s)",
-        "env": {"REEL_BG_BLACK": "1", "REEL_BG_CLIPS": "1", "REEL_TAIL": "1.2", "REEL_EXTRA_DARKEN": "0"},
+        "env": {"REEL_BG_BLACK": "1", "REEL_BG_CLIPS": "1", "REEL_TAIL": "1.2", "REEL_EXTRA_DARKEN": "0",
+                "REEL_DARK_ON_PURPOSE": "1"},
         "explain": True, "paint": False,
     },
     "fast_cut": {
@@ -250,12 +256,12 @@ def _state(rows: list[dict], views) -> dict:
     """Replay the lab Shorts aired so far: the rotation pointer, any boost running and
     the styles already boosted. A boost starts when a style qualified (on the numbers of
     the lab Shorts before that slot) and runs for ESCALATE_SLOTS slots without moving
-    the rotation. A five-rules Short of the dated run moves neither the rotation nor
-    another style's boost: both wait for it."""
+    the rotation. A Short of a dated run (RUNS) moves neither the rotation nor another
+    style's boost: both wait for it."""
     air = lab_airings(rows)
     pointer, boost, left, done = 0, None, 0, []
     for k, a in enumerate(air):
-        if a["style"] == RULES_STYLE and not (left > 0 and boost == RULES_STYLE):
+        if run_style(a["date"]) == a["style"] or (a["style"] == RULES_STYLE and not (left > 0 and boost == RULES_STYLE)):
             continue
         if left == 0 and views is not None:
             for s in escalated(rows, views, upto=k):
@@ -270,6 +276,12 @@ def _state(rows: list[dict], views) -> dict:
     return {"pointer": pointer, "boost": boost, "left": left, "boosted": done, "n": len(air)}
 
 
+def run_style(day) -> str | None:
+    """The style a dated run (RUNS) gives that air day's lab slot, or None."""
+    d = _as_day(day)
+    return next((s for s, a, b in RUNS if a <= d <= b), None)
+
+
 def rules_left(rows: list[dict], day=None) -> bool:
     """Does the queue hold a five-rules entry that may air that day?"""
     import third_slot
@@ -280,8 +292,9 @@ def choose(rows: list[dict], views=None, day=None, rules: bool = True) -> str:
     """The style the next lab slot airs. `rules` False = the rotation without the
     five-rules Shorts (their entry could not air)."""
     rules = rules and rules_left(rows, day)
-    if rules and RULES_FROM <= _as_day(day) <= RULES_UNTIL:
-        return RULES_STYLE
+    due = run_style(day)
+    if due and (rules or due != RULES_STYLE):
+        return due
     stt = _state(rows, views)
     if stt["left"] == 0 and views is not None:
         for s in escalated(rows, views):

@@ -161,7 +161,7 @@ def test_cache_serves_the_rehearsals_still_to_the_live_run(ig, monkeypatch, tmp_
     assert Path(first["path"]).parent == cache
     meta = json.loads((cache / f"{first['key']}.json").read_text())
     assert meta["model"] == KLEIN and meta["seed"] == 7 and meta["neurons"] == 208.4
-    assert json.loads((cache / "neurons.json").read_text())["neurons"] == 208.4
+    assert [n for _, n in json.loads((cache / "neurons.json").read_text())["spent"]] == [208.4]
     # a new process (the live run) with the same cache: no request at all
     ig2 = importlib.reload(imagegen)
     monkeypatch.setattr(ig2.requests, "post", lambda *a, **k: pytest.fail("asked again"))
@@ -196,10 +196,18 @@ def test_per_run_cap(ig, monkeypatch):
     assert ig.generate_still("c", 1) is None
 
 
-def test_daily_neuron_budget_from_the_ledger(ig, monkeypatch, tmp_path):
+def _ago(ig, hours):
+    import datetime as dt
+    return (ig._now_utc() - dt.timedelta(hours=hours)).isoformat(timespec="seconds")
+
+
+def test_the_free_paint_is_a_rolling_day_not_a_utc_one(ig, monkeypatch, tmp_path):
+    """Dec 26-28, 2026: Cloudflare refused at 02:22 UTC with nothing painted that UTC day and
+    35 paintings in the 24 hours before, while the bot's own counter had just reset to zero."""
     cache = tmp_path / "cache"
     cache.mkdir(exist_ok=True)
-    (cache / "neurons.json").write_text(json.dumps({"day": ig._today_utc(), "neurons": 7850}))
+    ledger = cache / "neurons.json"
+    ledger.write_text(json.dumps({"spent": [[_ago(ig, 23), 9000.0], [_ago(ig, 2), 250.0]]}))
     asked = []
 
     def post(url, **k):
@@ -207,11 +215,24 @@ def test_daily_neuron_budget_from_the_ledger(ig, monkeypatch, tmp_path):
         return ok()
 
     monkeypatch.setattr(ig.requests, "post", post)
-    got = ig.generate_still("a", 1)              # klein (208) would pass 8000; schnell (96) fits
+    got = ig.generate_still("a", 1)              # klein (208) would pass 9400; schnell (96) fits
     assert got["model"] == SCHNELL and asked == ["flux-1-schnell"]
-    assert ig.generate_still("b", 1) is None     # 7946 + 96 > 8000
-    (cache / "neurons.json").write_text(json.dumps({"day": "2020-01-01", "neurons": 7999}))
-    assert ig.neurons_spent_today(cache) == 0.0  # a new UTC day starts at zero
+    assert ig.generate_still("b", 1) is None     # 9346 + 96 > 9400
+    ledger.write_text(json.dumps({"spent": [[_ago(ig, 25), 9000.0], [_ago(ig, 2), 250.0]]}))
+    assert ig.neurons_last_24h(cache) == 250.0   # yesterday's rolled off, whatever the clock says
+    assert ig.generate_still("c", 1)["model"] == KLEIN
+
+
+def test_the_ledger_keeps_a_day_and_survives_the_old_format(ig, tmp_path):
+    cache = tmp_path / "cache"
+    cache.mkdir(exist_ok=True)
+    ledger = cache / "neurons.json"
+    for broken in ('{"day": "2026-12-28", "neurons": 8695.2}', "not json", "{}"):
+        ledger.write_text(broken)
+        assert ig.neurons_last_24h(cache) == 0.0
+    ledger.write_text(json.dumps({"spent": [[_ago(ig, 30), 100.0], [_ago(ig, 3), 200.0]]}))
+    ig._ledger_add(cache, 8.4)
+    assert [n for _, n in json.loads(ledger.read_text())["spent"]] == [200.0, 8.4] and ig.neurons_last_24h(cache) == 208.4
 
 
 def test_no_key_no_request(monkeypatch, tmp_path):

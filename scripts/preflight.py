@@ -157,8 +157,12 @@ def _bright_fraction_inner(path: Path, t: float) -> float:
     return 0.0
 
 
-def review(path: Path, frames_dir: Path | None = None) -> dict:
-    """Measure the video. Returns a verdict dict; never raises."""
+def review(path: Path, frames_dir: Path | None = None, dark: bool = False) -> dict:
+    """Measure the video. Returns a verdict dict; never raises. `dark`: the picture is
+    black on purpose (the style lab's words on black): no brightness floor, and a sampled
+    moment between two lines may be empty, as long as most of them show words. Without
+    it the gate failed that style three times a Short and each retry lifted the black to
+    a washed-out grey until it passed (found 2026-12-28)."""
     res = {"video": path.name, "checks": [], "fails": [], "warns": [],
            "frames": [], "verdict": "pass"}
     if not path.exists():
@@ -173,23 +177,27 @@ def review(path: Path, frames_dir: Path | None = None) -> dict:
         res["verdict"] = "warn"
         return res
 
-    lumas = []
+    lumas, empty = [], []
     for sm in samples:
         lumas.append(sm["luma"])
         res["checks"].append({"t": round(sm["t"], 1), "luma": round(sm["luma"], 1),
                               "pct": round(sm["luma"] / 255, 3),
                               "range": round(sm["range"], 1)})
-        if sm["range"] < MIN_RANGE:
+        if sm["range"] < MIN_RANGE and dark:
+            empty.append(sm["t"])
+        elif sm["range"] < MIN_RANGE:
             res["fails"].append(
                 f"t={sm['t']:.0f}s is a dead frame (tonal range "
                 f"{sm['range']:.0f}) — black or frozen")
+    if len(empty) * 2 >= len(samples):
+        res["fails"].append(f"{len(empty)} of {len(samples)} sampled frames show no words on the black")
     if frames_dir:
         res["frames"] = sorted(str(p) for p in frames_dir.glob(f"{path.stem}_*.jpg"))
 
     mean = sum(lumas) / len(lumas)
     res["mean_luma"] = round(mean, 1)
     res["mean_pct"] = round(mean / 255, 3)
-    if mean < MIN_LUMA:
+    if mean < MIN_LUMA and not dark:
         res["fails"].append(
             f"too dark: mean luminance {mean:.1f}/255 ({mean / 255:.1%}), "
             f"floor is {MIN_LUMA:.0f} ({MIN_LUMA / 255:.0%}). This reads as a "

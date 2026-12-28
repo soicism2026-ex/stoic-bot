@@ -231,3 +231,21 @@ def test_a_bright_shot_with_no_text_does_not_block_the_post(tmp_path):
         "fixture must actually trip the brightness measure")
     assert res["verdict"] != "fail", res["fails"]
     assert any("bright" in w for w in res["warns"])
+
+
+def test_a_picture_black_on_purpose_is_not_sent_back_to_be_brightened(monkeypatch, tmp_path):
+    """Dec 23 and 26, 2026: the words-on-black Shorts failed "too dark" three times each and every
+    retry lifted the black, so they aired on a washed-out grey (20% luminance)."""
+    v = tmp_path / "v.mp4"
+    v.write_bytes(b"x")
+    monkeypatch.setattr(preflight, "_probe_duration", lambda p: 13.0)
+    monkeypatch.setattr(preflight, "_bright_fraction", lambda p, t: 0.026)
+
+    def frames(*ranges):
+        monkeypatch.setattr(preflight, "_scan", lambda p, d: [{"t": float(i), "luma": 8.0, "range": float(r)} for i, r in enumerate(ranges)])
+    frames(210, 215, 0, 220, 214)                        # one sampled moment falls between two lines
+    assert preflight.review(v)["verdict"] == "fail"      # an ordinary Short: too dark, and a dead frame
+    assert preflight.review(v, dark=True)["verdict"] == "pass"
+    frames(210, 0, 0, 0, 214)                            # but a black Short that shows no words still never airs
+    got = preflight.review(v, dark=True)
+    assert got["verdict"] == "fail" and "show no words" in got["fails"][0]

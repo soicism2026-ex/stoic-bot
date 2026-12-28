@@ -245,6 +245,44 @@ def test_only_the_third_post_of_the_day_airs_a_third_slot_entry(monkeypatch):
     assert [third_slot.pick([], n, bank=q) is not None for n in (0, 1, 2, 3, 4)] == [False, False, True, False, False]
 
 
+PAUSED_FROM = third_slot.STORIES_PAUSED_FROM
+
+
+@pytest.fixture(autouse=True)
+def _before_the_pause(monkeypatch):
+    """These tests describe the alternation, which ran to Dec 28, 2026: whatever today is, the
+    stories' pause has not come for them (the test below sets the real date back)."""
+    monkeypatch.setattr(third_slot, "STORIES_PAUSED_FROM", dt.date(2099, 1, 1))
+
+
+def test_from_dec_29_the_slot_airs_only_lists(monkeypatch):
+    """Owner, 2026-12-28 (his Duet chat): the true stories are paused, lists only at 08 UTC."""
+    monkeypatch.setenv("REEL_THIRD_FORMAT_FROM", "2026-12-17")
+    monkeypatch.setattr(third_slot, "STORIES_PAUSED_FROM", PAUSED_FROM)
+    assert third_slot.slot_kinds("2026-12-28") == ("list", "story") and third_slot.slot_kinds("2026-12-29") == ("list",)
+    rows = [_row("2026-12-28", "list:last_one_aired")]                  # a story would be next
+    assert third_slot.wanted_kind(rows, "2026-12-28") == "story" and third_slot.wanted_kind(rows, "2026-12-29") == "list"
+    a, b, st = {**LIST, "id": "list_a"}, {**LIST, "id": "list_b"}, {**STORY, "id": "a_story"}
+    assert third_slot.pick(rows, 2, "2026-12-28", [st, a])["id"] == "a_story"
+    assert third_slot.pick(rows, 2, "2026-12-29", [st, a, b])["id"] == "list_a"
+    assert third_slot.pick(rows, 2, "2026-12-29", [st]) is None         # out of lists: the normal edit, never a story
+    # the rehearsal asks the same question with the ISO day and gets the same answer
+    day = [_row("2026-12-29", "edit:x"), _row("2026-12-29", "style:five_rules:y")]
+    monkeypatch.setattr(third_slot, "load", lambda: [st, b])
+    assert third_slot.next_id(rows + day, "2026-12-29") == "list_b"
+
+
+def test_the_queue_holds_enough_lists_for_the_verdict():
+    """The slot's test runs to Jan 6, 2027: a list for every day from Dec 29, no quote used twice."""
+    lists = [e for e in BANK if e["kind"] == "list"]
+    fresh = [e for e in lists if e["id"].startswith(("three_reminders", "three_signs_friendship", "three_reasons_to_walk", "three_ways_people",
+                                                     "three_reasons_stop", "three_rules_being", "three_signs_making", "three_truths", "three_ways_stop",
+                                                     "three_things_when"))]
+    assert len(fresh) == 11
+    quotes = [q["quote"] for e in BANK for q in third_slot.entry_quotes(e)]
+    assert len(quotes) == len(set(quotes))
+
+
 def test_lists_and_stories_alternate_and_nothing_repeats(monkeypatch):
     _off(monkeypatch)
     _on(monkeypatch)

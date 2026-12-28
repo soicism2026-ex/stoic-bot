@@ -514,3 +514,21 @@ def test_emotion_hook_is_as_big_as_the_three_line_rule_allows(monkeypatch):
     widest = max(sum(f.width(big.words[i], big.fs) for i in ln) + f.width(" ", big.fs) * (len(ln) - 1)
                  for ln in big.lines)
     assert widest <= T.TEXT_W + 1
+
+
+def test_a_long_source_wraps_inside_the_screen():
+    """2026-12-28: "quoted by Diogenes Laertius, Lives of the Philosophers 6.4 (Diogenes)" ran 1,008 px
+    wide on one line, off both edges of a phone."""
+    f = T.font(T.QUOTE_FONT, True)
+    long = "quoted by Diogenes Laertius, Lives of the Philosophers 6.4 (Diogenes)"
+    assert T.source_lines(long) == ["quoted by Diogenes Laertius,", "Lives of the Philosophers 6.4"]
+    assert T.source_lines("Meditations 10.16") == ["Meditations 10.16"] and T.source_lines("") == []
+    quote = "How much arrogance are you displaying, O Diogenes! when you think that you are not arrogant at all."
+    for src in (long, "quoted by Plutarch, Life of Alexander 14", "Of the Shortness of Life 12"):
+        b = T.layout_quote(quote, "Plato", "", src)
+        assert all(f.width(x, T.SOURCE_FS) <= T.TEXT_W for x in b.extra["source_lines"])
+        assert b.bottom <= T.TEXT_BOTTOM + 1
+        ev = "\n".join(T.quote_events(b, [], 0.0, 3.0))
+        assert all(x in ev for x in b.extra["source_lines"])
+    one, two = T.layout_quote(quote, "Plato", "", "Letters 6"), T.layout_quote(quote, "Plato", "", long)
+    assert two.extra["source_base"] + two.extra["source_pitch"] <= two.bottom and two.bottom - two.top > one.bottom - one.top

@@ -221,7 +221,7 @@ def _dialogue_location(quote: str) -> str | None:
     start, ordinal = heads[-1]
     work, book = _DIALOGUES[ordinal]
     cur = 1
-    for m in re.finditer(r"(?<![A-Za-z])([IVXL]{1,6})\. (?=[A-Z“\[])", t[start:i + 4]):
+    for m in re.finditer(r"(?<![A-Za-z])([IVXL]{1,7})\. (?=[A-Z“\[])", t[start:i + 4]):
         if _roman(m.group(1)) == cur + 1:
             cur += 1
     return f"{work} {book}.{cur}" if book else f"{work} {cur}"

@@ -516,3 +516,31 @@ def test_a_hard_hook_quote_waits_for_a_normal_slot_and_the_lab_takes_the_next(la
     assert daily_post._lab_safe_edit([], 0, hard, None)["id"] == "h"            # a normal slot airs the hard hook
     assert daily_post._lab_safe_edit([], 1, plain, None)["id"] == "p"
     assert daily_post._lab_safe_edit([], 1, hard, None, forced="h")["id"] == "h"  # the design lab's choice stands
+
+
+def test_words_on_black_has_the_slots_after_the_five_rules(lab_on, monkeypatch):
+    """Owner, 2026-12-28 (his Duet chat): the other lab style people watched airs Jan 1-5."""
+    monkeypatch.setenv("REEL_STYLE_LAB_UNTIL", "2027-01-05")
+    rows = _lab_rows(["fast_cut"], start=dt.date(2026, 12, 24))         # new_voice would be next in the rotation
+    assert sl.choose(rows, None, "2026-12-26") == "new_voice"
+    for d in range(1, 6):
+        day = f"2027-01-0{d}"
+        assert sl.pick(rows + [_row(day)], 1, day, FakeViews()) == "words_on_black"
+        rows += [_row(day), _row(day, f"style:words_on_black:b{d}", f"b{d}")]
+    assert sl.choose(rows, None, "2027-01-06") == "new_voice"           # the run moved nothing
+    assert sl.pick(rows, 1, "2027-01-06", FakeViews()) is None          # and the lab is over
+
+
+def test_a_dated_run_outranks_a_boost():
+    rows = _lab_rows(["one_punch", "one_punch"], start=dt.date(2026, 12, 23))
+    v = FakeViews(day3={"c0": 100, "c1": 100, "l0": 300, "l1": 300})
+    assert sl.choose(rows, v, "2026-12-26") == "one_punch"              # 3x the control: boosted
+    assert sl.choose(rows, v, "2027-01-02") == "words_on_black"
+
+
+def test_words_on_black_is_black_on_purpose():
+    env = sl.env("words_on_black")
+    assert env["REEL_BG_BLACK"] == "1" and env["REEL_DARK_ON_PURPOSE"] == "1"
+    assert not any(sl.env(s).get("REEL_DARK_ON_PURPOSE") for s in sl.STYLES if s != "words_on_black")
+    src = (ROOT / "scripts" / "daily_post.py").read_text(encoding="utf-8")
+    assert 'dark=current_env.get("REEL_DARK_ON_PURPOSE") == "1"' in src

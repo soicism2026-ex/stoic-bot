@@ -455,25 +455,36 @@ def _ledger_path(cache: Path | None) -> Path | None:
     return (cache / "neurons.json") if cache else None
 
 
-def _today_utc() -> str:
+def _now_utc():
     import datetime as _dt
-    return _dt.datetime.now(_dt.timezone.utc).date().isoformat()
+    return _dt.datetime.now(_dt.timezone.utc)
 
 
-def neurons_spent_today(cache: Path | None = None) -> float:
-    """Neurons this bot spent today (UTC, when Cloudflare's free day resets),
-    from the ledger kept in the still cache. Approximate across jobs: each
-    job restores its own copy of the cache."""
-    lp = _ledger_path(cache if cache is not None else still_cache_dir())
-    spent = 0.0
-    if lp and lp.exists():
-        try:
-            d = _json.loads(lp.read_text(encoding="utf-8"))
-            if d.get("day") == _today_utc():
-                spent = float(d.get("neurons", 0.0))
-        except Exception:  # noqa: BLE001
-            spent = 0.0
-    return max(spent, 0.0)
+def _today_utc() -> str:
+    return _now_utc().date().isoformat()
+
+
+def _ledger(cache: Path | None) -> list:
+    """[[time, neurons], ...] of the last 24 hours, oldest first."""
+    import datetime as _dt
+    lp = _ledger_path(cache)
+    if not lp or not lp.exists():
+        return []
+    try:
+        rows = _json.loads(lp.read_text(encoding="utf-8")).get("spent") or []
+        since = _now_utc() - _dt.timedelta(hours=24)
+        return [[t, float(n)] for t, n in rows if _dt.datetime.fromisoformat(t) > since]
+    except Exception:  # noqa: BLE001  an unreadable (or the old per-day) ledger: Cloudflare still refuses past its limit
+        return []
+
+
+def neurons_last_24h(cache: Path | None = None) -> float:
+    """Neurons this bot spent in the last 24 hours, from the ledger kept in the still cache.
+    The free 10,000 is a ROLLING day, not one that resets at 00:00 UTC as the docs say:
+    from Dec 26 to 28, 2026 Cloudflare refused after 0, 17, 20 and 19 paintings of the UTC
+    day, each time with 35-44 paintings (7,300-9,150 neurons and their inspections) in the
+    24 hours before. Approximate across jobs: each job restores its own copy of the cache."""
+    return max(0.0, sum(n for _, n in _ledger(cache if cache is not None else still_cache_dir())))
 
 
 def _ledger_add(cache: Path | None, neurons: float) -> None:
@@ -481,9 +492,8 @@ def _ledger_add(cache: Path | None, neurons: float) -> None:
     if not lp:
         return
     try:
-        spent = neurons_spent_today(cache) + neurons
-        lp.write_text(_json.dumps({"day": _today_utc(), "neurons": round(spent, 2)}),
-                      encoding="utf-8")
+        rows = _ledger(cache) + [[_now_utc().isoformat(timespec="seconds"), round(float(neurons), 2)]]
+        lp.write_text(_json.dumps({"spent": rows}), encoding="utf-8")
     except OSError:
         pass
 
@@ -630,7 +640,7 @@ def _generate_still(prompt: str, seed) -> dict | None:
         print("[imagegen] no Cloudflare key: stock for this shot", flush=True)
         return None
     cap = _env_int("REEL_PAINT_MAX_PER_RUN", 12)
-    day_cap = float(os.environ.get("REEL_PAINT_DAILY_NEURONS", "8000") or 8000)
+    day_cap = float(os.environ.get("REEL_PAINT_DAILY_NEURONS", "9400") or 9400)
     out_dir = cache or Path(os.environ.get("RUNNER_TEMP") or "/tmp") / "reel_stills"
     out_dir.mkdir(parents=True, exist_ok=True)
     for model in chain:
@@ -643,10 +653,10 @@ def _generate_still(prompt: str, seed) -> dict | None:
                 print(f"[imagegen] {cap} stills painted this run (REEL_PAINT_MAX_PER_RUN): "
                       f"stock for this shot", flush=True)
                 return None
-            spent = neurons_spent_today(cache) if cache else _PAINT_STATE["neurons"]
+            spent = neurons_last_24h(cache) if cache else _PAINT_STATE["neurons"]
             if spent + cost > day_cap:
                 print(f"[imagegen] {model.split('/')[-1]}: {spent:.0f} + {cost:.0f} neurons "
-                      f"would pass today's {day_cap:.0f} (REEL_PAINT_DAILY_NEURONS)", flush=True)
+                      f"would pass {day_cap:.0f} in 24 hours (REEL_PAINT_DAILY_NEURONS)", flush=True)
                 continue
             _PAINT_STATE["generated"] += 1      # reserve the slot before the call
         raw, err = None, ""

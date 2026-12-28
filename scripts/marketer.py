@@ -352,7 +352,9 @@ def third_slot_formats(posts: list[dict], views: Views, since: dt.date, until: d
     for age in ages:
         third = side(new["lists"] + new["stories"], age)
         before = side(base, age)
+        only = side(new["lists"], age)
         out[f"day{age}"] = {
+            "listsRatio": round(only["median"] / before["median"], 2) if only["median"] and before["median"] else None,
             "third": third, "before": before,
             "lists": side(new["lists"], age), "stories": side(new["stories"], age),
             "ratio": round(third["median"] / before["median"], 2) if third["median"] and before["median"] else None}
@@ -557,9 +559,11 @@ def judge(test: dict, posts: list[dict], views: Views, today: dt.date,
         out["during"] = {**got, "age": age, "ends": (end - dt.timedelta(days=1)).isoformat()}
         arm = got.get(f"day{age}") or {}
         out["before"] = arm.get("before")
-        out["ratio"] = arm.get("ratio")
+        # judged on the lists alone since the stories were paused (owner, 2026-12-28)
+        lists = test.get("judgedOn") == "lists"
+        out["ratio"] = arm.get("listsRatio" if lists else "ratio")
         need = min(MIN_TEST_DAYS, max(1, (end - start).days // 2))
-        enough = (arm.get("third") or {}).get("shorts", 0) >= need and (arm.get("before") or {}).get("shorts", 0) >= need
+        enough = (arm.get("lists" if lists else "third") or {}).get("shorts", 0) >= need and (arm.get("before") or {}).get("shorts", 0) >= need
         if running and today >= end:
             if not enough or out["ratio"] is None:
                 out["verdict"] = "inconclusive"
@@ -734,7 +738,8 @@ def _ratio_of(t: dict) -> str:
         return f"the {t.get('hookSet')} Shorts over the same days' others, at {age} days"
     if t.get("kind") == "third_slot_formats":
         age = (t.get("during") or {}).get("age", t.get("age", 3))
-        return f"the third-slot lists and stories over the third posts of the 14 days before, at {age} days"
+        what = "lists" if t.get("judgedOn") == "lists" else "lists and stories"
+        return f"the third-slot {what} over the third posts of the 14 days before, at {age} days"
     if t.get("kind") == "style_lab":
         age = (t.get("during") or {}).get("age", t.get("age", 3))
         return f"the lab Shorts (04 UTC) over the same days' first posts, at {age} days"
@@ -817,7 +822,10 @@ def markdown(r: dict) -> str:
                              + (f" ({x['ratio']}x)" if x.get("ratio") is not None else ""))
                 split = [f"{k} {x[k]['median']:,} over {x[k]['shorts']}" for k in ("lists", "stories")
                          if (x.get(k) or {}).get("median") is not None]
-                if split:
+                if split and t.get("judgedOn") == "lists":
+                    lines.append("  - Judged on the lists: " + ", ".join(split)
+                                 + (f" ({x['listsRatio']}x)" if x.get("listsRatio") is not None else ""))
+                elif split:
                     lines.append(f"  - Split, directional only: " + ", ".join(split))
             if not any(((d.get(f"day{n}") or {}).get("third") or {}).get("median") is not None for n in (1, 3)):
                 lines.append(f"- No third-slot list or story has a view count yet (ends {d.get('ends')}).")

@@ -262,3 +262,15 @@ def test_emotional_scenes_get_the_same_checks_as_scenes():
     bad = shelf.scene_problems({"scenes_emotional": base[:-1] + ["{man} has no fear, dawn light"]})
     assert any(x.startswith("scenes_emotional shot 6") and "negation" in x for x in bad)
     assert any("scenes_emotional" in x for x in shelf.scene_problems({"scenes_emotional": base[:3]}))
+
+
+def test_a_scene_the_painter_would_refuse_never_gets_in():
+    """A bronze mirror passed the shelf, the painter refused it on the day, and "5 rules to stop
+    overthinking" aired a generic mountain temple in its place (2026-12-28)."""
+    good = "Close-up of {marcus}'s calm face emerging from deep shadow into warm lamplight"
+    bad = "Close-up of {marcus}'s hand wiping dust from a bronze mirror, his calm face appearing in it, lamplight"
+    wide = ["{man} walking a long road across an open plain, sunrise light", "{man} lifting a heavy stone onto a wall, noon sun",
+            "{seneca} sitting under an olive tree, soft morning sun", "{man} standing on a cliff above the sea, dusk light",
+            "{man} drinking from a clay cup at a table, firelight"]
+    assert shelf._scene_problems({"scenes": wide + [good]}, "scenes") == []
+    assert any("painter refuses" in x for x in shelf._scene_problems({"scenes": wide + [bad]}, "scenes"))

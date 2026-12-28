@@ -52,6 +52,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import airday  # noqa: E402
 import edits  # noqa: E402
 import outages  # noqa: E402
+import painter  # noqa: E402
 import third_slot  # noqa: E402
 import prompt_lint  # noqa: E402
 import validate_quotes as vq  # noqa: E402
@@ -256,6 +257,9 @@ def _scene_problems(q: dict, key: str) -> list[str]:
                 for a in prompt_lint.ANACHRONISMS:
                     if re.search(r"\b" + re.escape(a) + r"\b", plain, re.I):
                         out.append(f"{tag}: '{a}' did not exist in the ancient world")
+                why = painter.refused(s)
+                if why:
+                    out.append(f"{tag}: the painter refuses it ({why[:80]}) and paints a stock template instead")
                 if not LIGHT.search(plain):
                     out.append(f"{tag}: name a physical light source (oil lamp, torchlight, dawn, overcast noon...)")
                 if key == "scenes_emotional" and i == 1 and not (FACE_OPENER.search(plain) and EMOTION_WORD.search(plain) and toks):

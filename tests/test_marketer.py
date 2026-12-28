@@ -542,7 +542,7 @@ def test_the_real_third_slot_entry_loads_validates_and_prints():
     ledger = json.loads((ROOT / "data" / "marketing_tests.json").read_text(encoding="utf-8"))
     t = next(t for t in ledger["tests"] if t["id"] == "third-slot-formats")
     assert t["kind"] == "third_slot_formats" and t["status"] == "running"
-    assert t["started"] == "2026-12-17" and t["end"] == "2027-01-06" and "Okay, do it" in t["approved"]
+    assert t["started"] == "2026-12-17" and t["end"] == "2027-01-06" and "Okay, do it" in t["approved"] and t["judgedOn"] == "lists"
     for k in ("question", "change", "why", "measure"):
         assert t[k]
     got = mk.judge(t, [], mk.Views([]), dt.date(2026, 12, 17))
@@ -554,4 +554,19 @@ def test_the_real_third_slot_entry_loads_validates_and_prints():
     r = mk.read(dt.date(2026, 12, 23))
     r["tests"] = [shown]
     out = mk.markdown(r)
-    assert "Split, directional only: lists 400 over 4, stories 800 over 3" in out and "4.0x" in out
+    assert "Judged on the lists: lists 400 over 4, stories 800 over 3 (" in out
+
+
+def test_the_third_slot_is_judged_on_its_lists_once_the_stories_are_paused():
+    """Owner, 2026-12-28 (his Duet chat): lists only in the 08 UTC slot; the verdict still runs, on the lists."""
+    posts, views = _third_world()
+    test = {"id": "third-slot-formats", "kind": "third_slot_formats", "status": "running",
+            "started": "2026-12-17", "end": "2026-12-31", "judgedOn": "lists"}
+    gone = [r for r in posts if r["experiment"].startswith("list:")][:2]
+    posts_ = [r for r in posts if r not in gone]                         # 2 lists at 400, 3 stories at 800
+    both = mk.judge({**test, "judgedOn": None}, posts_, views, dt.date(2026, 12, 23))
+    lists = mk.judge(test, posts_, views, dt.date(2026, 12, 23))
+    assert (both["ratio"], lists["ratio"], lists["during"]["day3"]["listsRatio"]) == (8.0, 4.0, 4.0)
+    # with too few lists there is no verdict, however many stories aired
+    few = [r for r in posts if not r["experiment"].startswith("list:")]
+    assert mk.judge(test, few, views, dt.date(2027, 1, 2))["verdict"] == "inconclusive"

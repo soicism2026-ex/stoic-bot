@@ -142,3 +142,11 @@ def test_shelf_accepts_the_dialogue_citation_formats_only_as_written():
            "Seneca, Of Anger 3.36, trans. Aubrey Stewart", "Of Anger 3.36, trans. Richard M. Gummere"]
     assert all(shelf.CITATION["Seneca"].match(c) for c in ok)
     assert not any(shelf.CITATION["Seneca"].match(c) for c in bad)
+
+
+def test_the_chapter_counter_reads_every_numeral():
+    """"XXXVIII." has seven letters and the counter's pattern stopped at six, so every line after
+    chapter 37 of Of Anger III was called 37 (found 2026-12-28, before one aired)."""
+    import validate_quotes as v
+    assert v.source_location("Life is a matter which does not admit of waste, and we have no spare time to throw away.", "Seneca") == "Of Anger 3.42"
+    assert v.source_location("Fire tries gold, misfortune tries brave men.", "Seneca") == "Of Providence 5"

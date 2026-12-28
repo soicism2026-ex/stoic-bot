@@ -1,7 +1,7 @@
 """The spare-painting rule: when may anything that is NOT a Short paint?
 
-Cloudflare Workers AI's free allowance is 10,000 neurons a day and resets at
-00:00 UTC. After midnight that allowance belongs to THAT day's Shorts: their
+Cloudflare Workers AI's free allowance is 10,000 neurons over any rolling 24 hours
+(measured 2026-12-28, src/imagegen.py neurons_last_24h; its docs say it resets at 00:00 UTC). After midnight that allowance belongs to THAT day's Shorts: their
 rehearsals (after the ~00:00, 07:00 and 19:00 posts), Longinus's re-rehearsals
 (04:41 / 08:41), pushed scene changes. Live posts reuse the rehearsal's cached
 stills. On 2026-11-24 a wallpaper pack painted at 02:44 UTC and a design-lab run
