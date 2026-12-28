@@ -1831,6 +1831,14 @@
    "man walking beach",
    "sunrise"
   ],
+  "scenes": [
+   "{man} sweeping drifts of sand from a stone doorway on a windy shore at noon, hard noon sun",
+   "Close-up of windblown sand piling over old footprints on a stone step, noon sun",
+   "{marcus} standing on the dune above, watching the wind move the sand, noon sun",
+   "{man} pausing and looking at the smoothed ground where his old footprints were, noon sun",
+   "{man} setting down the broom and letting the wind work, shoulders easing, soft overcast light",
+   "{man} and {marcus} walking along the clean bright shore, golden hour"
+  ],
   "scenes_emotional": [
    "Extreme close-up of {man}'s face crumpling in shame, eyes squeezed shut, a flush on his cheeks, harsh noon sun and a thin rim light on his brow",
    "Close-up of {man}'s hands clutching his hair, knuckles white, harsh noon sun",
@@ -8145,5 +8153,461 @@
   ],
   "explain": "A delay, a bill or a sharp word arrives with a meaning attached, and you get to pick the fair, useful one. Pick one frustrating thing today and choose how to see it.",
   "pitch": "Thirty days of choosing the useful way to see it. That's the Stoic Reset. Day one is tonight."
+ },
+ {
+  "id": "does_not_make_worse",
+  "author": "Marcus Aurelius",
+  "citation": "Meditations 2.11, trans. George Long",
+  "quote": "Now that which does not make a man worse, how can it make a man's life worse?",
+  "hook": "Did it make you worse?",
+  "theme": "resilience",
+  "description": "A bad week feels like it has ruined everything. Ask a simpler question: did it make you a worse person?\n\nMarcus says what leaves your character untouched cannot truly make your life worse. Losses, delays and insults hurt, but they do not own you.\n\nBefore tonight ends, name one setback that did not change who you are.",
+  "question": "What setback this year left your character untouched?",
+  "visuals": [
+   "man walking rain",
+   "storm clouds",
+   "still:ancient roman man standing upright in a courtyard as rain falls around him at dusk",
+   "man thinking",
+   "sunrise",
+   "water river",
+   "mountain",
+   "candle flame"
+  ],
+  "scenes": [
+   "{man} standing upright in a courtyard as hard rain falls, a cracked roof tile at his feet, overcast light",
+   "Close-up of rainwater running off {man}'s shoulders, overcast light",
+   "{marcus} stepping under the same rain beside him, unhurried, overcast light",
+   "{man} lifting his face to the rain and breathing out, overcast light",
+   "The rain thinning, sun breaking through the clouds over the wet courtyard, sunlight",
+   "{man} and {marcus} walking across the glittering wet stones, golden hour"
+  ],
+  "scenes_emotional": [
+   "Extreme close-up of {man}'s face, sorrow in his eyes as rain streaks it, overcast light",
+   "Close-up of a cracked roof tile in a puddle, overcast light",
+   "Close-up of {marcus}'s calm eyes through the rain, overcast light",
+   "Close-up of {man}'s face tilting up, calm settling in the rain, overcast light",
+   "Close-up of {man}'s face as sunlight breaks through, peace in his eyes, sunlight",
+   "Tiny {man} and {marcus} crossing a huge glittering courtyard, golden hour"
+  ],
+  "explain": "A bad week can feel like ruin. Ask one plainer question: did it make me a worse person? If not, your life is intact. Name one setback tonight that left your character as it was.",
+  "pitch": "Thirty days of asking whether it made you worse. That's the Stoic Reset. Day one is tonight."
+ },
+ {
+  "id": "a_real_man_lives_by_nature",
+  "author": "Marcus Aurelius",
+  "citation": "Meditations 10.15, trans. George Long",
+  "quote": "Let men see, let them know a real man who lives according to nature.",
+  "hook": "Be the example. Stop talking.",
+  "theme": "duty",
+  "description": "You can explain good character all day and nobody will believe it. They believe what they watch.\n\nMarcus tells himself to let men see a real man who lives according to nature. Not preach it, show it. The quiet example does more than any argument.\n\nToday, do one thing exactly as you wish others would, and say nothing about it.",
+  "question": "Whose example changed you without them saying a word?",
+  "visuals": [
+   "man walking",
+   "crowd",
+   "still:ancient roman man working steadily at a bench while others argue in the background",
+   "man working",
+   "sunrise",
+   "hands tools",
+   "olive tree",
+   "sunset"
+  ],
+  "scenes": [
+   "{man} working steadily at a stone bench in a noisy workshop, others arguing behind him, hard noon sun",
+   "Close-up of {man}'s hands smoothing a stone with patient strokes, noon sun",
+   "A young apprentice watching him from across the bench, noon sun",
+   "{man} handing the apprentice a chisel, eyes steady, noon sun",
+   "The apprentice copying his careful stroke, the shop going quiet, window light",
+   "{man} and the apprentice cleaning the finished stone together, golden hour"
+  ],
+  "scenes_emotional": [
+   "Extreme close-up of {man}'s face, resolve in his steady eyes amid the noise, hard noon sun",
+   "Close-up of {man}'s patient hands on the stone, noon sun",
+   "Close-up of the apprentice's watchful eyes, wonder dawning, noon sun",
+   "Close-up of {man}'s calm eyes handing over the chisel, noon sun",
+   "Close-up of the apprentice's hands copying the stroke, window light",
+   "Tiny {man} and the apprentice beside a huge finished stone, golden hour"
+  ],
+  "explain": "Nobody believes what you say about character. They believe what they watch. Today, do one thing exactly the way you wish others would, and say nothing about it.",
+  "pitch": "Thirty days of being the example. That's the Stoic Reset. Day one is tonight."
+ },
+ {
+  "id": "gods_aid_what_is_in_our_power",
+  "author": "Marcus Aurelius",
+  "citation": "Meditations 9.40, trans. George Long",
+  "quote": "And who has told thee that the gods do not aid us, even in the things which are in our power?",
+  "hook": "Stuck? Start with what's yours.",
+  "theme": "control",
+  "description": "You wait for luck, for a sign, for the right moment, and your own hands stay idle.\n\nMarcus asks who has told you help does not come even in the things within your power. Start with what you can do today and help tends to meet you there.\n\nPick one small action that is entirely yours and do it before noon.",
+  "question": "What are you waiting for permission to do?",
+  "visuals": [
+   "man walking",
+   "sunrise",
+   "still:ancient roman man lifting a heavy stone while a hand from a passer-by steadies it at dawn",
+   "man climbing",
+   "hands working",
+   "mountain",
+   "sunset",
+   "olive tree"
+  ],
+  "scenes": [
+   "{man} straining to lift a stone onto a wall at dawn, alone in the lane, low sunrise",
+   "Close-up of {man}'s hands gripping the rough stone, sunrise",
+   "A passing stranger setting a shoulder under the other end of the stone, sunrise",
+   "The stone settling onto the wall, {man} stepping back with a breath, sunrise",
+   "{marcus} watching from a doorway, nodding, soft morning light",
+   "{man} and the stranger sitting on the finished wall sharing water, golden hour"
+  ],
+  "scenes_emotional": [
+   "Extreme close-up of {man}'s face, strain and defiant resolve as he lifts, low sunrise",
+   "Close-up of {man}'s whitening knuckles on the stone, sunrise",
+   "Close-up of the stranger's helping hands arriving, sunrise",
+   "Close-up of {man}'s face, wonder dawning as the weight lifts, sunrise",
+   "Close-up of {marcus}'s warm eyes in a doorway, morning light",
+   "Tiny {man} and the stranger on a long finished wall, golden hour"
+  ],
+  "explain": "You wait for luck or a sign while your own hands sit idle. Start with what is yours to do, and help often meets you there. Do one small thing before noon.",
+  "pitch": "Thirty days of starting with what is yours. That's the Stoic Reset. Day one is tonight."
+ },
+ {
+  "id": "use_the_power_you_have",
+  "author": "Marcus Aurelius",
+  "citation": "Meditations 9.7, trans. George Long",
+  "quote": "He must use the power that he has and be tranquil.",
+  "hook": "Use what you have. Be calm.",
+  "theme": "control",
+  "description": "You list everything you don't have and every resource that would make it easy.\n\nMarcus says use the power you do have and be tranquil. Calm is not a reward for getting everything. It is what you practise with the little you hold.\n\nToday, do one thing well with exactly what is already in your hands.",
+  "question": "What do you already have that you keep overlooking?",
+  "visuals": [
+   "man working",
+   "hands tools",
+   "still:ancient roman carpenter calmly shaping a plain plank with one simple tool at sunrise",
+   "man thinking",
+   "sunrise",
+   "water river",
+   "mountain",
+   "olive tree"
+  ],
+  "scenes": [
+   "{man} sitting in a bare workshop at sunrise with one plain plank and one small blade, low sunrise",
+   "Close-up of {man}'s hands drawing the blade along the plank, curls of wood falling, sunrise",
+   "{marcus} watching from the doorway, arms folded, smiling, doorway light",
+   "{man} setting the finished plank across two stools, running a hand along it, sunrise",
+   "{man} breathing out, shoulders relaxed, sun on his face",
+   "{man} and {marcus} drinking water by the open door, golden hour"
+  ],
+  "scenes_emotional": [
+   "Extreme close-up of {man}'s face, longing in his eyes at the bare bench, low sunrise",
+   "Close-up of the blade peeling a curl of wood, sunrise",
+   "Close-up of {marcus}'s warm eyes in the doorway, doorway light",
+   "Close-up of {man}'s hand running along the smooth plank, wonder in his face, sunrise",
+   "Close-up of {man}'s face, peace spreading, sun on his face",
+   "Tiny {man} and {marcus} by an open door in a huge bright morning, golden hour"
+  ],
+  "explain": "You list everything you lack. Marcus says calm comes from using the power you do have, not from owning everything. Today, do one thing well with exactly what is already in your hands.",
+  "pitch": "Thirty days of using what you have. That's the Stoic Reset. Day one is tonight."
+ },
+ {
+  "id": "train_before_the_crisis",
+  "author": "Seneca",
+  "citation": "Moral Letters 18, trans. Richard M. Gummere",
+  "quote": "If you would not have a man flinch when the crisis comes, train him before it comes.",
+  "hook": "Train before the storm.",
+  "theme": "discipline",
+  "description": "Nobody rises to the occasion. They fall to the level of their training.\n\nSeneca says that if you do not want a man to flinch when the crisis comes, train him before it comes. The calm you want then is built in small ways now.\n\nPractise one small discomfort today: a cold shower, a hard conversation, a task you keep avoiding.",
+  "question": "What small discomfort could you practise this week?",
+  "visuals": [
+   "man training",
+   "cold water",
+   "still:ancient roman man standing in a cold river at dawn, steady and calm",
+   "man running",
+   "sunrise",
+   "mountain",
+   "waves crashing",
+   "man walking"
+  ],
+  "scenes": [
+   "{man} wading into a cold river at dawn, breath steaming, low sunrise",
+   "Close-up of {man}'s legs in the cold water, sunrise",
+   "{seneca} on the bank holding a cloak, watching, sunrise",
+   "{man} dipping his shoulders and exhaling, held steady in the frame, sunrise",
+   "{man} climbing out and wrapping the cloak around himself, steady, sun on his face",
+   "{man} and {seneca} walking home along the river, golden hour"
+  ],
+  "scenes_emotional": [
+   "Extreme close-up of {man}'s face, fear in his eyes as the cold takes him, low sunrise",
+   "Close-up of {man}'s feet in the river, sunrise",
+   "Close-up of {seneca}'s knowing eyes, held steady in the frame, sunrise",
+   "Close-up of {man}'s face as he exhales, defiant calm replacing the fear, sunrise",
+   "Close-up of {man}'s face wrapped in the cloak, peace in his smile, sun on his face",
+   "Tiny {man} and {seneca} walking beside a huge shining river, golden hour"
+  ],
+  "explain": "Nobody rises to the occasion. They fall to the level of their training. The calm you want in a crisis is built in small ways now. Practise one small discomfort today.",
+  "pitch": "Thirty days of small discomforts on purpose. That's the Stoic Reset. Day one is tonight."
+ },
+ {
+  "id": "fear_is_insignificant_or_short",
+  "author": "Seneca",
+  "citation": "Moral Letters 24, trans. Richard M. Gummere",
+  "quote": "You will thus understand that what you fear is either insignificant or short-lived.",
+  "hook": "Is your fear even that big?",
+  "theme": "fear",
+  "description": "Fear makes a small thing huge and a short thing endless.\n\nSeneca's test is to look at it directly. What you fear is either insignificant or short-lived. Most of it is both.\n\nWrite down the thing you dread, then write how long it would actually last.",
+  "question": "What are you dreading that will be over by next week?",
+  "visuals": [
+   "man worrying",
+   "storm clouds",
+   "still:ancient roman man looking at a long shadow that turns out to be a small post at dusk",
+   "man thinking",
+   "sunrise",
+   "fog clearing",
+   "water river",
+   "mountain"
+  ],
+  "scenes": [
+   "{man} backing away from a huge looming shadow on a stone wall at dusk, torchlight",
+   "Close-up of a flickering torch flame throwing the shadow, torchlight",
+   "{seneca} stepping forward and lifting the torch, torchlight",
+   "The shadow shrinking to a small wooden post as the torch moves, torchlight",
+   "{man} laughing softly and resting a hand on the post, torchlight",
+   "{man} and {seneca} walking out of the courtyard into the dawn, sunrise"
+  ],
+  "scenes_emotional": [
+   "Extreme close-up of {man}'s face, dread in his wide eyes at the huge shadow, torchlight",
+   "Close-up of a trembling torch flame, held steady in the frame, torchlight",
+   "Close-up of {seneca}'s calm eyes above the torch, torchlight",
+   "Close-up of {man}'s face as the shadow shrinks, wonder dawning, torchlight",
+   "Close-up of {man}'s relieved smile, held steady in the frame, torchlight",
+   "Tiny {man} and {seneca} stepping into a vast bright dawn, sunrise"
+  ],
+  "explain": "Fear makes a small thing huge and a short thing endless. Most of what you dread is either small or brief. Write down the dread, then how long it would really last.",
+  "pitch": "Thirty days of looking fear in the face. That's the Stoic Reset. Day one is tonight."
+ },
+ {
+  "id": "days_flow_on",
+  "author": "Seneca",
+  "citation": "Moral Letters 123, trans. Richard M. Gummere",
+  "quote": "Our days flow on, and life—which we cannot restore—hastens away from us.",
+  "hook": "Your days are flowing away.",
+  "theme": "time",
+  "description": "The week arrives, the week ends, and you are still going to start properly soon.\n\nSeneca reminds you that days flow on and life cannot be restored. It is not a threat. It is permission to stop treating tomorrow as a storeroom.\n\nGive one hour today to something you will be glad you did.",
+  "question": "What is the one hour today you will be glad you spent?",
+  "visuals": [
+   "river flowing",
+   "hourglass sand",
+   "still:ancient roman man watching water run through his fingers at a stream at sunset",
+   "water river",
+   "sunrise",
+   "clock ticking",
+   "man walking",
+   "sunset"
+  ],
+  "scenes": [
+   "{man} kneeling at a stream at sunset, water running through his open fingers, low sunset light",
+   "Close-up of water slipping between {man}'s fingers, sunset",
+   "{seneca} sitting on the bank, nodding at the current, sunset",
+   "{man} cupping the water and drinking deeply, sunset",
+   "{man} standing and turning back toward the village, purposeful, sunset",
+   "{man} and {seneca} walking up the path to the village lights, golden hour"
+  ],
+  "scenes_emotional": [
+   "Extreme close-up of {man}'s face, sorrow in his eyes watching the water go, low sunset light",
+   "Close-up of water running through open fingers, sunset",
+   "Close-up of {seneca}'s knowing eyes, held steady in the frame, sunset",
+   "Close-up of {man}'s face as he drinks, resolve in his eyes, sunset",
+   "Close-up of {man}'s face turning toward the village, peace and purpose, sunset",
+   "Tiny {man} and {seneca} climbing toward distant village lights, golden hour"
+  ],
+  "explain": "The week comes and goes while you plan to start properly soon. Days flow on and cannot be restored. Give one hour today to something you will be glad you did.",
+  "pitch": "Thirty days of spending one hour well. That's the Stoic Reset. Day one is tonight."
+ },
+ {
+  "id": "watchful_in_mind",
+  "author": "Seneca",
+  "citation": "Moral Letters 22, trans. Richard M. Gummere",
+  "quote": "You must be not only present in the body, but watchful in mind, if you would avail yourself of the fleeting opportunity.",
+  "hook": "Be here. Not just in the room.",
+  "theme": "time",
+  "description": "You are in the meeting, at the table, in the conversation, and your mind is somewhere else.\n\nSeneca says you must be not only present in body but watchful in mind to catch the fleeting opportunity. Chances come quietly and leave the same way.\n\nFor your next conversation, put the phone away and listen to the end.",
+  "question": "What did you miss recently because you were half there?",
+  "visuals": [
+   "man listening",
+   "phone",
+   "still:ancient roman man leaning in to listen closely to a friend at a table at sunset",
+   "man talking",
+   "sunset",
+   "hands table",
+   "candle flame",
+   "olive tree"
+  ],
+  "scenes": [
+   "{man} sitting at an outdoor table at sunset, gazing past his friend at the distant hills, low sunset light",
+   "Close-up of the friend's hands gesturing as he speaks, sunset",
+   "{seneca} at the next table, lightly touching his own ear, sunset",
+   "{man} turning his chair to face his friend, sunset",
+   "The friend's face lighting up as he is heard, sunset",
+   "{man} and the friend laughing at the table as the lamps are lit, golden hour"
+  ],
+  "scenes_emotional": [
+   "Extreme close-up of {man}'s face, longing in his distant eyes, low sunset light",
+   "Close-up of the friend's hopeful eyes, held steady in the frame, sunset",
+   "Close-up of {seneca}'s gentle eyes watching, held steady in the frame, sunset",
+   "Close-up of {man}'s face turning back, attention sharpening, sunset",
+   "Close-up of the friend's face lighting up, joy in his eyes, sunset",
+   "Tiny {man} and the friend at a lamplit table beneath a huge sky, golden hour"
+  ],
+  "explain": "You can be in the room and still miss it. Chances arrive quietly and leave the same way. In your next conversation, put the phone away and listen to the end.",
+  "pitch": "Thirty days of being fully there. That's the Stoic Reset. Day one is tonight."
+ },
+ {
+  "id": "low_and_mean_to_live_like_the_crowd",
+  "author": "Seneca",
+  "citation": "Moral Letters 122, trans. Richard M. Gummere",
+  "quote": "It is low and mean to live in the usual and conventional way.",
+  "hook": "Living like everyone else?",
+  "theme": "ego",
+  "description": "You do what everyone does because everyone does it. Nobody is ever asked whether they want it.\n\nSeneca calls it low and mean to live in the usual and conventional way. He does not mean be strange. He means choose your habits on purpose, not by default.\n\nPick one habit you copied from the crowd and ask if it serves you.",
+  "question": "What do you do mainly because everyone else does?",
+  "visuals": [
+   "crowd walking",
+   "man walking alone",
+   "still:ancient roman man turning off a crowded road onto a quiet path at sunrise",
+   "man thinking",
+   "sunrise",
+   "mountain path",
+   "olive tree",
+   "water river"
+  ],
+  "scenes": [
+   "{man} walking in a dense crowd along a dusty road at dawn, carried along, low sunrise",
+   "Close-up of many sandals moving in step along the road, sunrise",
+   "{man} slowing and looking at a quiet path through olive trees, sunrise",
+   "{seneca} waiting on the quiet path, offering a hand, sunrise",
+   "{man} stepping onto the path, the crowd noise fading, sun through the leaves",
+   "{man} and {seneca} walking the quiet path between the olive trees, golden hour"
+  ],
+  "scenes_emotional": [
+   "Extreme close-up of {man}'s face, despair in his weary eyes among the crowd, low sunrise",
+   "Close-up of many sandals moving in step, sunrise",
+   "Close-up of {man}'s eyes turning toward a quiet path, longing in his face, sunrise",
+   "Close-up of {seneca}'s welcoming eyes, held steady in the frame, sunrise",
+   "Close-up of {man}'s face as the noise fades, calm settling, sun through leaves",
+   "Tiny {man} and {seneca} on a quiet path under a huge sky, golden hour"
+  ],
+  "explain": "You do what everyone does because everyone does it. Seneca asks you to choose your habits on purpose. Pick one habit you copied from the crowd and ask if it serves you.",
+  "pitch": "Thirty days of choosing on purpose. That's the Stoic Reset. Day one is tonight."
+ },
+ {
+  "id": "each_man_makes_his_character",
+  "author": "Seneca",
+  "citation": "Moral Letters 47, trans. Richard M. Gummere",
+  "quote": "Each man acquires his character for himself, but accident assigns his duties.",
+  "hook": "You can't pick your duties.",
+  "theme": "duty",
+  "description": "Life hands you duties you didn't choose: the job, the family, the mess.\n\nSeneca says accident assigns your duties, but you acquire your character for yourself. What you do with the hand dealt is entirely yours.\n\nAt your next unwanted task, decide what kind of person does it well.",
+  "question": "What unwanted duty could you do with real character this week?",
+  "visuals": [
+   "man working",
+   "hands tools",
+   "still:ancient roman man carrying water jars up stone steps at sunrise",
+   "man climbing stairs",
+   "sunrise",
+   "man walking",
+   "water river",
+   "olive tree"
+  ],
+  "scenes": [
+   "{man} carrying two heavy water jars up worn stone steps at sunrise, jaw set, low sunrise",
+   "Close-up of the water slopping at the rim of a clay jar, sunrise",
+   "{man} reaching the top, breathing hard, held steady in the frame, sunrise",
+   "{seneca} sitting at the top step, offering a nod, sunrise",
+   "{man} setting the jars down carefully, standing tall, sun on his face",
+   "{man} and {seneca} sharing the cool water on the steps, golden hour"
+  ],
+  "scenes_emotional": [
+   "Extreme close-up of {man}'s face, defiant resolve under the weight, low sunrise",
+   "Close-up of {man}'s hands gripping the clay jars, sunrise",
+   "Close-up of {man}'s heaving chest, held steady in the frame, sunrise",
+   "Close-up of {seneca}'s approving eyes, held steady in the frame, sunrise",
+   "Close-up of {man}'s face lifting, peace and pride in his eyes, sun on his face",
+   "Tiny {man} and {seneca} resting on a huge stone stairway, golden hour"
+  ],
+  "explain": "Life hands you duties you did not choose, but your character is yours to build. At your next unwanted task, decide what kind of person does it well and be that person.",
+  "pitch": "Thirty days of doing the unwanted task well. That's the Stoic Reset. Day one is tonight."
+ },
+ {
+  "id": "unfair_to_complain",
+  "author": "Seneca",
+  "citation": "Moral Letters 99, trans. Richard M. Gummere",
+  "quote": "In the second place, it is unfair to complain about what has happened to one man but is in store for all.",
+  "hook": "Why you? Why not everyone?",
+  "theme": "resilience",
+  "description": "A hard thing lands on you and the first thought is that it isn't fair.\n\nSeneca points out that it is unfair to complain about what has happened to one man but is in store for all. Loss, illness and disappointment are common ground, not a private insult.\n\nThe next time you think why me, add: and who has been spared?",
+  "question": "Where has your hardship been shared by more people than you thought?",
+  "visuals": [
+   "man walking rain",
+   "crowd street",
+   "still:ancient roman man looking at neighbours all carrying heavy loads along a road at dusk",
+   "man thinking",
+   "sunrise",
+   "water river",
+   "mountain",
+   "sunset"
+  ],
+  "scenes": [
+   "{man} stopping on a dusty road at dusk, setting down a heavy sack, low sunset light",
+   "Close-up of {man}'s hands on his aching shoulder, sunset",
+   "A long line of neighbours each carrying a heavy load past him along the road, sunset",
+   "{seneca} stepping beside him and lifting one end of the sack, sunset",
+   "{man} laughing softly and walking on with the load shared, sunset",
+   "{man} and {seneca} resting beside the road among the other travellers, golden hour"
+  ],
+  "scenes_emotional": [
+   "Extreme close-up of {man}'s face, sorrow in his eyes as he sets the sack down, low sunset light",
+   "Close-up of {man}'s trembling hands on his sore shoulder, sunset",
+   "Close-up of a neighbour's tired face passing by under a load, sunset",
+   "Close-up of {seneca}'s kind eyes beside him, sunset",
+   "Close-up of {man}'s face easing into a smile, peace settling, sunset",
+   "Tiny {man} and {seneca} among many travellers on a huge road, golden hour"
+  ],
+  "explain": "When something hard lands on you, it feels personal. Seneca notes it is in store for everyone, so it is not a private insult. Next time you think why me, add: who has been spared?",
+  "pitch": "Thirty days of facing hard things without self-pity. That's the Stoic Reset. Day one is tonight."
+ },
+ {
+  "id": "master_of_oneself",
+  "author": "Seneca",
+  "citation": "Moral Letters 75, trans. Richard M. Gummere",
+  "quote": "And it is a priceless good to be master of oneself.",
+  "hook": "The one thing you can own.",
+  "theme": "control",
+  "description": "You collect things, titles and approval, and still feel pulled around by every mood.\n\nSeneca calls it a priceless good to be master of oneself. Nothing else you own is as hard to lose or as easy to forget to build.\n\nToday, pick one impulse and make it wait ten minutes.",
+  "question": "What impulse would you like to master first?",
+  "visuals": [
+   "man breathing",
+   "mountain peak",
+   "still:ancient roman man standing calm on a hilltop at sunrise with arms at his sides",
+   "man walking",
+   "sunrise",
+   "water river",
+   "olive tree",
+   "candle flame"
+  ],
+  "scenes": [
+   "{man} standing at a table of bread, figs and wine at dusk, hand hovering over the wine jug, lamp light",
+   "Close-up of {man}'s hand pausing above the jug, lamp light",
+   "{seneca} watching from across the table, nodding slightly, lamp light",
+   "{man} drawing a slow breath and lowering his hand, lamp light",
+   "{man} pouring water instead and smiling, lamp light",
+   "{man} and {seneca} walking out into the cool evening air, golden hour"
+  ],
+  "scenes_emotional": [
+   "Extreme close-up of {man}'s face, longing in his eyes at the wine jug, lamp light",
+   "Close-up of {man}'s fingers trembling above the jug, lamp light",
+   "Close-up of {seneca}'s steady encouraging eyes, lamp light",
+   "Close-up of {man}'s face as he breathes out, defiant calm settling, lamp light",
+   "Close-up of {man}'s face smiling over a cup of water, peace in his eyes, lamp light",
+   "Tiny {man} and {seneca} walking into a huge cool evening, golden hour"
+  ],
+  "explain": "You can own a lot and still be pulled around by every mood. Seneca calls mastering yourself a priceless good, and no one can take it. Today, make one impulse wait ten minutes.",
+  "pitch": "Thirty days of mastering one impulse at a time. That's the Stoic Reset. Day one is tonight."
  }
 ]

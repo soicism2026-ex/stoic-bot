@@ -203,6 +203,18 @@
   "shame_to_give_way": {"hook": "quits", "quote": "first to give way|does not give way"},
   "yielding_to_pain": {"hook": "Name it", "quote": "yielding to pain"},
   "no_need_of_anger": {"hook": "Don't explode", "quote": "thou wilt cure him|no need of anger"},
-  "opinion_i_ought": {"hook": "choose", "quote": "that opinion|which I ought to have"}
+  "opinion_i_ought": {"hook": "choose", "quote": "that opinion|which I ought to have"},
+  "does_not_make_worse": {"hook": "worse", "quote": "does not make a man worse|life worse"},
+  "a_real_man_lives_by_nature": {"hook": "the example", "quote": "a real man|according to nature"},
+  "gods_aid_what_is_in_our_power": {"hook": "what's yours", "quote": "do not aid us|in our power"},
+  "use_the_power_you_have": {"hook": "Use what you have", "quote": "use the power that he has|tranquil"},
+  "train_before_the_crisis": {"hook": "Train", "quote": "flinch|train him before it comes"},
+  "fear_is_insignificant_or_short": {"hook": "that big", "quote": "insignificant|short-lived"},
+  "days_flow_on": {"hook": "flowing away", "quote": "days flow on|hastens away"},
+  "watchful_in_mind": {"hook": "Be here", "quote": "watchful in mind|fleeting opportunity"},
+  "low_and_mean_to_live_like_the_crowd": {"hook": "everyone else", "quote": "low and mean|usual and conventional"},
+  "each_man_makes_his_character": {"hook": "duties", "quote": "acquires his character|accident assigns his duties"},
+  "unfair_to_complain": {"hook": "Why you", "quote": "unfair to complain|in store for all"},
+  "master_of_oneself": {"hook": "own", "quote": "priceless good|master of oneself"}
  }
 }
