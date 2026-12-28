@@ -1,40 +1,40 @@
 # Stoic Shorts — Channel Report
 
 ## 🎯 Monetization goal (500 subs + 3M Shorts views / 90 days)
-- Subscribers: **334 / 500**  (67%)
-- Shorts views (rolling 90d): **106,101 / 3,000,000**  (3.5%)
-- Current run-rate: **~183 views/day** · needed for 3M/90d: **~33,300/day** — the gap closes with volume + a breakout video, not averages. Every post is a lottery ticket; the pipeline optimises the odds.
+- Subscribers: **338 / 500**  (68%)
+- Shorts views (rolling 90d): **106,671 / 3,000,000**  (3.6%)
+- Current run-rate: **~81 views/day** · needed for 3M/90d: **~33,300/day** — the gap closes with volume + a breakout video, not averages. Every post is a lottery ticket; the pipeline optimises the odds.
 
 ## 1. Health snapshot
-- Posts with data: **427** (of 427 total)
-- Total views: **106,101** · avg **248** · median **158** · best **1,255** · worst **0**
-- Engagement: **2.97%** like rate, **0.685%** comment rate
-- Trend: earlier 412 posts avg **257** → last 15 avg **6**  (DOWN 251)
+- Posts with data: **448** (of 448 total)
+- Total views: **106,671** · avg **238** · median **142** · best **1,255** · worst **0**
+- Engagement: **2.97%** like rate, **0.701%** comment rate
+- Trend: earlier 433 posts avg **245** → last 15 avg **25**  (DOWN 220)
   - _Caveat: newer videos are younger, so some of this gap is just age._
 
 ## Retention (the signal that actually drives reach)
-- Avg view %: **91.2%** across 197 videos
+- Avg view %: **91.1%** across 197 videos
 - Best retention: **564%** — "That which was bitter to bear is pleasan"
 - Worst retention: **39%** — "Men are disturbed not by things, but by "
 - _Optimise hooks/pacing for the high-retention patterns above._
 
 ## Avg views by theme
 - mortality/memento mori         **344v**  (n=24)
-- anger                          **328v**  (n=45)
 - desire                         **323v**  (n=31)
+- anger                          **321v**  (n=46)
 - mortality                      **320v**  (n=5)  ⚠️ weak
-- fear                           **266v**  (n=43)  ⚠️ weak
-- friendship                     **251v**  (n=33)  ⚠️ weak
-- discipline                     **241v**  (n=44)  ⚠️ weak
+- friendship                     **245v**  (n=34)  ⚠️ weak
 - duty/justice                   **239v**  (n=23)  ⚠️ weak
-- resilience                     **229v**  (n=47)  ⚠️ weak
+- discipline                     **238v**  (n=45)  ⚠️ weak
+- fear                           **237v**  (n=49)  ⚠️ weak
 - control vs acceptance          **222v**  (n=24)  ⚠️ weak
+- resilience                     **221v**  (n=49)  ⚠️ weak
 - adversity as training          **217v**  (n=7)  ⚠️ weak
-- ego                            **200v**  (n=40)  ⚠️ weak
-- time                           **199v**  (n=24)  ⚠️ weak
-- duty                           **179v**  (n=14)  ⚠️ weak
-- adversity                      **161v**  (n=12)  ⚠️ weak
-- control                        **82v**  (n=10)  ⚠️ weak
+- time                           **192v**  (n=25)  ⚠️ weak
+- ego                            **183v**  (n=44)  ⚠️ weak
+- duty                           **168v**  (n=15)  ⚠️ weak
+- adversity                      **143v**  (n=14)  ⚠️ weak
+- control                        **69v**  (n=12)  ⚠️ weak
 - mortality / memento mori       **58v**  (n=1)
 
 ## Avg views by author
@@ -42,21 +42,25 @@
 - Chrysippus                     **380v**  (n=11)
 - Zeno of Citium                 **356v**  (n=42)
 - Musonius Rufus                 **275v**  (n=41)  ⚠️ weak
-- Marcus Aurelius                **242v**  (n=109)  ⚠️ weak
-- Epictetus                      **232v**  (n=96)  ⚠️ weak
-- Seneca                         **229v**  (n=113)  ⚠️ weak
-- Cleanthes                      **224v**  (n=1)
+- Marcus Aurelius                **234v**  (n=114)  ⚠️ weak
+- Epictetus                      **225v**  (n=99)  ⚠️ weak
+- Seneca                         **217v**  (n=120)  ⚠️ weak
 - Cato the Younger               **158v**  (n=1)
+- Cleanthes                      **114v**  (n=2)
 - Diogenes Laertius              **60v**  (n=2)
+- Epictetus / Marcus Aurelius    **42v**  (n=1)
 - Aulus Gellius                  **27v**  (n=1)
 - Antoninus Pius                 **25v**  (n=1)
 - Tacitus                        **23v**  (n=1)
+- Seneca / Marcus Aurelius       **13v**  (n=1)
 - Serenus, quoted by Seneca      **8v**  (n=1)
 - Agrippinus, quoted by Epictetu **7v**  (n=1)
+- Marcus Aurelius / Seneca       **6v**  (n=2)
+- Plutarch                       **6v**  (n=1)
+- Diogenes                       **6v**  (n=2)
 - Marcus Aurelius / Epictetus    **5v**  (n=1)
-- Diogenes                       **3v**  (n=1)
-- Zeno                           **2v**  (n=1)
-- Marcus Aurelius / Seneca       **2v**  (n=2)
+- Zeno                           **3v**  (n=1)
+- Plato                          **1v**  (n=1)
 
 ## Avg views by voice
 - Adam                           **728v**  (n=5)
@@ -64,15 +68,15 @@
 - Daniel                         **457v**  (n=1)
 - Eric                           **384v**  (n=12)
 - Ryan                           **368v**  (n=20)
-- Brian                          **247v**  (n=181)  ⚠️ weak
 - Christopher                    **234v**  (n=88)  ⚠️ weak
+- Brian                          **224v**  (n=202)  ⚠️ weak
 - Guy                            **201v**  (n=12)  ⚠️ weak
 - Andrew                         **126v**  (n=1)
 - Steffan                        **103v**  (n=67)  ⚠️ weak
 - ChatterboxLocal                **102v**  (n=6)  ⚠️ weak
 - BrianEdge                      **90v**  (n=5)  ⚠️ weak
 - gTTS                           **40v**  (n=2)
-- Bill                           **0v**  (n=1)
+- Bill                           **9v**  (n=1)
 
 ## Avg views by music
 - focus_underscore               **446v**  (n=30)
@@ -83,27 +87,27 @@
 - epic:Five Armies               **298v**  (n=3)
 - epic:Heroic Age                **288v**  (n=3)
 - edit:promise_spedup__xl        **287v**  (n=1)
-- edit:el3_heartbeat             **276v**  (n=13)  ⚠️ weak
 - cinematic_score                **270v**  (n=50)  ⚠️ weak
-- edit:el3_taiko_distant         **265v**  (n=12)  ⚠️ weak
 - amb_embers                     **253v**  (n=13)  ⚠️ weak
+- edit:el3_heartbeat             **240v**  (n=15)  ⚠️ weak
+- edit:el3_taiko_distant         **235v**  (n=14)  ⚠️ weak
 - edit:bass_motivation__xl       **228v**  (n=1)
-- edit:el3_choir_braam           **224v**  (n=13)  ⚠️ weak
-- edit:el_bass_felt_dark         **211v**  (n=13)  ⚠️ weak
-- edit:el3_minimal_sub           **199v**  (n=13)  ⚠️ weak
-- edit:el_bass_piano             **177v**  (n=13)  ⚠️ weak
-- edit:el3_felt_cello            **176v**  (n=13)  ⚠️ weak
+- edit:el3_choir_braam           **202v**  (n=15)  ⚠️ weak
+- edit:el_bass_felt_dark         **184v**  (n=15)  ⚠️ weak
+- edit:el3_minimal_sub           **181v**  (n=15)  ⚠️ weak
 - epic:Volatile Reaction         **166v**  (n=2)
 - epic:Strength of the Titans    **166v**  (n=2)
-- edit:el3_grand_braam           **163v**  (n=13)  ⚠️ weak
 - epic:Prelude and Action        **162v**  (n=2)
-- edit:el3_upright_tape          **162v**  (n=13)  ⚠️ weak
 - epic:Rising Game               **161v**  (n=2)
+- edit:el_bass_piano             **155v**  (n=15)  ⚠️ weak
+- edit:el3_felt_cello            **154v**  (n=15)  ⚠️ weak
 - epic:Crusade                   **151v**  (n=3)
+- edit:el3_upright_tape          **144v**  (n=15)  ⚠️ weak
 - cinematic_score_c              **144v**  (n=17)  ⚠️ weak
-- edit:el3_more_like_1           **143v**  (n=13)  ⚠️ weak
+- edit:el3_grand_braam           **142v**  (n=15)  ⚠️ weak
 - epic:Achilles                  **137v**  (n=2)
-- edit:el3_strings_ostinato      **116v**  (n=13)  ⚠️ weak
+- edit:el3_more_like_1           **129v**  (n=15)  ⚠️ weak
+- edit:el3_strings_ostinato      **109v**  (n=14)  ⚠️ weak
 - epic:Exhilarate                **107v**  (n=2)
 - epic:Unholy Knight             **93v**  (n=2)
 - amb_rain_night                 **84v**  (n=3)
@@ -117,15 +121,16 @@
 - minimal                        **257v**  (n=46)  ⚠️ weak
 - quote                          **253v**  (n=33)  ⚠️ weak
 - rule                           **216v**  (n=26)  ⚠️ weak
-- edit                           **200v**  (n=168)  ⚠️ weak
 - story                          **194v**  (n=25)  ⚠️ weak
 - letter                         **189v**  (n=13)  ⚠️ weak
+- edit                           **189v**  (n=180)  ⚠️ weak
 - pov                            **84v**  (n=3)
 - challenge                      **50v**  (n=2)
+- rules                          **49v**  (n=2)
 - question                       **30v**  (n=5)  ⚠️ weak
+- list                           **28v**  (n=6)  ⚠️ weak
 - truestory                      **26v**  (n=26)  ⚠️ weak
-- list                           **3v**  (n=3)
-- story3                         **2v**  (n=2)
+- story3                         **4v**  (n=6)  ⚠️ weak
 
 ## ⚑ Voice gap
 - Best voice **Adam** (728v) is **8.1×** the current-style voice **BrianEdge** (90v). Voice may be the biggest lever (watch the age confound, but the gap is large).
@@ -135,9 +140,9 @@
 - "In the morning when thou risest unwillingly, let t…" posted 2× (views: 24, 732)
 
 ## Hook-lab
-- 2-3 words: **246v** avg (n=65)
-- 4-5 words: **212v** avg (n=124)
-- 6+ words: **172v** avg (n=169)
+- 2-3 words: **242v** avg (n=66)
+- 4-5 words: **199v** avg (n=133)
+- 6+ words: **164v** avg (n=180)
 - Best hook so far: "Stand unshaken." (1205v)
 
 ## Experiments (intro sound × colour grade)
@@ -199,7 +204,7 @@
 - edit:how_long_defer    **237v** (n=1)
 - edit:fly_from_the_stronger **237v** (n=1)
 - edit:royal_to_be_abused **237v** (n=1)
-- edit:speakers_mind     **233v** (n=1)
+- edit:speakers_mind     **235v** (n=1)
 - edit:pile_of_troubles  **232v** (n=1)
 - cold_open+obsidian     **229v** (n=35)
 - edit:condition_i_feared **228v** (n=1)
@@ -232,13 +237,13 @@
 - edit:take_away_the_story **158v** (n=1)
 - edit:bear_it_nobly     **150v** (n=1)
 - edit:banish_all_worry  **150v** (n=1)
+- edit:virtues_of_others **149v** (n=1)
 - edit:renew_the_combat  **145v** (n=1)
-- edit:virtues_of_others **144v** (n=1)
 - edit:be_such           **143v** (n=1)
 - edit:compact_with_poverty **143v** (n=1)
 - edit:work_for_later_generations **140v** (n=1)
 - edit:body_obeys        **140v** (n=1)
-- edit:recover_thy_life  **138v** (n=1)
+- edit:recover_thy_life  **139v** (n=1)
 - edit:afraid_of_the_wrong_things **136v** (n=1)
 - edit:bustle_not_industry **135v** (n=1)
 - edit:too_much_noise_find_today **131v** (n=1)
@@ -254,11 +259,14 @@
 - edit:wish_as_they_are  **111v** (n=1)
 - edit:beginning_in_our_power **111v** (n=1)
 - edit:suffers_before    **109v** (n=1)
+- style:words_on_black:old_fashion **108v** (n=1)
 - story:the_ass          **106v** (n=1)
 - edit:teach_or_forbear  **104v** (n=1)
+- list:three_habits_marcus_aurelius_kept **104v** (n=1)
 - edit:brother_wrongs_you **103v** (n=1)
 - edit:ours_except_time  **93v** (n=1)
 - edit:look_within       **87v** (n=1)
+- style:five_rules:five_rules_hard_to_break **85v** (n=1)
 - edit:eat_as_you_ought  **84v** (n=1)
 - edit:little_bits       **81v** (n=1)
 - edit:gladly_change     **78v** (n=1)
@@ -273,7 +281,7 @@
 - edit:not_right_not_true **58v** (n=1)
 - edit:outstripped_yourself **58v** (n=1)
 - edit:bad_neighbour     **57v** (n=1)
-- edit:what_an_idea      **55v** (n=1)
+- edit:what_an_idea      **56v** (n=1)
 - edit:no_right_wind     **54v** (n=1)
 - edit:who_can_compel_desire **53v** (n=1)
 - edit:trouble_attacks_retreaters **53v** (n=1)
@@ -285,22 +293,26 @@
 - edit:give_myself_pain  **47v** (n=1)
 - edit:life_in_rome      **45v** (n=1)
 - edit:stone_arch        **44v** (n=1)
+- edit:choose_friends_slowly **44v** (n=1)
 - edit:dyed_by_thoughts  **43v** (n=1)
 - edit:forgets_how_to_use **42v** (n=1)
+- list:three_stoic_rules_for_a_hard_day **42v** (n=1)
 - edit:looks_do_not_last **39v** (n=1)
 - edit:good_today        **38v** (n=1)
 - edit:cost_nothing      **38v** (n=1)
 - edit:single_norm       **37v** (n=1)
 - edit:external_thing    **36v** (n=1)
 - edit:wages_of_good_deed **36v** (n=1)
+- style:one_punch:wolfish_friendship **31v** (n=1)
+- style:words_on_black:the_idle_report **31v** (n=1)
 - ftest:the_question     **30v** (n=5)
 - edit:now_is_the_contest **30v** (n=1)
 - edit:bitter_cucumber   **30v** (n=1)
 - story:why_i_am_poor    **28v** (n=1)
+- style:one_punch:call_helpers **28v** (n=1)
 - story:first_hit        **27v** (n=1)
 - edit:look_foolish_to_improve **27v** (n=1)
 - edit:todays_task       **26v** (n=1)
-- style:one_punch:wolfish_friendship **26v** (n=1)
 - story:only_a_man       **25v** (n=1)
 - story:the_note         **24v** (n=1)
 - story:laughed_out      **23v** (n=1)
@@ -312,46 +324,60 @@
 - edit:life_is_opinion   **17v** (n=1)
 - edit:surmount_that_hill **17v** (n=1)
 - edit:train_minds       **17v** (n=1)
+- edit:show_what_is_in_thy_power **16v** (n=1)
 - story:dyed_with_this_dye **15v** (n=1)
 - story:ran_out_of_room  **14v** (n=1)
 - edit:one_thing_at_a_time **14v** (n=1)
 - story:end_of_the_couch **13v** (n=1)
+- style:five_rules:five_rules_stop_overthinking **13v** (n=1)
 - story:failure_column   **12v** (n=1)
 - story:same_hospital    **12v** (n=1)
 - story:prosperous_shipwreck **12v** (n=1)
+- edit:why_are_you_afraid **12v** (n=1)
 - edit:not_crushed_by_the_present **11v** (n=1)
 - story:every_second_day **10v** (n=1)
 - story:unfinished       **10v** (n=1)
+- list:three_signs_stronger_than_you_think **10v** (n=1)
 - story:off_the_boat     **9v** (n=1)
 - edit:instruct_kindly   **9v** (n=1)
+- style:new_voice:no_opinion_no_storm **9v** (n=1)
+- style:one_punch:free_man_or_slave **9v** (n=1)
 - story:serenus_not_ill  **8v** (n=1)
 - story:the_thank_you_list **8v** (n=1)
 - edit:spit_it_out       **8v** (n=1)
+- story3:diogenes_head_under_the_stick **8v** (n=1)
 - story:the_fifth_hour   **7v** (n=1)
 - edit:habit_and_faculty **7v** (n=1)
 - edit:poverty_cannot_bend_him **7v** (n=1)
+- edit:transformed_not_reformed **7v** (n=1)
 - story:pardoned         **6v** (n=1)
 - edit:avenging          **6v** (n=1)
 - edit:lonely_in_a_crowd **6v** (n=1)
 - edit:friend_because_it_pays **6v** (n=1)
 - style:words_on_black:friend_or_money **6v** (n=1)
+- style:fast_cut:change_your_mind_freely **6v** (n=1)
+- story3:alexander_and_the_cup **6v** (n=1)
 - story:relaxed_by_amusement **5v** (n=1)
 - list:three_things_stoic_never_does **5v** (n=1)
+- edit:nothing_we_can_own **5v** (n=1)
 - edit:how_you_take_praise **4v** (n=1)
 - edit:best_advisers     **4v** (n=1)
+- story3:cleanthes_the_water_carrier **4v** (n=1)
+- list:three_lines_before_you_lose_your_temper **4v** (n=1)
+- edit:adorn_your_will   **4v** (n=1)
 - edit:let_him_look_to_it **3v** (n=1)
 - story3:diogenes_and_the_king **3v** (n=1)
 - list:three_things_stoic_never_tolerates **3v** (n=1)
 - style:fast_cut:enjoy_friends_now **3v** (n=1)
-- story3:zeno_shipwreck_philosophy **2v** (n=1)
-- edit:transformed_not_reformed **2v** (n=1)
-- style:new_voice:no_opinion_no_storm **0v** (n=1)
-- list:three_signs_stronger_than_you_think **0v** (n=1)
+- story3:zeno_shipwreck_philosophy **3v** (n=1)
+- edit:value_any_time    **1v** (n=1)
+- story3:diogenes_trampled_platos_carpets **1v** (n=1)
+- edit:wealth_health_reputation **0v** (n=1)
 - Intro signal: **punch** leads (punch 330v, cold_open 246v, swell 209v)
 - Grade signal: **warm_gold** leads (warm_gold 260v, obsidian 206v)
 
 ## Packaging (titles)
-- Shorter titles (≤45 chars): **277v** vs longer **242v**
+- Shorter titles (≤45 chars): **267v** vs longer **232v**
 
 ## Top 5
 -  1255v  Epictetus        duty/justice     Do your duty in the place where you are stat
@@ -361,24 +387,24 @@
 -  1118v  Zeno of Citium   friendship       The wise man will feel affection for others.
 ## Bottom 5
 -     3v  Seneca           friendship       Let us greedily enjoy our friends, because w
--     2v  Zeno             adversity        I now find that I made a prosperous voyage w
--     2v  Seneca           resilience       I feel, my dear Lucilius, that I am being no
--     0v  Marcus Aurelius  control          It is in our power to have no opinion about 
--     0v  Marcus Aurelius  resilience       Whatever any one does or says, I must be eme
+-     3v  Zeno             adversity        I now find that I made a prosperous voyage w
+-     1v  Seneca           time             What man can you show me who places any valu
+-     1v  Plato            ego              How much arrogance are you displaying, O Dio
+-     0v  Epictetus        control          Neither wealth is in our power, nor health, 
 
 ## Data-driven candidates (you decide)
-- Drop / down-weight themes: **mortality, fear, friendship, discipline, duty/justice, resilience, control vs acceptance, adversity as training, ego, time, duty, adversity, control**
-- Over-weight themes: **mortality/memento mori, anger, desire**
+- Drop / down-weight themes: **mortality, friendship, duty/justice, discipline, fear, control vs acceptance, resilience, adversity as training, time, ego, duty, adversity, control**
+- Over-weight themes: **mortality/memento mori, desire, anger**
 - Down-weight authors: **Musonius Rufus, Marcus Aurelius, Epictetus, Seneca**
 - Test switching default voice away from **BrianEdge** toward **Adam**-style delivery.
 - Harden the duplicate-quote guard (same quote shipped twice above).
 
 ## 💰 Costs (edit data/costs.json to correct any number)
-- Claude subscription: **$20.00/mo** (since 2026-06-05, ~$131 total) ⚠️ _guess — edit me_
-- ElevenLabs Starter: **$5.00/mo** (since 2026-07-15, ~$26 total) ⚠️ _guess — edit me_
+- Claude subscription: **$20.00/mo** (since 2026-06-05, ~$135 total) ⚠️ _guess — edit me_
+- ElevenLabs Starter: **$5.00/mo** (since 2026-07-15, ~$27 total) ⚠️ _guess — edit me_
 - Anthropic API credit top-up: **$20.00** one-time (2026-07-30)
-- **Monthly burn: $25.00** · all-time spend: **~$177**
-- Unit economics: **$0.41 per Short** · **$1.64 per 1k views**
+- **Monthly burn: $25.00** · all-time spend: **~$183**
+- Unit economics: **$0.40 per Short** · **$1.68 per 1k views**
 - Running free: GitHub Actions (public repo — unlimited free minutes), edge-tts + gTTS voices (fallback pool), Pixabay + Pexels backgrounds, YouTube Data & Analytics APIs, Generative ambient music (ffmpeg), Claude subscription covers script writing in-session — the bot itself makes no paid model calls
 - _Revenue not tracked yet — add Gumroad numbers and this becomes a profit report._
 
