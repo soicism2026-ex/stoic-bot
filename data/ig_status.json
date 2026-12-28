@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-28T02:43:23Z",
+ "checked": "2026-12-28T07:28:08Z",
  "ok": true,
  "problem": null,
  "ownerAction": false,
@@ -19,17 +19,17 @@
  },
  "numbersProblem": "Echo posts through Buffer, so Instagram's own numbers (followers, views) aren't pulled. Each Reel's link is kept.",
  "lastPost": {
-  "at": "2026-12-28T02:43:23Z",
-  "youtube": "-m5njCNX5sQ",
-  "title": "\"Anxious about tomorrow\" | How to stop overthinking — Epictetus",
+  "at": "2026-12-28T07:28:08Z",
+  "youtube": "F5sBax-BSoY",
+  "title": "5 Rules to Stop Overthinking — Seneca & Marcus Aurelius | Stoicism",
   "status": "published",
-  "permalink": "https://www.instagram.com/reel/DhedRq0iGi4/",
+  "permalink": "https://www.instagram.com/reel/Dhe92XIpQ32/",
   "reason": null
  },
  "tiktok": {
   "connected": true,
-  "posted": 100,
+  "posted": 101,
   "username": "forged.in.stoicis",
-  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7724180348623408390"
+  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7724253759294934278"
  }
 }
