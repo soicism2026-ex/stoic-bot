@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-29T02:19:18Z",
+ "checked": "2026-12-29T04:38:04Z",
  "ok": true,
  "problem": null,
  "ownerAction": false,
@@ -19,17 +19,17 @@
  },
  "numbersProblem": "Echo posts through Buffer, so Instagram's own numbers (followers, views) aren't pulled. Each Reel's link is kept.",
  "lastPost": {
-  "at": "2026-12-29T00:11:49Z",
-  "youtube": "ZubXq3ogSNQ",
-  "title": "\"Want to lead? Obey first\" | How to not care what others think — Marcus Aurelius",
-  "status": "published",
-  "permalink": "https://www.instagram.com/reel/Dhgw2dzI7Hh/",
+  "at": "2026-12-29T04:38:04Z",
+  "youtube": "h8f-U0BBgSY",
+  "title": "5 Rules to Stop Wanting More — Seneca | Stoicism",
+  "status": "queued",
+  "permalink": null,
   "reason": null
  },
  "tiktok": {
   "connected": true,
-  "posted": 103,
+  "posted": 104,
   "username": "forged.in.stoicis",
-  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7724512574481501460"
+  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7724581292460870933"
  }
 }
