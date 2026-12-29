@@ -1,30 +1,30 @@
 {
  "audience": {
-  "pulled_on": "2026-12-27",
+  "pulled_on": "2026-12-29",
   "window": [
-   "2026-11-29",
-   "2026-12-27"
+   "2026-12-01",
+   "2026-12-29"
   ],
   "countries": [
    {
     "key": "US",
-    "views": 2601,
-    "share": 0.744
+    "views": 2351,
+    "share": 0.724
    },
    {
     "key": "IN",
     "views": 814,
-    "share": 0.233
+    "share": 0.251
    },
    {
     "key": "PH",
     "views": 49,
-    "share": 0.014
+    "share": 0.015
    },
    {
     "key": "CA",
     "views": 31,
-    "share": 0.009
+    "share": 0.01
    },
    {
     "key": "GB",
@@ -70,27 +70,27 @@
   "sources": [
    {
     "key": "SHORTS",
-    "views": 6657,
-    "share": 0.903
+    "views": 6387,
+    "share": 0.901
    },
    {
     "key": "YT_SEARCH",
-    "views": 519,
-    "share": 0.07
+    "views": 512,
+    "share": 0.072
    },
    {
     "key": "YT_CHANNEL",
     "views": 106,
-    "share": 0.014
+    "share": 0.015
    },
    {
     "key": "YT_OTHER_PAGE",
-    "views": 49,
+    "views": 51,
     "share": 0.007
    },
    {
     "key": "SUBSCRIBER",
-    "views": 20,
+    "views": 18,
     "share": 0.003
    },
    {
@@ -100,13 +100,13 @@
    },
    {
     "key": "PLAYLIST",
-    "views": 5,
+    "views": 4,
     "share": 0.001
    },
    {
     "key": "NO_LINK_OTHER",
-    "views": 4,
-    "share": 0.001
+    "views": 3,
+    "share": 0.0
    },
    {
     "key": "RELATED_VIDEO",
@@ -122,140 +122,140 @@
   "subscribed": [
    {
     "key": "UNSUBSCRIBED",
-    "views": 7135,
-    "share": 0.968
+    "views": 6873,
+    "share": 0.969
    },
    {
     "key": "SUBSCRIBED",
-    "views": 235,
-    "share": 0.032
+    "views": 218,
+    "share": 0.031
    }
   ],
   "searchTerms": [
    {
     "key": "stoic views on friendship",
     "views": 21,
-    "share": 0.212
+    "share": 0.216
    },
    {
     "key": "stoic lessons on hardship",
     "views": 9,
-    "share": 0.091
+    "share": 0.093
    },
    {
     "key": "stoic discipline shorts",
     "views": 7,
-    "share": 0.071
+    "share": 0.072
    },
    {
     "key": "stoic emotional control",
     "views": 6,
-    "share": 0.061
+    "share": 0.062
    },
    {
     "key": "how to deal with toxic people",
     "views": 5,
-    "share": 0.051
+    "share": 0.052
    },
    {
     "key": "stay calm under pressure",
     "views": 5,
-    "share": 0.051
-   },
-   {
-    "key": "stoic patience exercises",
-    "views": 5,
-    "share": 0.051
+    "share": 0.052
    },
    {
     "key": "get tough",
     "views": 4,
-    "share": 0.04
+    "share": 0.041
    },
    {
     "key": "backrooms music",
     "views": 3,
-    "share": 0.03
+    "share": 0.031
    },
    {
     "key": "how to stay calm under pressure",
     "views": 3,
-    "share": 0.03
+    "share": 0.031
    },
    {
     "key": "stoic discipline mindset",
     "views": 3,
-    "share": 0.03
+    "share": 0.031
+   },
+   {
+    "key": "stoic quotes",
+    "views": 3,
+    "share": 0.031
    },
    {
     "key": "1117 angel number",
     "views": 2,
-    "share": 0.02
+    "share": 0.021
    },
    {
     "key": "717 angel number meaning",
     "views": 2,
-    "share": 0.02
+    "share": 0.021
    },
    {
     "key": "calm under pressure",
     "views": 2,
-    "share": 0.02
+    "share": 0.021
    },
    {
     "key": "duang with you",
     "views": 2,
-    "share": 0.02
+    "share": 0.021
    },
    {
     "key": "ferrari sp3",
     "views": 2,
-    "share": 0.02
+    "share": 0.021
    },
    {
     "key": "forget stoicism try rocky",
     "views": 2,
-    "share": 0.02
-   },
-   {
-    "key": "hard times motivation",
-    "views": 2,
-    "share": 0.02
+    "share": 0.021
    },
    {
     "key": "hindi animals",
     "views": 2,
-    "share": 0.02
+    "share": 0.021
    },
    {
     "key": "hindi cartoon hindi cartoon",
     "views": 2,
-    "share": 0.02
+    "share": 0.021
    },
    {
     "key": "stay calm under pressure motivation",
     "views": 2,
-    "share": 0.02
+    "share": 0.021
    },
    {
     "key": "staying calm under pressure",
     "views": 2,
-    "share": 0.02
+    "share": 0.021
    },
    {
     "key": "stoic calm under pressure",
     "views": 2,
-    "share": 0.02
+    "share": 0.021
    },
    {
     "key": "stoic journal",
     "views": 2,
-    "share": 0.02
+    "share": 0.021
    },
    {
     "key": "stoic motivation",
     "views": 2,
-    "share": 0.02
+    "share": 0.021
+   },
+   {
+    "key": "stoic quotes for a strong mind",
+    "views": 2,
+    "share": 0.021
    }
   ],
   "searchTermsAllTime": [
@@ -286,8 +286,8 @@
    },
    {
     "key": "stoicism motivation",
-    "views": 17,
-    "share": 0.059
+    "views": 18,
+    "share": 0.062
    },
    {
     "key": "epictetus",
@@ -312,17 +312,17 @@
    {
     "key": "stoic mindset",
     "views": 8,
-    "share": 0.028
+    "share": 0.027
    },
    {
     "key": "stoic motivation",
     "views": 8,
-    "share": 0.028
+    "share": 0.027
    },
    {
     "key": "stoic wisdom",
     "views": 8,
-    "share": 0.028
+    "share": 0.027
    },
    {
     "key": "stoic discipline shorts",
@@ -386,29 +386,29 @@
    }
   ]
  },
- "updated": "2026-12-28",
+ "updated": "2026-12-29",
  "source": "scripts/marketer.py (Cicero, free)",
  "funnel": {
-  "asOf": "2026-12-28",
-  "subscribers": 338,
-  "viewsPerDay": 79,
-  "viewsPerDayBefore": 87,
-  "subsPerDay": 0.6,
+  "asOf": "2026-12-29",
+  "subscribers": 339,
+  "viewsPerDay": 98,
+  "viewsPerDayBefore": 31,
+  "subsPerDay": 0.7,
   "subsPerDayBefore": 0.3,
-  "subsPer1kViews": 7.2,
-  "likesPer100Views": 3.0,
-  "viewsChange": -0.09
+  "subsPer1kViews": 7.3,
+  "likesPer100Views": 3.2,
+  "viewsChange": 2.16
  },
  "hours": [
   {
    "band": "00-03",
-   "posts": 117,
-   "lift": 1.18,
+   "posts": 118,
+   "lift": 1.17,
    "stalled": 20
   },
   {
    "band": "04-07",
-   "posts": 39,
+   "posts": 40,
    "lift": 1.01,
    "stalled": 7
   },
@@ -420,8 +420,8 @@
   },
   {
    "band": "12-15",
-   "posts": 40,
-   "lift": 0.64,
+   "posts": 41,
+   "lift": 0.66,
    "stalled": 11
   },
   {
@@ -712,8 +712,8 @@
    "proposed": "2026-11-23",
    "result": "Withdrawn 2026-11-30: the paused-tie-in run did no better than the news-hook run, so a week more of it would not change the answer.",
    "before": {
-    "shorts": 8,
-    "median": 30
+    "shorts": 6,
+    "median": 10
    }
   },
   {
@@ -779,14 +779,14 @@
     ],
     "day1": {
      "set": {
-      "shorts": 3,
-      "median": 148
+      "shorts": 4,
+      "median": 129
      },
      "others": {
       "shorts": 6,
       "median": 139
      },
-     "ratio": 1.06
+     "ratio": 0.92
     },
     "day3": {
      "set": {
@@ -844,8 +844,8 @@
     "day1": {
      "listsRatio": 0.32,
      "third": {
-      "shorts": 5,
-      "median": 7
+      "shorts": 6,
+      "median": 27
      },
      "before": {
       "shorts": 11,
@@ -856,16 +856,16 @@
       "median": 48
      },
      "stories": {
-      "shorts": 2,
-      "median": 6
+      "shorts": 3,
+      "median": 7
      },
-     "ratio": 0.05
+     "ratio": 0.18
     },
     "day3": {
      "listsRatio": 0.33,
      "third": {
-      "shorts": 3,
-      "median": 7
+      "shorts": 4,
+      "median": 6
      },
      "before": {
       "shorts": 9,
@@ -876,8 +876,8 @@
       "median": 53
      },
      "stories": {
-      "shorts": 1,
-      "median": 7
+      "shorts": 2,
+      "median": 6
      },
      "ratio": 0.04
     },
@@ -930,10 +930,10 @@
        "ratio": 33.0
       },
       "day3": {
-       "shorts": 1,
-       "lab_median": 30,
-       "control_median": 0,
-       "ratio": null
+       "shorts": 2,
+       "lab_median": 69,
+       "control_median": 2,
+       "ratio": 34.5
       }
      },
      "fast_cut": {
@@ -985,13 +985,13 @@
       }
      },
      "five_rules": {
-      "airings": 2,
-      "top_views": 85,
+      "airings": 3,
+      "top_views": 92,
       "day1": {
-       "shorts": 1,
-       "lab_median": 87,
-       "control_median": 45,
-       "ratio": 1.93
+       "shorts": 2,
+       "lab_median": 57,
+       "control_median": 34,
+       "ratio": 1.68
       },
       "day3": {
        "shorts": 0,
@@ -1001,29 +1001,33 @@
       }
      }
     },
-    "escalated": [],
+    "escalated": [
+     "words_on_black"
+    ],
     "next": "five_rules",
     "all": {
-     "airings": 11,
+     "airings": 12,
      "top_views": 108,
      "day1": {
-      "shorts": 5,
+      "shorts": 6,
       "lab_median": 27,
-      "control_median": 5,
-      "ratio": 5.4
+      "control_median": 10,
+      "ratio": 2.75
      },
      "day3": {
-      "shorts": 3,
-      "lab_median": 28,
-      "control_median": 5,
-      "ratio": 5.6
+      "shorts": 4,
+      "lab_median": 29,
+      "control_median": 4,
+      "ratio": 6.44
      }
     },
     "age": 3,
     "ends": "2027-01-05"
    },
-   "ratio": 5.6,
-   "escalated": []
+   "ratio": 6.44,
+   "escalated": [
+    "words_on_black"
+   ]
   }
  ],
  "next": [],
@@ -1036,14 +1040,14 @@
    "start": "2027-01-01",
    "deadline": "2027-12-31",
    "started": false,
-   "daysLeft": 368,
+   "daysLeft": 367,
    "targets": [
     {
      "metric": "views",
      "target": 1000000,
      "have": 0,
      "pct": 0.0,
-     "pace": 263.1,
+     "pace": 263.9,
      "needed": 2739.7,
      "status": "starts",
      "onPace": false,
@@ -1052,8 +1056,8 @@
     {
      "metric": "subscribers",
      "target": 1000,
-     "have": 338,
-     "pct": 33.8,
+     "have": 339,
+     "pct": 33.9,
      "pace": 1.6,
      "needed": 1.8,
      "status": "behind",
@@ -1069,7 +1073,7 @@
        "target": 100000,
        "have": 0,
        "pct": 0.0,
-       "pace": 263.1,
+       "pace": 263.9,
        "needed": 1111.1,
        "status": "starts",
        "onPace": false,
@@ -1078,8 +1082,8 @@
       {
        "metric": "subscribers",
        "target": 450,
-       "have": 338,
-       "pct": 75.11,
+       "have": 339,
+       "pct": 75.33,
        "pace": 1.6,
        "needed": 1.2,
        "status": "on track",
@@ -1097,7 +1101,7 @@
        "target": 300000,
        "have": 0,
        "pct": 0.0,
-       "pace": 263.1,
+       "pace": 263.9,
        "needed": 1657.5,
        "status": "starts",
        "onPace": false,
@@ -1106,8 +1110,8 @@
       {
        "metric": "subscribers",
        "target": 600,
-       "have": 338,
-       "pct": 56.33,
+       "have": 339,
+       "pct": 56.5,
        "pace": 1.6,
        "needed": 1.4,
        "status": "on track",
@@ -1125,7 +1129,7 @@
        "target": 600000,
        "have": 0,
        "pct": 0.0,
-       "pace": 263.1,
+       "pace": 263.9,
        "needed": 2197.8,
        "status": "starts",
        "onPace": false,
@@ -1134,8 +1138,8 @@
       {
        "metric": "subscribers",
        "target": 800,
-       "have": 338,
-       "pct": 42.25,
+       "have": 339,
+       "pct": 42.38,
        "pace": 1.6,
        "needed": 1.7,
        "status": "behind",
@@ -1153,7 +1157,7 @@
        "target": 1000000,
        "have": 0,
        "pct": 0.0,
-       "pace": 263.1,
+       "pace": 263.9,
        "needed": 2739.7,
        "status": "starts",
        "onPace": false,
@@ -1162,8 +1166,8 @@
       {
        "metric": "subscribers",
        "target": 1000,
-       "have": 338,
-       "pct": 33.8,
+       "have": 339,
+       "pct": 33.9,
        "pace": 1.6,
        "needed": 1.8,
        "status": "behind",
@@ -1182,7 +1186,7 @@
       "target": 100000,
       "have": 0,
       "pct": 0.0,
-      "pace": 263.1,
+      "pace": 263.9,
       "needed": 1111.1,
       "status": "starts",
       "onPace": false,
@@ -1191,8 +1195,8 @@
      {
       "metric": "subscribers",
       "target": 450,
-      "have": 338,
-      "pct": 75.11,
+      "have": 339,
+      "pct": 75.33,
       "pace": 1.6,
       "needed": 1.2,
       "status": "on track",
@@ -1205,5 +1209,5 @@
    "onTrack": false
   }
  },
- "note": "79 views a day (-9% on last week) · 0.6 new subscribers a day · goal: behind · testing: Do pain-first hooks get more views than the current hooks? (+2 more)"
+ "note": "98 views a day (+216% on last week) · 0.7 new subscribers a day · goal: behind · testing: Do pain-first hooks get more views than the current hooks? (+2 more)"
 }
