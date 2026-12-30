@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-30T00:26:29Z",
+ "checked": "2026-12-30T06:11:57Z",
  "ok": true,
  "problem": null,
  "ownerAction": false,
@@ -19,17 +19,17 @@
  },
  "numbersProblem": "Echo posts through Buffer, so Instagram's own numbers (followers, views) aren't pulled. Each Reel's link is kept.",
  "lastPost": {
-  "at": "2026-12-30T00:26:29Z",
-  "youtube": "LtrU7b48cCg",
-  "title": "\"Money tight? Read this\" | How to get through hard times — Epictetus",
+  "at": "2026-12-30T06:11:57Z",
+  "youtube": "27ZFyLzHI3A",
+  "title": "5 Rules for When Someone Hurts You — Marcus Aurelius & Seneca | Stoicism",
   "status": "published",
-  "permalink": "https://www.instagram.com/reel/DhjXPckwLQk/",
+  "permalink": "https://www.instagram.com/reel/Dhj-utqMO0D/",
   "reason": null
  },
  "tiktok": {
   "connected": true,
-  "posted": 106,
+  "posted": 107,
   "username": "forged.in.stoicis",
-  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7724887317286079765"
+  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7724976345830329621"
  }
 }
