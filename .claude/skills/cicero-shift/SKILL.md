@@ -21,6 +21,9 @@ broken in your area is fixed at once, tested and shipped, then reported in the H
    views by Mar 31). Read `data/marketing_tests.json`.
    Days YouTube was not showing Shorts are out of every number (`data/outages.json`). A sudden fall on EVERY Short at once is checked first with
    `youtube-health.yml` (Shorts-feed views per day) and a search for a YouTube outage; only then is it read as a verdict on our Shorts.
+   `Stayed past the first seconds` (test key `held`) says who a format HOLDS, and YouTube widens what holds people: read it beside the
+   views. A format that loses on views but holds clearly more people than the control (100+ views on each side) is reported as exactly that,
+   never closed as a plain loss.
 2. Finished tests (a verdict is present, or `end` has passed): set `status: "done"`, `verdict`, `ended` (today). A win,
    or "no clear change" at no cost: keep the change (`adopted`: what stays on). A loss: revert the change in code or
    config in the same commit and say so. For each: `python3 scripts/hq_outbox.py ask <its ask id> --outcome "<one plain line with the numbers>"

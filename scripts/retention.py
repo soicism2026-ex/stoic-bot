@@ -7,7 +7,7 @@ The algorithm promotes Shorts on RETENTION — how much of each video people
 actually watch. This agent surfaces that so content can be optimised for what
 the algorithm rewards, not just raw views.
 
-Writes data/retention.csv:  pulled_on, video_id, views, avg_view_seconds, avg_view_pct
+Writes data/retention.csv:  pulled_on, video_id, views, avg_view_seconds, avg_view_pct, engaged_views
 
 IMPORTANT — one-time setup: the Analytics API needs the extra OAuth scope
     https://www.googleapis.com/auth/yt-analytics.readonly
@@ -24,7 +24,9 @@ from pathlib import Path
 TOKEN_URI = "https://oauth2.googleapis.com/token"
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "retention.csv"
-FIELDS = ["pulled_on", "video_id", "views", "avg_view_seconds", "avg_view_pct"]
+FIELDS = ["pulled_on", "video_id", "views", "avg_view_seconds", "avg_view_pct", "engaged_views"]
+METRICS = "views,averageViewDuration,averageViewPercentage,engagedViews"
+BATCH = 100
 
 SCOPES = [
     "https://www.googleapis.com/auth/youtube.readonly",
@@ -46,21 +48,42 @@ def _analytics_service():
     return build("youtubeAnalytics", "v2", credentials=creds, cache_discovery=False)
 
 
-def fetch_retention() -> list[dict]:
-    """Query per-video retention. Returns [] (and prints guidance) on any error,
-    so this can run in the pipeline without ever breaking a build."""
+def known_ids() -> list[str]:
+    """Every video this channel has posted, newest first (posts.csv, then analytics.csv)."""
+    ids: dict = {}
+    for name in ("posts.csv", "analytics.csv"):
+        path = ROOT / "data" / name
+        if path.exists():
+            with open(path, newline="", encoding="utf-8") as f:
+                for r in reversed(list(csv.DictReader(f))):
+                    v = (r.get("video_id") or "").strip()
+                    if v:
+                        ids.setdefault(v)
+    return list(ids)
+
+
+def fetch_retention(ids: list[str] | None = None) -> list[dict]:
+    """Query per-video retention and who stayed past the first seconds (YouTube's engaged
+    views; a view counts from the first frame). Returns [] (and prints guidance) on any
+    error, so this can run in the pipeline without ever breaking a build.
+
+    Asked by id, every Short, in batches. Until 2026-12-30 it asked for the 200 most viewed
+    videos; past 200 uploads the newest ones never made that list, and none of the 45 Shorts
+    from Dec 16 to 30 had any watch data for the crew to read."""
+    ids = known_ids() if ids is None else ids
+    got: list = []
     try:
         ya = _analytics_service()
         today = datetime.date.today().isoformat()
-        resp = ya.reports().query(
-            ids="channel==MINE",
-            startDate="2020-01-01",
-            endDate=today,
-            metrics="views,averageViewDuration,averageViewPercentage",
-            dimensions="video",
-            sort="-views",
-            maxResults=200,
-        ).execute()
+        for i in range(0, len(ids), BATCH):
+            got += ya.reports().query(
+                ids="channel==MINE",
+                startDate="2020-01-01",
+                endDate=today,
+                metrics=METRICS,
+                dimensions="video",
+                filters="video==" + ",".join(ids[i:i + BATCH]),
+            ).execute().get("rows", [])
     except Exception as e:
         msg = str(e)
         low = msg.lower()
@@ -86,14 +109,13 @@ def fetch_retention() -> list[dict]:
         return []
 
     rows = []
-    for r in resp.get("rows", []):
-        # columns follow the metrics order: video, views, avgDuration, avgPct
-        vid, views, avg_sec, avg_pct = r[0], r[1], r[2], r[3]
+    for vid, views, avg_sec, avg_pct, engaged in sorted(got, key=lambda r: -int(r[1] or 0)):
         rows.append({
             "video_id": vid,
             "views": int(views or 0),
             "avg_view_seconds": round(float(avg_sec or 0), 1),
             "avg_view_pct": round(float(avg_pct or 0), 1),
+            "engaged_views": int(engaged or 0),
         })
     return rows
 

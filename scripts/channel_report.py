@@ -96,6 +96,7 @@ def _load_retention() -> dict:
                 out[vid] = {
                     "pct": float(r.get("avg_view_pct") or 0),
                     "sec": float(r.get("avg_view_seconds") or 0),
+                    "views": int(float(r.get("views") or 0)),
                 }
     return out
 
@@ -183,7 +184,9 @@ def build_report() -> str:
           "`yt-analytics.readonly`), update `YOUTUBE_REFRESH_TOKEN`, and the "
           "retention agent will report avg-view-% per video here.")
     else:
-        matched = [(p, ret[p["video_id"]]) for p in tracked if p["video_id"] in ret]
+        # 60+ views only: under that, one viewer looping a Short decides its percentage
+        matched = [(p, ret[p["video_id"]]) for p in tracked
+                   if p["video_id"] in ret and ret[p["video_id"]].get("views", 60) >= 60]
         if matched:
             pcts = [r["pct"] for _, r in matched]
             w(f"- Avg view %: **{_avg(pcts):.1f}%** across {len(matched)} videos")

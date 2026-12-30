@@ -235,6 +235,49 @@ def views_by_age(posts: list[dict], views: Views, since: dt.date, until: dt.date
     return {"shorts": len(vals), "median": int(st.median(vals)) if vals else None}
 
 
+def held(test: dict, posts: list[dict], rows: list[dict], today: dt.date) -> dict | None:
+    """Who stayed past the first seconds, per arm of a running format test: YouTube's engaged
+    views over its views (data/retention.csv), summed over the arm's Shorts. YouTube widens a
+    Short's reach when people stay, and this number means something long before the views do.
+    {arm: {"shorts", "views", "stayed", "share"}}; None for other tests or without data."""
+    kind = test.get("kind")
+    if kind not in ("style_lab", "third_slot_formats") or not test.get("started"):
+        return None
+    got = {}
+    for r in rows:
+        try:
+            n, e = int(float(r.get("views") or 0)), int(float(r["engaged_views"]))
+        except (KeyError, TypeError, ValueError):
+            continue
+        if n > 0:
+            got[r["video_id"]] = (n, min(e, n))
+    since = _day(test["started"])
+    by_date: dict[str, list[dict]] = defaultdict(list)
+    for r in outages.keep(posts):
+        if r.get("date"):
+            by_date[r["date"]].append(r)
+    arms: dict[str, list[str]] = defaultdict(list)
+    for date, day in sorted(by_date.items()):
+        d = _day(date)
+        if since <= d <= today:
+            for r in day:
+                exp = r.get("experiment") or ""
+                if kind == "style_lab" and exp.startswith("style:"):
+                    arms[exp.split(":")[1]].append(r.get("video_id"))
+                    arms["00 UTC control"].append(day[0].get("video_id"))
+                elif kind == "third_slot_formats" and third_slot_kind(exp):
+                    arms[third_slot_kind(exp)].append(r.get("video_id"))
+        elif kind == "third_slot_formats" and since - dt.timedelta(days=TEST_DAYS) <= d < since and len(day) >= 3:
+            arms["the third posts before"].append(day[2].get("video_id"))
+    out = {}
+    for arm, vids in arms.items():
+        x = [got[v] for v in dict.fromkeys(vids) if v in got]
+        if x:
+            n, e = sum(a for a, _ in x), sum(b for _, b in x)
+            out[arm] = {"shorts": len(x), "views": n, "stayed": e, "share": round(e / n, 2)}
+    return out or None
+
+
 def subs_per_1k(stats: list[dict], since: dt.date, until: dt.date) -> dict:
     """Subscribers gained per 1,000 views gained in [since, until), from the
     daily channel totals (the first and last snapshot inside the window). What
@@ -690,6 +733,10 @@ def read(today: dt.date | None = None) -> dict:
     sources = _rows("traffic_sources.csv")
     ledger = load_tests()
     tests = [{**t, **judge(t, posts, views, today, analytics, sources)} for t in ledger.get("tests", [])]
+    watch = _rows("retention.csv")
+    for t in tests:
+        if t.get("status") == "running":
+            t["held"] = held(t, posts, watch, today)
     return {
         "audience": audience(),
         "updated": today.isoformat(),
@@ -810,6 +857,10 @@ def markdown(r: dict) -> str:
             lines.append(f"- Before: {b['comments']} viewer comments on {b['shorts']} Shorts "
                          f"({b['per1k']} per 1,000 views)")
         d = t.get("during") or {}
+        if t.get("held"):
+            lines.append("- Stayed past the first seconds: " + ", ".join(
+                f"{k} {v['share']:.0%} ({v['stayed']} of {v['views']} views)"
+                for k, v in sorted(t["held"].items(), key=lambda kv: -kv[1]["share"])))
         if t.get("kind") == "third_slot_formats":
             for n in (1, 3):
                 x = d.get(f"day{n}") or {}

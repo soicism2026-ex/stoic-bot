@@ -23,6 +23,15 @@ jobs:
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
         run: python src/analytics.py
+      # Every Short's watch data and who stayed past the first seconds (since 2026-12-30: the pull
+      # after each post asked only for the 200 most viewed videos, so no new Short was in it).
+      - name: Pull who stayed and how long
+        continue-on-error: true
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+        run: python scripts/retention.py
       # Who watches and how they find the Shorts (owner 2026-11-06: "Get
       # everyone working harder"): countries, traffic sources, subscribers'
       # share, from the YouTube Analytics API (its own free quota). Cicero
@@ -59,7 +68,7 @@ jobs:
           git config user.name "stoic-bot"
           git config user.email "bot@users.noreply.github.com"
           git add data/analytics.csv data/channel_stats.csv
-          for f in data/audience.json data/traffic_sources.csv data/scout.json data/scout.md data/sales.json; do
+          for f in data/retention.csv data/audience.json data/traffic_sources.csv data/scout.json data/scout.md data/sales.json; do
             if [ -f "$f" ]; then git add "$f"; fi
           done
           git diff --staged --quiet && exit 0

@@ -97,13 +97,18 @@ def day3_views(stats: list[dict]) -> dict[str, int]:
     return out
 
 
+RETENTION_MIN_VIEWS = 30        # fewer, and one viewer looping it decides the percentage
+
+
 def retention(rows: list[dict]) -> dict[str, float]:
-    """video_id -> average % watched (latest pull)."""
+    """video_id -> average % watched (latest pull), for Shorts with enough views to say."""
     out, when = {}, {}
     for r in rows:
         vid = r.get("video_id")
         try:
             pct = float(r.get("avg_view_pct") or "")
+            if r.get("views") not in (None, "") and int(float(r["views"])) < RETENTION_MIN_VIEWS:
+                continue
         except ValueError:
             continue
         if vid and (vid not in when or (r.get("pulled_on") or "") >= when[vid]):
