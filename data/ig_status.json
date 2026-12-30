@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-29T10:16:08Z",
+ "checked": "2026-12-30T00:26:29Z",
  "ok": true,
  "problem": null,
  "ownerAction": false,
@@ -7,7 +7,7 @@
  "buffer": {
   "channelId": "6aefac98e29c69a1719afcdf",
   "organizationId": "6aefac80736a55e56b4fd310",
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "name": "forged.in.stoicism",
   "link": "https://instagram.com/forged.in.stoicism"
  },
@@ -19,17 +19,17 @@
  },
  "numbersProblem": "Echo posts through Buffer, so Instagram's own numbers (followers, views) aren't pulled. Each Reel's link is kept.",
  "lastPost": {
-  "at": "2026-12-29T10:16:08Z",
-  "youtube": "HnwBmtLM16I",
-  "title": "3 Reminders That Your Days Are Not Endless — Seneca & Marcus Aurelius | Stoicism",
+  "at": "2026-12-30T00:26:29Z",
+  "youtube": "LtrU7b48cCg",
+  "title": "\"Money tight? Read this\" | How to get through hard times — Epictetus",
   "status": "published",
-  "permalink": "https://www.instagram.com/reel/Dhh14egBqc2/",
+  "permalink": "https://www.instagram.com/reel/DhjXPckwLQk/",
   "reason": null
  },
  "tiktok": {
   "connected": true,
-  "posted": 105,
+  "posted": 106,
   "username": "forged.in.stoicis",
-  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7724668169062747410"
+  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7724887317286079765"
  }
 }
