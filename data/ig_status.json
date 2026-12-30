@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-30T06:11:57Z",
+ "checked": "2026-12-30T11:52:48Z",
  "ok": true,
  "problem": null,
  "ownerAction": false,
@@ -19,17 +19,17 @@
  },
  "numbersProblem": "Echo posts through Buffer, so Instagram's own numbers (followers, views) aren't pulled. Each Reel's link is kept.",
  "lastPost": {
-  "at": "2026-12-30T06:11:57Z",
-  "youtube": "27ZFyLzHI3A",
-  "title": "5 Rules for When Someone Hurts You — Marcus Aurelius & Seneca | Stoicism",
-  "status": "published",
-  "permalink": "https://www.instagram.com/reel/Dhj-utqMO0D/",
+  "at": "2026-12-30T11:52:48Z",
+  "youtube": "WQ_IZkb8M0Q",
+  "title": "3 Signs a Friendship Is Real — Seneca | Stoicism",
+  "status": "queued",
+  "permalink": null,
   "reason": null
  },
  "tiktok": {
   "connected": true,
-  "posted": 107,
+  "posted": 108,
   "username": "forged.in.stoicis",
-  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7724976345830329621"
+  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7725064461257559302"
  }
 }
