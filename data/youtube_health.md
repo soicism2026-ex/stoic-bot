@@ -1,5 +1,11 @@
 # YouTube health: the Dec 16 reach cut
 
+## Update 2026-12-30: the Shorts feed is back to its mid-December level
+
+- Views from the Shorts feed: 120 on Dec 23, 23 on Dec 24, 13 on Dec 25, then 114, 128 and 91 on Dec 26, 27 and 28. Dec 11, 12 and 15 had 133, 139 and 130. All views: 147, 164 and 142 a day on Dec 26-28.
+- So the outage window in data/outages.json (Dec 16-22) stands. It is still well under Dec 13 and 14 (528 and 341 from the feed).
+- YouTube search sent 50 views on Dec 28, the most of any day since at least Dec 9 (10-33 before).
+
 ## Update 2026-12-26: it was YouTube's own Shorts outage, not a limit on the channel
 
 - **No strikes.** The owner opened YouTube Studio > Account status on Dec 26: Copyright strikes: None. Community Guidelines strikes: None.
