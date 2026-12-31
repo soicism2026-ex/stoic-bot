@@ -212,7 +212,8 @@ LIGHT_WORDS = re.compile(
 # named (sweater, knit, button-down, t-shirt, shorts): say what everyone wears.
 ERA = ("period-accurate antiquity: stone, marble, plaster, terracotta and "
        "timber, every person in a plain loose undyed wool or linen tunic with "
-       "bare forearms and leather sandals, rough hand-woven cloth, every cup, jug and bowl of fired clay "
+       "bare forearms and leather sandals, flat-woven coarse cloth with a wide open "
+       "round neckline and raw cut edges, every cup, jug and bowl of fired clay "
        "or bronze, every light an open flame in a clay oil lamp or a torch")
 # The same period for a shot with nobody in it: things, not clothing or hands.
 ERA_EMPTY = ("period-accurate antiquity: stone, marble, plaster, terracotta, "
@@ -503,7 +504,8 @@ HAND_WORDS = re.compile(r"\b(?:hands?|fists?|fingers?|knuckles?|palms?|arms?|hol
 # ribbed knit one (five of six flags, Longinus fixed each by naming the tunic).
 # Name the garment at the crop.
 FACE_FRAME = ("framed tight on the head and neck, cropped at the collarbone, "
-              "the plain round neckline of an undyed linen tunic at the edge of the frame")
+              "the wide open round neckline of a flat-woven coarse undyed linen tunic with "
+              "a raw cut edge at the edge of the frame")
 
 
 def face_framing(scene: str) -> str:

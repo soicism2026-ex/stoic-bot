@@ -494,7 +494,7 @@ def test_week_three_shorts_and_walking_away():
 def test_face_closeups_are_framed_on_the_head_and_neck():
     f = painter.face_framing
     s = "Extreme close-up of {man}'s face tight with anger, a vein at his temple, hard noon sun"
-    assert f(s).endswith("cropped at the collarbone, the plain round neckline of an undyed linen tunic at the edge of the frame")
+    assert f(s).endswith("cropped at the collarbone, the wide open round neckline of a flat-woven coarse undyed linen tunic with a raw cut edge at the edge of the frame")
     assert f(f(s)) == f(s)                                                   # idempotent
     assert f("Close-up of {man}'s hands clenched around a rough stone, noon sun") == "Close-up of {man}'s hands clenched around a rough stone, noon sun"
     assert f("Close-up of {man}'s face as he grips the rail, noon sun").count("collarbone") == 0   # names a hand action
@@ -507,3 +507,9 @@ def test_every_person_prompt_dresses_everyone_in_a_roman_tunic():
     assert "plain loose undyed wool or linen tunic" in p and "leather sandals" in p
     empty = painter.build_prompt("A clay cup on a stone table, window light")
     assert "tunic" not in empty                      # a shot with nobody in it is not told about clothing
+
+
+def test_clothing_is_described_as_flat_woven_cloth_not_knit():
+    p = painter.build_prompt("{man} laughing with his head thrown back, golden hour light")
+    assert "flat-woven coarse cloth with a wide open round neckline and raw cut edges" in p
+    assert "knit" not in p.lower() and "button" not in p.lower()
