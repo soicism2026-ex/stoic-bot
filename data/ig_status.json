@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-31T00:28:14Z",
+ "checked": "2026-12-31T06:10:28Z",
  "ok": true,
  "problem": null,
  "ownerAction": false,
@@ -19,17 +19,17 @@
  },
  "numbersProblem": "Echo posts through Buffer, so Instagram's own numbers (followers, views) aren't pulled. Each Reel's link is kept.",
  "lastPost": {
-  "at": "2026-12-31T00:28:14Z",
-  "youtube": "5W7vFzmy-2w",
-  "title": "\"Scared of what might happen\" | How to stop overthinking — Marcus Aurelius",
+  "at": "2026-12-31T06:10:28Z",
+  "youtube": "QOhvK5Dvg6k",
+  "title": "5 Rules to Start the New Year — Seneca & Marcus Aurelius | Stoicism",
   "status": "published",
-  "permalink": "https://www.instagram.com/reel/Dhl8MtGhlio/",
+  "permalink": "https://www.instagram.com/reel/DhmjWvChUdf/",
   "reason": null
  },
  "tiktok": {
   "connected": true,
-  "posted": 109,
+  "posted": 110,
   "username": "forged.in.stoicis",
-  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7725258865389866241"
+  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7725347035938852117"
  }
 }
