@@ -1,13 +1,13 @@
 # Marketing: how the channel reaches people
 
-_Updated 2026-12-30 by Cicero (scripts/marketer.py, free, no paid API)._
+_Updated 2026-12-31 by Cicero (scripts/marketer.py, free, no paid API)._
 
 ## The funnel
 
-- Views a day, last 7 days: **101** (the 7 before: 25, +304%)
-- New subscribers a day: **0.6** (the 7 before: 0.6); 340 in all
-- Subscribers per 1,000 views: 5.6
-- Likes per 100 views (Shorts of the last 14 days): 3.6
+- Views a day, last 7 days: **90** (the 7 before: 41, +120%)
+- New subscribers a day: **0.4** (the 7 before: 0.4); 339 in all
+- Subscribers per 1,000 views: 4.8
+- Likes per 100 views (Shorts of the last 14 days): 3.8
 
 ## Reach by upload hour (UTC)
 
@@ -15,25 +15,25 @@ Each Short's day-1 views against the Shorts aired within a week of it.
 
 | Hour (UTC) | Shorts | Reach vs its week | Stalled (<0.4x) |
 |---|---|---|---|
-| 00-03 | 119 | 1.18x | 20 |
-| 04-07 | 41 | 1.01x | 7 |
-| 08-11 | 100 | 1.15x | 17 |
+| 00-03 | 120 | 1.21x | 21 |
+| 04-07 | 42 | 1.01x | 7 |
+| 08-11 | 101 | 1.14x | 18 |
 | 12-15 | 41 | 0.66x | 11 |
 | 16-19 | 65 | 0.69x | 12 |
 | 20-23 | 58 | 0.83x | 11 |
 
-## Who watches (last 28 days, pulled 2026-12-30)
+## Who watches (last 28 days, pulled 2026-12-31)
 
-- Countries: US 73%, IN 25%, PH 2%, CA 1%, GB 0%, ID 0%
-- How they find the Shorts: SHORTS 90%, YT_SEARCH 7%, YT_CHANNEL 1%, YT_OTHER_PAGE 1%, SUBSCRIBER 0%
+- Countries: US 72%, IN 26%, PH 2%, CA 1%, GB 0%, ID 0%
+- How they find the Shorts: SHORTS 90%, YT_SEARCH 8%, YT_CHANNEL 2%, YT_OTHER_PAGE 1%, SUBSCRIBER 0%
 - Subscribed or not: UNSUBSCRIBED 97%, SUBSCRIBED 3%
-- What they typed into YouTube before watching (since June): "stoicism" (61), "stoic" (21), "stoic views on friendship" (21), "stoicism motivation" (19), "marcus aurelius" (18), "stoicism marcus aurelius" (18), "epictetus" (11), "marcus aurelius meditations" (11), "stoicism philosophy" (11), "stoic lessons on hardship" (9)
+- What they typed into YouTube before watching (since June): "stoicism" (61), "stoic" (21), "stoic views on friendship" (21), "stoicism motivation" (19), "marcus aurelius" (18), "stoicism marcus aurelius" (18), "trampling" (15), "epictetus" (11), "marcus aurelius meditations" (11), "stoicism philosophy" (11)
 
 ## The goal
 
 - **A million views and 1,000 subscribers in 2027** (by 2027-12-31)
-- Views in 2027: 0 of 1,000,000 (starts; 265 a day now, 2,740 needed)
-- Subscribers: 340 of 1,000 (behind; 1.6 a day now, 1.8 needed)
+- Views in 2027: 0 of 1,000,000 (starts; 254 a day now, 2,740 needed)
+- Subscribers: 339 of 1,000 (behind; 1.4 a day now, 1.8 needed)
 - Next checkpoint 2027-03-31: behind
 - Every test below is judged by whether it moves these numbers.
 
@@ -155,7 +155,7 @@ Each Short's day-1 views against the Shorts aired within a week of it.
 - Change: If the owner says Go: keep Fama's news tie-ins paused (the topical test ends) and keep ' Share your thoughts in the comments.' on the question line, for 7 days.
 - Why: The 3-day undo test: 163 day-1 views on 6 Shorts vs 109 on the 12 from Nov 16-19 (1.5x); the news-tied test sits at 147 views at 3 days vs 336 before.
 - Judged by: Median day-1 views of the Shorts of the 7 days against Nov 16-19 and against the 14 days before Nov 16.
-- Before: median 15 views at 1 days over 7 Shorts
+- Before: median 10 views at 1 days over 8 Shorts
 - Result: Withdrawn 2026-11-30: the paused-tie-in run did no better than the news-hook run, so a week more of it would not change the answer.
 
 ### Does a closing pitch for the journal sell without costing views?
@@ -175,9 +175,9 @@ Each Short's day-1 views against the Shorts aired within a week of it.
 - Why: Owner, in the HQ, 2026-12-04: "Add spme more hard hitting hooks like stop procrastinating, want to build a fulfilling life?, tired of feeling angry?, ect so research on good hooks and look for books to read"; on 2026-12-06 he tapped Go on "15 hard-hitting hooks: name the pain in the first second": "Add these to the hook rotation and match each to a quote about that exact problem. Cicero compares their views with the current hooks after 7 days."
 - Judged by: median day-1 and day-3 views of the hookSet hard-1 Shorts against the other Shorts of the same days
 - Day 1: hookSet hard-1 median 129 views over 4 Shorts, the same days' others 139 over 6 (0.92x)
-- Day 3: hookSet hard-1 median 224 views over 2 Shorts, the same days' others 108 over 4 (2.07x)
+- Day 3: hookSet hard-1 median 162 views over 3 Shorts, the same days' others 108 over 4 (1.49x)
 - Not counted: small_things_first (2026-12-06) aired "Stuck in a time loop?" instead of "Stop procrastinating. Start here."
-- Ratio: **2.07x** (the hard-1 Shorts over the same days' others, at 3 days; 1.2x or more is a win, 0.85x or less a loss)
+- Ratio: **1.49x** (the hard-1 Shorts over the same days' others, at 3 days; 1.2x or more is a win, 0.85x or less a loss)
 
 ### Does a spoken subscribe line at the end bring more subscribers per 1,000 views without costing views?
 
@@ -195,10 +195,11 @@ Each Short's day-1 views against the Shorts aired within a week of it.
 - Change: From 2026-12-17 the third Short of each day (08 UTC) alternates a short list and a one-minute true story (data/third_slot.json), every quote verbatim and cited. From 2026-12-29 the slot airs only lists: the true stories are paused (owner, 2026-12-28).
 - Why: Growth plan from the owner's Claude Duet chat; owner in the chief chat on 2026-12-16: "Okay, do it". The scout's winners include lists (780k) and true stories (234k).
 - Judged by: median day-1 and day-3 views of the third-slot lists (the stories, paused, are shown beside them) against the third posts of the 14 days before
-- Day 1: third-slot lists and stories median 7 views over 7 Shorts, the third posts before 148 over 11 (0.05x)
-  - Judged on the lists: lists 27 over 4, stories 7 over 3 (0.18x)
-- Day 3: third-slot lists and stories median 7 views over 5 Shorts, the third posts before 162 over 9 (0.04x)
-  - Judged on the lists: lists 55 over 3, stories 6 over 2 (0.34x)
+- Stayed past the first seconds: lists 43% (69 of 162 views), stories 31% (16 of 52 views), the third posts before 29% (553 of 1876 views)
+- Day 1: third-slot lists and stories median 8 views over 8 Shorts, the third posts before 148 over 11 (0.05x)
+  - Judged on the lists: lists 9 over 5, stories 7 over 3 (0.06x)
+- Day 3: third-slot lists and stories median 31 views over 6 Shorts, the third posts before 162 over 9 (0.19x)
+  - Judged on the lists: lists 55 over 3, stories 7 over 3 (0.34x)
 - Ratio: **0.34x** (the third-slot lists over the third posts of the 14 days before, at 3 days; 1.2x or more is a win, 0.85x or less a loss)
 
 ### Does a bold new style in the 04 UTC Short (a 12-second loop, words on black, a fast cut, a new narrator, a contrast hook) beat the 00 UTC control, and which style?
@@ -207,17 +208,18 @@ Each Short's day-1 views against the Shorts aired within a week of it.
 - Change: From 2026-12-18 to 2027-01-05 the second Short of each day (04 UTC) airs a lab style in turn: one_punch, words_on_black, fast_cut, new_voice, contrast (src/style_lab.py). The 00 UTC Short is the control; the 08 UTC lists and true stories are unchanged. A style whose day-3 views beat the control 2x (2+ airings), or any lab Short past 5,000 views, takes the next three lab slots. From 2026-12-27 to 31 that slot airs a sixth style, five_rules: "5 rules ..." lists, each plain rule followed by its verbatim quote; the rotation then goes on. From 2027-01-01 to 05 the slot airs words_on_black (owner, 2026-12-28).
 - Why: Owner, in his Claude Duet chat on 2026-12-17: "take some risks and play around with the styles of our shorts dont be afraid to go off thats how we coudl potentially get a outlier video". No Short has passed 1,255 views; the 12-second Oct/Nov Shorts were watched 91-105% of the way, the 31-second explained Shorts 71%.
 - Judged by: median day-3 (and day-1) views of each lab style against the same day's first post (00 UTC), per style and pooled
-- Day 1, all styles: lab median 27 views over 7 Shorts, the same days' first posts 15 (1.8x)
+- Stayed past the first seconds: five_rules 54% (65 of 120 views), one_punch 43% (13 of 30 views), fast_cut 33% (2 of 6 views), 00 UTC control 32% (37 of 115 views), words_on_black 24% (33 of 139 views)
+- Day 1, all styles: lab median 26 views over 8 Shorts, the same days' first posts 10 (2.6x)
 - Day 1, fast_cut: lab median 5 views over 1 Shorts, the same days' first posts 5 (1.0x)
-- Day 1, five_rules: lab median 29 views over 3 Shorts, the same days' first posts 31 (0.94x)
+- Day 1, five_rules: lab median 26 views over 4 Shorts, the same days' first posts 27 (0.96x)
 - Day 1, one_punch: lab median 25 views over 1 Shorts, the same days' first posts 15 (1.67x)
 - Day 1, words_on_black: lab median 66 views over 2 Shorts, the same days' first posts 2 (33.0x)
-- Day 3, all styles: lab median 30 views over 5 Shorts, the same days' first posts 5 (6.0x)
+- Day 3, all styles: lab median 31 views over 6 Shorts, the same days' first posts 10 (2.95x)
 - Day 3, fast_cut: lab median 5 views over 1 Shorts, the same days' first posts 5 (1.0x)
-- Day 3, five_rules: lab median 92 views over 1 Shorts, the same days' first posts 45 (2.04x)
+- Day 3, five_rules: lab median 62 views over 2 Shorts, the same days' first posts 34 (1.82x)
 - Day 3, one_punch: lab median 28 views over 1 Shorts, the same days' first posts 16 (1.75x)
 - Day 3, words_on_black: lab median 69 views over 2 Shorts, the same days' first posts 2 (34.5x)
-- Aired so far: fast_cut 2, five_rules 4, new_voice 1, one_punch 3, words_on_black 3; next lab slot: words_on_black
+- Aired so far: fast_cut 2, five_rules 5, new_voice 1, one_punch 3, words_on_black 3; next lab slot: words_on_black
 - ESCALATED (2x the control, or past 5,000 views): words_on_black: takes the next three lab slots
-- Ratio: **6.0x** (the lab Shorts (04 UTC) over the same days' first posts, at 3 days; 1.2x or more is a win, 0.85x or less a loss)
+- Ratio: **2.95x** (the lab Shorts (04 UTC) over the same days' first posts, at 3 days; 1.2x or more is a win, 0.85x or less a loss)
 
