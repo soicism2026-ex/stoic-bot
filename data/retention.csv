@@ -224,9 +224,9 @@ pulled_on,video_id,views,avg_view_seconds,avg_view_pct,engaged_views
 2026-12-31,utFtZdNMqvk,148,9.0,42.4,42
 2026-12-31,yyV2CNJm4lQ,145,10.0,76.0,40
 2026-12-31,qP2V502RJCk,144,13.0,75.0,37
+2026-12-31,tDLCotqFAgw,143,15.0,140.3,39
 2026-12-31,7Ow5RctxHEs,143,9.0,110.0,50
 2026-12-31,9kAZeqZ7hMY,143,15.0,123.0,32
-2026-12-31,tDLCotqFAgw,142,15.0,141.7,38
 2026-12-31,K7FfZu7DoJw,140,16.0,137.1,36
 2026-12-31,H8z-F_rW5-g,139,33.0,97.4,32
 2026-12-31,vhJfUrDC8wk,139,11.0,46.6,48
@@ -320,8 +320,9 @@ pulled_on,video_id,views,avg_view_seconds,avg_view_pct,engaged_views
 2026-12-31,zwz0ycTJLAA,58,17.0,54.1,16
 2026-12-31,TGeYA6Ka6OQ,57,12.0,93.9,26
 2026-12-31,JTadswC-j-M,56,24.0,71.8,15
+2026-12-31,WBzgAkKKHr4,55,24.0,53.8,17
+2026-12-31,bNXdbwPSKok,55,26.0,67.1,24
 2026-12-31,5Gz_ZaC1xdI,55,19.0,70.8,21
-2026-12-31,bNXdbwPSKok,54,26.0,67.1,24
 2026-12-31,e7jx6OFXAD4,54,14.0,33.9,23
 2026-12-31,SCg0L8ydlFE,53,19.0,56.8,24
 2026-12-31,TtA54eAhxFM,53,23.0,65.6,7
@@ -351,7 +352,6 @@ pulled_on,video_id,views,avg_view_seconds,avg_view_pct,engaged_views
 2026-12-31,bSY_1nAqkCQ,40,19.0,45.3,17
 2026-12-31,5iCaKsoRLsU,39,25.0,76.8,11
 2026-12-31,UAtmv79K-yg,39,16.0,39.4,17
-2026-12-31,WBzgAkKKHr4,38,23.0,52.4,13
 2026-12-31,WfolmKmEYAE,38,254.0,1815.9,8
 2026-12-31,zfDy2kZBuBk,38,10.0,121.6,10
 2026-12-31,4G1IlrXoYMM,37,10.0,78.5,16
@@ -360,6 +360,7 @@ pulled_on,video_id,views,avg_view_seconds,avg_view_pct,engaged_views
 2026-12-31,wIRO1fQqtc8,36,19.0,45.3,11
 2026-12-31,qQhblsJlFfQ,34,16.0,47.3,16
 2026-12-31,uJkRXHpJ4As,33,30.0,64.8,9
+2026-12-31,F5sBax-BSoY,31,26.0,72.6,15
 2026-12-31,NUHa3n-1-Kk,31,15.0,152.8,11
 2026-12-31,Xd17HIQz9sE,31,10.0,79.6,2
 2026-12-31,BYsOd1MrUuc,31,13.0,33.1,16
@@ -368,6 +369,7 @@ pulled_on,video_id,views,avg_view_seconds,avg_view_pct,engaged_views
 2026-12-31,gLRRF922iwU,30,8.0,82.4,13
 2026-12-31,4yJZpgk6f08,30,14.0,121.0,5
 2026-12-31,dBFwJ0HleQ0,30,47.0,226.0,8
+2026-12-31,ZubXq3ogSNQ,29,12.0,47.7,12
 2026-12-31,EWLZWPQ7Gwg,29,23.0,55.3,7
 2026-12-31,H-xFLcNuIwU,29,43.0,98.6,13
 2026-12-31,LBuY6oAgdTc,29,22.0,48.2,7
@@ -375,7 +377,6 @@ pulled_on,video_id,views,avg_view_seconds,avg_view_pct,engaged_views
 2026-12-31,gZEvN64RZEk,28,28.0,54.8,14
 2026-12-31,SvRgbaSus7A,27,15.0,49.5,5
 2026-12-31,O98DTZMTzpU,27,18.0,35.4,9
-2026-12-31,F5sBax-BSoY,26,25.0,70.9,13
 2026-12-31,SRVPMDVd0iE,26,33.0,65.0,11
 2026-12-31,_F95BJcjDf8,25,8.0,70.4,8
 2026-12-31,hSUHVWbLrUQ,25,30.0,72.3,9
@@ -386,7 +387,6 @@ pulled_on,video_id,views,avg_view_seconds,avg_view_pct,engaged_views
 2026-12-31,7uSSDaHmxII,23,6.0,14.4,10
 2026-12-31,sBwuc0kirHI,23,58.0,161.8,7
 2026-12-31,zEY2lx-HB5s,23,21.0,53.0,9
-2026-12-31,ZubXq3ogSNQ,22,11.0,44.2,10
 2026-12-31,7QCViAc-YgQ,21,15.0,77.7,10
 2026-12-31,44ndbnteVQ4,21,37.0,77.7,8
 2026-12-31,ukAtgxgcJ2o,20,15.0,52.5,5
@@ -413,6 +413,7 @@ pulled_on,video_id,views,avg_view_seconds,avg_view_pct,engaged_views
 2026-12-31,sM5PyNekFz4,11,37.0,102.2,1
 2026-12-31,PBbrjgR-wnw,11,18.0,52.3,6
 2026-12-31,ZYf1ZECw230,10,34.0,93.1,5
+2026-12-31,h8f-U0BBgSY,10,351.0,1003.3,2
 2026-12-31,PCKo9GlnFCA,10,7.0,13.4,1
 2026-12-31,nRQKkMwP0V8,10,20.0,38.9,5
 2026-12-31,TAq6ur9Z1Ec,9,14.0,89.6,4
@@ -429,6 +430,7 @@ pulled_on,video_id,views,avg_view_seconds,avg_view_pct,engaged_views
 2026-12-31,-l75kcXVwFI,7,7.0,79.0,4
 2026-12-31,rrv6nff14Hs,7,7.0,21.4,2
 2026-12-31,D8smV_FaYS0,6,11.0,34.3,2
+2026-12-31,HnwBmtLM16I,6,10.0,27.4,2
 2026-12-31,T2Rxypm5OtI,6,24.0,101.2,1
 2026-12-31,fNtUi-7JEyc,6,7.0,70.4,4
 2026-12-31,jeaUDvHGvS8,6,11.0,91.5,2
@@ -448,8 +450,9 @@ pulled_on,video_id,views,avg_view_seconds,avg_view_pct,engaged_views
 2026-12-31,GSTvRJOIbVk,3,5.0,14.9,1
 2026-12-31,0Fs2OPlDqlY,2,10.0,26.1,2
 2026-12-31,977DvAwvqH8,2,43.0,90.8,1
+2026-12-31,LtrU7b48cCg,2,0.0,0.0,0
 2026-12-31,Y-uEDenEb3U,2,9.0,97.7,1
 2026-12-31,r5LuQTWacpQ,2,4.0,14.7,1
+2026-12-31,27ZFyLzHI3A,1,25.0,70.0,1
 2026-12-31,dej4RHk_IUY,1,0.0,0.0,0
-2026-12-31,h8f-U0BBgSY,1,0.0,0.0,0
 2026-12-31,d-2UJoSpyrM,0,0.0,0.0,0
