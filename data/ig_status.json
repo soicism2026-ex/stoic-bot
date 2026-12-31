@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-31T06:10:28Z",
+ "checked": "2026-12-31T12:18:18Z",
  "ok": true,
  "problem": null,
  "ownerAction": false,
@@ -19,17 +19,17 @@
  },
  "numbersProblem": "Echo posts through Buffer, so Instagram's own numbers (followers, views) aren't pulled. Each Reel's link is kept.",
  "lastPost": {
-  "at": "2026-12-31T06:10:28Z",
-  "youtube": "QOhvK5Dvg6k",
-  "title": "5 Rules to Start the New Year — Seneca & Marcus Aurelius | Stoicism",
-  "status": "published",
-  "permalink": "https://www.instagram.com/reel/DhmjWvChUdf/",
+  "at": "2026-12-31T12:18:18Z",
+  "youtube": "c1rMr98hqSs",
+  "title": "3 Reasons to Walk Away From a Fight — Seneca | Stoicism",
+  "status": "queued",
+  "permalink": null,
   "reason": null
  },
  "tiktok": {
   "connected": true,
-  "posted": 110,
+  "posted": 111,
   "username": "forged.in.stoicis",
-  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7725347035938852117"
+  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7725442108286586133"
  }
 }
