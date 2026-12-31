@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-30T12:17:22Z",
+ "checked": "2026-12-31T00:28:14Z",
  "ok": true,
  "problem": null,
  "ownerAction": false,
@@ -7,7 +7,7 @@
  "buffer": {
   "channelId": "6aefac98e29c69a1719afcdf",
   "organizationId": "6aefac80736a55e56b4fd310",
-  "checked": "2026-12-30",
+  "checked": "2026-12-31",
   "name": "forged.in.stoicism",
   "link": "https://instagram.com/forged.in.stoicism"
  },
@@ -19,17 +19,17 @@
  },
  "numbersProblem": "Echo posts through Buffer, so Instagram's own numbers (followers, views) aren't pulled. Each Reel's link is kept.",
  "lastPost": {
-  "at": "2026-12-30T11:52:48Z",
-  "youtube": "WQ_IZkb8M0Q",
-  "title": "3 Signs a Friendship Is Real — Seneca | Stoicism",
+  "at": "2026-12-31T00:28:14Z",
+  "youtube": "5W7vFzmy-2w",
+  "title": "\"Scared of what might happen\" | How to stop overthinking — Marcus Aurelius",
   "status": "published",
-  "permalink": "https://www.instagram.com/reel/Dhklvb5KlzB/",
+  "permalink": "https://www.instagram.com/reel/Dhl8MtGhlio/",
   "reason": null
  },
  "tiktok": {
   "connected": true,
-  "posted": 108,
+  "posted": 109,
   "username": "forged.in.stoicis",
-  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7725064461257559302"
+  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7725258865389866241"
  }
 }
