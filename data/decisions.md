@@ -2040,3 +2040,11 @@ The 18 Shorts since the feed came back (Dec 23-28): lists and "5 rules" 104, 87,
    - The citation checker misnumbered every chapter after 37 of Seneca's Of Anger III. Fixed before one aired.
 
 Not changed: look, voice, music, three Shorts a day, prices. Topping up the Anthropic key costs money, so it stays the owner's call.
+
+## 2027-01-01: Three side channels, built for him (owner, in chat: "make this easer for me and complete the tasks automatically and just ask me for signins when needed and whatever else you need set up just go ahead and use my laptop to prompt me")
+
+His answer to "Should I build all three channels (history stories, animal facts, science and space facts) in a new public GitHub repo called side-shorts, with posting off until you say go?" (the plan came from his Claude Duet chat on 2026-12-31).
+
+- They live in their own PRIVATE repo, soicism2026-ex/side-shorts (this session may only create private ones; it also keeps the code to himself). Nothing in this repo changes: posting, workflows, secrets, ElevenLabs and Cloudflare stay the Stoic channel's.
+- Made simpler than the plan: real paintings, NASA pictures and species-checked photos instead of generated ones, so no second Cloudflare account and no stock-video keys. He only signs in.
+- Posting there stays off until he says go.
