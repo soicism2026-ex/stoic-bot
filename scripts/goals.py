@@ -222,7 +222,8 @@ def _ok(t: dict) -> bool | None:
 def summary(today: dt.date | None = None) -> dict:
     today = today or dt.datetime.now(dt.timezone.utc).date()
     g = load()
-    stats, analytics = Stats(_rows("channel_stats.csv")), _rows("analytics.csv")
+    stats = Stats(_rows("channel_stats.csv")).until(today)      # a past day is judged by what was known then
+    analytics = [r for r in _rows("analytics.csv") if (r.get("pulled_on") or "") <= today.isoformat()]
     return {"ask": g.get("ask"), "chosen": g.get("chosen"), "asOf": stats.last,
             "options": [progress(o, today, stats, analytics) for o in g.get("options", [])]}
 

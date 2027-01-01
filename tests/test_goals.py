@@ -112,6 +112,13 @@ def test_every_option_is_measured_today_from_the_real_numbers():
     assert views["have"] == 0 and views["status"] == "starts" and views["pace"] > 0      # counts from Jan 1
     subs = next(o for o in s["options"] if o["id"] == "thousand")["targets"][0]
     assert subs["have"] >= 250 and subs["status"] in ("on track", "behind")
+    assert s["asOf"] <= "2026-11-07"                                                             # nothing from later days
+
+
+def test_the_count_starts_on_january_1():
+    s = gl.summary(today=dt.date(2027, 1, 1))
+    views = next(o for o in s["options"] if o["id"] == "million")["targets"][0]
+    assert 0 < views["have"] < 5000 and views["status"] in ("on track", "behind")
 
 
 def test_the_hq_carries_every_option_and_shows_the_pick_at_once():
