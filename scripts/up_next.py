@@ -81,6 +81,11 @@ def plan(rows: list[dict], air_day: str, style: str | None = "auto") -> dict:
     if style == "auto":
         try:
             style = style_lab.next_style(rows, air_day, airday.live_cap())
+            # a "5 rules" list in the third slot is rendered, and remembered, as that style too
+            import third_slot  # noqa: PLC0415
+            nxt = third_slot.next_id(rows, air_day, airday.live_cap()) if not style else None
+            if nxt and any(e["id"] == nxt and e["kind"] == third_slot.RULES for e in third_slot.load()):
+                style = style_lab.RULES_STYLE
         except Exception:  # noqa: BLE001  a fingerprint never stops a rehearsal
             style = None
     if style in style_lab.STYLES and style_lab.STYLES[style].get("music"):

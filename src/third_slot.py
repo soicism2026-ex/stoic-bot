@@ -50,7 +50,11 @@ KINDS = ("list", "story")                             # what the third slot airs
 # The true stories are paused: the slot airs only lists (owner, 2026-12-28, through his Claude
 # Duet chat; after YouTube's outage the lists had 104, 43 and 4 views, the stories 8, 6 and 14).
 STORIES_PAUSED_FROM = dt.date(2026, 12, 29)
-RULES = "rules"                                       # what the style lab's slot may air
+RULES = "rules"                                       # five plain rules, each with its quote
+# From this air day the "5 rules" lists take turns with the lists of three here (owner, 2027-01-01, after
+# the card "Keep the 5 Rules lists going after Dec 31?"): they held 52-54% of viewers past the first
+# seconds, lists of three 42%, the day's first Short 31%.
+RULES_TURNS_FROM = dt.date(2027, 1, 2)
 NUMBERED = ("list", RULES)                            # kinds made of numbered items
 FORMAT = {"list": "list", "story": "story3", RULES: "rules"}      # posts.csv `format`
 PREFIX = {"list": "list:", "story": "story3:", RULES: "style:five_rules:"}    # posts.csv `experiment`
@@ -96,7 +100,8 @@ def aired(post_rows: list[dict]) -> list[tuple[str, str]]:
 
 
 def slot_kinds(day=None) -> tuple:
-    """What the third slot may air on that air day: lists only while the stories are paused."""
+    """What the third slot may air on that air day, in turn: lists only while the stories are
+    paused, lists of three and five rules from RULES_TURNS_FROM."""
     if isinstance(day, str):
         try:
             day = dt.date.fromisoformat(day[:10])
@@ -105,20 +110,18 @@ def slot_kinds(day=None) -> tuple:
     if day is None:
         import airday
         day = airday.today()
-    return ("list",) if day >= STORIES_PAUSED_FROM else KINDS
+    return ("list", RULES) if day >= RULES_TURNS_FROM else ("list",) if day >= STORIES_PAUSED_FROM else KINDS
 
 
 def wanted_kind(post_rows: list[dict], day=None) -> str:
-    """Lists and stories alternate by the third-slot Shorts already aired:
-    a list first, then the other kind than the last one aired. While the
-    stories are paused (slot_kinds) it is always a list."""
+    """The slot's two kinds (slot_kinds) alternate by the Shorts already aired:
+    a list first, then the other kind than the last one aired. With one kind
+    it is always that one."""
     kinds = slot_kinds(day)
     if len(kinds) == 1:
         return kinds[0]
-    done = [x for x in aired(post_rows) if x[0] in KINDS]
-    if not done:
-        return "list"
-    return "story" if done[-1][0] == "list" else "list"
+    done = [x for x in aired(post_rows) if x[0] in kinds]
+    return kinds[0] if not done or done[-1][0] == kinds[1] else kinds[1]
 
 
 def candidates(post_rows: list[dict], bank: list[dict] | None = None, kinds: tuple = KINDS) -> list[dict]:
@@ -145,7 +148,7 @@ def pick(post_rows: list[dict], posts_today: int, day=None, bank: list[dict] | N
     import edit_type
     if posts_today != THIRD_POST_INDEX or not edit_type.third_format_wanted(day):
         return None
-    left = candidates(post_rows, bank, slot_kinds(day))
+    left = [e for e in candidates(post_rows, bank, slot_kinds(day)) if not e.get("air_day")]
     if not left:
         return None
     want = wanted_kind(post_rows, day)

@@ -262,11 +262,13 @@ def held(test: dict, posts: list[dict], rows: list[dict], today: dt.date) -> dic
         if since <= d <= today:
             for r in day:
                 exp = r.get("experiment") or ""
-                if kind == "style_lab" and exp.startswith("style:"):
+                if kind == "style_lab" and exp.startswith("style:") and len(day) >= 2 and r is day[1]:
                     arms[exp.split(":")[1]].append(r.get("video_id"))
                     arms["00 UTC control"].append(day[0].get("video_id"))
                 elif kind == "third_slot_formats" and third_slot_kind(exp):
                     arms[third_slot_kind(exp)].append(r.get("video_id"))
+                elif kind == "third_slot_formats" and exp.startswith("style:five_rules:") and len(day) >= 3 and r is day[2]:
+                    arms["5 rules"].append(r.get("video_id"))
         elif kind == "third_slot_formats" and since - dt.timedelta(days=TEST_DAYS) <= d < since and len(day) >= 3:
             arms["the third posts before"].append(day[2].get("video_id"))
     out = {}

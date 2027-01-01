@@ -114,6 +114,7 @@ def test_five_days_air_five_different_entries_and_new_year_gets_its_own_day(monk
     assert len(set(got)) == 5
     # nothing left to air: the lab goes back to its rotation, never a repeat
     _on(monkeypatch, "2026-12-31")
+    monkeypatch.setattr(ts, "load", lambda: [e for e in BANK if e["id"] in got])      # the queue as it stood then
     assert ts.rules_entry(rows) is None and sl.choose(rows, None, "2026-12-31") in sl.ORDER
 
 

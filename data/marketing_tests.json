@@ -286,7 +286,7 @@
    "id": "third-slot-formats",
    "kind": "third_slot_formats",
    "question": "Do lists and one-minute true stories in the third slot beat the edits that slot aired before?",
-   "change": "From 2026-12-17 the third Short of each day (08 UTC) alternates a short list and a one-minute true story (data/third_slot.json), every quote verbatim and cited. From 2026-12-29 the slot airs only lists: the true stories are paused (owner, 2026-12-28).",
+   "change": "From 2026-12-17 the third Short of each day (08 UTC) alternates a short list and a one-minute true story (data/third_slot.json), every quote verbatim and cited. From 2026-12-29 the slot airs only lists: the true stories are paused (owner, 2026-12-28). From 2027-01-02 the lists of three take turns with \"5 rules\" lists (owner, 2027-01-01); the verdict stays on the lists of three, the 5 rules are shown beside them.",
    "why": "Growth plan from the owner's Claude Duet chat; owner in the chief chat on 2026-12-16: \"Okay, do it\". The scout's winners include lists (780k) and true stories (234k).",
    "measure": "median day-1 and day-3 views of the third-slot lists (the stories, paused, are shown beside them) against the third posts of the 14 days before",
    "status": "running",

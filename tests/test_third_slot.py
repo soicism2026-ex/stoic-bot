@@ -245,7 +245,7 @@ def test_only_the_third_post_of_the_day_airs_a_third_slot_entry(monkeypatch):
     assert [third_slot.pick([], n, bank=q) is not None for n in (0, 1, 2, 3, 4)] == [False, False, True, False, False]
 
 
-PAUSED_FROM = third_slot.STORIES_PAUSED_FROM
+PAUSED_FROM, TURNS_FROM = third_slot.STORIES_PAUSED_FROM, third_slot.RULES_TURNS_FROM
 
 
 @pytest.fixture(autouse=True)
@@ -253,6 +253,7 @@ def _before_the_pause(monkeypatch):
     """These tests describe the alternation, which ran to Dec 28, 2026: whatever today is, the
     stories' pause has not come for them (the test below sets the real date back)."""
     monkeypatch.setattr(third_slot, "STORIES_PAUSED_FROM", dt.date(2099, 1, 1))
+    monkeypatch.setattr(third_slot, "RULES_TURNS_FROM", dt.date(2099, 1, 1))
 
 
 def test_from_dec_29_the_slot_airs_only_lists(monkeypatch):
@@ -270,6 +271,30 @@ def test_from_dec_29_the_slot_airs_only_lists(monkeypatch):
     day = [_row("2026-12-29", "edit:x"), _row("2026-12-29", "style:five_rules:y")]
     monkeypatch.setattr(third_slot, "load", lambda: [st, b])
     assert third_slot.next_id(rows + day, "2026-12-29") == "list_b"
+
+
+def test_from_jan_2_five_rules_and_lists_of_three_take_turns(monkeypatch):
+    """Owner, 2027-01-01: the "5 rules" lists go on, in this slot."""
+    monkeypatch.setenv("REEL_THIRD_FORMAT_FROM", "2026-12-17")
+    monkeypatch.setattr(third_slot, "STORIES_PAUSED_FROM", PAUSED_FROM)
+    monkeypatch.setattr(third_slot, "RULES_TURNS_FROM", TURNS_FROM)
+    assert third_slot.slot_kinds("2027-01-01") == ("list",) and third_slot.slot_kinds("2027-01-02") == ("list", "rules")
+    rules = [e for e in BANK if e["kind"] == "rules"]
+    bank = [{**LIST, "id": "list_a"}, {**STORY, "id": "a_story"}, {**rules[0], "id": "rules_a", "air_day": "2026-12-31"}, rules[-1], {**LIST, "id": "list_b"}]
+    rows = [_row("2027-01-01", "list:the_last_one")]
+    first = third_slot.pick(rows, 2, "2027-01-02", bank)
+    assert first["id"] == rules[-1]["id"]                                     # its turn; one dated for another day waits
+    rows.append(_row("2027-01-02", third_slot.experiment(first)))
+    assert third_slot.pick(rows, 2, "2027-01-03", bank)["id"] == "list_a"
+    rows.append(_row("2027-01-03", "list:list_a"))
+    assert third_slot.pick(rows, 2, "2027-01-04", bank)["id"] == "list_b"     # out of five rules: a list, never a story
+    # the rehearsal picks the same one, and remembers it as the style it renders
+    monkeypatch.setattr(third_slot, "load", lambda: bank)
+    day = [_row("2027-01-02", "edit:x"), _row("2027-01-02", "style:words_on_black:y")]
+    assert third_slot.next_id(rows[:1] + day, "2027-01-02") == rules[-1]["id"]
+    monkeypatch.setenv("REEL_STYLE_LAB_FROM", "2026-12-18")
+    monkeypatch.setenv("REEL_STYLE_LAB_UNTIL", "2027-01-05")
+    assert up_next.plan(rows[:1] + day, "2027-01-02")["style"] == "five_rules"
 
 
 def test_the_queue_holds_enough_lists_for_the_verdict():

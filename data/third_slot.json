@@ -1335,5 +1335,265 @@
    "Close-up of {man}'s steady face with wind in his hair, sunrise light"
   ],
   "hook_gold": "approval"
+ },
+ {
+  "id": "five_rules_for_a_bad_day",
+  "kind": "rules",
+  "hook": "5 rules for a really bad day",
+  "title": "5 Rules for a Really Bad Day — Marcus Aurelius & Seneca | Stoicism",
+  "theme": "resilience",
+  "description": "It is not even noon and the day is already lost.\n\nMarcus Aurelius wrote notes like these to get himself through hard mornings. Step inside for a minute, question the story you are telling, let yourself feel it, and then look at it from higher up.\n\nYou only have to get through today.",
+  "question": "What gets you through a bad day?",
+  "items": [
+   {
+    "quote": "Withdraw into yourself, as far as you can.",
+    "author": "Seneca",
+    "citation": "Moral Letters 7, trans. Richard M. Gummere",
+    "line": "Go quiet first."
+   },
+   {
+    "quote": "Remember that all is opinion.",
+    "author": "Marcus Aurelius",
+    "citation": "Meditations 2.15, trans. George Long",
+    "line": "Question the story."
+   },
+   {
+    "quote": "Loss is nothing else than change.",
+    "author": "Marcus Aurelius",
+    "citation": "Meditations 9.35, trans. George Long",
+    "line": "Call it change."
+   },
+   {
+    "quote": "We may weep, but we must not wail.",
+    "author": "Seneca",
+    "citation": "Moral Letters 63, trans. Richard M. Gummere",
+    "line": "Cry, then get up."
+   },
+   {
+    "quote": "Live as on a mountain.",
+    "author": "Marcus Aurelius",
+    "citation": "Meditations 10.15, trans. George Long",
+    "line": "Look at it from higher up."
+   }
+  ],
+  "scenes": [
+   "{man} sitting on wet stone steps in the rain, cloak pulled tight, grey overcast light",
+   "{marcus} alone in a dark campaign tent, eyes closed, one oil lamp burning beside him",
+   "{man} watching a huge shadow on a cave wall shrink as he steps toward his torch, torchlight",
+   "An autumn tree dropping golden leaves around {man} in a quiet courtyard, golden hour light",
+   "{seneca} resting a hand on the shoulder of a grieving man beside a hearth, warm firelight",
+   "{marcus} standing on a high ridge above the clouds, cloak moving in the wind, sunrise light"
+  ],
+  "scenes_emotional": [
+   "Extreme close-up of {man}'s face in the rain, sorrow in his eyes, rough linen tunic collar at his neck, grey overcast light from one side, rim light on his wet hair",
+   "Close-up of {marcus}'s calm face with closed eyes, warm lamplight",
+   "Close-up of {man}'s narrowed eyes, doubt turning to understanding, torchlight",
+   "Close-up of {marcus}'s thoughtful face as golden leaves drift past, golden hour light",
+   "Close-up of {man}'s face, tears drying, jaw lifting, warm firelight",
+   "Close-up of {marcus}'s steady face against a wide bright sky, sunrise light"
+  ],
+  "hook_gold": "bad day",
+  "rule_red": [
+   "quiet",
+   "the story",
+   "change",
+   "get up",
+   "higher up"
+  ]
+ },
+ {
+  "id": "five_rules_what_people_think",
+  "kind": "rules",
+  "hook": "5 rules to stop caring what people think",
+  "title": "5 Rules to Stop Caring What People Think — Seneca | Stoicism",
+  "theme": "ego",
+  "description": "You rewrote the message four times, and you are still wondering how it sounded.\n\nSeneca advised an emperor and still told his friend to stop performing. Be different on purpose, do good work quietly, and be the same person in every room.\n\nSend it as it is. Then put the phone down.",
+  "question": "Whose opinion did you stop worrying about?",
+  "items": [
+   {
+    "quote": "You ought to make yourself of a different stamp from the multitude.",
+    "author": "Seneca",
+    "citation": "Moral Letters 25, trans. Richard M. Gummere",
+    "line": "Dare to be different."
+   },
+   {
+    "quote": "The favour of ignoble men can be won only by ignoble means.",
+    "author": "Seneca",
+    "citation": "Moral Letters 29, trans. Richard M. Gummere",
+    "line": "Stop courting the wrong people."
+   },
+   {
+    "quote": "To advertise one’s retirement is to collect a crowd.",
+    "author": "Seneca",
+    "citation": "Moral Letters 68, trans. Richard M. Gummere",
+    "line": "Do it quietly."
+   },
+   {
+    "quote": "Fame is the shadow of virtue; it will attend virtue even against her will.",
+    "author": "Seneca",
+    "citation": "Moral Letters 79, trans. Richard M. Gummere",
+    "line": "Do good, forget the credit."
+   },
+   {
+    "quote": "Make progress, and, before all else, endeavour to be consistent with yourself.",
+    "author": "Seneca",
+    "citation": "Moral Letters 35, trans. Richard M. Gummere",
+    "line": "Be the same person everywhere."
+   }
+  ],
+  "scenes": [
+   "{man} walking through a crowded forum as every head turns to watch him, hard noon sun",
+   "{man} walking against a river of people in a narrow street, golden hour light",
+   "{seneca} turning away from a table of laughing flatterers, torchlight",
+   "{man} building a stone wall alone in an empty field, sunrise light",
+   "{seneca} leaving a basket of bread at a poor doorway before the street wakes, dawn light",
+   "{man} speaking the same way to a senator and a shepherd on the same steps, bright morning sun"
+  ],
+  "scenes_emotional": [
+   "Extreme close-up of {man}'s face, dread in his eyes as blurred faces stare behind him, rough linen tunic collar at his neck, noon sun from one side, rim light on his hair",
+   "Close-up of {man}'s determined face as a blurred crowd streams the other way, golden hour light",
+   "Close-up of {seneca}'s unimpressed face, one eyebrow raised, torchlight",
+   "Close-up of {man}'s focused face at work, dust in the air, sunrise light",
+   "Close-up of {seneca}'s small private smile, dawn light",
+   "Close-up of {man}'s relaxed open face, looking straight ahead, bright morning sun"
+  ],
+  "hook_gold": "what people think",
+  "rule_red": [
+   "different",
+   "wrong people",
+   "quietly",
+   "the credit",
+   "same person"
+  ]
+ },
+ {
+  "id": "five_rules_keep_your_temper",
+  "kind": "rules",
+  "hook": "5 rules to keep your temper",
+  "title": "5 Rules to Keep Your Temper — Seneca | Stoicism",
+  "theme": "anger",
+  "description": "Somebody cuts you off, and ten minutes later you are still arguing with them in your head.\n\nSeneca wrote a whole book on this. Anger feels like strength, he says, but it costs more than the thing that caused it. Wait, and decide when you are calm.\n\nLet one small thing go today and see how it feels.",
+  "question": "What sets you off the fastest?",
+  "items": [
+   {
+    "quote": "Anger often comes to us, but we often go to it.",
+    "author": "Seneca",
+    "citation": "Of Anger 3.12, trans. Aubrey Stewart",
+    "line": "Don't go looking for it."
+   },
+   {
+    "quote": "There is therefore nothing great or noble in anger",
+    "author": "Seneca",
+    "citation": "Of Anger 1.21, trans. Aubrey Stewart",
+    "line": "Don't mistake it for strength."
+   },
+   {
+    "quote": "We ought rather to consider, how many men anger itself has injured.",
+    "author": "Seneca",
+    "citation": "Of Anger 2.36, trans. Aubrey Stewart",
+    "line": "Count what it costs."
+   },
+   {
+    "quote": "The sword of justice is ill-placed in the hands of an angry man.",
+    "author": "Seneca",
+    "citation": "Of Anger 1.19, trans. Aubrey Stewart",
+    "line": "Decide when you are calm."
+   },
+   {
+    "quote": "The wise man will not be angry with sinners.",
+    "author": "Seneca",
+    "citation": "Of Anger 2.10, trans. Aubrey Stewart",
+    "line": "Go easy on people's mistakes."
+   }
+  ],
+  "scenes": [
+   "Two chariots locked wheel to wheel in a narrow street, {man} shouting from one of them, hard noon sun",
+   "{man} peering over a wall at a loud quarrel in the next yard, late sunset light",
+   "A bronze statue toppled in a burning square, {man} looking at it, firelight",
+   "{seneca} walking through the ruins of a burned house, grey overcast light",
+   "{seneca} sitting in a judge's chair, waiting, soft window light",
+   "{seneca} kneeling to help a young man pick up spilled grain, golden hour light"
+  ],
+  "scenes_emotional": [
+   "Extreme close-up of {man}'s face, rage in his eyes, teeth clenched, rough linen tunic collar at his neck, noon sun from one side, rim light on his jaw",
+   "Close-up of {man}'s face turning away from a blurred quarrel, late sunset light",
+   "Close-up of {man}'s face as the fury drains out of it, firelight",
+   "Close-up of {seneca}'s grave face amid drifting ash, grey overcast light",
+   "Close-up of {seneca}'s calm patient face, soft window light",
+   "Close-up of {seneca}'s kind face speaking gently to someone, golden hour light"
+  ],
+  "hook_gold": "temper",
+  "rule_red": [
+   "looking",
+   "strength",
+   "costs",
+   "calm",
+   "mistakes"
+  ]
+ },
+ {
+  "id": "five_rules_get_disciplined",
+  "kind": "rules",
+  "hook": "5 rules to get your discipline back",
+  "title": "5 Rules to Get Your Discipline Back — Seneca | Stoicism",
+  "theme": "discipline",
+  "description": "You had a routine once. Then one missed day turned into a month.\n\nSeneca was starting over in his sixties. He does not ask for a perfect plan. He asks you to begin, to repeat it, and to choose the harder thing once a day until it stops feeling hard.\n\nPick one habit. Do the smallest version of it today.",
+  "question": "Which habit are you bringing back?",
+  "items": [
+   {
+    "quote": "Now is the time to learn.",
+    "author": "Seneca",
+    "citation": "Moral Letters 36, trans. Richard M. Gummere",
+    "line": "Start today."
+   },
+   {
+    "quote": "Virtue depends partly upon training and partly upon practice",
+    "author": "Seneca",
+    "citation": "Moral Letters 94, trans. Richard M. Gummere",
+    "line": "Train, then repeat."
+   },
+   {
+    "quote": "It is not the part of a man to fear sweat.",
+    "author": "Seneca",
+    "citation": "Moral Letters 31, trans. Richard M. Gummere",
+    "line": "Accept the sweat."
+   },
+   {
+    "quote": "The soul is not to be pampered",
+    "author": "Seneca",
+    "citation": "Moral Letters 51, trans. Richard M. Gummere",
+    "line": "Skip one comfort."
+   },
+   {
+    "quote": "Hold fast to it and establish it firmly",
+    "author": "Seneca",
+    "citation": "Moral Letters 16, trans. Richard M. Gummere",
+    "line": "Hold on until it sticks."
+   }
+  ],
+  "scenes": [
+   "{man} standing at the bottom of a long stone stairway in the half dark, dawn light",
+   "{man} pushing open heavy wooden doors to a bright empty training yard, sunrise light",
+   "{man} lifting the same stone again and again in a dusty yard, morning sun",
+   "{man} running up a steep hill path, sweat on his face, hard noon sun",
+   "{seneca} walking past a soft couch and a bowl of fruit toward a plain stool, window light",
+   "{man} at the top of the stone stairway, looking out over the city, golden hour light"
+  ],
+  "scenes_emotional": [
+   "Extreme close-up of {man}'s face, resolve in his tired eyes, rough linen tunic collar at his neck, dawn light from one side, rim light on his hair",
+   "Close-up of {man}'s face as light falls across it, eyes opening wide, sunrise light",
+   "Close-up of {man}'s focused face counting under his breath, morning sun",
+   "Close-up of {man}'s sweating face, breathing hard, almost smiling, hard noon sun",
+   "Close-up of {seneca}'s firm face, chin lifted, window light",
+   "Close-up of {man}'s proud quiet face with wind in his hair, golden hour light"
+  ],
+  "hook_gold": "discipline",
+  "rule_red": [
+   "today",
+   "repeat",
+   "sweat",
+   "comfort",
+   "sticks"
+  ]
  }
 ]

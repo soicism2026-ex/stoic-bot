@@ -186,6 +186,8 @@ def lab_airings(rows: list[dict]) -> list[dict]:
         if exp.startswith(PREFIX):
             _, _, rest = exp.partition(PREFIX)
             name, _, eid = rest.partition(":")
+            if name == RULES_STYLE and r.get("date") and _as_day(r["date"]) > RULES_UNTIL:
+                continue                  # from Jan 2 the five rules air in the third slot, not in the lab's
             if name in STYLES:
                 out.append({"style": name, "edit": eid, "date": r.get("date", ""),
                             "video_id": r.get("video_id", "")})

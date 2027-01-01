@@ -110,3 +110,15 @@ def test_the_daily_pull_fetches_and_commits_it():
     step = next(s for s in steps if "scripts/retention.py" in s.get("run", ""))
     assert step["continue-on-error"] is True
     assert "data/retention.csv" in next(s["run"] for s in steps if s.get("name") == "Commit analytics")
+
+
+def test_five_rules_in_the_third_slot_count_there_and_not_in_the_lab():
+    rows = [{"date": "2027-01-02", "experiment": e, "video_id": v} for e, v in
+            (("edit:d", "ctl"), ("style:words_on_black:w", "story"), ("style:five_rules:x", "rules"))]
+    third = {"id": "third-slot-formats", "kind": "third_slot_formats", "status": "running", "started": "2026-12-17"}
+    assert mk.held(third, rows, WATCH, dt.date(2027, 1, 3))["5 rules"]["share"] == 0.56
+    lab = {"id": "style-lab", "kind": "style_lab", "status": "running", "started": "2026-12-18"}
+    got = mk.held(lab, rows, WATCH, dt.date(2027, 1, 3))
+    assert set(got) == {"words_on_black", "00 UTC control"}
+    import style_lab
+    assert [a["style"] for a in style_lab.lab_airings(rows)] == ["words_on_black"]

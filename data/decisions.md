@@ -2048,3 +2048,7 @@ His answer to "Should I build all three channels (history stories, animal facts,
 - They live in their own PRIVATE repo, soicism2026-ex/side-shorts (this session may only create private ones; it also keeps the code to himself). Nothing in this repo changes: posting, workflows, secrets, ElevenLabs and Cloudflare stay the Stoic channel's.
 - Made simpler than the plan: real paintings, NASA pictures and species-checked photos instead of generated ones, so no second Cloudflare account and no stock-video keys. He only signs in.
 - Posting there stays off until he says go.
+
+## 2027-01-01: "5 Rules" lists go on, taking turns with the lists of three at 08 UTC from Jan 2 (the open card "Keep the 5 Rules lists going after Dec 31?", taken as a yes from the owner's "complete the tasks automatically and just ask me for signins when needed", in chat, in answer to the message that named the card as still open)
+
+`third_slot.RULES_TURNS_FROM`. They held 52-54% of viewers past the first seconds (lists of three 42%, the day's first Short 31%) and were the most watched Short of their day on Dec 27, 28, 30 and 31. Four new ones are queued, every quote verbatim and cited. Undone by setting that date far ahead.
