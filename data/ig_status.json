@@ -1,5 +1,5 @@
 {
- "checked": "2027-01-02T03:06:27Z",
+ "checked": "2027-01-02T05:59:53Z",
  "ok": true,
  "problem": null,
  "ownerAction": false,
@@ -19,17 +19,17 @@
  },
  "numbersProblem": "Echo posts through Buffer, so Instagram's own numbers (followers, views) aren't pulled. Each Reel's link is kept.",
  "lastPost": {
-  "at": "2027-01-02T00:36:40Z",
-  "youtube": "kV67Rci3JUY",
-  "title": "\"Annoyed by people again\" | How to deal with toxic people — Marcus Aurelius",
+  "at": "2027-01-02T05:59:53Z",
+  "youtube": "dOmycDexvUM",
+  "title": "Quit Drinking? Some Friends Won't Like it / Epictetus",
   "status": "published",
-  "permalink": "https://www.instagram.com/reel/DhrG1EHhXFD/",
+  "permalink": "https://www.instagram.com/reel/Dhrrt8uhBi8/",
   "reason": null
  },
  "tiktok": {
   "connected": true,
-  "posted": 115,
+  "posted": 116,
   "username": "forged.in.stoicis",
-  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7726003391343660308"
+  "lastLink": "https://tiktok.com/@forged.in.stoicis/video/7726086334032481537"
  }
 }
