@@ -1,29 +1,29 @@
 {
- "pulled_on": "2027-01-01",
+ "pulled_on": "2027-01-02",
  "window": [
-  "2026-12-04",
-  "2027-01-01"
+  "2026-12-05",
+  "2027-01-02"
  ],
  "countries": [
   {
    "key": "US",
-   "views": 1985,
-   "share": 0.689
+   "views": 1806,
+   "share": 0.695
   },
   {
    "key": "IN",
-   "views": 814,
-   "share": 0.283
+   "views": 711,
+   "share": 0.274
   },
   {
    "key": "PH",
    "views": 49,
-   "share": 0.017
+   "share": 0.019
   },
   {
    "key": "CA",
    "views": 31,
-   "share": 0.011
+   "share": 0.012
   },
   {
    "key": "GB",
@@ -69,43 +69,43 @@
  "sources": [
   {
    "key": "SHORTS",
-   "views": 5730,
-   "share": 0.888
+   "views": 5212,
+   "share": 0.879
   },
   {
    "key": "YT_SEARCH",
-   "views": 540,
-   "share": 0.084
+   "views": 552,
+   "share": 0.093
   },
   {
    "key": "YT_CHANNEL",
-   "views": 102,
-   "share": 0.016
+   "views": 100,
+   "share": 0.017
   },
   {
    "key": "YT_OTHER_PAGE",
-   "views": 49,
+   "views": 45,
    "share": 0.008
   },
   {
    "key": "SUBSCRIBER",
-   "views": 13,
+   "views": 10,
    "share": 0.002
   },
   {
    "key": "EXT_URL",
-   "views": 7,
-   "share": 0.001
-  },
-  {
-   "key": "PLAYLIST",
    "views": 4,
    "share": 0.001
   },
   {
    "key": "NO_LINK_OTHER",
    "views": 3,
-   "share": 0.0
+   "share": 0.001
+  },
+  {
+   "key": "PLAYLIST",
+   "views": 3,
+   "share": 0.001
   },
   {
    "key": "RELATED_VIDEO",
@@ -121,55 +121,55 @@
  "subscribed": [
   {
    "key": "UNSUBSCRIBED",
-   "views": 6233,
-   "share": 0.966
+   "views": 5712,
+   "share": 0.963
   },
   {
    "key": "SUBSCRIBED",
-   "views": 217,
-   "share": 0.034
+   "views": 219,
+   "share": 0.037
   }
  ],
  "searchTerms": [
   {
    "key": "stoic views on friendship",
    "views": 21,
-   "share": 0.179
+   "share": 0.176
   },
   {
    "key": "trampling",
-   "views": 18,
-   "share": 0.154
+   "views": 20,
+   "share": 0.168
   },
   {
    "key": "stoic lessons on hardship",
    "views": 9,
-   "share": 0.077
+   "share": 0.076
   },
   {
    "key": "stoic discipline shorts",
    "views": 7,
-   "share": 0.06
+   "share": 0.059
   },
   {
    "key": "how to deal with toxic people",
    "views": 5,
-   "share": 0.043
+   "share": 0.042
   },
   {
    "key": "samurai stoicism philosophy",
    "views": 5,
-   "share": 0.043
+   "share": 0.042
   },
   {
    "key": "stay calm under pressure",
    "views": 5,
-   "share": 0.043
+   "share": 0.042
   },
   {
    "key": "stoic emotional control",
    "views": 5,
-   "share": 0.043
+   "share": 0.042
   },
   {
    "key": "get tough",
@@ -179,32 +179,32 @@
   {
    "key": "backrooms music",
    "views": 3,
-   "share": 0.026
+   "share": 0.025
   },
   {
    "key": "dealing with toxic friends",
    "views": 3,
-   "share": 0.026
+   "share": 0.025
   },
   {
    "key": "how to stay calm under pressure",
    "views": 3,
-   "share": 0.026
+   "share": 0.025
   },
   {
    "key": "stoic",
    "views": 3,
-   "share": 0.026
+   "share": 0.025
   },
   {
    "key": "stoic discipline mindset",
    "views": 3,
-   "share": 0.026
+   "share": 0.025
   },
   {
    "key": "stoic quotes",
    "views": 3,
-   "share": 0.026
+   "share": 0.025
   },
   {
    "key": "1117 angel number",
@@ -222,17 +222,7 @@
    "share": 0.017
   },
   {
-   "key": "duang with you",
-   "views": 2,
-   "share": 0.017
-  },
-  {
    "key": "ferrari sp3",
-   "views": 2,
-   "share": 0.017
-  },
-  {
-   "key": "hindi animals",
    "views": 2,
    "share": 0.017
   },
@@ -242,7 +232,7 @@
    "share": 0.017
   },
   {
-   "key": "stay calm under pressure motivation",
+   "key": "marcus aurelius stoicism",
    "views": 2,
    "share": 0.017
   },
@@ -255,28 +245,43 @@
    "key": "stoic calm under pressure",
    "views": 2,
    "share": 0.017
+  },
+  {
+   "key": "stoic journal",
+   "views": 2,
+   "share": 0.017
+  },
+  {
+   "key": "stoic motivation",
+   "views": 2,
+   "share": 0.017
   }
  ],
  "searchTermsAllTime": [
   {
    "key": "stoicism",
-   "views": 61,
+   "views": 62,
    "share": 0.198
   },
   {
    "key": "stoic",
    "views": 21,
-   "share": 0.068
+   "share": 0.067
   },
   {
    "key": "stoic views on friendship",
    "views": 21,
-   "share": 0.068
+   "share": 0.067
+  },
+  {
+   "key": "trampling",
+   "views": 20,
+   "share": 0.064
   },
   {
    "key": "stoicism motivation",
    "views": 19,
-   "share": 0.062
+   "share": 0.061
   },
   {
    "key": "marcus aurelius",
@@ -289,29 +294,29 @@
    "share": 0.058
   },
   {
-   "key": "trampling",
-   "views": 18,
-   "share": 0.058
-  },
-  {
    "key": "epictetus",
    "views": 11,
-   "share": 0.036
+   "share": 0.035
   },
   {
    "key": "marcus aurelius meditations",
    "views": 11,
-   "share": 0.036
+   "share": 0.035
   },
   {
    "key": "stoicism philosophy",
    "views": 11,
-   "share": 0.036
+   "share": 0.035
   },
   {
    "key": "stoic lessons on hardship",
    "views": 9,
    "share": 0.029
+  },
+  {
+   "key": "marcus aurelius stoicism",
+   "views": 8,
+   "share": 0.026
   },
   {
    "key": "stoic mindset",
@@ -331,22 +336,17 @@
   {
    "key": "stoic discipline shorts",
    "views": 7,
-   "share": 0.023
+   "share": 0.022
   },
   {
    "key": "stoic emotional control",
    "views": 7,
-   "share": 0.023
+   "share": 0.022
   },
   {
    "key": "stoic reset",
    "views": 7,
-   "share": 0.023
-  },
-  {
-   "key": "marcus aurelius stoicism",
-   "views": 6,
-   "share": 0.019
+   "share": 0.022
   },
   {
    "key": "stocism",

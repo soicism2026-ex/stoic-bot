@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01",
+ "updated": "2027-01-02",
  "window": 30,
  "searched": [
   "stoicism",
@@ -9,109 +9,109 @@
   "seneca",
   "epictetus"
  ],
- "videos": 250,
- "outliers": 108,
+ "videos": 253,
+ "outliers": 111,
  "themes": [
   {
    "key": "(none of ours)",
-   "outliers": 74,
-   "medianViews": 66879,
-   "medianScore": 21.4
+   "outliers": 77,
+   "medianViews": 58906,
+   "medianScore": 20.5
   },
   {
    "key": "anger",
    "outliers": 8,
-   "medianViews": 125353,
-   "medianScore": 50.8
+   "medianViews": 132978,
+   "medianScore": 43.9
   },
   {
    "key": "control",
    "outliers": 8,
-   "medianViews": 101015,
-   "medianScore": 52.5
+   "medianViews": 107633,
+   "medianScore": 52.0
   },
   {
    "key": "discipline",
    "outliers": 6,
-   "medianViews": 113892,
-   "medianScore": 44.8
+   "medianViews": 115567,
+   "medianScore": 46.6
   },
   {
    "key": "resilience",
    "outliers": 5,
-   "medianViews": 116370,
+   "medianViews": 136780,
    "medianScore": 4.5
   },
   {
    "key": "fear",
    "outliers": 4,
-   "medianViews": 47580,
-   "medianScore": 19.8
+   "medianViews": 47773,
+   "medianScore": 19.6
   },
   {
    "key": "ego",
    "outliers": 3,
-   "medianViews": 119805,
-   "medianScore": 42.5
+   "medianViews": 66476,
+   "medianScore": 43.4
   },
   {
    "key": "friendship",
    "outliers": 3,
-   "medianViews": 64347,
-   "medianScore": 19.8
-  },
-  {
-   "key": "time",
-   "outliers": 2,
-   "medianViews": 29766,
-   "medianScore": 13.2
+   "medianViews": 64369,
+   "medianScore": 19.4
   },
   {
    "key": "duty",
    "outliers": 1,
-   "medianViews": 106642,
+   "medianViews": 109302,
    "medianScore": 2.9
   },
   {
    "key": "adversity",
    "outliers": 1,
-   "medianViews": 98169,
-   "medianScore": 14.3
+   "medianViews": 100039,
+   "medianScore": 14.2
   },
   {
    "key": "mortality",
    "outliers": 1,
-   "medianViews": 41702,
-   "medianScore": 9.4
+   "medianViews": 42855,
+   "medianScore": 9.5
+  },
+  {
+   "key": "time",
+   "outliers": 1,
+   "medianViews": 31038,
+   "medianScore": 4.6
   }
  ],
  "authors": [
   {
    "key": "Marcus Aurelius",
    "outliers": 24,
-   "medianViews": 49471,
-   "medianScore": 32.5
+   "medianViews": 49499,
+   "medianScore": 32.6
   },
   {
    "key": "Seneca",
-   "outliers": 13,
-   "medianViews": 60173,
-   "medianScore": 22.5
+   "outliers": 11,
+   "medianViews": 65467,
+   "medianScore": 24.1
   },
   {
    "key": "Epictetus",
-   "outliers": 4,
-   "medianViews": 26322,
-   "medianScore": 17.9
+   "outliers": 6,
+   "medianViews": 31929,
+   "medianScore": 20.7
   }
  ],
  "top": [
   {
    "title": "Doom vs reeds monologue",
    "channel": "Rey",
-   "views": 771713,
-   "subscribers": 104,
-   "score": 771.7,
+   "views": 779580,
+   "subscribers": 105,
+   "score": 779.6,
    "published": "2026-12-19",
    "seconds": 38,
    "themes": [],
@@ -121,9 +121,9 @@
   {
    "title": "What Marcus Aurelius Did When His Wife Cheated #lethimmansplain",
    "channel": "LearClips HQ",
-   "views": 595740,
+   "views": 597412,
    "subscribers": 415,
-   "score": 595.7,
+   "score": 597.4,
    "published": "2026-12-16",
    "seconds": 46,
    "themes": [],
@@ -133,9 +133,9 @@
   {
    "title": "You Finally Learn to Stop Reacting 🤫#stoic #mindset #thomasshelby #maturity #fyp",
    "channel": "Random_clipz",
-   "views": 429757,
-   "subscribers": 987,
-   "score": 429.8,
+   "views": 513649,
+   "subscribers": 1140,
+   "score": 450.6,
    "published": "2026-12-21",
    "seconds": 16,
    "themes": [
@@ -147,9 +147,9 @@
   {
    "title": "Discipline vs. Motivation",
    "channel": "Coinoffer 3D",
-   "views": 9745473,
-   "subscribers": 27000,
-   "score": 360.9,
+   "views": 9864573,
+   "subscribers": 33600,
+   "score": 293.6,
    "published": "2026-12-15",
    "seconds": 29,
    "themes": [
@@ -161,7 +161,7 @@
   {
    "title": "Wounded, But Still The King 🦁 #mindset",
    "channel": "Pirets wildshepard ",
-   "views": 633121,
+   "views": 633229,
    "subscribers": 2320,
    "score": 272.9,
    "published": "2026-12-10",
@@ -173,7 +173,7 @@
   {
    "title": "🐟🐟buddhawisdom #mindset #overthinking #stoicism #innerpeace #gautambuddha #lifelessons #psychology",
    "channel": "BINDU_AI",
-   "views": 262467,
+   "views": 262475,
    "subscribers": 700,
    "score": 262.5,
    "published": "2026-12-17",
@@ -187,8 +187,8 @@
   {
    "title": "Stop Letting Others Control Your Emotions | Marcus Aurelius",
    "channel": "SILENT ASCENT ",
-   "views": 152781,
-   "subscribers": 245,
+   "views": 152791,
+   "subscribers": 247,
    "score": 152.8,
    "published": "2026-12-03",
    "seconds": 8,
@@ -202,7 +202,7 @@
   {
    "title": "He Told the Most Powerful Man to Move #shorts  #philosophy",
    "channel": "Stoic Wisdom",
-   "views": 300882,
+   "views": 300897,
    "subscribers": 2370,
    "score": 127.0,
    "published": "2026-12-05",
@@ -214,9 +214,9 @@
   {
    "title": "#humansvsnature #stoicism #lostpoets #savetheworld",
    "channel": "AL- The forgotten philosophers ",
-   "views": 120945,
-   "subscribers": 659,
-   "score": 120.9,
+   "views": 122039,
+   "subscribers": 663,
+   "score": 122.0,
    "published": "2026-12-20",
    "seconds": 14,
    "themes": [],
@@ -224,37 +224,9 @@
    "url": "https://youtube.com/shorts/F2Mnzi5baTo"
   },
   {
-   "title": "Not every race matters..🖤 #shorts #mindset #selfrespect",
-   "channel": "Bharat Writes",
-   "views": 119805,
-   "subscribers": 366,
-   "score": 119.8,
-   "published": "2026-12-23",
-   "seconds": 13,
-   "themes": [
-    "ego"
-   ],
-   "author": null,
-   "url": "https://youtube.com/shorts/Jju4Z2hGFso"
-  },
-  {
-   "title": "What doesn't BREAK you, makes you STRONGER! #motivation #stoicwisdom",
-   "channel": "StoicWisdom",
-   "views": 116370,
-   "subscribers": 353,
-   "score": 116.4,
-   "published": "2026-12-26",
-   "seconds": 55,
-   "themes": [
-    "resilience"
-   ],
-   "author": null,
-   "url": "https://youtube.com/shorts/CUHqrjOWfsE"
-  },
-  {
    "title": "4 Habits That Make You Impossible to Push Around | Stoicism  #motivation",
    "channel": "Stoic Monk",
-   "views": 115940,
+   "views": 115993,
    "subscribers": 1040,
    "score": 111.5,
    "published": "2026-12-21",
@@ -268,9 +240,9 @@
   {
    "title": "#theyearinentertainment Why Did KatnissHang a Dummy With Seneca Crane's NameDuring Her Private",
    "channel": "carey3389",
-   "views": 107972,
-   "subscribers": 202,
-   "score": 108.0,
+   "views": 109747,
+   "subscribers": 232,
+   "score": 109.7,
    "published": "2026-12-27",
    "seconds": 65,
    "themes": [],
@@ -280,9 +252,9 @@
   {
    "title": "Rules of a Dangerous Mind #Psychology #viral #trending #PsychologyShorts #Shorts #psychologyfacts",
    "channel": "Psychology Decoded",
-   "views": 214474,
-   "subscribers": 2140,
-   "score": 100.2,
+   "views": 238974,
+   "subscribers": 2210,
+   "score": 108.1,
    "published": "2026-12-25",
    "seconds": 11,
    "themes": [
@@ -292,9 +264,23 @@
    "url": "https://youtube.com/shorts/5RApz2jdhcw"
   },
   {
+   "title": "Strong Man 🆚 Weak Man | #marcusaurelius",
+   "channel": "AndInnerEcho 🌍",
+   "views": 208611,
+   "subscribers": 2110,
+   "score": 98.9,
+   "published": "2026-12-08",
+   "seconds": 7,
+   "themes": [
+    "resilience"
+   ],
+   "author": "Marcus Aurelius",
+   "url": "https://youtube.com/shorts/lLBI_3viCWM"
+  },
+  {
    "title": "—Marcus Aurelius | STOIC | i2ytalk #wiseadvise #quotes  Stoicism",
    "channel": "I2y Talk",
-   "views": 92835,
+   "views": 92848,
    "subscribers": 362,
    "score": 92.8,
    "published": "2026-12-12",
@@ -302,6 +288,18 @@
    "themes": [],
    "author": "Marcus Aurelius",
    "url": "https://youtube.com/shorts/rRB8mOgVqJE"
+  },
+  {
+   "title": "The Meaning Of Life In 5 Words 🧬 #jimmycarr #diaryofaceo #meaningoflife #mindset #selfimprovement",
+   "channel": "The Asymmetric Mind",
+   "views": 451860,
+   "subscribers": 5350,
+   "score": 84.5,
+   "published": "2026-12-17",
+   "seconds": 49,
+   "themes": [],
+   "author": null,
+   "url": "https://youtube.com/shorts/eCO3-ETDIPg"
   }
  ]
 }
